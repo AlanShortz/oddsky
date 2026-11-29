@@ -1,0 +1,125 @@
+# Oddsky's failure memory: classes of mistake, where each happened, how it was caught, and what guards against it now.
+#
+# One entry per CLASS, not per incident. An incident that fits no class starts a new one. `guard` names code that would
+# catch the class today; "none" is an honest answer and is the to-do list. `guard_tested_on_unseen` says whether the guard
+# was run on files or cases that existed before it did and what it found there: a guard that only passes the example that
+# taught it has not been shown to generalise.
+#
+# Compiled 2026-11-28 from every hunt write-up, referee report and case in the repository (digests of that reading are in
+# docs/mandate/digests/; they quote the documents and were not recomputed). Add to it when something goes wrong.
+
+- class: service_failure_read_as_negative
+  rule: An archive that did not answer has said nothing. Record `unavailable` or `untested`, never `empty` or "not found".
+  incidents:
+    - {where: "H-0008, H-0009", what: "TNS rate limit (HTTP 429) on 32 and 60 lookups read as 'no TNS object'; three of four 'new' lenses were known", caught_by: referee}
+    - {where: H-0007, what: "VSX captcha page read as 'uncatalogued'", caught_by: referee}
+    - {where: H-0005, what: "CDS/SIMBAD outage read as 'nothing found'", caught_by: referee}
+    - {where: H-0006, what: "TESS and ASAS-SN clients failed silently on a missing dependency", caught_by: referee}
+    - {where: "H-0017", what: "image-service outage labelled thirteen sources 'partial'", caught_by: investigator}
+    - {where: "2026-11-25 to 2026-12-02", what: "ESA Gaia archive answered every query with HTTP 200 and a web page; the clients raised a CSV parser error by luck of the page's markup", caught_by: "this audit, live"}
+  guard: "oddsky.data.http.request raises ArchiveUnavailable on a web page where data were asked for; gaia_epoch refuses a reply that is not a table; gaia.adql falls back to a DR1-DR3 mirror and records it"
+  guard_tested_on_unseen: "run live against the closed ESA archive on 2026-11-28 (tests/test_archive_unavailable.py). Clients that use httpx directly (atlas, dr4day.archive, imaging.fetch, spitzer) are not covered."
+  open: "asassn.lightcurve labels 'no source in the cone' as unavailable (the safe direction, still wrong). TNS and VSX clients live in hunt scripts, outside the guard."
+
+- class: identifier_precision
+  rule: Catalogue ids are 19 digits; float64 holds 15.95. Read ids as integers or strings, always.
+  incidents:
+    - {where: H-0002, what: "sky1 visits() merged neighbouring stars' visits; a quarter of the testable sample lost (BUG-2026-10-28.md)", caught_by: referee}
+    - {where: "H-0004, H-0007, H-0008 (twice), H-0011, H-0012", what: "Gaia ids saved as 4.08e+18; a catalogue check silently returned nothing", caught_by: "later hunts"}
+  guard: "oddsky doctor (float_ids): ids written as floats, or columns whose ids are float64-rounded more often than real ids are"
+  guard_tested_on_unseen: "first run over 924 committed tables found 12 damaged ones, 7 of them never reported (five H-0016 work tables, one H-0008 referee table, one H-0012 table). Its own first version assumed real Gaia ids are multiples of 1024 one time in 1024; they are one time in 8 (ids end in seven zero bits). A control on 87,000 real ids caught that before anything was reported."
+  open: "whether any number in a write-up was computed through a damaged column has not been traced (docs/doctor_known.yaml lists the files)"
+
+- class: novelty_before_lookup
+  rule: "'Nobody has reported this' is a claim. Test it against complete machine-readable tables before writing it."
+  incidents:
+    - {where: H-0017, what: "'best candidate' was object 12 of Wang et al. 2018", caught_by: referee}
+    - {where: H-0008, what: "three of four 'new' microlensing events were in an online-only ZTF table and on TNS", caught_by: referee}
+    - {where: H-0010, what: "the list of 67 and one candidate were already published", caught_by: referee}
+    - {where: H-0012, what: "AT 2020afkm had been flagged by another group in 2022", caught_by: second referee}
+    - {where: "OS-0013, OS-0015, Gaia20cdd, Gaia20fgk", what: "'not catalogued' against an incomplete reference set", caught_by: referee}
+    - {where: "H-0018, H-0020", what: "method novelty asserted from memory", caught_by: referee}
+  guard: "the Librarian (position-based); the Skeptic's prior_art check"
+  guard_tested_on_unseen: "no. Its recall against a sample of objects known to be published has never been measured."
+  open: "method novelty has no guard at all; the Librarian reads titles, not tables"
+
+- class: asymmetric_comparison
+  rule: Report a comparison only after both sides have had the same checks.
+  incidents:
+    - {where: H-0017, what: "186 unvalidated 'heated' nuclei against 116 validated 'cooled'; 167 of 168 heated were catalogue splits", caught_by: referee}
+    - {where: H-0019, what: "pooled Hubble at one noise level against an LMC reference at another; M31 in a misplaced box", caught_by: referee}
+  guard: none
+  guard_tested_on_unseen: "n/a. The rule was written on 2026-11-05 and the class recurred on 2026-11-09 and 2026-11-10."
+  open: "a rule in a document did not prevent the next instance"
+
+- class: reference_model_too_simple
+  rule: A reference built from a model is a hypothesis about the reference. Prefer real data sampled the same way.
+  incidents:
+    - {where: H-0019, what: "sinusoids standing in for Mira light curves put the reference a third low; the M33/NGC 300 'excess' was the model", caught_by: referee}
+    - {where: H-0018, what: "a Fisher matrix standing in for the pipeline explained 40% of the bias amplitude", caught_by: investigator}
+    - {where: Trial 001, what: "planted artifacts were smooth Gaussians; the best model said so", caught_by: "the model under test"}
+  guard: none
+  open: "analysis/twopoint.simulate_two_visits still ships only the sinusoid model, with no warning"
+
+- class: no_sensitivity_statement
+  rule: A search that found nothing has a result only when it says what it would have found.
+  incidents:
+    - {where: "H-0001 to H-0009", what: "no injection-recovery through any hunt's own pipeline; every 'no new X' lacks a completeness", caught_by: "this audit"}
+    - {where: H-0012, what: "the hunt was run to constrain the failed-supernova fraction; the limit was never computed", caught_by: "this audit"}
+    - {where: H-0013, what: "30% injection recovery; the shuffle null implies about 84 false passes against 92 candidates, not stated", caught_by: "this audit"}
+  guard: "analysis/ratelimit.py (efficiency-weighted exposure to a rate limit), first used in H-0023"
+  guard_tested_on_unseen: "see hunts/H-0023"
+  open: "no shared injection interface for the light-curve tools; no hunt has a selection function as an object"
+
+- class: prediction_that_cannot_fail
+  rule: A forecast is evidence only as far as it would have failed had the hypothesis been wrong. State the rival's probability too.
+  incidents:
+    - {where: "OS-0001 P1", what: "'no renewed fading', p = 0.88; the same test passes on 12 of 12 earlier placements", caught_by: "H-0022"}
+    - {where: "Trials 001-002", what: "14 of 30 forecasts that came true had a persistence probability above 0.5; on SS Cyg the agents scored worse than persistence", caught_by: "H-0022"}
+    - {where: H-0015, what: "forecast F2 is largely a statement about Oddsky's own parallax prior", caught_by: "this audit"}
+    - {where: "H-0014, H-0015", what: "nulls that could not fail (Gaia tested at its own peak; a circular neighbour null)", caught_by: referee}
+  guard: "analysis/nullforecast.py: the persistence null of a check, and the expected information of a prediction in bits"
+  guard_tested_on_unseen: "run on all 65 trial forecasts and 28 open predictions (hunts/H-0022). 57% of open predictions are on a series not yet released and cannot be assessed."
+  open: "register_prediction does not yet ask for the rival's probability; 'validated' is still defined as 'a sealed prediction came true'"
+
+- class: overclaim_from_few_points
+  rule: A period, a peak date or a ratio needs the count of independent points that constrain it written beside it.
+  incidents:
+    - {where: OS-0012, what: "period folded at a fifth of the true one; 'opaque disk' was an ordinary eclipsing binary", caught_by: referee}
+    - {where: Gaia20cdd, what: "392.2-day clock from four hand-picked minima", caught_by: referee}
+    - {where: "OS-0016, OS-0017", what: "lens parallax and mass from an unsampled peak", caught_by: second referee}
+    - {where: "H-0006, H-0008", what: "'x110', 'x48' brightenings against a bad or negative baseline; blend fractions at a fit bound quoted as measurements", caught_by: referee}
+  guard: "eclipse_period warns on period multiples and counts missing eclipses"
+  guard_tested_on_unseen: no
+  open: "the H-0010 referee's fixes for fit parameters at bounds were never applied; the code is frozen inside the sealed dr4day/lightcurves.py"
+
+- class: stale_text_after_correction
+  rule: A retraction is finished when every document that repeats the claim has been changed or marked.
+  incidents:
+    - {where: "hunts/H-0001/README.md", what: "still asserts the retracted OS-0012 'invisible companion'", caught_by: "this audit"}
+    - {where: "hunts/H-0019/README.md", what: "body carries first-fetch numbers under a correction banner", caught_by: "this audit"}
+    - {where: "H-0009, H-0012, H-0013, H-0015, infra/gcp/README.md", what: "status lines that predate the work they describe", caught_by: "this audit"}
+    - {where: "site/DEPLOY.md", what: "counts 15 sealed Gaia predictions; the cases hold 17", caught_by: "this audit"}
+  guard: none
+  open: "hunt-level claims are prose; nothing links a retraction to the sentences that depend on it"
+
+- class: referee_not_independent
+  rule: A second reading by the same model family is a second draw from one distribution. Say so; do not call it validation.
+  incidents:
+    - {where: "OS-0013, OS-0014, OS-0015", what: "numeric errors in referee and fact-check claims found after a brief had gone to an outside advisor", caught_by: audit}
+    - {where: H-0019, what: "a client bug that dropped a fifth of the rows survived three referee passes, because each recomputed from the same downloaded files", caught_by: "a later hunt's first real run"}
+    - {where: "every hunt", what: "no outside astronomer has reviewed any hunt; H-0013 to H-0015 are called refereed with no report in the repository", caught_by: "this audit"}
+  guard: "reproducers work from primary data (docs/REFEREE.md asks for it); nothing enforces it"
+  open: "the one external artefact is the RNAAS note AAS83275; its fate will be the first outside measurement of Oddsky's error rate"
+
+- class: record_weaker_than_stated
+  rule: What the documentation says a mechanism guarantees must be what the code enforces.
+  incidents:
+    - {where: "oddsky replay / CI", what: "529 of 832 ledger entries were recorded with an older version and cannot fail replay; replay never re-queries an archive", caught_by: "this audit"}
+    - {where: "cases", what: "106 of 266 claims tagged observed or computed cite no call", caught_by: "this audit"}
+    - {where: "Trial 001", what: "packets T06 and H02 are the same star with the same day zero, so one shows what the other hides", caught_by: "this audit"}
+    - {where: "CI", what: "one of two trial seals was verified; the four forecast seals were verified by nobody", caught_by: "this audit"}
+    - {where: "OS-0001 P3", what: "the grader's 'faintest' statistic changed meaning after the prediction was sealed; a check carries no grader version", caught_by: "this audit"}
+  guard: "oddsky doctor (claims, seals); CI now verifies both trial seals and re-hashes the four forecast seals at their commits"
+  guard_tested_on_unseen: "seals: all four verify. claims: 26 cases carry warnings."
+  open: "replay drift, the T06/H02 leak and grader versioning are unfixed"

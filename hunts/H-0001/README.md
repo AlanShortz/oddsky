@@ -3,6 +3,13 @@
 **Question.** Which main-sequence FGK stars did Gaia see dim (2014-2017), and which of those has nobody
 explained?
 
+> **Correction (added 2026-11-28; the table below is left as first written).** The last row's statement about OS-0012,
+> "a new eclipsing system, P = 2.380206 d, whose Sun-sized occulter shows no light of its own", was withdrawn on
+> 2026-10-27. The period was a fifth of the true one: OS-0012 is an ordinary pair of K dwarfs with P = 11.9008 d
+> (`cases/OS-0012`, status `closed`; the referee's report is in its `reviews/`). This sentence stayed here for a month
+> after the retraction; it was found by a read of every hunt for text that outlived its correction (`docs/failures.yaml`,
+> class `stale_text_after_correction`).
+
 **Funnel** (every step is a script in `scripts/hunt_h0001*.py`; every number below is reproducible):
 
 | step | stars | what removed them |

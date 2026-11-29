@@ -1,0 +1,52 @@
+# Damage that `oddsky doctor` found in files that existed before the check did. Kept as evidence, not regenerated:
+# rewriting old tables would rewrite the record of what each hunt actually computed from. A file listed here still
+# shows in the report (marked ·); only findings NOT listed here fail the run.
+known:
+- check: float_ids
+  path: hunts/H-0004/candidates.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0004/pool.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0004/scored.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0004/scored_partial.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0008/reviews/claude-referee-2026-10-30/r14_unclassified.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0012/work/new_in_h0012b.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0014/data/h0004_ids.csv
+  found: '2026-11-28'
+  note: 'deliberate: the column ''float_id'' documents the H-0004 damage beside the recovered ids'
+- check: float_ids
+  path: hunts/H-0016/work/be_sweep_hot.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0016/work/fades_classified.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0016/work/fades_ztf_ok.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0016/work/nuclei_cooled_real.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.
+- check: float_ids
+  path: hunts/H-0016/work/steps_master.csv
+  found: '2026-11-28'
+  note: ids rounded by float64; kept as written (historical record). Do not join on this column; recover ids by position.

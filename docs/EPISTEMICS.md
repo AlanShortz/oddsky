@@ -108,6 +108,20 @@ typed from a working summary, not recomputed. The rules since:
 - **A fetch that failed is `untested`**, never a class of result, and a script whose inputs mostly
   failed exits non-zero. (An image service outage once labelled thirteen sources "partial".)
 
+## Guards, failures and nulls (added 2026-11-29)
+
+- **A lesson is a check, not a sentence.** `docs/failures.yaml` lists the classes of mistake Oddsky has made, and
+  `oddsky doctor` runs the checks that exist for them over every file. A check counts once it has been run on files
+  older than itself and has said what it found there. The rule above about comparisons was broken four days after it
+  was written; nothing here assumes a rule in a document holds.
+- **An archive that does not answer has said nothing.** `oddsky.data.http` raises `ArchiveUnavailable` when a query is
+  answered with a web page, refused, or keeps failing. The Gaia archive did the first for a week in November 2026.
+- **A prediction is worth what it could have cost.** `oddsky.analysis.nullforecast` gives the chance that a check would
+  pass if the star simply kept doing what it did. A forecast should state that chance beside its own. Hunt H-0022
+  measured it for every graded forecast: 14 of 30 that came true had a persistence chance above one half.
+- **A search that found nothing says what it would have found**, or it has no result
+  (`oddsky.analysis.ratelimit`; hunt H-0023 is the first).
+
 ## Trials
 
 **Blind**: identity, coordinates and dates scrubbed, observers pseudonymised; the investigator

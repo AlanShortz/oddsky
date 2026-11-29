@@ -1,0 +1,183 @@
+# The living agenda. `oddsky agenda` reads this file; see src/oddsky/agenda.py for the fields.
+# Never delete an entry: close it with `status: done` or `dropped` and an `outcome`.
+# needs: agent (anyone with the repo) | human (a decision or a credential) | expert (an astronomer) | observation
+
+# ---- Gaia DR4, 2 December 2026 12:00 CET ----------------------------------------------------------------------------
+
+- id: A-001
+  what: Before the release, read the DR4-day risks and decide which to act on
+  why: >-
+    The hosted grader sends DR3 source ids to DR4 with no id map, records a grade as soon as three points exist in a
+    closed window, and falls back to DR3 data without holding. Every DR4 table and column name in src/oddsky/dr4day is
+    from the June 2026 draft data model. The runbook counts 15 sealed Gaia predictions; the cases hold 18.
+  how: docs/mandate/VERIFICATION.md section "Gaia DR4 day"; site/DEPLOY.md lines 37-79
+  due: 2026-11-29
+  until: 2026-12-02
+  needs: human
+
+- id: A-002
+  what: Run the DR4-day pipeline and read its probe stage before trusting any later stage
+  why: The probe turns the draft-data-model assumptions into a list of fixes. Nothing downstream has run on real DR4 formats.
+  how: uv run python scripts/dr4_day.py --release dr4
+  due: 2026-12-02
+  needs: human
+  refs: [hunts/H-0014, hunts/H-0015, src/oddsky/dr4day]
+
+- id: A-003
+  what: Grade the OS-0014 occultation forecast by hand
+  why: >-
+    Tests whether Gaia recorded the 2017 event and whether DR4's light curves keep a star too faint to be matched to
+    itself. Four outcomes with probabilities; the rule is in the sealed file.
+  how: cases/OS-0014/predictions/dr4_occultation.md, section Grading
+  due: 2026-12-02
+  needs: agent
+  refs: [cases/OS-0014]
+
+- id: A-004
+  what: Grade the H-0021 release-difference forecast
+  why: DR4 holds the transits of every star, so it says exactly whether the DR2-to-DR3 difference measured real change.
+  how: uv run python hunts/H-0021/predictions/dr4_release_difference_grade.py
+  due: 2026-12-02
+  needs: agent
+  refs: [hunts/H-0021]
+
+- id: A-005
+  what: Grade the four earlier sealed forecasts and the 17 case predictions on GAIA:G, and publish the scorecard with a null beside every forecast
+  why: >-
+    At least eight other public repositories sealed DR4 forecasts. What is still worth adding is what a forecaster with
+    no hypothesis would have scored (hunts/H-0022). Three of the six H-0009 stakes are rated by the project's own later
+    analysis at about half their sealed probability; say so in the scorecard.
+  how: docs/SEALS.md lists the files; each has its grader beside it. Then src/oddsky/analysis/nullforecast.py.
+  due: 2026-12-03
+  needs: agent
+
+- id: A-006
+  what: Rerun the H-0018 handedness test on DR4's real scan law and orbits
+  why: The forecast's largest stated weakness is the simulated scanning law. DR4 epoch astrometry removes it.
+  how: hunts/H-0018/README.md, section on DR4; hunts/H-0018/predictions/dr4_handedness_grade.py
+  due: 2026-12-04
+  needs: agent
+
+- id: A-007
+  what: "The transits that are not there: with DR4, compare each bright star's transit times with its neighbours'"
+  why: >-
+    If OS-0014's event transits are absent from DR4 (outcome B), deep events are invisible in DR4 light curves and
+    this is the only way to see them. Start with the 118 strong NEOWISE events and every case, then plan the all-sky run.
+  how: scripts/os0014_gaia_bookkeeping.py is the DR2-to-DR3 version; hunts/H-0021/scripts/07_missing_transits.py measures its false-alarm rate
+  due: 2026-12-05
+  needs: agent
+  refs: [docs/mandate/OPPORTUNITIES.md]
+
+# ---- Dated, later ---------------------------------------------------------------------------------------------------
+
+- id: A-010
+  what: Seal the next-outburst dates of OS-0033, OS-0031 and OS-0034 as predictions
+  why: OS-0033 (NGC 4945, period 5.37 yr) is due about 2027.4 and its window opened in late 2026. None is sealed.
+  how: hunts/H-0013/README.md gives the ephemerides; oddsky call register_prediction
+  due: 2026-12-10
+  until: 2027-03-01
+  needs: agent
+
+- id: A-011
+  what: ZTF DR25 is due; refetch ZTF for every case with a ZTF series and rerun `oddsky check`
+  how: "for c in cases/OS-*; do uv run oddsky fetch $c; uv run oddsky check $c; done"
+  due: 2027-01-20
+  needs: agent
+
+- id: A-012
+  what: OS-0001 predictions P1 and P2 close (AAVSO V, to 15 June 2027)
+  why: P1 carries 0.02 bit against persistence (hunts/H-0022). If it comes true it should not move the case. P2 carries 0.5 bit.
+  how: uv run oddsky check OS-0001
+  due: 2027-06-16
+  needs: agent
+
+- id: A-013
+  what: OS-0015, the next eclipse (17 January 2028 +/- 18 d); ask for photometry in good time
+  why: A timed window where the star is rarely found (1.7 bits). The December 2026 eclipse falls at conjunction.
+  how: cases/OS-0015; docs/OPEN_QUESTIONS.md
+  due: 2027-11-01
+  until: 2028-02-05
+  needs: observation
+
+- id: A-014
+  what: Euclid DR1 (complete) is expected mid-2027; check what is actually served before planning anything on it
+  how: docs/mandate/digests/archive_status.md, Euclid section, for the pages to re-read
+  due: 2027-07-01
+  needs: agent
+
+# ---- Waiting on an event ----------------------------------------------------------------------------------------------
+
+- id: A-020
+  what: Act on the journal's answer to the AllWISE note (AAS83275)
+  why: The only outside judgement of Oddsky's work so far. Whatever it says is the first measurement of the error rate that survives the internal process.
+  trigger: RNAAS replies
+  needs: human
+  refs: [docs/papers/rnaas_allwise]
+
+- id: A-021
+  what: When an astronomer agrees to look, hand over the ten-minute requests first
+  why: Three spectra, one photographic plate and one dossier have waited since October. Expert time is the scarcest input.
+  how: docs/mandate/AGENDA.md, section "What needs a person"
+  trigger: an outside astronomer offers time
+  needs: expert
+
+# ---- Open, any time ---------------------------------------------------------------------------------------------------
+
+- id: A-030
+  what: Injection and a selection function for the NEOWISE microlensing search
+  why: 118 blind recoveries with no efficiency; no all-sky infrared microlensing search with a known selection function exists.
+  how: infra/gcp/neowise_lens.py; docs/mandate/BLUEPRINT.md section 2
+  needs: human
+
+- id: A-031
+  what: Ask for the rival's probability when a prediction is registered, and require one bit for `validated`
+  how: src/oddsky/tools.py register_prediction; src/oddsky/analysis/nullforecast.py; docs/EPISTEMICS.md
+  needs: human
+
+- id: A-032
+  what: Compare twice-seen with a real artificial-star test (PHAT, M31)
+  how: hunts/H-0020/README.md; docs/mandate/OPPORTUNITIES.md item 6
+  needs: agent
+
+- id: A-033
+  what: Rescue AllWISE photometry from the Reject Table for all 31,549 two-test failures
+  how: src/oddsky/data/allwise.py best_duplicate; hunts/H-0016
+  needs: agent
+
+- id: A-034
+  what: Trace every write-up number that passed through a table listed in docs/doctor_known.yaml
+  why: Twelve tables hold float-rounded ids. The submitted note's claims file does not read their id columns (checked by grep). Nothing else has been traced.
+  how: uv run oddsky doctor --only float_ids
+  needs: agent
+
+- id: A-035
+  what: Measure the Librarian's recall on objects known to be published
+  why: Novelty was claimed before the lookup in at least ten places. The guard built against it has never been scored.
+  how: src/oddsky/librarian.py; take objects from papers' online tables that SIMBAD does not index
+  needs: agent
+
+- id: A-036
+  what: Fix the record where it is weaker than the documents say
+  why: >-
+    529 of 832 ledger entries cannot fail replay; Trial 001 packets T06 and H02 are the same star with the same day
+    zero; a Check carries no grader version; analysis/twopoint.py ships only the reference model shown to be a third low.
+  how: docs/failures.yaml, class record_weaker_than_stated
+  needs: agent
+
+- id: A-037
+  what: Mark or correct the write-ups whose text outlived a correction
+  why: hunts/H-0001 was marked on 2026-11-28. H-0009, H-0012, H-0013, H-0015, H-0019, infra/gcp/README.md and site/DEPLOY.md are not.
+  how: docs/failures.yaml, class stale_text_after_correction
+  needs: agent
+
+- id: A-038
+  what: A referee from another lab's model, and a planted error in every fifth referee brief
+  why: Every reviewer so far is a Claude session; nobody knows what fraction of errors a referee catches.
+  how: docs/REFEREE.md; docs/mandate/BLUEPRINT.md section 5
+  needs: human
+
+- id: A-039
+  what: Apply the release difference to a survey that has releases and no light curves
+  why: After DR4 the method is unnecessary for Gaia. Its use is elsewhere (AllWISE to CatWISE and unWISE, Pan-STARRS DR1 to DR2, the Hubble Source Catalog's versions).
+  how: src/oddsky/analysis/releasediff.py; hunts/H-0021/README.md
+  needs: agent

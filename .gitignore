@@ -28,3 +28,11 @@ hunts/H-0007/work/lc.parquet
 
 # H-0019: per-galaxy pair tables (15 MB; rebuilt by hunts/H-0019/scripts/04_measure.py from ~/oddsky-runs/h0019)
 hunts/H-0019/work/pairs/
+
+# H-0021: raw pixel tables (183 MB), the merged star table (165 MB) and fetched light curves; rebuilt by hunts/H-0021/scripts
+hunts/H-0021/work/pixels/
+hunts/H-0021/work/stars.parquet
+hunts/H-0021/work/epochs/
+hunts/H-0021/work/asassn/
+hunts/H-0021/work/asassn_missing/
+hunts/H-0021/work/*.log

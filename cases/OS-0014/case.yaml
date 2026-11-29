@@ -1,7 +1,7 @@
 id: OS-0014
 title: The star that vanished for three months
-hook: In spring 2017 a G dwarf 420 parsecs away disappeared, more than 99% of its light gone for nearly two
-  months and dimmed for about 95 days. Afterwards it began to glow in the infrared. Nobody noticed.
+hook: In spring 2017 a G dwarf 420 parsecs away disappeared, more than 99% of its light gone for nearly
+  two months and dimmed for about 95 days. Afterwards it began to glow in the infrared. Nobody noticed.
 status: anomaly
 target:
   name: Gaia DR3 6733428488637673984
@@ -13,16 +13,17 @@ target:
   - TIC 313603515
   gaia_source_id: 6733428488637673984
 summary: Gaia DR3 6733428488637673984, a G0 dwarf ~420 pc away (possibly a spectroscopic binary), was
-  fainter than normal for about 95-105 days in spring 2017, more than 3 mag fainter for at least 72 days, and
-  at least 99.3% occulted (5.4-6.0 mag, nearly grey in g/r/i/v) at mid-event. Four instruments saw it
-  independently. NEOWISE caught the infrared ingress (the occulter is more transparent at 4.6 microns),
-  ASAS-SN lost the star on 17 epochs, SkyMapper measured 5.4-6.0 mag of depth, and ATLAS measured at most 0.3-0.7%
-  residual flux and resolved the 8-day egress. Comparison stars stayed steady. The occulter moved at 2
-  km/s or more and is at least ~0.1 AU across, orbiting between ~1.4 and ~250 AU if bound (C28). Three to nine
-  months later its W1-W2 colour reddened by ~0.15 and stayed so to 2024, while the optical star was ~0.05
-  mag brighter than before. A century of Harvard plates (DASCH) excludes periods under 12.9 yr, but one good plate
-  (1924 Apr 30, 93.0 yr before 2017) misses the star while every comparison star is detected, unexplained (C26); ATLAS shows no repeat from 2018 to 2026. Found by Oddsky hunt H-0002; refereed and fact-checked.
-  Not reported elsewhere as far as we can find.
+  fainter than normal for about 95-105 days in spring 2017, more than 3 mag fainter for at least 72 days,
+  and at least 99.3% occulted (5.4-6.0 mag, nearly grey in g/r/i/v) at mid-event. Four instruments saw
+  it independently. NEOWISE caught the infrared ingress (the occulter is more transparent at 4.6 microns),
+  ASAS-SN lost the star on 17 epochs, SkyMapper measured 5.4-6.0 mag of depth, and ATLAS measured at most
+  0.3-0.7% residual flux and resolved the 8-day egress. Comparison stars stayed steady. The occulter moved
+  at 2 km/s or more and is at least ~0.1 AU across, orbiting between ~1.4 and ~250 AU if bound (C28).
+  Three to nine months later its W1-W2 colour reddened by ~0.15 and stayed so to 2024, while the optical
+  star was ~0.05 mag brighter than before. A century of Harvard plates (DASCH) excludes periods under
+  12.9 yr, but one good plate (1924 Apr 30, 93.0 yr before 2017) misses the star while every comparison
+  star is detected, unexplained (C26); ATLAS shows no repeat from 2018 to 2026. Found by Oddsky hunt H-0002;
+  refereed and fact-checked. Not reported elsewhere as far as we can find.
 claims:
 - id: C1
   text: 'Field test (IRSA Gator neowiser_p1bs_psd within 150" of the target; outside the tools): 18 field
@@ -382,8 +383,122 @@ claims:
   calls: []
   author: claude-audit
   at: '2026-10-28T19:25:20+00:00'
+- id: C30
+  text: 'Gaia scanning law (GOST, scripts/os0014_gost.py; outside the tools; raw export in data/external/gost_2014_2020.csv):
+    51 field-of-view transits are predicted at the star from 2014-07-25 to 2020-01-20, 18 before the end
+    of the DR2 interval (MJD 57531) and 9 between then and the end of the DR3 interval (MJD 57901). Seven
+    of the nine fall inside the 2017 event: MJD 57832.87 and 57833.04 (ingress) and 57867.03, 57867.10,
+    57883.11, 57883.28, 57883.36 (deep phase, where ATLAS has the star at 0.3-0.7% of normal). GOST predicts
+    crossings; it does not say a transit was observed or kept.'
+  tag: computed
+  calls: []
+  author: claude-fable-5.2
+  at: '2026-11-29T05:50:46+00:00'
+- id: C31
+  text: 'Gaia transit counts, correcting C7 (scripts/os0014_gaia_bookkeeping.py; outside the tools; ARI
+    Heidelberg mirror of DR2 and DR3; table in data/external/gaia_bookkeeping.csv): DR2 matched 17 transits
+    to the star and DR3 20, a gain of 3 where the scanning law predicts 9. Of 285 other stars with G 11-14
+    within 0.25 deg, none gained as few (median 9, range 6-12); they gained a median of 74 G CCD observations,
+    the star 8. Its duplicated_source flag is false in DR2 and true in DR3; that happened to none of the
+    285. Its mean G changed by -8.5 mmag between the releases, the calibration offset at its magnitude
+    (H-0021). So C7''s conclusion that the 2017 dip is not in the DR3 mean stands, but not its reason:
+    Gaia was pointed at the star during the event about six times and those transits were not kept under
+    its identity.'
+  tag: computed
+  calls: []
+  retracted: wording corrected after the referee's report (reviews/claude-referee-gaia-2026-11-28.md);
+    replaced by C34
+  author: claude-fable-5.2
+  at: '2026-11-29T05:50:46+00:00'
+- id: C32
+  text: 'Reading of the counts (inferred, not seen in any transit): during the deep phase the star was
+    about 6 mag fainter than its catalogue entry, and Gaia''s cross-match did not recognise it as the
+    same source; the duplicate flag suggests the faint detections became a second source that was then
+    removed. If so, Gaia holds G, BP and RP of the occulted star at up to five epochs, and whether DR4
+    publishes them or drops them again is the forecast sealed in predictions/dr4_occultation.md.'
+  tag: inferred
+  calls: []
+  retracted: wording corrected after the referee's report (reviews/claude-referee-gaia-2026-11-28.md);
+    replaced by C35
+  author: claude-fable-5.2
+  at: '2026-11-29T05:50:46+00:00'
+- id: C33
+  text: 'Visibility periods (same scripts and tables as C30-C31; outside the tools): DR2 used 11 visibility
+    periods, exactly the number the scanning law predicts to MJD 57531. DR3 used 13. The scanning law
+    predicts 16 to MJD 57901; leaving out the three visits of the event (MJD 57832.9-57833.0, 57867.0-57867.1,
+    57883.1-57883.4) it predicts 13. So the visits missing from DR3 are the three during the event, including
+    the ingress visit, and no others. Among the 285 comparison stars none has duplicated_source true in
+    DR3.'
+  tag: computed
+  calls: []
+  retracted: wording corrected after the referee's report (reviews/claude-referee-gaia-2026-11-28.md);
+    replaced by C36
+  author: claude-fable-5.2
+  at: '2026-11-29T05:53:01+00:00'
+- id: C34
+  text: 'Gaia transit counts, correcting C7 (scripts/os0014_gaia_bookkeeping.py; outside the tools; ARI
+    Heidelberg mirror of DR2 and DR3; table in data/external/gaia_bookkeeping.csv): DR2 matched 17 transits
+    to the star and DR3 20 (DR3''s own new_matched_transits is 3, matched_transits_removed 0), a gain
+    of 3 where the scanning law predicts 9. Of 285 other stars with G 11-14 within 0.25 deg, none gained
+    as few (median 9, range 6-12); the referee found none among 60,902 in 33 other fields. They gained
+    a median of 74 G CCD observations, the star 8 (three transits would add about 26: roughly two of the
+    star''s 20 matched transits are not in the G mean, unexplained). Its duplicated_source flag is false
+    in DR2 and true in DR3; that happened to none of the 285. Its mean G changed by -8.5 mmag between
+    the releases, the calibration offset at its magnitude (H-0021). So C7''s conclusion that the 2017
+    dip is not in the DR3 mean stands, but not its reason. The scanning law put Gaia on the star seven
+    times during the event. At least four of those seven, and most likely all seven, are not among the
+    transits DR3 matched to the star. The counts do not say which, nor what Gaia recorded at those times.'
+  tag: computed
+  calls: []
+  author: claude-fable-5.2
+  at: '2026-11-29T06:31:46+00:00'
+- id: C35
+  text: 'Reading of the counts (inferred, not seen in any transit): during the deep phase the star was
+    about 6 mag fainter than its catalogue entry. The DR3 cross-match clusters detections by position
+    and on-board magnitude, one magnitude counting as 0.5 arcsec (Torra et al. 2021, sect. 5.1), so such
+    detections form a cluster of their own unless a later step written for variable sources merges it
+    back (sect. 5.2). The duplicate flag (another source id within 0.18 arcsec was discarded and its observations
+    not used) is what a failed merge would leave. If so, Gaia''s raw data hold the occulted star at five
+    to seven epochs; whether DR4 publishes them, and in which table, is the forecast sealed in predictions/dr4_occultation.md.'
+  tag: inferred
+  calls: []
+  author: claude-fable-5.2
+  at: '2026-11-29T06:31:46+00:00'
+- id: C36
+  text: 'Visibility periods (scripts/os0014_gaia_bookkeeping.py; outside the tools): DR2 used 11 visibility
+    periods, the number the scanning law predicts to MJD 57531. DR3 used 13; the scanning law predicts
+    16 to MJD 57901. DR3 therefore added two visibility periods where the scanning law offers five (two
+    before the event, three during it). The simplest reading is that the two pre-event visits were kept
+    and all three event visits are missing, ingress included; one pre-event visit plus the ingress visit
+    also gives 13. The count fixes how many periods were added, not which (78 subsets of the nine predicted
+    transits give 13). Among the 285 comparison stars none has duplicated_source true in DR3.'
+  tag: computed
+  calls: []
+  author: claude-fable-5.2
+  at: '2026-11-29T06:31:46+00:00'
 hypotheses: []
-predictions: []
+predictions:
+- id: P1
+  statement: 'Gaia DR4 epoch photometry of the star shows the 2017 occultation: the faintest night between
+    MJD 57866.5 and 57883.9 (the five deep-phase transits the scanning law predicts) is more than 4.0
+    mag fainter than the median before MJD 57800. This is the machine-checked half of outcome A in predictions/dr4_occultation.md
+    (0.30 there, including a second-source route this check cannot see). Fewer than three transits in
+    the window is ''unresolvable'' here and is graded by that document (outcome B, the absence, has 0.55).
+    Under ''Gaia saw an ordinary star'' this check fails.'
+  check:
+    series: GAIA:G
+    start: 57866.5
+    end: 57883.9
+    statistic: faintest
+    baseline:
+    - 56863.0
+    - 57800.0
+    op: '>'
+    value: 4.0
+  probability: 0.25
+  resolve_by: '2027-03-01'
+  author: claude-fable-5.2
+  registered_at: '2026-11-29T05:50:46+00:00'
 literature: []
 featured: false
 created_at: '2026-10-27T17:44:22+00:00'

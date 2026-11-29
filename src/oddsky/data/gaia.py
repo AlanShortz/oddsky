@@ -3,14 +3,24 @@
 from __future__ import annotations
 
 import io
+import logging
+import re
 
 import numpy as np
 import pandas as pd
 
-from .http import request
+from .http import ArchiveUnavailable, request
 from .provenance import Provenance
 
+log = logging.getLogger("oddsky")
+
 TAP = "https://gea.esac.esa.int/tap-server/tap/sync"
+# The same DR1-DR3 tables under the same names. Asked only when ESA does not answer (it closed for a week before DR4),
+# and only for releases a mirror can hold: a query that names any other schema fails instead of being answered from
+# an older release.
+MIRRORS = (("ARI Heidelberg Gaia TAP mirror", "https://gaia.ari.uni-heidelberg.de/tap/sync"),)
+_SCHEMA = re.compile(r"\bgaia[a-z]*dr\d+\b", re.I)
+_MIRRORED = {"gaiadr1", "gaiadr2", "gaiaedr3", "gaiadr3"}
 
 SOURCE_COLS = (
     "source_id, ra, dec, parallax, parallax_over_error, pmra, pmdec, ruwe, "
@@ -20,11 +30,24 @@ SOURCE_COLS = (
 
 
 def adql(query: str, timeout: float = 120) -> pd.DataFrame:
-    r = request("POST", TAP, timeout=timeout, data=dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=query))
-    text = r.text.strip()
-    if not text or "\n" not in text:
-        return pd.DataFrame()
-    return pd.read_csv(io.StringIO(text))
+    """Run a query at ESA, or at a mirror if ESA is unavailable and the query names only DR1-DR3 tables. The server that
+    answered is in `df.attrs["archive"]`. Raises `ArchiveUnavailable` when nobody answered: never an empty table."""
+    schemas = {m.lower() for m in _SCHEMA.findall(query)}
+    servers = [("ESA Gaia TAP", TAP)] + (list(MIRRORS) if schemas and schemas <= _MIRRORED else [])
+    errors = []
+    for name, url in servers:
+        try:
+            r = request("POST", url, timeout=timeout, retries=3 if url == TAP else 2,
+                        data=dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=query))
+        except ArchiveUnavailable as e:
+            errors.append(f"{name}: {e}")
+            log.warning("%s unavailable (%s)", name, e)
+            continue
+        text = r.text.strip()
+        df = pd.DataFrame() if not text or "\n" not in text else pd.read_csv(io.StringIO(text))
+        df.attrs["archive"] = name
+        return df
+    raise ArchiveUnavailable("; ".join(errors))
 
 
 def adql_async(query: str, poll_s: float = 5.0, max_wait_s: float = 1800) -> pd.DataFrame:
@@ -53,12 +76,16 @@ def adql_async(query: str, poll_s: float = 5.0, max_wait_s: float = 1800) -> pd.
 def cone(ra: float, dec: float, radius_arcsec: float = 30.0) -> tuple[pd.DataFrame, Provenance]:
     """All Gaia DR3 sources within radius, nearest first, with separation in arcsec."""
     q = (
-        f"SELECT {SOURCE_COLS}, DISTANCE(POINT({ra},{dec}), POINT(ra,dec))*3600 AS sep_arcsec "
-        f"FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT(ra,dec), CIRCLE({ra},{dec},{radius_arcsec / 3600})) "
+        # ADQL 2.0 geometry (with the coordinate system): ESA accepts both forms, the mirror only this one
+        f"SELECT {SOURCE_COLS}, DISTANCE(POINT('ICRS',{ra},{dec}), POINT('ICRS',ra,dec))*3600 AS sep_arcsec "
+        f"FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',{ra},{dec},{radius_arcsec / 3600})) "
         "ORDER BY sep_arcsec"
     )
     df = adql(q)
-    prov = Provenance(archive="ESA Gaia TAP gaiadr3.gaia_source", query={"adql": q}, rows_raw=len(df), rows_kept=len(df))
+    server = df.attrs.get("archive", "ESA Gaia TAP")
+    prov = Provenance(archive=f"{server} gaiadr3.gaia_source", query={"adql": q}, rows_raw=len(df), rows_kept=len(df))
+    if server != "ESA Gaia TAP":
+        prov.notes.append("ESA Gaia archive unavailable; answered by a mirror of the same DR3 table")
     if df.empty:
         prov.status = "empty"
     return df, prov
