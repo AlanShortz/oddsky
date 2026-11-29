@@ -93,3 +93,31 @@ def test_named_gaia_source_wins_over_a_brighter_neighbour():
 
     assert gaia_id_in_name("Gaia DR3 5959812622743175552") == 5959812622743175552
     assert gaia_id_in_name("V1309 Sco") is None
+
+
+def test_window_ending_on_the_last_day_of_a_release_is_graded(tmp_path, monkeypatch):
+    """Gaia DR4 ends at 22:00 UTC on 2020-01-20 (MJD 58868.92). A window "to 2020-01-20" ends at 58868.99999, after the
+    last transit the release can hold; it must be graded once the data are DR4, not wait for ever. Windows that end
+    later (waiting for DR5) and data from an older release stay pending."""
+    import numpy as np
+
+    from oddsky.case.model import Case, Target
+    from oddsky.case.store import CaseStore
+    from oddsky.tools import Toolbox
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "cases" / "OS-9999").mkdir(parents=True)
+    store = CaseStore(tmp_path / "cases" / "OS-9999")
+    store.save(Case(id="OS-9999", title="t", target=Target(name="x", ra=1.0, dec=2.0)))
+    t = np.linspace(56900.0, 58860.0, 60)
+    store.write_series("gaia_epoch", pd.DataFrame({"t_mjd": t, "mag": 15.0, "err": 0.01, "band": "G", "survey": "GAIA", "flag": ""}))
+    tb = Toolbox(mode="open", author="test")
+    monkeypatch.setattr(tb, "store", lambda case: store)
+    tb.register_prediction("OS-9999", "stays put", 0.8, "GAIA:G", "2019-06-01", "2020-01-20", "<", 15.5, statistic="median")
+    tb.register_prediction("OS-9999", "waits for DR5", 0.8, "GAIA:G", "2022-01-01", "2023-05-31", "<", 15.5, statistic="median")
+
+    store.write_provenance({"gaia_epoch": {"query": {"release_used": "Gaia DR3"}}})
+    assert tb.check_prediction("OS-9999", "P1", dry_run=True)["outcome"] == "pending"   # DR3 data cannot close a DR4 window
+    store.write_provenance({"gaia_epoch": {"query": {"release_used": "Gaia DR4"}}})
+    assert tb.check_prediction("OS-9999", "P1", dry_run=True)["outcome"] == "true"
+    assert tb.check_prediction("OS-9999", "P2", dry_run=True)["outcome"] == "pending"

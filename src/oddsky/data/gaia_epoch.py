@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from . import series
-from .http import request
+from .http import ArchiveUnavailable, request
 from .provenance import Provenance
 
 DATALINK = "https://gea.esac.esa.int/data-server/data"
@@ -72,9 +72,12 @@ def _fetch_release(source_ids: list[int], chunk: int, release: str) -> dict[int,
         if not zipfile.is_zipfile(io.BytesIO(r.content)):
             # A single source comes back as bare CSV rather than a zip.
             raw = pd.read_csv(io.StringIO(r.text), comment="#")
-            if not raw.empty and "source_id" in raw:
-                for sid, grp in raw.groupby("source_id"):
-                    out[int(sid)] = to_series(grp)
+            if "source_id" not in raw.columns:
+                # Not a table of transits: an error message or a notice with HTTP 200. Skipping it would read as "this
+                # source has no epoch photometry", which is an answer the archive did not give.
+                raise ArchiveUnavailable(f"{release}: reply is neither a zip nor an epoch-photometry table: {r.text[:120]!r}")
+            for sid, grp in raw.groupby("source_id"):
+                out[int(sid)] = to_series(grp)
             continue
         with zipfile.ZipFile(io.BytesIO(r.content)) as z:
             for name in z.namelist():

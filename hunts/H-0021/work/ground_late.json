@@ -1,0 +1,36 @@
+{
+ "fast": {
+  "n": 104,
+  "median_late_over_r_ground": 2.5776955229708385,
+  "median_90pct": [
+   2.0626895866276618,
+   3.3724088496200246
+  ],
+  "frac_above_1.8": 0.6057692307692307,
+  "frac_below_0.5": 0.23076923076923078,
+  "median_late_ground_over_r_gaia": 1.7849573956369387
+ },
+ "impossible": {
+  "n": 37,
+  "median_late_over_r_ground": 1.3768654816071182,
+  "median_90pct": [
+   0.9109854083271697,
+   2.057183266460653
+  ],
+  "frac_above_1.8": 0.4594594594594595,
+  "frac_below_0.5": 0.21621621621621623,
+  "median_late_ground_over_r_gaia": 0.7690485086464849
+ },
+ "slow_core": {
+  "n": 117,
+  "median_late_over_r_ground": 2.7874531901321213,
+  "median_90pct": [
+   2.5400049677741183,
+   3.12735168703007
+  ],
+  "frac_above_1.8": 0.7008547008547008,
+  "frac_below_0.5": 0.08547008547008547,
+  "median_late_ground_over_r_gaia": 2.2059992511490174
+ },
+ "note": "usable stars whose ground and Gaia differences agree in sign, one camera each (the one with most nights), ground difference above 2 mmag; white noise selected this way gives about 0.9, a lasting step about 2.8"
+}

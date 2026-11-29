@@ -197,6 +197,56 @@ def replay_cmd(case: str, strict: bool = False, seal: bool = False):
         raise typer.Exit(1)
 
 
+@app.command("agenda")
+def agenda_cmd(on: Annotated[str | None, typer.Option(help="pretend today is this date (YYYY-MM-DD)")] = None,
+               days: Annotated[int, typer.Option(help="how far ahead to show dated work")] = 60,
+               everything: Annotated[bool, typer.Option("--all", help="include closed and far-off entries")] = False):
+    """What to do next (docs/agenda.yaml): work whose date has come, work a coming event will open, work that waits on a
+    person. Start here when you pick Oddsky up."""
+    import datetime as dt
+
+    from . import agenda
+    from .paths import repo_root
+
+    today = dt.date.fromisoformat(on) if on else dt.date.today()
+    rows = agenda.view(agenda.load(repo_root()), today, days, everything)
+    for st, i in rows:
+        when = (f"until {i.until}" if i.until and st in ("due", "missed") else f"{i.due}" if i.due else i.trigger or "")
+        typer.echo(f" {st:8s} {i.id:7s} [{i.needs}] {i.what}" + (f"  ({when})" if when else ""))
+        if st in ("due", "missed") and i.how:
+            typer.echo(f"{'':18s}start: {i.how}")
+        if i.outcome:
+            typer.echo(f"{'':18s}outcome: {i.outcome}")
+    typer.echo(f"{sum(st == 'due' for st, _ in rows)} due, {sum(st == 'missed' for st, _ in rows)} missed, "
+               f"{sum(st == 'upcoming' for st, _ in rows)} upcoming within {days} days, "
+               f"{sum(st in ('anytime', 'waiting') for st, _ in rows)} open without a date")
+
+
+@app.command("doctor")
+def doctor_cmd(only: Annotated[list[str] | None, typer.Option(help="run only these checks")] = None,
+               as_json: Annotated[bool, typer.Option("--json")] = False):
+    """Run the institution's regression tests over the whole repository: classes of mistake Oddsky has made more
+    than once (ids rounded by a float, claims that cite no call, seals nobody re-checked). Findings listed in
+    docs/doctor_known.yaml are history: reported, not failed on. Exits 1 on any other failure."""
+    from . import doctor
+    from .paths import repo_root
+
+    root = repo_root()
+    found = doctor.run(root, only)
+    known = doctor.load_known(root)
+    new = [f for f in found if f.severity == "fail" and (f.check, f.path) not in known]
+    if as_json:
+        _echo({"findings": doctor.as_dicts(found), "new_failures": doctor.as_dicts(new)})
+    else:
+        for f in found:
+            mark = "~" if f.severity == "warn" else ("·" if (f.check, f.path) in known else "✗")
+            typer.echo(f" {mark} {f.check}: {f.path}: {f.detail}")
+        typer.echo(f"{len(found)} findings: {len(new)} new failures, "
+                   f"{sum(f.severity == 'fail' for f in found) - len(new)} known, {sum(f.severity == 'warn' for f in found)} warnings")
+    if new:
+        raise typer.Exit(1)
+
+
 @app.command("check")
 def check_cmd(case: str):
     """Grade every machine-checkable prediction in a case against current data."""

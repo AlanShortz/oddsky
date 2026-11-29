@@ -1,0 +1,26 @@
+stars 1386 max |my r_un - their r_epoch| 9.985502008591496e-17
+r_un: rho(r,r_un)=0.633  sign agree |x|>5mmag: 0.886 (n=245)  robust scatter of r-x: 1.90 mmag
+r_w: rho(r,r_w)=0.593  sign agree |x|>5mmag: 0.853 (n=224)  robust scatter of r-x: 1.96 mmag
+r_p: rho(r,r_p)=0.638  sign agree |x|>5mmag: 0.891 (n=256)  robust scatter of r-x: 1.89 mmag
+r_med: rho(r,r_med)=0.607  sign agree |x|>5mmag: 0.911 (n=247)  robust scatter of r-x: 2.61 mmag
+catalogue DR3 mean vs transit means (mmag, median / robust sd): unweighted -0.16/0.56  1/F-weighted -0.05/0.50  median -0.38/1.46
+  rho(off_un, A_ep) = -0.296 ; for A_ep>0.05: median off_un -8.02 mmag, off_p 0.44
+A_cat/A_epoch(rms) quantiles 5,25,50,75,95: [0.15 0.8  0.95 1.   1.06]
+A_cat/A_epoch(robust) quantiles: [0.69 0.84 0.98 1.15 1.53]
+frac A_cat < 0.7 A_epoch: 0.2077922077922078  frac A_cat<0.5 A_ep: 0.15295815295815296
+sqrt((n3-n2)/n2): cat/epoch quantiles [nan nan nan nan nan]
+n_obs per matched transit DR3 median 8.36 (5-95%: [7.67 8.7 ]), DR2 8.68 ([8.07 8.88])
+epoch transits/ (n3c/9) median 1.0588235294117647  first-part transits/(n2c/9) 1.0327868852459017 5-95% [0.97 1.12]
+max |q_epoch| (must be <=1 up to mag/flux nonlinearity): 0.9644483971785706
+catalogue-'impossible' (|q|>1.43): 87  of these with r possible given the TRANSIT scatter (|r|<=A_ep k_ep): 21   median A_cat/A_ep: 0.97  sign agree: 0.6091954022988506
+ ... and |r|>5mmag: 70 possible given transit scatter: 15 sign agree 0.6 frac r>0 0.7714285714285715
+possible & |r|>5: 275 sign agree 0.8327272727272728 median r_un/r 0.797899684623779
+  |r|>5 & |q| 0-0.2: n=53 sign=0.83 med r_ep/r=0.83 medA_cat/A_ep=1.01
+  |r|>5 & |q| 0.2-0.4: n=50 sign=0.92 med r_ep/r=0.82 medA_cat/A_ep=1.01
+  |r|>5 & |q| 0.4-0.6: n=39 sign=0.92 med r_ep/r=0.91 medA_cat/A_ep=0.98
+  |r|>5 & |q| 0.6-1.0: n=88 sign=0.91 med r_ep/r=0.87 medA_cat/A_ep=0.98
+  |r|>5 & |q| 1.0-1.43: n=45 sign=0.51 med r_ep/r=0.05 medA_cat/A_ep=1.00
+  |r|>5 & |q| 1.43-99: n=70 sign=0.60 med r_ep/r=0.04 medA_cat/A_ep=0.98
+rho(q_cat,q_epoch)=0.605 ; rho(|q_cat|,|q_ep|)=0.352
+by G: robust scatter r - r_un (mmag): {12.0: np.float64(2.98), 13.0: np.float64(2.05), 14.0: np.float64(1.6)}
+r - r_un vs A_ep: rho(|r-r_un|,A_ep)=0.307

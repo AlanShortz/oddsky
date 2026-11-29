@@ -1,0 +1,42 @@
+{
+ "fetch_status": {
+  "brightened": {
+   "empty": 9,
+   "ok": 141
+  },
+  "control": {
+   "empty": 18,
+   "ok": 132
+  },
+  "faded": {
+   "empty": 10,
+   "ok": 140
+  }
+ },
+ "selected": 300,
+ "with_ground_value": 281,
+ "usable": 248,
+ "agree": 174,
+ "agree_fraction": 0.7016129032258065,
+ "by_arm": {
+  "brightened": {
+   "usable": 125,
+   "agree": 85
+  },
+  "faded": {
+   "usable": 123,
+   "agree": 89
+  }
+ },
+ "binomial_p_vs_half": 9.269662766164545e-11,
+ "slope_ground_on_gaia": 0.12969829371704716,
+ "spearman": 0.3454733128675076,
+ "controls": {
+  "n": 131,
+  "median_r_ground_mmag": -0.04531629889340634,
+  "robust_std_r_ground_mmag": 1.8158756611635316,
+  "median_se_mmag": 1.3288666785258758,
+  "frac_positive": 0.48091603053435117
+ },
+ "verdict": "fail"
+}

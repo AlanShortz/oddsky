@@ -1,0 +1,147 @@
+ARI Heidelberg Gaia TAP mirror
+DR3
+                                             0
+parallax                         2.347454e+00
+pmra                            -2.444699e+00
+pmdec                           -9.884368e+00
+phot_g_mean_mag                  1.245533e+01
+parallax_error                   1.838096e-02
+pmra_error                       2.713541e-02
+pmdec_error                      2.404427e-02
+ruwe                             1.147556e+00
+astrometric_chi2_al              3.472230e+02
+astrometric_excess_noise         7.999100e-02
+astrometric_excess_noise_sig     4.756392e+00
+astrometric_gof_al               2.694093e+00
+astrometric_matched_transits     2.000000e+01
+astrometric_n_bad_obs_al         1.000000e+00
+astrometric_n_good_obs_al        1.750000e+02
+astrometric_n_obs_ac             1.670000e+02
+astrometric_n_obs_al             1.760000e+02
+astrometric_params_solved        3.100000e+01
+astrometric_primary_flag         0.000000e+00
+astrometric_sigma5d_max          4.455154e-02
+dec_parallax_corr               -1.929839e-01
+dec_pmdec_corr                   4.223774e-01
+dec_pmra_corr                   -4.641726e-01
+duplicated_source                1.000000e+00
+ebpminrp_gspphot                 9.120000e-02
+ebpminrp_gspphot_lower           8.400000e-02
+ebpminrp_gspphot_upper           9.800000e-02
+ipd_frac_multi_peak              0.000000e+00
+ipd_frac_odd_win                 0.000000e+00
+ipd_gof_harmonic_amplitude       1.484593e-01
+ipd_gof_harmonic_phase           1.698265e+02
+matched_transits                 2.000000e+01
+matched_transits_removed         0.000000e+00
+new_matched_transits             3.000000e+00
+non_single_star                  0.000000e+00
+parallax_over_error              1.277111e+02
+parallax_pmdec_corr              1.414909e-01
+parallax_pmra_corr              -1.872558e-01
+parallax_pseudocolour_corr                NaN
+phot_bp_n_blended_transits       1.000000e+00
+phot_bp_n_contaminated_transits  0.000000e+00
+phot_bp_n_obs                    1.800000e+01
+phot_bp_rp_excess_factor         1.198560e+00
+phot_g_mean_flux                 1.962517e+05
+phot_g_mean_flux_error           8.090886e+01
+phot_g_mean_flux_over_error      2.425590e+03
+phot_g_n_obs                     1.570000e+02
+phot_proc_mode                   0.000000e+00
+phot_rp_n_blended_transits       0.000000e+00
+phot_rp_n_contaminated_transits  0.000000e+00
+phot_rp_n_obs                    1.800000e+01
+pm                               1.018220e+01
+pmdec_pseudocolour_corr                   NaN
+pmra_pmdec_corr                 -3.304417e-01
+pmra_pseudocolour_corr                    NaN
+radial_velocity                  4.661899e+00
+radial_velocity_error            8.473055e+00
+ra_parallax_corr                 2.276650e-02
+ra_pmdec_corr                   -5.180486e-01
+ra_pmra_corr                     4.860761e-01
+ref_epoch                        2.016000e+03
+rv_amplitude_robust              5.113520e+01
+rv_atm_param_origin              1.110000e+02
+rv_chisq_pvalue                  0.000000e+00
+rv_expected_sig_to_noise         1.375391e+01
+rv_method_used                   1.000000e+00
+rv_nb_deblended_transits         4.000000e+00
+rv_nb_transits                   7.000000e+00
+rv_renormalised_gof              1.157757e+01
+rv_template_fe_h                -5.000000e-01
+rv_template_logg                 4.500000e+00
+rv_template_teff                 5.750000e+03
+rv_time_duration                 9.220883e+02
+rv_visibility_periods_used       7.000000e+00
+solution_id                      1.636148e+18
+visibility_periods_used          1.300000e+01
+DR2
+                                               0
+parallax                               2.409329
+pmra                                  -2.422869
+pmdec                                 -9.828474
+phot_g_mean_mag                       12.463866
+parallax_error                         0.038711
+pmra_error                             0.069737
+pmdec_error                            0.061026
+astrometric_chi2_al                  143.635280
+astrometric_excess_noise               0.000000
+astrometric_excess_noise_sig           0.000000
+astrometric_gof_al                     0.017775
+astrometric_matched_observations      17.000000
+astrometric_n_bad_obs_al               0.000000
+astrometric_n_good_obs_al            149.000000
+astrometric_n_obs_ac                 149.000000
+astrometric_n_obs_al                 149.000000
+astrometric_params_solved             31.000000
+astrometric_primary_flag               0.000000
+astrometric_pseudo_colour              1.615959
+astrometric_pseudo_colour_error        0.008967
+astrometric_sigma5d_max                0.049728
+astrometric_weight_al                276.903400
+dec_parallax_corr                     -0.367160
+dec_pmdec_corr                        -0.375952
+dec_pmra_corr                         -0.174293
+duplicated_source                      0.000000
+matched_observations                  17.000000
+parallax_over_error                   62.238560
+parallax_pmdec_corr                    0.193980
+parallax_pmra_corr                    -0.206018
+phot_bp_n_obs                         17.000000
+phot_bp_rp_excess_factor               1.206779
+phot_g_mean_flux                  194894.542398
+phot_g_mean_flux_error                85.367454
+phot_g_mean_flux_over_error         2283.007600
+phot_g_n_obs                         149.000000
+phot_proc_mode                         0.000000
+phot_rp_n_obs                         17.000000
+pmra_pmdec_corr                        0.247114
+radial_velocity                        7.569469
+radial_velocity_error                  9.527141
+ra_parallax_corr                       0.159943
+ra_pmdec_corr                         -0.233304
+ra_pmra_corr                          -0.315410
+visibility_periods_used               11.000000
+gaiadr3 within 15 arcsec
+              source_id          ra        dec  phot_g_mean_mag  phot_g_n_obs  duplicated_source  astrometric_params_solved  matched_transits  new_matched_transits  matched_transits_removed  visibility_periods_used  ipd_frac_multi_peak        sep
+5  6733428488637673984  278.275850 -36.120336        12.455334           157                  1                         31                20                     3                         0                       13                    0   0.016109
+1  6733428488629240064  278.276304 -36.121513        19.003033           197                  0                         31                24                    12                         0                       15                    0   4.425454
+4  6733428488632680576  278.274194 -36.120961        20.138487           151                  0                         95                19                     7                         0                       13                    0   5.309217
+3  6733428488629262208  278.274143 -36.119564        19.118397           174                  0                         95                20                     8                         0                       13                    0   5.696877
+0  6733428488629263488  278.275244 -36.118301        20.067450           152                  0                         31                18                     4                         0                       11                    0   7.548877
+6  6733428488631923456  278.279471 -36.119772        20.981577            52                  0                          3                 6                     1                         0                        5                    0  10.725792
+2  6733428488631933056  278.271489 -36.120698        20.246756           146                  0                         95                17                     6                         0                       12                    0  12.747393
+gaiadr2 within 15 arcsec
+              source_id          ra        dec  phot_g_mean_mag  phot_g_n_obs  duplicated_source  astrometric_params_solved  matched_observations  visibility_periods_used        sep
+1  6733428488637673984  278.275851 -36.120334        12.463866           149                  0                         31                    17                       11   0.021350
+2  6733428488629240064  278.276304 -36.121513        18.999125           102                  0                         31                    12                        8   4.425081
+5  6733428488632680576  278.274194 -36.120960        20.160006            99                  0                          3                    12                        8   5.307384
+6  6733428488629262208  278.274143 -36.119563        19.092402           105                  1                         31                    12                        9   5.697503
+4  6733428488629263488  278.275245 -36.118300        20.116457           119                  0                          3                    14                        9   7.550535
+3  6733428488631923456  278.279470 -36.119772        21.076601            44                  0                          3                     5                        4  10.724701
+0  6733428488631933056  278.271489 -36.120697        20.294240            96                  0                          3                    11                        8  12.746347
+dr2_neighbourhood
+          dr3_source_id        dr2_source_id  angular_distance  magnitude_difference  proper_motion_propagation
+0  6733428488637673984  6733428488637673984          0.225902             -0.008533                          1

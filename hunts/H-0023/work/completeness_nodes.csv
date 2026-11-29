@@ -1,0 +1,71 @@
+region,template,shape,uJy,recovered,injected
+M31 mid-disk r=0.45,DS1,ds1,12.323,0,189
+M31 mid-disk r=0.45,BH1,vanish,12.323,1,189
+M31 mid-disk r=0.45,DS1,ds1,19.531,0,189
+M31 mid-disk r=0.45,BH1,vanish,19.531,0,189
+M31 mid-disk r=0.45,DS1,ds1,30.954,3,189
+M31 mid-disk r=0.45,BH1,vanish,30.954,4,189
+M31 mid-disk r=0.45,DS1,ds1,49.059,23,189
+M31 mid-disk r=0.45,BH1,vanish,49.059,34,189
+M31 mid-disk r=0.45,DS1,ds1,77.753,130,189
+M31 mid-disk r=0.45,BH1,vanish,77.753,152,189
+M31 mid-disk r=0.45,DS1,ds1,123.23,181,189
+M31 mid-disk r=0.45,BH1,vanish,123.23,182,189
+M31 mid-disk r=0.45,DS1,ds1,195.31,185,189
+M31 mid-disk r=0.45,BH1,vanish,195.31,187,189
+M31 mid-disk r=0.45,DS1,ds1,309.54,188,189
+M31 mid-disk r=0.45,BH1,vanish,309.54,188,189
+M31 mid-disk r=0.45,DS1,ds1,490.59,189,189
+M31 mid-disk r=0.45,BH1,vanish,490.59,189,189
+M31 mid-disk r=0.45,DS1,ds1,777.53,189,189
+M31 mid-disk r=0.45,BH1,vanish,777.53,189,189
+M31 mid-disk r=0.45,DS1,ds1,1232.3,189,189
+M31 mid-disk r=0.45,BH1,vanish,1232.3,189,189
+M31 mid-disk r=0.45,DS1,ds1,1953.1,189,189
+M31 mid-disk r=0.45,BH1,vanish,1953.1,189,189
+M31 outer r=1.05,DS1,ds1,12.323,1,163
+M31 outer r=1.05,BH1,vanish,12.323,1,163
+M31 outer r=1.05,DS1,ds1,19.531,4,163
+M31 outer r=1.05,BH1,vanish,19.531,3,163
+M31 outer r=1.05,DS1,ds1,30.954,21,163
+M31 outer r=1.05,BH1,vanish,30.954,34,163
+M31 outer r=1.05,DS1,ds1,49.059,141,163
+M31 outer r=1.05,BH1,vanish,49.059,138,163
+M31 outer r=1.05,DS1,ds1,77.753,162,163
+M31 outer r=1.05,BH1,vanish,77.753,162,163
+M31 outer r=1.05,DS1,ds1,123.23,162,163
+M31 outer r=1.05,BH1,vanish,123.23,162,163
+M31 outer r=1.05,DS1,ds1,195.31,162,163
+M31 outer r=1.05,BH1,vanish,195.31,162,163
+M31 outer r=1.05,DS1,ds1,309.54,162,163
+M31 outer r=1.05,BH1,vanish,309.54,162,163
+M31 outer r=1.05,DS1,ds1,490.59,162,163
+M31 outer r=1.05,BH1,vanish,490.59,162,163
+M31 outer r=1.05,DS1,ds1,777.53,162,163
+M31 outer r=1.05,BH1,vanish,777.53,163,163
+M31 outer r=1.05,DS1,ds1,1232.3,163,163
+M31 outer r=1.05,BH1,vanish,1232.3,163,163
+M31 outer r=1.05,DS1,ds1,1953.1,163,163
+M31 outer r=1.05,BH1,vanish,1953.1,163,163
+NGC6946 disk (whole window),DS1,ds1,7.7753,0,94
+NGC6946 disk (whole window),BH1,vanish,7.7753,0,94
+NGC6946 disk (whole window),DS1,ds1,12.323,0,94
+NGC6946 disk (whole window),BH1,vanish,12.323,0,94
+NGC6946 disk (whole window),DS1,ds1,19.531,3,94
+NGC6946 disk (whole window),BH1,vanish,19.531,11,94
+NGC6946 disk (whole window),DS1,ds1,30.954,38,94
+NGC6946 disk (whole window),BH1,vanish,30.954,43,94
+NGC6946 disk (whole window),DS1,ds1,49.059,71,94
+NGC6946 disk (whole window),BH1,vanish,49.059,73,94
+NGC6946 disk (whole window),DS1,ds1,77.753,83,94
+NGC6946 disk (whole window),BH1,vanish,77.753,82,94
+NGC6946 disk (whole window),DS1,ds1,123.23,92,94
+NGC6946 disk (whole window),BH1,vanish,123.23,92,94
+NGC6946 disk (whole window),DS1,ds1,195.31,93,94
+NGC6946 disk (whole window),BH1,vanish,195.31,93,94
+NGC6946 disk (whole window),DS1,ds1,309.54,94,94
+NGC6946 disk (whole window),BH1,vanish,309.54,94,94
+NGC6946 disk (whole window),DS1,ds1,490.59,94,94
+NGC6946 disk (whole window),BH1,vanish,490.59,94,94
+NGC6946 disk (whole window),DS1,ds1,777.53,94,94
+NGC6946 disk (whole window),BH1,vanish,777.53,94,94

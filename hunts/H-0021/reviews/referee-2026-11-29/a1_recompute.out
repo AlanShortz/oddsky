@@ -1,0 +1,76 @@
+/Users/alanshortz/conductor/workspaces/oddsky-v1/dushanbe/.venv/lib/python3.12/site-packages/pandas/core/arraylike.py:399: RuntimeWarning: invalid value encountered in sqrt
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/Users/alanshortz/conductor/workspaces/oddsky-v1/dushanbe/.venv/lib/python3.12/site-packages/pandas/core/arraylike.py:399: RuntimeWarning: invalid value encountered in sqrt
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+rows 615483 cols ['source_id', 'ra', 'dec', 'l', 'b', 'parallax', 'parallax_over_error', 'pmra', 'pmdec', 'ruwe', 'phot_g_mean_mag', 'phot_g_mean_flux', 'phot_g_mean_flux_error', 'phot_g_n_obs', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'bp_rp', 'phot_bp_rp_excess_factor', 'phot_bp_n_obs', 'phot_rp_n_obs', 'ipd_frac_multi_peak', 'ipd_frac_odd_win', 'duplicated_source', 'matched_transits', 'visibility_periods_used', 'phot_variable_flag', 'ecl_lat', 'dr2_source_id', 'dr3_source_id', 'angular_distance', 'magnitude_difference', 'n_dr2_mates', 'n_dr3_mates', 'dr2_phot_g_mean_mag', 'dr2_phot_g_mean_flux', 'dr2_phot_g_mean_flux_error', 'dr2_phot_g_n_obs', 'dr2_bp_rp', 'dr2_phot_bp_rp_excess_factor', 'dr2_duplicated_source', 'dr2_matched_observations', 'dr2_phot_variable_flag', 'dr2_visibility_periods_used', 'pixel', 'mirror', 'matched', 'm', 's3', 's2', 'cstar', 'clean', 'primary', 'c', 'r', 'sigma_phot', 'quiet', 'floor', 'z', 'q', 'z_prereg']
+clean 524267 primary 476253
+my clean 524267 agree True
+my primary 476253
+max |r - stored r| 0.0
+max|s3 diff| 0.0
+T1:
+   12.0 6827 1.817 median m -8.51
+   12.5 11606 1.973 median m -10.14
+   13.0 19731 0.686 median m -12.01
+   13.5 28365 0.593 median m -12.17
+   14.0 38859 0.571 median m -12.4
+   14.5 53362 0.68 median m -12.74
+max |z-stored| primary 0.0
+primary n 476253 z>5 8014 z<-5 8812 frac 0.03532996117609758 gauss 0.27303734212436304
+max |q-stored| 0.0 nan agree True
+T4 lum 436 6 0.0138
+T4 clump 21033 181 0.0086
+T4 M 6719 2022 0.3009
+T4 FG 19356 267 0.0138
+p_a 0.1814701274260571
+variable flagged 29102
+classified 27393 unique 27393
+classified with q 26147
+   ACV|CP|MCP|ROAM|ROAP|SXARI 85 0.299
+   AGN 8 0.695
+   CEP 13 0.175
+   CV 6 0.426
+   DSCT|GDOR|SXPHE 3886 0.277
+   ECL 1896 0.16
+   LPV 1055 0.295
+   RR 467 0.153
+   RS 2562 0.359
+   SDB 17 0.483
+   SOLAR_LIKE 16042 0.435
+   WD 5 0.497
+   YSO 90 0.544
+T2 1055 2363 0.29543184017456686 0.15834220190768014 1.865780800161005
+T2 clean only: 1.7574664782664386 584 1862
+T3 status {('brightened', 'empty'): 9, ('brightened', 'ok'): 141, ('control', 'empty'): 18, ('control', 'ok'): 132, ('faded', 'empty'): 10, ('faded', 'ok'): 140}
+T3 usable 248 agree 174 0.7016129032258065 rho 0.3454733128675076 slope 0.1296982937170453 binom p 9.269662766164545e-11
+controls 131 -0.04531629889340634 1.8158756611634408 0.48091603053435117
+usable recheck True agree recheck True
+E1 status {'ok': 1499, 'not fetched': 1}
+E1 all {'n': 1386, 'rho': np.float64(0.6329), 'slope': np.float64(0.7925), 'nbig': 245, 'sign': np.float64(0.8857), 'scat': np.float64(1.902)}
+E1 clean {'n': 1114, 'rho': np.float64(0.7241), 'slope': np.float64(0.8598), 'nbig': 212, 'sign': np.float64(0.9245), 'scat': np.float64(1.484)}
+E1 |r|>5 {'n': 349, 'sign': np.float64(0.788), 'med': np.float64(0.589), 'rho': np.float64(0.728)}
+  &|q|<=1 {'n': 230, 'sign': np.float64(0.8957), 'med': np.float64(0.853), 'rho': np.float64(0.846)}
+  |r|>10&|q|<=1 {'n': 108, 'sign': np.float64(0.9444), 'med': np.float64(0.91), 'rho': np.float64(0.852)}
+  |q|>1.43 {'n': 87, 'sign': np.float64(0.6092), 'med': np.float64(0.049), 'rho': np.float64(0.224)}
+  |r|>5 & q NaN {'n': 4, 'sign': np.float64(1.0), 'med': np.float64(0.257), 'rho': np.float64(-0.4)}  |r|>5&|q|>1 {'n': 115, 'sign': np.float64(0.5652), 'med': np.float64(0.043), 'rho': np.float64(0.336)}
+E1 n_first/(n2_cat/9) median 1.0327868852459017 n_total/(n3_cat/9) 1.0588235294117647
+ratio (n3-n2)/n2 cat vs epoch: median cat 0.507874795701055 epoch 0.56 rho 0.9695983328832971
+sqrt ratio cat/epoch quantiles [nan nan nan nan nan]
+pop 448859 changed 2771 {'slow': 670, 'fast': 270, 'impossible': 1497, 'control': 273078}
+r>0 frac population: {'slow': np.float64(0.634), 'fast': np.float64(0.481), 'impossible': np.float64(0.78), 'control': np.float64(0.491)}
+impossible with q NaN: 889  changed-possible-but-in-no-arm: 334
+bp_rp strictness: n with bp_rp==0.5 or 2.0 0
+targets {'control': 300, 'impossible': 300, 'slow': 300, 'fast': 270} unique ids True
+slow all in arm pop: True r>0 drawn 0.647 med|r| mmag 7.02 med G 14.24 med bp_rp 0.97
+   redraw matches: True
+fast all in arm pop: True r>0 drawn 0.481 med|r| mmag 7.29 med G 14.01 med bp_rp 1.24
+   redraw matches: True
+impossible all in arm pop: True r>0 drawn 0.81 med|r| mmag 6.41 med G 14.5 med bp_rp 0.93
+   redraw matches: True
+control all in arm pop: True r>0 drawn 0.483 med|r| mmag 0.3 med G 14.15 med bp_rp 0.94
+   redraw matches: True
+target r/z/q match parquet: 9.974659986866641e-17 1.4210854715202004e-14 4.440892098500626e-16
+slow bp_rp quantiles [0.79 0.98 1.57] G [13.11 14.23 14.87] frac G<13 0.073 frac bp_rp>1.8 0.051
+fast bp_rp quantiles [0.77 1.24 1.81] G [13.06 14.01 14.83] frac G<13 0.078 frac bp_rp>1.8 0.104
+impossible bp_rp quantiles [0.77 0.93 1.31] G [13.33 14.45 14.93] frac G<13 0.015 frac bp_rp>1.8 0.037
+control bp_rp quantiles [0.76 0.94 1.29] G [12.88 14.17 14.86] frac G<13 0.127 frac bp_rp>1.8 0.005

@@ -1,0 +1,8 @@
+column_name,description
+astrometric_matched_observations,Matched FOV transits used in the AGIS solution
+astrometric_n_obs_al,Total number of observations AL
+matched_observations,Amount of observations matched to this source
+phot_bp_n_obs,Number of observations contributing to BP photometry
+phot_g_n_obs,Number of observations contributing to G photometry
+visibility_periods_used,Number of visibility periods used in Astrometric solution
+duplicated_source,Source with duplicate sources

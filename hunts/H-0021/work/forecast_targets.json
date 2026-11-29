@@ -1,0 +1,35 @@
+{
+ "population": 448859,
+ "arm_populations": {
+  "slow": 670,
+  "fast": 270,
+  "impossible": 1497,
+  "control": 273078
+ },
+ "drawn": {
+  "slow": 300,
+  "impossible": 300,
+  "control": 300,
+  "fast": 270
+ },
+ "changed": 2771,
+ "changed_and_possible": 1274,
+ "median_abs_r_mmag": {
+  "slow": 7.021039260864503,
+  "fast": 7.288508529664117,
+  "impossible": 6.4109999999995,
+  "control": 0.3015129776002823
+ },
+ "median_abs_q": {
+  "slow": 0.8297240727969666,
+  "fast": 0.3800981695528725,
+  "impossible": 2.063462347776148,
+  "control": 0.10539000329762804
+ },
+ "frac_r_positive": {
+  "slow": 0.6466666666666666,
+  "fast": 0.48148148148148145,
+  "impossible": 0.81,
+  "control": 0.48333333333333334
+ }
+}

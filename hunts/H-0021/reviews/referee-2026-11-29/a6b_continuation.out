@@ -1,0 +1,19 @@
+world                                | selected |r4|>5 mmag:  n   late-agree  cont-agree | slow-arm q: n late cont | fast-arm q: n late cont
+white 10 mmag                        |                                     59 0.98 0.03 |           10  n/a  n/a |           18  n/a  n/a
+heavy-tailed white                   |                                    943 0.84 0.09 |           12  n/a  n/a |          864 0.83 0.10
+DRW tau=30 d                         |                                    810 0.83 0.06 |          165 0.87 0.01 |          390 0.81 0.11
+DRW tau=300 d                        |                                   1755 0.83 0.26 |         1409 0.85 0.24 |           95 0.77 0.38
+DRW tau=3000 d                       |                                    320 0.98 0.49 |          316 0.98 0.49 |            1  n/a  n/a
+sine P=900 d                         |                                   2751 0.93 0.00 |         1958 0.96 0.00 |          239 0.79 0.01
+sine P=2500 d                        |                                   2993 0.87 0.45 |         2992 0.87 0.45 |            0  n/a  n/a
+step at a random time                |                                    845 1.00 0.62 |          832 1.00 0.62 |            1  n/a  n/a
+step at the DR2 boundary             |                                   5211 1.00 0.49 |         5211 1.00 0.49 |            0  n/a  n/a
+linear trend                         |                                   3505 1.00 1.00 |         3505 1.00 1.00 |            0  n/a  n/a
+excursion in the added year only     |                                   5905 0.50 0.00 |         5905 0.50 0.00 |            0  n/a  n/a
+slow arm drawn: |q| in [0.6,1.0): 236  in [1.0,1.2]: 64  r>0 fraction by slice: 0.606 0.797
+control added CCD obs: min 32.0 median 113.0  stars with added/8.4 < 4 transits: 1  <5: 4  n2/8.7<8: 0 |r| quantiles mmag [0.1 0.3 0.7] s3/sigma_phot median 1.06
+fast added CCD obs: min 33.0 median 96.0  stars with added/8.4 < 4 transits: 1  <5: 1  n2/8.7<8: 0 |r| quantiles mmag [ 5.2  7.3 17.8] s3/sigma_phot median 8.1
+impossible added CCD obs: min 32.0 median 84.5  stars with added/8.4 < 4 transits: 1  <5: 4  n2/8.7<8: 0 |r| quantiles mmag [ 5.2  6.4 10.2] s3/sigma_phot median 1.43
+slow added CCD obs: min 36.0 median 111.5  stars with added/8.4 < 4 transits: 0  <5: 2  n2/8.7<8: 0 |r| quantiles mmag [ 5.3  7.  15.6] s3/sigma_phot median 2.91
+impossible drawn: q NaN (no detectable excess scatter): 185 ; |q|>1.43: 115
+E1 analogue  slow(0.6-1.2): (104, np.float64(0.865), np.float64(0.84))  slow restricted to 0.6-1.0: (88, np.float64(0.909), np.float64(0.87))  1.0-1.2: (16, np.float64(0.625), np.float64(0.13))  fast(<0.5): (124, np.float64(0.887), np.float64(0.82))  impossible(>1.43): (70, np.float64(0.6), np.float64(0.04))

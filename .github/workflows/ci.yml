@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # `oddsky doctor` re-hashes each sealed forecast at its sealing commit
       - uses: astral-sh/setup-uv@v5
       - run: uv venv --python 3.13 && uv pip install -e ".[dev,hosted]"
       - run: uv run ruff check src tests scripts
@@ -12,3 +14,6 @@ jobs:
       # Every case's ledger must still replay against the committed data.
       - run: for c in cases/OS-*; do uv run oddsky replay "$c" || exit 1; done
       - run: uv run oddsky trial verify trials/strange-stars-001
+      - run: uv run oddsky trial verify trials/strange-stars-002
+      # Classes of mistake made more than once, checked on every file (float-rounded ids, the four sealed forecasts).
+      - run: uv run oddsky doctor

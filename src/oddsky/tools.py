@@ -599,7 +599,7 @@ class Toolbox:
         if p is None or p.check is None:
             raise ValueError(f"no machine-checkable prediction {prediction}")
         frame = self._frame(s, p.check.series, grading=True)
-        if frame.empty or frame.t_mjd.max() < p.check.end:
+        if frame.empty or (frame.t_mjd.max() < p.check.end and not self._release_covers(s, p.check)):
             last = float(frame.t_mjd.max()) if len(frame) else None
             return {"prediction": prediction, "outcome": "pending",
                     "note": f"window closes at MJD {p.check.end:.1f}; latest data MJD {last}"}
@@ -610,6 +610,21 @@ class Toolbox:
         s.save(c)
         return self._log(s, "check_prediction", dict(case=case, prediction=prediction),
                          p.resolution.model_dump())
+
+    @staticmethod
+    def _release_covers(store: CaseStore, check: Check) -> bool:
+        """True when the data are a catalogue release that ends inside the last day of the window, so that no later point
+        will ever come from that release. A window given as a date runs to the end of that UT day (MJD xxxxx.99999);
+        Gaia DR4 stops at 22:00 UTC on 20 January 2020 (MJD 58868.92), so a prediction "up to 2020-01-20" would otherwise
+        wait for a transit that the release cannot contain and stay pending for ever. Windows that end later (the
+        2022-23 ones that wait for DR5) are not covered and stay pending."""
+        if check.series.partition(":")[0].strip().lower() != "gaia":
+            return False
+        from .dr4day.config import PRESETS
+
+        used = (store.provenance().get("gaia_epoch") or {}).get("query", {}).get("release_used")
+        end = next((r.epoch_end_mjd for r in PRESETS.values() if r.name == used), None)
+        return end is not None and check.end <= end + 1.0
 
     # -- open-mode only ---------------------------------------------------------------------------
     def open_case(self, name: str, title: str | None = None, fetch_data: bool = True) -> dict:

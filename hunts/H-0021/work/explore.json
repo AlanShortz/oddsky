@@ -1,0 +1,195 @@
+{
+ "e1_selected_on_r": {
+  "abs_r_gt_5mmag": {
+   "n": 349,
+   "sign_agreement": 0.7879656160458453,
+   "median_r_epoch_over_r": 0.5890635486416865,
+   "spearman": 0.7279591231809392
+  },
+  "abs_r_gt_5mmag_and_abs_q_le_1": {
+   "n": 230,
+   "sign_agreement": 0.8956521739130435,
+   "median_r_epoch_over_r": 0.8528504640030075,
+   "spearman": 0.8463187846897737
+  },
+  "abs_r_gt_10mmag_and_abs_q_le_1": {
+   "n": 108,
+   "sign_agreement": 0.9444444444444444,
+   "median_r_epoch_over_r": 0.9096549911418788,
+   "spearman": 0.8518010422323207
+  },
+  "abs_q_gt_1.43": {
+   "n": 87,
+   "sign_agreement": 0.6091954022988506,
+   "median_r_epoch_over_r": 0.0493355956840458,
+   "spearman": 0.22395567543923595
+  }
+ },
+ "e1_by_abs_q_r_gt_5mmag": {
+  "0-0.2": {
+   "n": 53,
+   "sign_agreement": 0.8301886792452831,
+   "median_r_epoch_over_r": 0.8291126445713484
+  },
+  "0.2-0.4": {
+   "n": 50,
+   "sign_agreement": 0.92,
+   "median_r_epoch_over_r": 0.8197972726492258
+  },
+  "0.4-0.6": {
+   "n": 39,
+   "sign_agreement": 0.9230769230769231,
+   "median_r_epoch_over_r": 0.9112740209923387
+  },
+  "0.6-1.0": {
+   "n": 88,
+   "sign_agreement": 0.9090909090909091,
+   "median_r_epoch_over_r": 0.8680679313956897
+  },
+  "1.0-1.43": {
+   "n": 45,
+   "sign_agreement": 0.5111111111111111,
+   "median_r_epoch_over_r": 0.045513987624356315
+  },
+  "1.43-99": {
+   "n": 70,
+   "sign_agreement": 0.6,
+   "median_r_epoch_over_r": 0.0416837376535202
+  }
+ },
+ "z_prereg": {
+  "t4_counts": {
+   "luminous_giants": [
+    6,
+    436
+   ],
+   "clump_giants": [
+    174,
+    21033
+   ],
+   "m_dwarfs": [
+    1926,
+    6719
+   ],
+   "fg_dwarfs": [
+    243,
+    19356
+   ]
+  },
+  "t4a_p": 0.16084148121568326,
+  "t4b_fractions": [
+   0.28664979907724364,
+   0.012554246745195289
+  ],
+  "t3_selection_in_common": 26
+ },
+ "t2_on_clean_stars_only": 1.7574664782664386,
+ "t3_usable": 248,
+ "t3_usable_flagged_variable_by_dr3": 229,
+ "t3_median_abs_r_mmag": 42.55587499999874,
+ "t3_by_abs_q": {
+  "0-0.2": {
+   "n": 21,
+   "sign_agreement": 0.47619047619047616,
+   "median_ground_over_gaia": -0.036716502036909925,
+   "spearman": -0.20779220779220778
+  },
+  "0.2-0.4": {
+   "n": 85,
+   "sign_agreement": 0.5647058823529412,
+   "median_ground_over_gaia": 0.022457304466576893,
+   "spearman": -0.04752784834864179
+  },
+  "0.4-0.6": {
+   "n": 48,
+   "sign_agreement": 0.7083333333333334,
+   "median_ground_over_gaia": 0.16897690532255688,
+   "spearman": 0.254776378636561
+  },
+  "0.6-1.0": {
+   "n": 76,
+   "sign_agreement": 0.8947368421052632,
+   "median_ground_over_gaia": 0.4188530498340787,
+   "spearman": 0.7028298017771701
+  },
+  "1.0-99": {
+   "n": 18,
+   "sign_agreement": 0.7777777777777778,
+   "median_ground_over_gaia": 0.30904034407181447,
+   "spearman": 0.6470588235294118
+  }
+ },
+ "t3_high_q_vs_low_q_fisher_p": 2.179341297545861e-07,
+ "t3_trend_spearman_abs_q_vs_agree": 0.29327600612106913,
+ "t3_by_class": {
+  "ECL": {
+   "n": 66,
+   "sign_agreement": 0.5757575757575758,
+   "median_abs_q": 0.34647116106681,
+   "abs_q_lt_0.4": {
+    "n": 47,
+    "sign_agreement": 0.5957446808510638
+   },
+   "abs_q_0.4_0.6": {
+    "n": 8,
+    "sign_agreement": 0.375
+   },
+   "abs_q_ge_0.6": {
+    "n": 11,
+    "sign_agreement": 0.6363636363636364
+   }
+  },
+  "LPV": {
+   "n": 22,
+   "sign_agreement": 0.7727272727272727,
+   "median_abs_q": 0.624388546775767,
+   "abs_q_lt_0.4": {
+    "n": 3,
+    "sign_agreement": 0.6666666666666666
+   },
+   "abs_q_0.4_0.6": {
+    "n": 7,
+    "sign_agreement": 0.8571428571428571
+   },
+   "abs_q_ge_0.6": {
+    "n": 12,
+    "sign_agreement": 0.75
+   }
+  },
+  "RR": {
+   "n": 65,
+   "sign_agreement": 0.5692307692307692,
+   "median_abs_q": 0.31977699758383843,
+   "abs_q_lt_0.4": {
+    "n": 44,
+    "sign_agreement": 0.5454545454545454
+   },
+   "abs_q_0.4_0.6": {
+    "n": 16,
+    "sign_agreement": 0.625
+   },
+   "abs_q_ge_0.6": {
+    "n": 5,
+    "sign_agreement": 0.6
+   }
+  },
+  "RS": {
+   "n": 65,
+   "sign_agreement": 0.9692307692307692,
+   "median_abs_q": 0.8051472402148779,
+   "abs_q_lt_0.4": {
+    "n": 2,
+    "sign_agreement": 1.0
+   },
+   "abs_q_0.4_0.6": {
+    "n": 8,
+    "sign_agreement": 1.0
+   },
+   "abs_q_ge_0.6": {
+    "n": 55,
+    "sign_agreement": 0.9636363636363636
+   }
+  }
+ },
+ "t3_spearman_abs_q_vs_amplitude": -0.7128385554756573
+}

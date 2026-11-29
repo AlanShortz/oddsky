@@ -191,6 +191,14 @@ One run each, forecasts on the same star are not independent, Fable's run was in
 disk, and two grader rules changed after the reveal. All of that, and every number above, is on the
 [Trials page](https://oddsky.ai/trials) and recomputed by `oddsky paper-check trials/page_claims.py`.
 
+## What Oddsky gets wrong, kept as data
+
+Every mistake in the first twenty hunts is filed by class in [docs/failures.yaml](docs/failures.yaml), with what caught
+it and what guards against it now. `oddsky doctor` runs those guards over the whole repository (the first run found 12
+tables with star ids rounded by floating point, seven of them unknown). `oddsky agenda` says what is due next: which
+sealed forecasts a coming data release will grade, what waits on a person. [docs/mandate](docs/mandate) is the
+November 2026 review that produced them: what is established, what failed, and what to build.
+
 ## Run it locally
 
 ```bash

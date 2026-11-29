@@ -1,0 +1,130 @@
+{
+ "preregistration": "hunts/H-0023/PREREGISTRATION.md",
+ "seed": 23,
+ "draws": 20000,
+ "cl": 0.9,
+ "k_cc_per_msun": 0.0074217799329784374,
+ "imf": {
+  "slope": 2.35,
+  "range": [
+   0.1,
+   100.0
+  ],
+  "cc_range": [
+   8.0,
+   100.0
+  ]
+ },
+ "rate_sigma_dex": 0.2,
+ "w1_fraction_3500K": 0.14304859124796482,
+ "w1_fraction_5500K": 0.04772492258040755,
+ "progenitors": {
+  "P1": {
+   "label": "missing RSGs, log L 5.1-5.5, 3500 K",
+   "l_w1_min": 18008.750664341947,
+   "l_w1_max": 45235.93644219971
+  },
+  "P2": {
+   "label": "all RSGs, log L 4.5-5.5, 3500 K",
+   "l_w1_min": 4523.593644219971,
+   "l_w1_max": 45235.93644219971
+  },
+  "P3": {
+   "label": "bare yellow supergiant, log L 5.0, 5500 K",
+   "l_w1_min": 4772.492258040756,
+   "l_w1_max": 4772.492258040756
+  },
+  "P4": {
+   "label": "DS1 twin, nu L_nu(W1) = 1.6e4",
+   "l_w1_min": 16000.0,
+   "l_w1_max": 16000.0
+  }
+ },
+ "n_targets": 318,
+ "n_searched": 316,
+ "n_no_sfr": 9,
+ "n_measured": 118,
+ "n_in_injection_file": 116,
+ "sfr_total_searched": 56.56044111097175,
+ "sfr_total_measured": 46.7444470850583,
+ "sfr_fraction_measured": 0.8264512469650928,
+ "sfr_separate_project": 0.31841036552468993,
+ "cc_per_year_searched": 0.4197791468378188,
+ "cc_per_century_searched": 41.977914683781876,
+ "sfr_by_distance_bin_searched": {
+  "0-2": 0.7467152282117121,
+  "2-5": 18.567607533416645,
+  "5-8": 20.955049049367496,
+  "8-11": 16.2910692999759
+ },
+ "sfr_by_distance_bin_measured": {
+  "0-2": 0.7467152282117121,
+  "2-5": 17.12366221214189,
+  "5-8": 17.538654052208873,
+  "8-11": 11.335415592495812
+ },
+ "time_windows": {
+  "DS1": [
+   2012.5,
+   2020.0
+  ],
+  "BH1": [
+   2010.8,
+   2019.0
+  ]
+ },
+ "time_full": [
+  2010.0,
+  2024.5
+ ],
+ "n_cc_sn_benchmarks": 14,
+ "cc_sn_types": {
+  "SN II": 7,
+  "SN IIP": 2,
+  "SN Ic-BL": 1,
+  "SN IIn-pec": 1,
+  "SN Ib/c": 1,
+  "SN Ic": 1,
+  "SN Ib": 1
+ },
+ "cc_sn_names": [
+  "SN 2011dh",
+  "SN 2011ja",
+  "SN 2012A",
+  "SN 2012fh",
+  "SN 2013ej",
+  "SN 2014bc",
+  "SN 2016adj",
+  "SN 2017eaw",
+  "SN 2020acli",
+  "SN 2022bqt",
+  "SN 2023axu",
+  "SN 2023dbc",
+  "SN 2023ixf",
+  "SN 2024ggi"
+ ],
+ "cc_sn_window_yr": 15.0,
+ "cc_sn_first_last": [
+  "2011-06-01",
+  "2024-04-11"
+ ],
+ "cc_sn_per_year_observed": 0.9333333333333333,
+ "cc_sn_expected_from_sfr_15yr": 6.296687202567282,
+ "mask_census": {
+  "NGC5102": 0.7923,
+  "MESSIER082": 0.9161,
+  "MESSIER081": 0.4436,
+  "NGC4945": 0.4694,
+  "NGC0253": 0.4558,
+  "NGC4736": 0.6612,
+  "NGC5194": 0.337
+ },
+ "a_default": 0.94,
+ "epochs_per_galaxy": {
+  "source": "/Users/alanshortz/oddsky-runs/h0012a/*/report.json (outside the repo)",
+  "n_galaxy_tile_rows": 375,
+  "min": 22,
+  "median": 24.0,
+  "max": 49
+ }
+}

@@ -361,9 +361,9 @@
     "SKYMAPPER:z",
     "TESS:TESS"
    ],
-   "n_claims": 29,
+   "n_claims": 36,
    "n_hypotheses": 0,
-   "n_predictions": 0,
+   "n_predictions": 1,
    "featured": false,
    "hunt": null
   },

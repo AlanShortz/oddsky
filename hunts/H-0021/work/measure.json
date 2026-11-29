@@ -1,0 +1,111 @@
+{
+ "pixels": 583,
+ "rows_fetched": 714156,
+ "dr3_sources": 695300,
+ "dr3_without_any_dr2_neighbour": 1056,
+ "dr2_mate_not_fetched": 5372,
+ "one_to_one": 615483,
+ "clean": 524267,
+ "primary": 476253,
+ "T1": {
+  "bins": [
+   {
+    "G_lo": 12.0,
+    "n": 6827,
+    "scatter_mmag": 1.817428455641498,
+    "floor_mmag": 1.8111182877625085,
+    "median_m_mmag": -8.50677490234375
+   },
+   {
+    "G_lo": 12.5,
+    "n": 11606,
+    "scatter_mmag": 1.9730785388673124,
+    "floor_mmag": 1.9665973466360012,
+    "median_m_mmag": -10.137778991698987
+   },
+   {
+    "G_lo": 13.0,
+    "n": 19731,
+    "scatter_mmag": 0.68584411798253,
+    "floor_mmag": 0.6761204662515322,
+    "median_m_mmag": -12.007999999999797
+   },
+   {
+    "G_lo": 13.5,
+    "n": 28365,
+    "scatter_mmag": 0.5933725081632762,
+    "floor_mmag": 0.581065049155792,
+    "median_m_mmag": -12.173652648925781
+   },
+   {
+    "G_lo": 14.0,
+    "n": 38859,
+    "scatter_mmag": 0.5710627896611613,
+    "floor_mmag": 0.5537013992690262,
+    "median_m_mmag": -12.400627136230469
+   },
+   {
+    "G_lo": 14.5,
+    "n": 53362,
+    "scatter_mmag": 0.6797228278011709,
+    "floor_mmag": 0.6589321590672936,
+    "median_m_mmag": -12.737274169921875
+   }
+  ],
+  "max_scatter_mmag": 1.9730785388673124,
+  "pass": true,
+  "calibration_limited": false
+ },
+ "z_distribution_primary": {
+  "n": 476253,
+  "robust_std": 1.2064781470266024,
+  "frac_abs_gt_3": 0.0738976972323534,
+  "frac_abs_gt_5": 0.03532996117609758,
+  "frac_abs_gt_10": 0.014490197437076512,
+  "n_gt_5": 8014,
+  "n_lt_minus_5": 8812,
+  "gaussian_expected_abs_gt_5": 0.27303734212436304
+ },
+ "systematics": {
+  "spearman_r_vs_n3": -0.01952056375298647,
+  "spearman_r_vs_dn": -0.023421579613469058,
+  "spearman_r_vs_abs_ecl_lat": -0.005572067413389025,
+  "spearman_r_vs_G": -0.07282748717484397,
+  "spearman_r_vs_colour": -0.11464888601673667,
+  "pixel_median_m_std_mmag": 0.5577809492220842,
+  "pixel_median_r_std_mmag": 0.14766721351851586
+ },
+ "T4": {
+  "groups": {
+   "luminous_giants": {
+    "n": 436,
+    "n_abs_z_gt_5": 6,
+    "frac": 0.013761467889908258,
+    "robust_std_z": 1.202316451148341
+   },
+   "clump_giants": {
+    "n": 21033,
+    "n_abs_z_gt_5": 181,
+    "frac": 0.008605524651737745,
+    "robust_std_z": 1.020815298421927
+   },
+   "m_dwarfs": {
+    "n": 6719,
+    "n_abs_z_gt_5": 2022,
+    "frac": 0.30093763952969194,
+    "robust_std_z": 3.275638631673499
+   },
+   "fg_dwarfs": {
+    "n": 19356,
+    "n_abs_z_gt_5": 267,
+    "frac": 0.01379417234965902,
+    "robust_std_z": 1.1522913935399168
+   }
+  },
+  "p_a_giants": 0.1814701274260571,
+  "p_b_dwarfs": 0.0,
+  "pass_a": false,
+  "pass_b": true,
+  "note": "Fisher's exact test, one-sided (the preregistration said binomial; with two groups this is it)"
+ }
+}
