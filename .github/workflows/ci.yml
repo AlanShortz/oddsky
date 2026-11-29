@@ -8,7 +8,7 @@ jobs:
         with:
           fetch-depth: 0   # `oddsky doctor` re-hashes each sealed forecast at its sealing commit
       - uses: astral-sh/setup-uv@v5
-      - run: uv venv --python 3.13 && uv pip install -e ".[dev]"
+      - run: uv venv --python 3.13 && uv pip install -e ".[dev,hosted]"
       - run: uv run ruff check src tests scripts
       - run: uv run pytest -q
       # Every case's ledger must still replay against the committed data.
