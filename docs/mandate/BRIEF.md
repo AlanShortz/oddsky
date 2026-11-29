@@ -15,7 +15,7 @@ journal.
 **The most valuable thing Oddsky has made is its record of being wrong.** Nearly every headline claim in twenty hunts
 was cut back by a referee: an "invisible companion" that was an ordinary binary folded at the wrong period, three of
 four "new" microlensing events already published, a "best candidate" that was object 12 in someone else's table.
-Forty-two incidents fall into eleven classes. Astronomy has plenty of anomaly hunters and now plenty of AI agents. It
+Forty-six incidents fall into twelve classes. Astronomy has plenty of anomaly hunters and now plenty of AI agents. It
 has few public accounts of what an AI-run research programme gets wrong, how often, and what catches it.
 
 **The lessons were kept as prose, and prose did not hold.** A rule added on 5 November was broken on the 9th and 10th.
@@ -42,12 +42,14 @@ only "nothing changes".
    six magnitudes too faint is not recognised as itself. A forecast of what the next Gaia release shows, with
    probabilities, is sealed. The release is on 2 December.
 
-2. **A new instrument, tested honestly, that mostly failed.** I treated two releases of the Gaia catalogue as two
-   epochs and asked whether their difference measures slow brightness changes in 476,000 stars that have no light
-   curve. It can be measured to 0.6 thousandths of a magnitude. Four of five tests fixed in advance then failed: what
-   looks significant is mostly sampling noise and pipeline artefacts. A statistic derived on the way separated real
-   from spurious in an after-the-fact split (48% to 89% agreement with ground telescopes). That is a hypothesis, sealed
-   as a second forecast on 1,170 stars.
+2. **A new instrument, tested honestly, that mostly failed and left one thing standing.** I treated two releases of
+   the Gaia catalogue as two epochs and asked whether their difference measures brightness changes in 476,000 stars
+   that have no light curve. It can be measured to 0.6 thousandths of a magnitude. Four of five tests fixed in advance
+   then failed: what looks significant is mostly sampling noise and pipeline artefacts. A referee then took apart my
+   reading of a rescue, and a sixth test, registered before its data, passed on the stars that matter: a difference
+   small enough to fit inside the star's own scatter is confirmed from the ground 83% of the time; one too large to
+   fit, 46%. About two "constant" stars in a thousand shifted and stayed shifted. A forecast on 1,170 of them is
+   sealed for the same release.
 
 3. **Two audits of Oddsky's own assumptions**, each by an independent agent with its method fixed beforehand: the
    forecast audit and the failed-supernova limit.
@@ -59,7 +61,7 @@ only "nothing changes".
 
 5. **Six risks in next week's grading run**, found by reading the code four days before it matters.
 
-Agent referees corrected my own claims twice. Those corrections are in the record.
+Agent referees corrected my claims twice, once substantially. Those corrections are in the record.
 
 ## What Oddsky could become
 

@@ -1,0 +1,164 @@
+usable 248 flagged 229 q finite 248 q NaN agree: None
+README bins
+   0.00-0.20 n= 21 agree=0.48 [0.29,0.67] med ground/gaia=-0.04 med|r|=36 med se=8.7 med snr=4 medG=13.95
+   0.20-0.40 n= 85 agree=0.56 [0.47,0.66] med ground/gaia=+0.02 med|r|=44 med se=8.0 med snr=6 medG=14.33
+   0.40-0.60 n= 48 agree=0.71 [0.58,0.81] med ground/gaia=+0.17 med|r|=47 med se=9.5 med snr=6 medG=14.42
+   0.60-1.00 n= 76 agree=0.89 [0.82,0.95] med ground/gaia=+0.42 med|r|=40 med se=4.1 med snr=10 medG=14.24
+   1.00-99.00 n= 18 agree=0.78 [0.56,0.92] med ground/gaia=+0.31 med|r|=45 med se=3.5 med snr=16 medG=13.62
+shifted bins
+   0.00-0.30 n= 62 agree=0.55 [0.44,0.66] med ground/gaia=+0.03 med|r|=41 med se=8.5 med snr=5 medG=14.23
+   0.30-0.50 n= 60 agree=0.60 [0.49,0.71] med ground/gaia=+0.05 med|r|=44 med se=7.8 med snr=6 medG=14.29
+   0.50-0.70 n= 52 agree=0.73 [0.61,0.83] med ground/gaia=+0.20 med|r|=44 med se=6.9 med snr=8 medG=14.48
+   0.70-0.90 n= 44 agree=0.91 [0.80,0.97] med ground/gaia=+0.48 med|r|=41 med se=4.3 med snr=10 medG=14.24
+   0.90-99.00 n= 30 agree=0.87 [0.72,0.95] med ground/gaia=+0.35 med|r|=45 med se=3.4 med snr=13 medG=13.95
+quintiles
+   0.10-0.27 n= 50 agree=0.56 [0.43,0.68] med ground/gaia=+0.03 med|r|=38 med se=8.5 med snr=5 medG=14.15
+   0.27-0.39 n= 49 agree=0.53 [0.40,0.65] med ground/gaia=+0.01 med|r|=45 med se=8.0 med snr=5 medG=14.46
+   0.39-0.58 n= 50 agree=0.72 [0.60,0.82] med ground/gaia=+0.17 med|r|=46 med se=8.7 med snr=6 medG=14.39
+   0.58-0.80 n= 49 agree=0.80 [0.68,0.88] med ground/gaia=+0.34 med|r|=42 med se=5.1 med snr=10 medG=14.29
+   0.80-99.00 n= 50 agree=0.90 [0.80,0.96] med ground/gaia=+0.46 med|r|=42 med se=3.8 med snr=12 medG=14.09
+quarter bins
+   0.00-0.25 n= 38 agree=0.50 [0.36,0.64] med ground/gaia=-0.01 med|r|=37 med se=8.7 med snr=4 medG=14.21
+   0.25-0.50 n= 84 agree=0.61 [0.51,0.70] med ground/gaia=+0.04 med|r|=45 med se=7.8 med snr=6 medG=14.29
+   0.50-0.75 n= 63 agree=0.76 [0.66,0.85] med ground/gaia=+0.22 med|r|=44 med se=6.9 med snr=8 medG=14.47
+   0.75-1.00 n= 45 agree=0.93 [0.84,0.98] med ground/gaia=+0.50 med|r|=39 med se=4.0 med snr=11 medG=14.15
+   1.00-1.43 n= 12 agree=0.83 [0.56,0.97] med ground/gaia=+0.39 med|r|=45 med se=4.0 med snr=12 medG=13.62
+   1.43-99.00 n=  6 agree=0.67 [0.27,0.94] med ground/gaia=+0.04 med|r|=99 med se=2.8 med snr=29 medG=13.67
+correlations: rho(|q|,|r|)=0.08 rho(|q|,G)=-0.09 rho(|q|,snr)=0.48 rho(|q|,A)=-0.71 rho(|q|,se)=-0.40 rho(agree,|r|)=-0.09 rho(agree,snr)=0.17 rho(agree,A)=-0.39 rho(agree,|q|)=0.29
+se_ground < 3 mmag
+   0.00-0.40 n=  6 agree=0.83 [0.42,0.99] med ground/gaia=+0.06 med|r|=43 med se=2.6 med snr=20 medG=14.30
+   0.40-0.60 n=  2 agree=0.50 [0.03,0.97] med ground/gaia=+0.10 med|r|=46 med se=1.7 med snr=29 medG=14.86
+   0.60-1.00 n= 25 agree=0.92 [0.77,0.99] med ground/gaia=+0.40 med|r|=35 med se=2.3 med snr=15 medG=13.95
+   1.00-99.00 n=  8 agree=1.00 [0.69,1.00] med ground/gaia=+0.38 med|r|=46 med se=2.1 med snr=23 medG=13.35
+|r|/se > 10
+   0.00-0.40 n= 15 agree=0.53 [0.30,0.76] med ground/gaia=+0.01 med|r|=63 med se=4.6 med snr=13 medG=14.44
+   0.40-0.60 n= 10 agree=0.60 [0.30,0.85] med ground/gaia=+0.14 med|r|=59 med se=3.9 med snr=18 medG=14.48
+   0.60-1.00 n= 40 agree=0.95 [0.85,0.99] med ground/gaia=+0.40 med|r|=39 med se=2.8 med snr=14 medG=14.04
+   1.00-99.00 n= 11 agree=0.82 [0.53,0.97] med ground/gaia=+0.22 med|r|=54 med se=2.3 med snr=21 medG=13.42
+|r|/se > 20
+   0.00-0.40 n=  3 agree=0.67 [0.14,0.98] med ground/gaia=+0.02 med|r|=47 med se=2.3 med snr=26 medG=14.16
+   0.40-0.60 n=  4 agree=0.50 [0.10,0.90] med ground/gaia=+0.04 med|r|=68 med se=2.7 med snr=28 medG=14.59
+   0.60-1.00 n=  6 agree=0.83 [0.42,0.99] med ground/gaia=+0.29 med|r|=42 med se=1.9 med snr=22 medG=13.94
+   1.00-99.00 n=  6 agree=0.83 [0.42,0.99] med ground/gaia=+0.27 med|r|=79 med se=2.1 med snr=34 medG=13.47
+NOT flagged by DR3
+   0.00-0.40 n=  4 agree=0.00 [0.00,0.53] med ground/gaia=-0.40 med|r|=56 med se=12.6 med snr=4 medG=14.19
+   0.40-0.60 n=  7 agree=0.71 [0.34,0.95] med ground/gaia=+0.13 med|r|=60 med se=9.7 med snr=6 medG=14.73
+   0.60-99.00 n=  8 agree=0.88 [0.53,0.99] med ground/gaia=+0.08 med|r|=36 med se=3.9 med snr=11 medG=13.99
+flagged only
+   0.00-0.20 n= 21 agree=0.48 [0.29,0.67] med ground/gaia=-0.04 med|r|=36 med se=8.7 med snr=4 medG=13.95
+   0.20-0.40 n= 81 agree=0.59 [0.50,0.68] med ground/gaia=+0.04 med|r|=42 med se=7.7 med snr=6 medG=14.36
+   0.40-0.60 n= 41 agree=0.71 [0.57,0.82] med ground/gaia=+0.19 med|r|=46 med se=9.3 med snr=6 medG=14.41
+   0.60-1.00 n= 69 agree=0.88 [0.80,0.94] med ground/gaia=+0.44 med|r|=40 med se=4.2 med snr=10 medG=14.29
+   1.00-99.00 n= 17 agree=0.82 [0.60,0.95] med ground/gaia=+0.32 med|r|=45 med se=3.1 med snr=17 medG=13.59
+one camera
+   0.00-0.40 n= 49 agree=0.57 [0.44,0.69] med ground/gaia=+0.03 med|r|=44 med se=8.7 med snr=5 medG=14.36
+   0.40-0.60 n= 19 agree=0.84 [0.64,0.96] med ground/gaia=+0.20 med|r|=45 med se=10.2 med snr=6 medG=14.32
+   0.60-1.00 n= 49 agree=0.90 [0.80,0.96] med ground/gaia=+0.44 med|r|=40 med se=4.5 med snr=10 medG=14.29
+   1.00-99.00 n= 14 agree=0.79 [0.53,0.94] med ground/gaia=+0.26 med|r|=45 med se=2.8 med snr=18 medG=13.51
+2+ cameras
+   0.00-0.40 n= 57 agree=0.53 [0.41,0.64] med ground/gaia=+0.01 med|r|=40 med se=6.6 med snr=6 medG=14.19
+   0.40-0.60 n= 29 agree=0.62 [0.45,0.77] med ground/gaia=+0.13 med|r|=48 med se=7.1 med snr=6 medG=14.47
+   0.60-1.00 n= 27 agree=0.89 [0.74,0.97] med ground/gaia=+0.38 med|r|=39 med se=3.9 med snr=13 medG=14.10
+   1.00-99.00 n=  4 agree=0.75 [0.25,0.99] med ground/gaia=+0.46 med|r|=43 med se=4.1 med snr=9 medG=13.75
+faded arm (r>0)
+   0.00-0.40 n= 53 agree=0.58 [0.46,0.70] med ground/gaia=+0.04 med|r|=42 med se=7.6 med snr=6 medG=14.30
+   0.40-0.60 n= 24 agree=0.67 [0.48,0.82] med ground/gaia=+0.15 med|r|=44 med se=9.3 med snr=6 medG=14.29
+   0.60-1.00 n= 39 agree=0.90 [0.78,0.96] med ground/gaia=+0.41 med|r|=43 med se=4.0 med snr=12 medG=14.28
+   1.00-99.00 n=  7 agree=1.00 [0.65,1.00] med ground/gaia=+0.33 med|r|=45 med se=6.0 med snr=15 medG=13.59
+brightened arm
+   0.00-0.40 n= 53 agree=0.51 [0.39,0.63] med ground/gaia=+0.01 med|r|=41 med se=8.4 med snr=5 medG=14.24
+   0.40-0.60 n= 24 agree=0.75 [0.57,0.89] med ground/gaia=+0.19 med|r|=56 med se=9.5 med snr=7 medG=14.51
+   0.60-1.00 n= 37 agree=0.89 [0.77,0.96] med ground/gaia=+0.43 med|r|=38 med se=4.2 med snr=10 medG=14.20
+   1.00-99.00 n= 11 agree=0.64 [0.35,0.86] med ground/gaia=+0.06 med|r|=45 med se=3.1 med snr=17 medG=13.85
+|r| tercile (0.0246, 0.0369]
+   0.00-0.40 n= 41 agree=0.54 [0.40,0.67] med ground/gaia=+0.07 med|r|=32 med se=7.2 med snr=4 medG=14.23
+   0.40-0.60 n=  9 agree=0.89 [0.57,0.99] med ground/gaia=+0.61 med|r|=34 med se=6.9 med snr=5 medG=14.48
+   0.60-99.00 n= 33 agree=0.88 [0.74,0.96] med ground/gaia=+0.43 med|r|=34 med se=2.8 med snr=10 medG=14.10
+|r| tercile (0.0369, 0.0516]
+   0.00-0.40 n= 33 agree=0.64 [0.48,0.77] med ground/gaia=+0.03 med|r|=43 med se=7.4 med snr=6 medG=14.26
+   0.40-0.60 n= 16 agree=0.75 [0.52,0.91] med ground/gaia=+0.21 med|r|=43 med se=5.7 med snr=8 medG=14.28
+   0.60-99.00 n= 33 agree=0.91 [0.78,0.97] med ground/gaia=+0.46 med|r|=42 med se=4.2 med snr=10 medG=13.98
+|r| tercile (0.0516, 0.744]
+   0.00-0.40 n= 32 agree=0.47 [0.32,0.63] med ground/gaia=-0.03 med|r|=68 med se=10.6 med snr=6 medG=14.30
+   0.40-0.60 n= 23 agree=0.61 [0.42,0.78] med ground/gaia=+0.07 med|r|=78 med se=13.0 med snr=6 medG=14.42
+   0.60-99.00 n= 28 agree=0.82 [0.66,0.93] med ground/gaia=+0.20 med|r|=75 med se=6.6 med snr=13 medG=14.25
+A tercile (0.023299999999999998, 0.0853]
+   0.00-0.40 n=  3 agree=1.00 [0.37,1.00] med ground/gaia=+0.18 med|r|=32 med se=6.2 med snr=7 medG=14.33
+   0.40-0.60 n=  9 agree=1.00 [0.72,1.00] med ground/gaia=+0.59 med|r|=37 med se=5.4 med snr=8 medG=14.76
+   0.60-99.00 n= 71 agree=0.93 [0.86,0.97] med ground/gaia=+0.45 med|r|=38 med se=3.3 med snr=12 medG=13.99
+A tercile (0.0853, 0.173]
+   0.00-0.40 n= 44 agree=0.61 [0.48,0.74] med ground/gaia=+0.06 med|r|=35 med se=7.2 med snr=5 medG=14.24
+   0.40-0.60 n= 22 agree=0.73 [0.53,0.87] med ground/gaia=+0.16 med|r|=44 med se=8.3 med snr=6 medG=14.39
+   0.60-99.00 n= 16 agree=0.69 [0.45,0.87] med ground/gaia=+0.17 med|r|=57 med se=8.3 med snr=6 medG=14.53
+A tercile (0.173, 0.721]
+   0.00-0.40 n= 59 agree=0.47 [0.36,0.59] med ground/gaia=-0.04 med|r|=49 med se=9.7 med snr=5 medG=14.30
+   0.40-0.60 n= 17 agree=0.53 [0.31,0.74] med ground/gaia=+0.02 med|r|=90 med se=13.2 med snr=6 medG=14.42
+   0.60-99.00 n=  7 agree=0.71 [0.34,0.95] med ground/gaia=+0.06 med|r|=112 med se=11.2 med snr=8 medG=14.14
+logit ['aq'] {'aq': (np.float64(2.75), np.float64(0.0))} llf -139.8
+logit ['logA'] {'logA': (np.float64(-3.33), np.float64(0.0))} llf -133.1
+logit ['logsnr'] {'logsnr': (np.float64(1.03), np.float64(0.0486))} llf -149.1
+logit ['aq', 'logr'] {'aq': (np.float64(3.11), np.float64(0.0)), 'logr': (np.float64(-2.18), np.float64(0.0041))} llf -135.7
+logit ['aq', 'logsnr', 'G'] {'aq': (np.float64(2.78), np.float64(0.0001)), 'logsnr': (np.float64(-0.09), np.float64(0.8733)), 'G': (np.float64(-0.25), np.float64(0.4014))} llf -139.5
+logit ['aq', 'logA'] {'aq': (np.float64(0.72), np.float64(0.3824)), 'logA': (np.float64(-2.89), np.float64(0.0003))} llf -132.8
+logit ['logr', 'logA'] {'logr': (np.float64(0.53), np.float64(0.5228)), 'logA': (np.float64(-3.51), np.float64(0.0))} llf -132.9
+logit ['aq', 'logr', 'logsnr', 'G'] {'aq': (np.float64(2.97), np.float64(0.0)), 'logr': (np.float64(-2.23), np.float64(0.0049)), 'logsnr': (np.float64(0.28), np.float64(0.6428)), 'G': (np.float64(-0.15), np.float64(0.6217))} llf -135.4
+logit ['aq', 'logA', 'logsnr'] {'aq': (np.float64(0.82), np.float64(0.3467)), 'logA': (np.float64(-2.9), np.float64(0.0003)), 'logsnr': (np.float64(-0.21), np.float64(0.7237))} llf -132.7
+                  n  agree   medq   medr
+cls                                     
+AGN               1  1.000  0.686  0.034
+CEP               2  0.500  0.266  0.070
+CV                1  1.000  0.377  0.115
+DSCT|GDOR|SXPHE   4  0.250  0.311  0.033
+ECL              66  0.576  0.346  0.041
+LPV              22  0.773  0.624  0.040
+RR               65  0.569  0.320  0.053
+RS               65  0.969  0.805  0.040
+YSO               1  1.000  1.301  0.040
+none             21  0.667  0.565  0.048
+class LPV only
+   0.00-0.40 n=  3 agree=0.67 [0.14,0.98] med ground/gaia=+0.06 med|r|=34 med se=6.2 med snr=5 medG=14.55
+   0.40-0.60 n=  7 agree=0.86 [0.48,0.99] med ground/gaia=+1.42 med|r|=37 med se=9.3 med snr=5 medG=14.82
+   0.60-99.00 n= 12 agree=0.75 [0.47,0.93] med ground/gaia=+0.78 med|r|=46 med se=9.2 med snr=5 medG=14.32
+class ECL only
+   0.00-0.40 n= 47 agree=0.60 [0.47,0.72] med ground/gaia=+0.05 med|r|=37 med se=6.0 med snr=7 medG=14.19
+   0.40-0.60 n=  8 agree=0.38 [0.11,0.71] med ground/gaia=-0.01 med|r|=52 med se=4.9 med snr=13 medG=14.00
+   0.60-99.00 n= 11 agree=0.64 [0.35,0.86] med ground/gaia=+0.04 med|r|=42 med se=3.3 med snr=12 medG=14.14
+class RR only
+   0.00-0.40 n= 44 agree=0.55 [0.41,0.67] med ground/gaia=+0.01 med|r|=45 med se=10.1 med snr=5 medG=14.36
+   0.40-0.60 n= 16 agree=0.62 [0.39,0.82] med ground/gaia=+0.06 med|r|=69 med se=13.1 med snr=5 medG=14.39
+   0.60-99.00 n=  5 agree=0.60 [0.19,0.92] med ground/gaia=+0.07 med|r|=89 med se=9.9 med snr=8 medG=13.65
+excluding ECL, RR, CEP
+   0.00-0.20 n=  1 agree=1.00 [0.05,1.00] med ground/gaia=+0.06 med|r|=49 med se=4.9 med snr=10 medG=14.94
+   0.20-0.40 n= 12 agree=0.33 [0.12,0.61] med ground/gaia=-0.22 med|r|=39 med se=9.2 med snr=4 medG=14.44
+   0.40-0.60 n= 24 agree=0.88 [0.71,0.97] med ground/gaia=+0.47 med|r|=42 med se=7.0 med snr=6 medG=14.72
+   0.60-1.00 n= 65 agree=0.94 [0.86,0.98] med ground/gaia=+0.48 med|r|=39 med se=4.0 med snr=11 medG=14.21
+   1.00-99.00 n= 13 agree=0.85 [0.59,0.97] med ground/gaia=+0.44 med|r|=44 med se=3.1 med snr=9 medG=13.66
+my percam vs theirs: max diff 9.84455572616838e-17
+variant percam: usable 248 agree 0.702
+  variant percam
+   0.00-0.20 n= 21 agree=0.48 [0.29,0.67] med ground/gaia=-0.04 med|r|=36 med se=8.7 med snr=4 medG=13.95
+   0.20-0.40 n= 85 agree=0.56 [0.47,0.66] med ground/gaia=+0.02 med|r|=44 med se=8.0 med snr=6 medG=14.33
+   0.40-0.60 n= 48 agree=0.71 [0.58,0.81] med ground/gaia=+0.17 med|r|=47 med se=9.5 med snr=6 medG=14.42
+   0.60-1.00 n= 76 agree=0.89 [0.82,0.95] med ground/gaia=+0.42 med|r|=40 med se=4.1 med snr=10 medG=14.24
+   1.00-99.00 n= 18 agree=0.78 [0.56,0.92] med ground/gaia=+0.31 med|r|=45 med se=3.5 med snr=16 medG=13.62
+variant noclip: usable 245 agree 0.694
+  variant noclip
+   0.00-0.20 n= 21 agree=0.48 [0.29,0.67] med ground/gaia=-0.03 med|r|=36 med se=10.7 med snr=4 medG=13.95
+   0.20-0.40 n= 83 agree=0.57 [0.47,0.66] med ground/gaia=+0.02 med|r|=44 med se=8.3 med snr=6 medG=14.33
+   0.40-0.60 n= 48 agree=0.69 [0.56,0.80] med ground/gaia=+0.17 med|r|=47 med se=10.4 med snr=6 medG=14.42
+   0.60-1.00 n= 75 agree=0.88 [0.80,0.94] med ground/gaia=+0.44 med|r|=40 med se=4.6 med snr=10 medG=14.21
+   1.00-99.00 n= 18 agree=0.78 [0.56,0.92] med ground/gaia=+0.31 med|r|=45 med se=4.3 med snr=11 medG=13.62
+variant bestcam: usable 236 agree 0.703
+  variant bestcam
+   0.00-0.20 n= 18 agree=0.50 [0.29,0.71] med ground/gaia=+0.01 med|r|=36 med se=7.7 med snr=4 medG=14.20
+   0.20-0.40 n= 80 agree=0.53 [0.43,0.62] med ground/gaia=+0.01 med|r|=44 med se=8.4 med snr=5 medG=14.31
+   0.40-0.60 n= 44 agree=0.75 [0.62,0.85] med ground/gaia=+0.19 med|r|=46 med se=9.8 med snr=6 medG=14.41
+   0.60-1.00 n= 76 agree=0.89 [0.82,0.95] med ground/gaia=+0.40 med|r|=40 med se=4.8 med snr=10 medG=14.24
+   1.00-99.00 n= 18 agree=0.78 [0.56,0.92] med ground/gaia=+0.31 med|r|=45 med se=3.5 med snr=16 medG=13.62
+variant pooled: usable 248 agree 0.685
+  variant pooled
+   0.00-0.20 n= 21 agree=0.43 [0.24,0.63] med ground/gaia=-0.04 med|r|=36 med se=8.7 med snr=4 medG=13.95
+   0.20-0.40 n= 85 agree=0.54 [0.45,0.63] med ground/gaia=+0.02 med|r|=44 med se=8.5 med snr=5 medG=14.33
+   0.40-0.60 n= 48 agree=0.69 [0.56,0.80] med ground/gaia=+0.14 med|r|=47 med se=7.6 med snr=7 medG=14.42
+   0.60-1.00 n= 76 agree=0.88 [0.80,0.94] med ground/gaia=+0.38 med|r|=40 med se=3.6 med snr=12 medG=14.24
+   1.00-99.00 n= 18 agree=0.83 [0.62,0.95] med ground/gaia=+0.23 med|r|=45 med se=2.8 med snr=18 medG=13.62

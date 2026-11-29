@@ -1,0 +1,36 @@
+{
+ "targets": 1500,
+ "status": {
+  "ok": 1499,
+  "not fetched": 1
+ },
+ "usable": 1386,
+ "all_transits": {
+  "n": 1386,
+  "spearman": 0.6329193174140714,
+  "slope_r_on_r_epoch": 0.7925498766022187,
+  "n_abs_gt_5mmag": 245,
+  "sign_agreement": 0.8857142857142857,
+  "robust_scatter_of_difference_mmag": 1.9024931713324011,
+  "median_difference_mmag": 0.21061733278885827
+ },
+ "without_noisy_transits": {
+  "n": 1384,
+  "spearman": 0.6120196739201237,
+  "slope_r_on_r_epoch": 0.8409741866935916,
+  "n_abs_gt_5mmag": 221,
+  "sign_agreement": 0.8823529411764706,
+  "robust_scatter_of_difference_mmag": 1.6954493186684767,
+  "median_difference_mmag": 0.15498413740383177
+ },
+ "clean_only": {
+  "n": 1114,
+  "spearman": 0.7241464501290636,
+  "slope_r_on_r_epoch": 0.8597822902260572,
+  "n_abs_gt_5mmag": 212,
+  "sign_agreement": 0.9245283018867925,
+  "robust_scatter_of_difference_mmag": 1.4844304931936227,
+  "median_difference_mmag": 0.020282409931704406
+ },
+ "E1_pass": false
+}

@@ -78,6 +78,7 @@
     - {where: "Trials 001-002", what: "14 of 30 forecasts that came true had a persistence probability above 0.5; on SS Cyg the agents scored worse than persistence", caught_by: "H-0022"}
     - {where: H-0015, what: "forecast F2 is largely a statement about Oddsky's own parallax prior", caught_by: "this audit"}
     - {where: "H-0014, H-0015", what: "nulls that could not fail (Gaia tested at its own peak; a circular neighbour null)", caught_by: referee}
+    - {where: "H-0021, first draft of the DR4 forecast", what: "'the change continued' was graded by the sign of a difference that shares its baseline with the selection; noise with 30-day memory passes at 88%", caught_by: "referee, by simulating it"}
   guard: "analysis/nullforecast.py: the persistence null of a check, and the expected information of a prediction in bits"
   guard_tested_on_unseen: "run on all 65 trial forecasts and 28 open predictions (hunts/H-0022). 57% of open predictions are on a series not yet released and cannot be assessed."
   open: "register_prediction does not yet ask for the rival's probability; 'validated' is still defined as 'a sealed prediction came true'"
@@ -123,3 +124,12 @@
   guard: "oddsky doctor (claims, seals); CI now verifies both trial seals and re-hashes the four forecast seals at their commits"
   guard_tested_on_unseen: "seals: all four verify. claims: 26 cases carry warnings."
   open: "replay drift, the T06/H02 leak and grader versioning are unfixed"
+
+- class: post_hoc_split_read_as_trend
+  rule: A split made after a test failed is a hypothesis. Before reading a trend in it, find what else varies along the split.
+  incidents:
+    - {where: H-0021, what: "ground agreement rising with q across four bins was read as a dose-response; it is spotted stars against pulsators and eclipsers, with no trend inside a class, and amplitude predicts it as well", caught_by: referee}
+    - {where: H-0021, what: "an early run on a seventh of the sample made M dwarfs the headline (84% 'changed'); it was the calibration", caught_by: "a check fixed before it was run, and the full sample"}
+    - {where: H-0017, what: "96 : 13 read as an arrow of time; it was set by the quiet cut", caught_by: referee}
+  guard: none
+  open: "hunts/H-0021/scripts/10_explore.py prints the within-class table beside the trend; nothing makes the next script do so"

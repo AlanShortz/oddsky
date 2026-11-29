@@ -12,7 +12,7 @@ written part. The working part is in the places each document points to.
 | [BLUEPRINT.md](BLUEPRINT.md) | what to build, in what order, and what not to |
 | [AGENDA.md](AGENDA.md) and `docs/agenda.yaml` | open questions, what needs a person, what starts new work; `oddsky agenda` |
 | [CONTINUE.md](CONTINUE.md) | how to pick it up: commands, reproduction, traps |
-| `docs/failures.yaml` | eleven classes of mistake, where each happened, what guards against it now |
+| `docs/failures.yaml` | twelve classes of mistake, where each happened, what guards against it now |
 | [digests/](digests/) | unrefereed summaries of all twenty earlier hunts, the code, the archives and the literature |
 
 Executed research:
@@ -20,7 +20,7 @@ Executed research:
 | | question | result |
 |---|---|---|
 | [`cases/OS-0014`](../../cases/OS-0014) (claims C30-C36, `predictions/`) | Did Gaia observe the star that vanished? | Its catalogue is short the transits of the event (3 gained, neighbours 6-12). Forecast sealed for DR4. |
-| [`hunts/H-0021`](../../hunts/H-0021) | Is a superseded catalogue an epoch? | Precise to 0.6 mmag; four of five preregistered tests failed; a derived statistic is sealed as a forecast for DR4. |
+| [`hunts/H-0021`](../../hunts/H-0021) | Is a superseded catalogue an epoch? | Precise to 0.6 mmag; four of five first tests failed; a physical bound passed a later registered ground test (83% against 46%); forecast sealed for DR4. |
 | [`hunts/H-0022`](../../hunts/H-0022) | Would Oddsky's forecasts have passed anyway? | The agents beat persistence overall (Brier 0.146 against 0.419), not on every star; 14 of 30 passes were cheap. |
 | [`hunts/H-0023`](../../hunts/H-0023) | What does H-0012's null say about failed supernovae? | Nothing: 0.27 detections expected even if every core collapse failed. |
 

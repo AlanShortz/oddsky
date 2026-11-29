@@ -1,0 +1,73 @@
+{
+ "sealed": "2026-11-29",
+ "min_per_arm": {
+  "slow_core": 120,
+  "fast": 100,
+  "possible": 250,
+  "impossible": 150,
+  "control": 150
+ },
+ "forecasts": {
+  "F1": {
+   "statement": "possible (slow core and fast together): the sign of r4 agrees with the sign of r for at least 75% of stars",
+   "arms": [
+    "possible"
+   ],
+   "value": "arms.possible.sign_agreement",
+   "at_least": 0.75
+  },
+  "F2": {
+   "statement": "impossible: it agrees for at most 65%",
+   "arms": [
+    "impossible"
+   ],
+   "value": "arms.impossible.sign_agreement",
+   "at_most": 0.65
+  },
+  "F3": {
+   "statement": "possible agrees more often than impossible, by at least 0.15",
+   "arms": [
+    "possible",
+    "impossible"
+   ],
+   "value": "agreement_difference",
+   "at_least": 0.15
+  },
+  "F4": {
+   "statement": "possible: the median of r4/r lies between 0.5 and 1.1",
+   "arms": [
+    "possible"
+   ],
+   "value": "arms.possible.median_r4_over_r",
+   "between": [
+    0.5,
+    1.1
+   ]
+  },
+  "F5": {
+   "statement": "slow core: the median of late/r is at least 1.3",
+   "arms": [
+    "slow_core"
+   ],
+   "value": "arms.slow_core.median_late_over_r",
+   "at_least": 1.3
+  },
+  "F6": {
+   "statement": "the median of late/r in the slow core exceeds that of the fast arm by at least 0.3",
+   "arms": [
+    "slow_core",
+    "fast"
+   ],
+   "value": "late_ratio_difference",
+   "at_least": 0.3
+  },
+  "F7": {
+   "statement": "controls: the robust scatter of r4 is at most 1.5 mmag",
+   "arms": [
+    "control"
+   ],
+   "value": "arms.control.robust_scatter_r4_mmag",
+   "at_most": 1.5
+  }
+ }
+}

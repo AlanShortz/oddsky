@@ -16,8 +16,9 @@ own transits (rank correlation 0.63 where 0.8 was required). What that hunt and 
 - z selects sampled fast variability and differences between the two pipelines, not slow change. Do not select on z.
 - A difference larger than the star's scatter allows (|q| > 1, `Q_VALID`) is not a nested mean: such stars agreed with
   their own transits 51-60% of the time. Use |q| <= 1 only.
-- Whether q finds slow change in stars without a published light curve was unproven when this was written; see
-  hunts/H-0021/README.md for the ground test (T5) and the forecast graded by Gaia DR4.
+- For stars without a published light curve, a ground test registered beforehand (T5) confirmed the sign of the
+  difference for 83% of stars within the bound and 46% of stars outside it. q did not rank stars within the bound.
+  The forecast in hunts/H-0021/predictions is graded by Gaia DR4; read its grade before relying on any of this.
 - Catalogue means are weighted means, the published flux error behaves like a clipped estimate (for 15% of variables
   the scatter it implies is under half the rms of the star's transits), and counting CCD observations where transits
   are meant makes |q| about 5% too large. Pass transit counts where a release publishes them.

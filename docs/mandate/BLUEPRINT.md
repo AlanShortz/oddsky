@@ -122,7 +122,7 @@ Oddsky's most original results are measurements made from information that pipel
 |---|---|---|
 | two points per star (`twopoint.py`) | the difference between two visits, over a population | refereed three times; reference model still wrong in the package |
 | twice-seen (`twiceseen.py`) | a shallow catalogue against a deep one | never compared with a real artificial-star test |
-| release difference (`releasediff.py`, new) | two releases of one survey as two epochs | hunt H-0021: precise to 0.6 mmag, four of five validation tests failed; a forecast on its `q` statistic is graded by Gaia DR4 |
+| release difference (`releasediff.py`, new) | two releases of one survey as two epochs | hunt H-0021: precise to 0.6 mmag; four of five first tests failed; a bound on what a star's scatter allows passed a registered ground test (83% against 46%); graded by Gaia DR4 |
 | transit bookkeeping (new, a script) | the transits a catalogue did not match to a star | one positive control (OS-0014); as a blind search, 2,306 false alarms per million stars (H-0021) |
 
 The pattern is general, and it is where an agent's patience is worth most: find the aggregate a pipeline publishes,

@@ -1,0 +1,12 @@
+white 10 mmag                      all selected: n=   59 median late/r4= 0.97 | slow (0.6-1.0): n=   10 n/a | fast (<0.5): n=   28 median late/r4= 0.98
+heavy-tailed white                 all selected: n= 1420 median late/r4= 0.84 | slow (0.6-1.0): n=   12 n/a | fast (<0.5): n= 1324 median late/r4= 0.83
+DRW tau=30 d                       all selected: n=  764 median late/r4= 0.94 | slow (0.6-1.0): n=  177 median late/r4= 0.88 | fast (<0.5): n=  333 median late/r4= 0.97
+DRW tau=300 d                      all selected: n= 1749 median late/r4= 1.45 | slow (0.6-1.0): n= 1407 median late/r4= 1.47 | fast (<0.5): n=   97 median late/r4= 1.36
+DRW tau=3000 d                     all selected: n=  321 median late/r4= 2.48 | slow (0.6-1.0): n=  321 median late/r4= 2.48 | fast (<0.5): n=    0 n/a
+sine P=900 d                       all selected: n= 2795 median late/r4= 0.78 | slow (0.6-1.0): n= 1968 median late/r4= 0.81 | fast (<0.5): n=  232 median late/r4= 0.57
+sine P=1500 d                      all selected: n= 3759 median late/r4= 0.52 | slow (0.6-1.0): n= 3515 median late/r4= 0.58 | fast (<0.5): n=   43 median late/r4=-1.69
+sine P=2500 d                      all selected: n= 3027 median late/r4= 2.50 | slow (0.6-1.0): n= 3026 median late/r4= 2.50 | fast (<0.5): n=    0 n/a
+step at a random time              all selected: n=  857 median late/r4= 2.68 | slow (0.6-1.0): n=  844 median late/r4= 2.68 | fast (<0.5): n=    0 n/a
+step at the DR2 boundary           all selected: n= 5277 median late/r4= 2.73 | slow (0.6-1.0): n= 5277 median late/r4= 2.73 | fast (<0.5): n=    0 n/a
+linear trend                       all selected: n= 3640 median late/r4= 6.23 | slow (0.6-1.0): n= 3640 median late/r4= 6.23 | fast (<0.5): n=    0 n/a
+excursion in the added year only   all selected: n= 5896 median late/r4=-0.00 | slow (0.6-1.0): n= 5896 median late/r4=-0.00 | fast (<0.5): n=    0 n/a

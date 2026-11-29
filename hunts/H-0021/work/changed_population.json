@@ -1,0 +1,44 @@
+{
+ "population": 448859,
+ "changed": 2771,
+ "changed_abs_q_lt_1": 957,
+ "rate_per_thousand": 2.13,
+ "changed_not_abs_q_lt_1": 1814,
+ "abs_q_lt_1": {
+  "n": 866,
+  "frac_main_sequence": 0.434,
+  "frac_giant_or_subgiant": 0.566,
+  "median_bp_rp": 1.04,
+  "median_MG": 4.65,
+  "median_abs_r_mmag": 7.2,
+  "frac_r_positive": 0.57,
+  "median_A_mmag": 14.8,
+  "median_ruwe": 1.07
+ },
+ "others_changed": {
+  "n": 1764,
+  "frac_main_sequence": 0.508,
+  "frac_giant_or_subgiant": 0.492,
+  "median_bp_rp": 0.92,
+  "median_MG": 4.56,
+  "median_abs_r_mmag": 6.5,
+  "frac_r_positive": 0.79,
+  "median_A_mmag": 4.2,
+  "median_ruwe": 1.11
+ },
+ "all_unflagged": {
+  "n": 429234,
+  "frac_main_sequence": 0.405,
+  "frac_giant_or_subgiant": 0.595,
+  "median_bp_rp": 0.93,
+  "median_MG": 4.23,
+  "median_abs_r_mmag": 0.5,
+  "frac_r_positive": 0.51,
+  "median_A_mmag": 1.7,
+  "median_ruwe": 1.01
+ },
+ "rate_main_sequence_per_thousand": 2.16,
+ "rate_giants_subgiants_per_thousand": 1.92,
+ "n_main_sequence": 173751,
+ "n_giants_subgiants": 255483
+}

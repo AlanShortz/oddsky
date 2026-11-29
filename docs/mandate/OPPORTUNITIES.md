@@ -69,9 +69,9 @@ that have no published light curve?
 
 **Status.** Hunt H-0021, preregistered and run on Gaia DR2 against DR3 for 476,253 stars. The difference is measured
 to 0.6 mmag, and four of five validation tests failed: selecting on its significance finds sampling noise and pipeline
-artefacts. A statistic derived on the way, `q` (the difference as a fraction of what the star's scatter allows),
-separated real from spurious in an after-the-fact split (48% to 89% agreement with ground photometry). That is a
-hypothesis; a forecast on 1,170 unflagged stars is sealed for DR4, which holds every star's transits.
+artefacts. One thing stands: a difference of nested means cannot exceed what the star's own scatter allows, and a
+ground test registered beforehand on stars DR3 does not flag confirmed the sign for 83% of differences within that
+bound and 46% outside it. A forecast on 1,170 such stars is sealed for DR4, which holds every star's transits.
 
 **Edge.** The Gaia photometry papers advise against comparing releases source by source (Riello et al. 2021). The idea
 appears for a handful of cataclysmic variables (Inight et al. 2022) and was explicitly declined for quasars (Souchay et

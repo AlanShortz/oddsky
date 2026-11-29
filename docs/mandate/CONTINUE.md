@@ -21,12 +21,12 @@ The digests in `digests/` summarise all twenty earlier hunts, the code and the a
 |---|---|---|
 | Sealed forecast: OS-0014 in Gaia DR4 | `cases/OS-0014/predictions/dr4_occultation.md` | graded by hand on or after 2 Dec 2026 |
 | Sealed forecast: the release difference | `hunts/H-0021/predictions/` | `dr4_release_difference_grade.py` on or after 2 Dec 2026 |
-| Release-difference instrument | `src/oddsky/analysis/releasediff.py` | four of five validation tests failed; do not use `z` to select stars |
+| Release-difference instrument | `src/oddsky/analysis/releasediff.py` | do not select on `z`; use only differences with \|q\| <= 1; read the DR4 grade first |
 | Persistence null for forecasts | `src/oddsky/analysis/nullforecast.py`, `hunts/H-0022` | works; not yet wired into `register_prediction` |
 | Rate limits from a search's efficiency | `src/oddsky/analysis/ratelimit.py`, `hunts/H-0023` | works; first result is "uninformative" |
 | Repository doctor | `src/oddsky/doctor.py`, `docs/doctor_known.yaml` | in CI |
 | Archive-unavailable guard, Gaia mirror | `src/oddsky/data/http.py`, `gaia.py` | not deployed to the hosted service |
-| Failure memory | `docs/failures.yaml` | eleven classes |
+| Failure memory | `docs/failures.yaml` | twelve classes |
 | Agenda | `docs/agenda.yaml`, `src/oddsky/agenda.py` | 24 entries |
 
 ## Reproducing each result
@@ -43,6 +43,8 @@ uv run python hunts/H-0021/scripts/05_epochs.py select && uv run python hunts/H-
 uv run python hunts/H-0021/scripts/06_diagnose.py                # calibration or stars
 uv run python hunts/H-0021/scripts/07_missing_transits.py && uv run python hunts/H-0021/scripts/08_vet_missing.py
 uv run python hunts/H-0021/scripts/10_explore.py                 # the after-the-fact splits
+uv run python hunts/H-0021/scripts/11_ground_arms.py fetch && uv run python hunts/H-0021/scripts/11_ground_arms.py grade  # T5
+uv run python hunts/H-0021/scripts/12_ground_late.py             # did the changes last
 
 # OS-0014 and Gaia
 uv run python scripts/os0014_gost.py && uv run python scripts/os0014_gaia_bookkeeping.py

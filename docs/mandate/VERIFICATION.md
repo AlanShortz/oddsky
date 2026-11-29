@@ -12,8 +12,9 @@ beside them.
   two as adversarial referees (OS-0014's Gaia inference; hunt H-0021). Each started with no knowledge of the others'
   conclusions beyond what its brief said.
 - **What that is worth.** These are separate contexts, not separate minds. They share training, tools and blind spots.
-  Agreement among them is not evidence. A referee here caught real errors (the wording of three claims, two
-  ungradeable forecast clauses, a missed DR4 table); that shows the step is useful, not that it is sufficient.
+  Agreement among them is not evidence. The referees here caught real errors (the wording of three claims, two
+  ungradeable forecast clauses, a missed DR4 table, a trend that was a class contrast, two forecasts that could not
+  fail); that shows the step is useful, not that it is sufficient.
 - **No person has read any of it.** No outside astronomer, and not the maintainer before this report.
 - **What is independent.** The deterministic checks (tests, `oddsky doctor`, replay), the controls (real ids, real
   outage, 285 and then 60,902 comparison stars, ASAS-SN controls), and Gaia DR4, which will grade two forecasts on
@@ -73,12 +74,16 @@ own cluster in the cross-match and is discarded as a duplicate) fits the counts,
 of the cross-match. Nobody has seen a transit. The referee puts the chance that the deficit is unrelated to the event
 at about 1%; that is a judgement. Gaia DR4 decides (`cases/OS-0014/predictions/dr4_occultation.md`).
 
-**That `q` separates real slow change from sampling noise.** Ground agreement rises from 48% to 89% across bins of
-|q| (`hunts/H-0021/work/explore.json`). The split was made after the test it belongs to had failed, on stars DR3
-already knew were variable. Gaia DR4 decides (`hunts/H-0021/predictions/`).
+**That a catalogue difference within the star's own scatter is a real change, and one outside it is not.** For stars
+DR3 does not flag: a ground test registered before its data were fetched (H-0021, T5) found 83% sign agreement with
+ASAS-SN within the bound (160 of 192) and 46% outside it (107 of 233). This is the strongest positive result of the
+hunt and it has three weaknesses: it is the sixth test, designed after four had failed; its arms were chosen from a
+look at an earlier failed test; and one ground survey with 16" pixels is the only witness. Gaia DR4 decides
+(`hunts/H-0021/predictions/`, forecasts F1 to F4).
 
-**That differences too large for a star's scatter are pipeline artefacts.** 87 such stars among DR3 variables show
-rho = 0.22 with their own transits. Same caveat, same judge.
+**That those changes lasted.** ASAS-SN through 2018 gives a ratio of 2.8 where independent variations would give 0.9
+(`hunts/H-0021/work/ground_late.json`). Not registered, and ASAS-SN's own seasonal systematics would look the same.
+Gaia DR4 decides (forecast F5).
 
 **The persistence null itself.** It is one of many possible nulls, it scored worse than a coin on these forecasts, and
 its sliding placements overlap. H-0022 says so. The direction of its findings (many passing forecasts were cheap) does
@@ -97,6 +102,7 @@ All preregistered, all reported in `hunts/H-0021/README.md`:
   of the change.
 - **T4a.** Luminous giants do not change more often than clump giants (p = 0.18).
 - **T4b.** M dwarfs appear to; it is the calibration failing at red colours. Void for cause.
+- **T5d.** `q` does not rank stars within the bound: slow core and fast arm agree with the ground 83% and 78%.
 
 Also wrong, and caught before it was reported:
 
@@ -106,13 +112,20 @@ Also wrong, and caught before it was reported:
 - Case OS-0014's claim C7 gave the wrong reason for a right conclusion: Gaia did cross the star during the event.
 - Three of the claims added to OS-0014 in this session overstated (the visits missing were "the three during the
   event and no others"; "Gaia holds G, BP and RP"). Retracted and replaced after the referee.
+- My reading of a split of T3 by `q` as a dose-response. The H-0021 referee showed it is a contrast between classes of
+  already-classified variables with no trend inside a class. The first drafts of the hunt's write-up, the forecast,
+  the brief and this report said otherwise.
+- Two forecasts in the first draft of the H-0021 forecast graded "the change continued" by a sign that noise with
+  30-day memory passes. Replaced before sealing.
+- A registered check that went against my reading (0.61 under T4b) was left out of the first draft.
 
 ## Not tested
 
 - Whether the transit-count signature can find a vanished star blind. It has one positive control, chosen because it
   was already known. Its false-alarm rate is 2,306 per million for the deficit alone and 63 per million with the full
   signature; all 28 stars with that signature that ASAS-SN covers are ordinary.
-- Anything in H-0021 at |b| < 20 degrees, fainter than G = 15, or outside 0.5 < BP-RP < 2.0.
+- Anything in H-0021 in the Galactic plane, fainter than G = 15, or outside 0.5 < BP-RP < 2.0. What the 957 changed
+  stars are.
 - The Librarian's recall. The archive-unavailable guard on clients that call `httpx` directly (ATLAS, the DR4-day
   archive client, image fetchers).
 - Whether any number in a hunt write-up was computed through one of the twelve damaged id columns. The submitted
@@ -126,7 +139,7 @@ Also wrong, and caught before it was reported:
   Heidelberg and AIP Potsdam mirrors; column definitions from papers and the mirrors' schema, not from ESA's pages.
 - **Gaia DR3 transit photometry** for stars DR3 did not flag as variable: does not exist publicly. This is the
   population the release difference is for.
-- **ASAS-SN** for 37 of 450 T3 targets and 2 of 30 signature stars: no catalogued source in the cone. Counted as
+- **ASAS-SN** for 37 of 450 T3 targets, 77 of 970 T5 targets and 2 of 30 signature stars: no catalogued source in the cone. Counted as
   `empty`, never as agreement.
 - **Full texts** of most of the prior-art literature: abstracts only. "No prior art found" in the opportunity map means
   the listed searches found none.
@@ -158,6 +171,7 @@ are not in this repository.
 ## What would change these conclusions
 
 - DR4 showing ordinary transits of OS-0014 in the event window: the Gaia reading is wrong at the root.
-- DR4 failing forecasts F1 and F3 of H-0021: the release difference is calibration, and the module should say so.
+- DR4 failing forecasts F1 and F3 of H-0021: the ground test was wrong, the release difference is calibration, and the
+  module should say so.
 - A person finding an error an agent referee missed. On past evidence that is likely somewhere in this work; where is
   the open question.
