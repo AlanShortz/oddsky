@@ -39,7 +39,8 @@ If the Cloud Run URL ever changes, update the rewrites in `vercel.json`.
 
 ## Gaia DR4 day (2 December 2026, ~12:00 CET = ~11:00 UTC)
 
-What is waiting: 15 sealed predictions on GAIA:G (OS-0016, OS-0018 to OS-0025; 11 have DR4-era windows, and OS-0018 P4-P6
+What is waiting: 18 sealed predictions on GAIA:G (OS-0014 P1, OS-0016, OS-0018 to OS-0025, OS-0036 P2, OS-0037 P1; 14 have
+DR4-era windows, and OS-0018 P4-P6
 and OS-0019 P2 are 2022-2023 windows that wait for DR5 by design), the H-0009 ensemble forecast (47 events, sealed in
 47f90fa), and the blind searches of hunt H-0014 ([hunts/H-0014/README.md](../hunts/H-0014/README.md)). One command runs all
 of it: `scripts/dr4_day.py` (code in `src/oddsky/dr4day/`). Outputs go to `~/oddsky-runs/h0014/dr4/` (`summary.md` first);
@@ -63,7 +64,7 @@ documented exception: the ensemble's DR3→DR4 id map (`dr4_ensemble.md` §2.5 i
 | by 24 Nov | merge the H-0014 branch and **deploy the service** (`bash infra/hosted/deploy.sh`), so the hosted grader's `gaia_epoch` can read DR4's columns. Without that, DR4 fails, the grader falls back to DR3 and the predictions keep waiting |
 | by 24 Nov | dry run: `uv run python scripts/dr4_day.py --release dr3` (about 25 min). Expect every stage `ok` and the ensemble self-test `PASS` |
 | 25 Nov 11:00 UTC | **the Gaia archive closes until DR4 is out**: no DR3 TAP or DataLink for a week. The daily grader's Gaia fetches fail; an outage grades nothing |
-| 1 Dec | pause the daily grader so nothing grades before a human reads the readiness output: `gcloud scheduler jobs pause oddsky-grade-daily --location us-central1` (if that location is wrong, `gcloud scheduler jobs list` shows the right one) |
+| 1 Dec (done 29 Nov: the job is PAUSED) | pause the daily grader so nothing grades before a human reads the readiness output: `gcloud scheduler jobs pause oddsky-grade-daily --location us-central1` (if that location is wrong, `gcloud scheduler jobs list` shows the right one) |
 
 ### On the day (times from the release, T = ~11:00 UTC)
 
@@ -77,6 +78,12 @@ documented exception: the ensemble's DR3→DR4 id map (`dr4_ensemble.md` §2.5 i
 | ~1:45 | `... --release dr4 --stages epochs,search,report --tiers 1,2` | 1-3 h anonymous (60 requests); minutes logged in | ~3,300 targets: the unclassified NEOWISE brightenings and H-0004's R CrB candidates |
 | after tier 1 (F1-F4) and tier 2 (F5) | `uv run python -I hunts/H-0014/predictions/dr4_search_grade.py` (if the H-0014 search forecasts were sealed) | 1-5 min | each forecast's statistic and hit/miss in `~/oddsky-runs/h0014/dr4/forecast_grade/summary.json`; "not yet resolvable" means rerun the named stage; publish with `git diff <seal> -- hunts/H-0014/predictions src/oddsky/dr4day src/oddsky/data/gaia_epoch.py hunts/H-0009/predictions/dr4_ensemble_grade.py` |
 | after | identity doubts resolved by hand, on the ledger by appending; then `POST /api/admin/grade?dry_run=1`, compare with readiness's provisional outcomes, then resume the scheduler (`gcloud scheduler jobs resume oddsky-grade-daily --location us-central1`) | | |
+
+Since 29 November the grader itself holds a Gaia check (`sky.gaia_hold`; outcome `held` in the dry run, with the grade it
+would have given) when the data do not come from a release that covers the window, or when the light curve's median G is
+more than 0.5 mag from the star's catalogue G (the DR3 id may be another star in DR4). A hold is a reason to look, never a
+grade. OS-0014 P1, OS-0036 P1-P4 and OS-0037 P1 went on the ledger on 29 November (entries 49-54); Trial 002's 43
+forecasts are in git and not on the ledger.
 
 Ranked candidates are triage, not claims: each goes through the novelty checks (TNS, VSX, SIMBAD, ADS full text) and a
 referee before anything is said in public. Fixing a release name or a column map is fine; changing a grading rule is not.

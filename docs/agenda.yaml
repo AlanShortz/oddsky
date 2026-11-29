@@ -14,11 +14,18 @@
   due: 2026-11-29
   until: 2026-12-02
   needs: human
+  status: done
+  outcome: >-
+    29 Nov: service redeployed from main; grader paused; a release-and-identity hold added to the hosted grader; the
+    runbook's count corrected; six git-sealed predictions put on the ledger. A grade is still permanent and the DR4
+    table names are still the draft's: read the probe and the dry run before resuming the scheduler (A-002).
 
 - id: A-002
   what: Run the DR4-day pipeline and read its probe stage before trusting any later stage
   why: The probe turns the draft-data-model assumptions into a list of fixes. Nothing downstream has run on real DR4 formats.
-  how: uv run python scripts/dr4_day.py --release dr4
+  how: >-
+    uv run python scripts/dr4_day.py --release dr4; then POST /api/admin/grade?dry_run=1, read every `held` line, and only
+    then: gcloud scheduler jobs resume oddsky-grade-daily --project oddsky-sky-br3c3 --location us-central1
   due: 2026-12-02
   needs: human
   refs: [hunts/H-0014, hunts/H-0015, src/oddsky/dr4day]
