@@ -532,13 +532,18 @@ def _routes(mcp: MCPServer) -> None:
         ledger (same case or trial packet, same id, imported from git) is skipped, so this can run after every
         merge that adds one."""
         _admin(request)
-        have = {(s_.get("trial"), s_.get("packet"), s_["case"], s_.get("prediction")) for s_ in sky.docket()["items"]
-                if s_.get("observer") == "ODY"}
+        # The model is part of the key: three agents ran the same trial packets and each numbered its forecasts P1, P2, ...
+        # Without it the second agent's forecasts were skipped as already imported (found 2026-11-29: Trial 002 would
+        # have gone on the ledger as 16 of its 43 forecasts).
+        have = {(s_.get("trial"), s_.get("packet"), s_["case"], s_.get("prediction"), s_.get("model"))
+                for s_ in sky.docket()["items"] if s_.get("observer") == "ODY"}
         out, skipped = [], 0
         for it in (await _body(request)).get("items", []):
-            if (it.get("trial"), it.get("packet"), it["case"], it["prediction"].get("id")) in have:
+            key = (it.get("trial"), it.get("packet"), it["case"], it["prediction"].get("id"), it.get("model"))
+            if key in have:
                 skipped += 1
                 continue
+            have.add(key)
             e = sky.seal(observer="ODY", agent=it.get("agent"), model=it.get("model"), case=it["case"], target=it.get("target"),
                          prediction=it["prediction"], source=it.get("source", "git"), at=it.get("at"),
                          extra={k: it[k] for k in ("trial", "packet", "provenance") if k in it})

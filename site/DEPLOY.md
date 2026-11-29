@@ -82,8 +82,10 @@ documented exception: the ensemble's DR3→DR4 id map (`dr4_ensemble.md` §2.5 i
 Since 29 November the grader itself holds a Gaia check (`sky.gaia_hold`; outcome `held` in the dry run, with the grade it
 would have given) when the data do not come from a release that covers the window, or when the light curve's median G is
 more than 0.5 mag from the star's catalogue G (the DR3 id may be another star in DR4). A hold is a reason to look, never a
-grade. OS-0014 P1, OS-0036 P1-P4 and OS-0037 P1 went on the ledger on 29 November (entries 49-54); Trial 002's 43
-forecasts are in git and not on the ledger.
+grade. OS-0014 P1, OS-0036 P1-P4 and OS-0037 P1 went on the ledger on 29 November (entries 49-54), and Trial 002's 43
+forecasts after them, once the import could tell three agents' forecasts on one packet apart (it had keyed on the
+forecast's number without the model). Fable 5.2's eight Trial 001 forecasts are deliberately not on the ledger: that
+run was made after the trial's answers were revealed. `site/genesis.py` leaves them out (`AFTER_REVEAL`).
 
 Ranked candidates are triage, not claims: each goes through the novelty checks (TNS, VSX, SIMBAD, ADS full text) and a
 referee before anything is said in public. Fixing a release name or a column map is fine; changing a grading rule is not.

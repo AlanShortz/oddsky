@@ -71,6 +71,11 @@ def test_git_import_is_idempotent():
         assert c.post("/api/admin/genesis", json={"items": [item]}, headers=h).json()["sealed"] == [1]
         r = c.post("/api/admin/genesis", json={"items": [item, {**item, "prediction": {**item["prediction"], "id": "P2"}}]}, headers=h).json()
         assert r["skipped"] == 1 and r["sealed"] == [2]
+        # another agent's forecast with the same number on the same packet is another forecast, and a repeat within
+        # one request is still a repeat
+        t = {**item, "trial": "t-002", "packet": "H01"}
+        r = c.post("/api/admin/genesis", json={"items": [t, {**t, "model": "other"}, {**t, "model": "other"}]}, headers=h).json()
+        assert r["skipped"] == 1 and r["sealed"] == [3, 4]
 
 
 def _gaia_case(tmp_path, t, mag, release, g_cat=15.0):
