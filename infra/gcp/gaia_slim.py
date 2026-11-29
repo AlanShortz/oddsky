@@ -9,6 +9,7 @@ Each file is downloaded whole to local disk (one request, not thousands of range
 
 import argparse
 import os
+import shutil
 import sys
 import time
 import urllib.request
@@ -45,8 +46,11 @@ def main() -> int:
     ap.add_argument("--partitions", required=True)
     ap.add_argument("--per-task", type=int, default=8)
     ap.add_argument("--glim", type=float, default=16.5)
+    ap.add_argument("--reverse", action="store_true", help="walk the list from its end (a second job meeting the first)")
     a = ap.parse_args()
     rows = [ln.strip().split(",") for ln in open(a.partitions) if ln.strip() and not ln.startswith("Norder")]
+    if a.reverse:
+        rows = rows[::-1]
     i = int(os.environ.get("BATCH_TASK_INDEX", "0"))
     mine = rows[i * a.per_task:(i + 1) * a.per_task]
     os.makedirs(f"{a.out}/parts", exist_ok=True)
@@ -67,8 +71,17 @@ def main() -> int:
         tb = tb.append_column("norder", pa.array([int(norder)] * tb.num_rows, pa.int8()))
         tb = tb.append_column("npix", pa.array([int(npix)] * tb.num_rows, pa.int32()))
         assert tb.schema.field("source_id").type == pa.int64(), tb.schema.field("source_id").type   # never a float
-        pq.write_table(tb, f"{a.out}/parts/{tag}.parquet", compression="zstd")
+        # Write locally, copy, and read the copy's footer back before reporting. The first run wrote straight to the
+        # mounted bucket and 40 of 2,016 partitions ended with a report and no table (two jobs met on them).
+        local = f"/tmp/{tag}.slim.parquet"
+        dest = f"{a.out}/parts/{tag}.parquet"
+        pq.write_table(tb, local, compression="zstd")
+        shutil.copyfile(local, dest + f".tmp{os.getpid()}")
+        os.replace(dest + f".tmp{os.getpid()}", dest)
+        if pq.ParquetFile(dest).metadata.num_rows != tb.num_rows:
+            raise RuntimeError(f"{tag}: the copy in the bucket does not hold {tb.num_rows} rows")
         os.remove(tmp)
+        os.remove(local)
         with open(rep, "w") as f:
             f.write(f"{tag} rows_all={n_all} rows_kept={tb.num_rows} bytes={size} seconds={time.time() - t:.0f}\n")
         print(f"{tag}: {n_all} rows, {tb.num_rows} kept, {size / 1e6:.0f} MB, {time.time() - t:.0f}s", flush=True)
