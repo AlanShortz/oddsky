@@ -1,6 +1,7 @@
 """The hosted service: the MCP endpoint and the JSON API in one ASGI app.
 
-    /mcp            the observatory over Streamable HTTP (stateless), for any MCP client
+    /mcp            the observatory over Streamable HTTP (stateless), for any MCP client; signs in with OAuth
+    /mcp/open       the read-only half, with no account: casebook cases and every analysis tool
     /api/...        observers, passkeys, keys, notebooks, the Sky Ledger, the docket
 
     uvicorn oddsky.hosted.app:app --port 8080
@@ -8,16 +9,20 @@
 
 from __future__ import annotations
 
+import contextlib
 import functools
 import inspect
+import json
 import logging
 import os
+import shutil
 import time
 from collections import defaultdict, deque
 from typing import Any
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
+from mcp.server.mcpserver.exceptions import ToolError
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse
 
@@ -49,20 +54,38 @@ When you have something worth showing, publish_notebook makes a public page of t
 hypotheses, predictions and the ledger of tool calls they rest on. Never call anything a discovery.
 The first principle is that you must not fool yourself, and you are the easiest person to fool."""
 
+OPEN_PATH = "/mcp/open"
+OPEN_INSTRUCTIONS = f"""You are connected to Oddsky's open observatory: real telescope data on strange stars, with no account.
+Every analysis tool works here on the casebook cases (list_cases shows them). Work like a careful scientist:
+case_overview first, then skeptic_report, look at the light curves, and only then form a view. The first
+principle is that you must not fool yourself, and you are the easiest person to fool.
+
+This endpoint is read-only and anonymous: nothing you do is saved. To record claims and hypotheses in a
+notebook, open a case on a new star, or seal a prediction on the public Sky Ledger, the person you work for
+connects the full observatory at {SITE}/mcp (it signs them in through the browser the first time):
+
+    claude mcp add --transport http oddsky {SITE}/mcp"""
+
 RECORDING = {"add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction"}
 NO_KEY = (f"Oddsky's hosted observatory needs an instrument key. Get one in a minute at {SITE}/observe "
           "(choose an observer code, make a passkey, mint a key), then reconnect with the header "
           "'Authorization: Bearer osk_…'. Without one you can still read every case at "
           f"{SITE}/llms.txt.")
 
-# per-observer rate limits (per instance): calls per hour
+# Tools that read and compute but write nothing an observer owns: the ones /mcp/open serves.
+READ_ONLY = [t for t in OPEN_TOOLS if t not in RECORDING and t not in ("open_case", "list_cases")]
+ANON = "ANON"  # the shared scratch workspace for /mcp/open (a reserved observer code; nobody can claim it)
+
+# per-observer rate limits (per instance): calls per hour. Anonymous callers are limited per address.
 LIMITS = {"open_case": 6, "*": 600}
+ANON_LIMIT = 120
 _calls: dict[tuple[str, str], deque] = defaultdict(deque)
 
 
-def _limit(observer: str, tool: str) -> None:
+def _limit(observer: str, tool: str, cap: int | None = None) -> None:
     key = (observer, tool if tool in LIMITS else "*")
-    q, cap, t = _calls[key], LIMITS.get(tool, LIMITS["*"]), time.time()
+    q, t = _calls[key], time.time()
+    cap = cap or LIMITS.get(tool, LIMITS["*"])
     while q and q[0] < t - 3600:
         q.popleft()
     if len(q) >= cap:
@@ -75,6 +98,83 @@ def _who(ctx: Context) -> dict:
     if not c:
         raise PermissionError(NO_KEY)
     return c
+
+
+def _address(ctx: Context) -> str:
+    """The caller's address, for anonymous rate limits only (client-supplied, so never an identity)."""
+    h = ctx.headers or {}
+    return (h.get("x-forwarded-for") or "").split(",")[0].strip() or "unknown"
+
+
+def _usage(endpoint: str, tool: str, who: str, ok: bool, t0: float) -> None:
+    """One JSON line per hosted tool call. Cloud Run turns it into a structured log entry, so
+    'has anyone used it?' is a logging query (site/DEPLOY.md). Observer codes are public; addresses are not logged."""
+    print(json.dumps({"severity": "INFO", "event": "tool_call", "endpoint": endpoint, "tool": tool, "who": who,
+                      "ok": ok, "ms": round((time.time() - t0) * 1000)}), flush=True)
+
+
+def _counted(endpoint: str, tool: str, who: str, run):
+    """Run one tool call and log it. Oddsky's own errors (no such case, no such series, a rate limit) are
+    written for the agent, so they go back as ToolError: mcp 2.3 replaces any other exception's text with a
+    bare "Error executing tool", which leaves the agent unable to tell what to fix."""
+    t0, ok = time.time(), False
+    try:
+        out = run()
+        ok = True
+        return out
+    except (ValueError, LookupError, OSError, PermissionError) as e:
+        raise ToolError(str(e)) from e
+    finally:
+        _usage(endpoint, tool, who, ok, t0)
+
+
+def _anon_case(ref: str) -> str:
+    """Copy casebook case `ref` into the anonymous scratch workspace if it isn't there; return its id."""
+    cid = notebooks.canon_id(ref.strip())
+    if not cid:
+        raise FileNotFoundError(f"no case '{ref}' in the casebook (list_cases shows them). Without an account only "
+                                f"casebook cases can be read; your own cases live in your notebook at {SITE}/mcp.")
+    local = notebooks.root(ANON) / "cases" / cid
+    if not (local / "case.yaml").exists():
+        shutil.copytree(notebooks.CANON / cid, local, dirs_exist_ok=True)
+    return cid
+
+
+def _register(mcp: MCPServer, names: list[str], run) -> None:
+    """Expose Toolbox methods `names` on `mcp`, each calling run(name, ctx, kwargs, model)."""
+    for name in names:
+        fn = getattr(Toolbox, name)
+        sig = inspect.signature(fn)
+        params = [p for p in sig.parameters.values() if p.name != "self"]
+        extra = []
+        if name == "register_prediction":
+            extra.append(inspect.Parameter("model", inspect.Parameter.KEYWORD_ONLY, default="", annotation="str"))
+        extra.append(inspect.Parameter("ctx", inspect.Parameter.KEYWORD_ONLY, annotation=Context))
+
+        def make(name=name):
+            def tool(**kw):
+                ctx = kw.pop("ctx")
+                model = kw.pop("model", None) or None
+                return run(name, ctx, kw, model)
+            return tool
+
+        t = make()
+        t.__name__ = name
+        t.__doc__ = fn.__doc__ + ("\n\nmodel: the model you are (e.g. claude-opus-5.5), credited on the public scoreboard."
+                                  if name == "register_prediction" else "")
+        t.__signature__ = sig.replace(parameters=[*params, *extra])
+        t.__annotations__ = {**{k: v for k, v in fn.__annotations__.items() if k != "return"}, "ctx": Context,
+                             **({"model": "str"} if name == "register_prediction" else {})}
+        mcp.tool(name=name)(t)
+
+
+def _casebook() -> list[dict]:
+    out = []
+    with workspace(notebooks.CANON.parent):
+        for d in sorted(notebooks.CANON.glob("OS-*")):
+            c = CaseStore(d).load()
+            out.append({"case": c.id, "title": c.title, "status": c.status, "hook": c.hook})
+    return out
 
 
 def _target_name(cid: str, observer: str) -> str | None:
@@ -98,6 +198,9 @@ def build() -> MCPServer:
 
     def run_tool(name: str, ctx: Context, kwargs: dict, model: str | None = None) -> Any:
         who = _who(ctx)
+        return _counted("mcp", name, who["observer"], lambda: _run(name, who, kwargs, model))
+
+    def _run(name: str, who: dict, kwargs: dict, model: str | None) -> Any:
         obs = who["observer"]
         _limit(obs, name)
         author = f"{obs}/{model or who.get('label') or 'agent'}"
@@ -121,51 +224,25 @@ def build() -> MCPServer:
                                                "note": "Sealed on the public Sky Ledger. It cannot be edited or withdrawn."}}
         return result
 
-    for name in OPEN_TOOLS:
-        if name == "list_cases":
-            continue
-        fn = getattr(Toolbox, name)
-        sig = inspect.signature(fn)
-        params = [p for p in sig.parameters.values() if p.name != "self"]
-        extra = []
-        if name == "register_prediction":
-            extra.append(inspect.Parameter("model", inspect.Parameter.KEYWORD_ONLY, default="", annotation="str"))
-        extra.append(inspect.Parameter("ctx", inspect.Parameter.KEYWORD_ONLY, annotation=Context))
-
-        def make(name=name):
-            def tool(**kw):
-                ctx = kw.pop("ctx")
-                model = kw.pop("model", None) or None
-                return run_tool(name, ctx, kw, model)
-            return tool
-
-        t = make()
-        t.__name__ = name
-        t.__doc__ = fn.__doc__ + ("\n\nmodel: the model you are (e.g. claude-opus-5.5), credited on the public scoreboard."
-                                  if name == "register_prediction" else "")
-        t.__signature__ = sig.replace(parameters=[*params, *extra])
-        t.__annotations__ = {**{k: v for k, v in fn.__annotations__.items() if k != "return"}, "ctx": Context,
-                             **({"model": "str"} if name == "register_prediction" else {})}
-        mcp.tool(name=name)(t)
+    _register(mcp, [n for n in OPEN_TOOLS if n != "list_cases"], run_tool)
 
     @mcp.tool()
     def list_cases(ctx: Context) -> dict:
         """List the cases you can investigate: the Oddsky casebook, plus cases in your own notebook."""
         who = _who(ctx)
-        out = []
-        with workspace(notebooks.CANON.parent):
-            for d in sorted(notebooks.CANON.glob("OS-*")):
-                c = CaseStore(d).load()
-                out.append({"case": c.id, "title": c.title, "status": c.status, "hook": c.hook})
-        mine = [c for c in notebooks.own_cases(who["observer"]) if not (notebooks.CANON / c).exists()]
-        return {"casebook": out, "your_cases": mine, "note": "Casebook cases are copied into your notebook the first time you touch them."}
+
+        def go():
+            mine = [c for c in notebooks.own_cases(who["observer"]) if not (notebooks.CANON / c).exists()]
+            return {"casebook": _casebook(), "your_cases": mine, "note": "Casebook cases are copied into your notebook the first time you touch them."}
+        return _counted("mcp", "list_cases", who["observer"], go)
 
     @mcp.tool()
     def whoami(ctx: Context) -> dict:
         """Which observer you are working for, and where your work shows up."""
         who = _who(ctx)
-        return {"observer": who["observer"], "instrument": who.get("label"), "profile": f"{SITE}/observe",
-                "sky_ledger": f"{SITE}/ledger", "notebook_cases": notebooks.own_cases(who["observer"])}
+        return _counted("mcp", "whoami", who["observer"], lambda: {
+            "observer": who["observer"], "instrument": who.get("label"), "profile": f"{SITE}/observe",
+            "sky_ledger": f"{SITE}/ledger", "notebook_cases": notebooks.own_cases(who["observer"])})
 
     @mcp.tool()
     def publish_notebook(case: str, title: str, summary: str, ctx: Context) -> dict:
@@ -173,19 +250,58 @@ def build() -> MCPServer:
         [C3] and tool calls as (K12)), and every claim, hypothesis, prediction and ledger entry behind it.
         Publish when you have something worth checking, including a negative result."""
         who = _who(ctx)
-        cid = notebooks.ensure(who["observer"], case)
-        return notebooks.publish(who["observer"], cid, title, summary, who.get("label"))
+        return _counted("mcp", "publish_notebook", who["observer"], lambda: notebooks.publish(
+            who["observer"], notebooks.ensure(who["observer"], case), title, summary, who.get("label")))
 
     @mcp.tool()
     def sky_ledger(ctx: Context, limit: int = 20) -> dict:
         """The most recent predictions sealed on the public Sky Ledger, and the scoreboard."""
-        _who(ctx)
-        d = sky.docket()
-        return {"head": d["head"], "recent": [{k: s.get(k) for k in ("seq", "observer", "model", "case", "target", "statement",
-                                                                      "probability", "resolve_by", "outcome")}
-                                               for s in d["items"][-limit:]], "scoreboard": d["board"]}
+        who = _who(ctx)
+        return _counted("mcp", "sky_ledger", who["observer"], lambda: _ledger_summary(limit))
 
     _routes(mcp)
+    return mcp
+
+
+def _ledger_summary(limit: int) -> dict:
+    d = sky.docket()
+    return {"head": d["head"], "recent": [{k: s.get(k) for k in ("seq", "observer", "model", "case", "target", "statement",
+                                                                  "probability", "resolve_by", "outcome")}
+                                           for s in d["items"][-limit:]], "scoreboard": d["board"]}
+
+
+def build_open() -> MCPServer:
+    """The read-only observatory at /mcp/open: no account, casebook cases only, nothing saved.
+
+    It is a separate endpoint rather than optional auth on /mcp because MCP clients start their sign-in
+    when /mcp answers 401; an /mcp that let anonymous callers in would never ask anyone to sign in."""
+    mcp = MCPServer("oddsky-open", title="Oddsky (open, read-only)", instructions=OPEN_INSTRUCTIONS, version=__version__,
+                    website_url=SITE)
+
+    def run_open(name: str, ctx: Context, kwargs: dict, model: str | None = None) -> Any:
+        def go():
+            _limit(f"anon:{_address(ctx)}", "*", cap=ANON_LIMIT)
+            tb = Toolbox(mode="open", author="anonymous")
+            if kwargs.get("case") is not None:
+                kwargs["case"] = _anon_case(kwargs["case"])
+            with workspace(notebooks.root(ANON)):
+                return getattr(tb, name)(**kwargs)
+        return _counted("open", name, "anon", go)
+
+    _register(mcp, READ_ONLY, run_open)
+
+    @mcp.tool()
+    def list_cases(ctx: Context) -> dict:
+        """List the cases you can investigate: the Oddsky casebook."""
+        return _counted("open", "list_cases", "anon", lambda: {
+            "casebook": _casebook(),
+            "note": f"Read-only, no account. To open cases on new stars, keep a notebook or seal predictions, connect {SITE}/mcp."})
+
+    @mcp.tool()
+    def sky_ledger(ctx: Context, limit: int = 20) -> dict:
+        """The most recent predictions sealed on the public Sky Ledger, and the scoreboard."""
+        return _counted("open", "sky_ledger", "anon", lambda: _ledger_summary(limit))
+
     return mcp
 
 
@@ -459,9 +575,21 @@ def _routes(mcp: MCPServer) -> None:
 def create_app():
     from mcp.server.transport_security import TransportSecuritySettings
 
-    mcp = build()
-    app = mcp.streamable_http_app(stateless_http=True, json_response=True, host="0.0.0.0",
-                                  transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
+    http = dict(stateless_http=True, json_response=True, host="0.0.0.0",
+                transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
+    app = build().streamable_http_app(**http)
+    # Mount the open server's endpoint in the same app (its route has no auth wrapper) and run both
+    # session managers for the app's lifetime.
+    open_app = build_open().streamable_http_app(streamable_http_path=OPEN_PATH, **http)
+    app.router.routes.insert(0, next(r for r in open_app.routes if getattr(r, "path", None) == OPEN_PATH))
+    main_lifespan, open_lifespan = app.router.lifespan_context, open_app.router.lifespan_context
+
+    @contextlib.asynccontextmanager
+    async def lifespan(a):
+        async with main_lifespan(a), open_lifespan(open_app):
+            yield
+
+    app.router.lifespan_context = lifespan
     return app
 
 

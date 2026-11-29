@@ -19,6 +19,7 @@ import os
 import secrets
 import time
 
+from mcp.server.auth.handlers import revoke as _revoke
 from mcp.server.auth.provider import (
     AccessToken,
     AuthorizationCode,
@@ -37,6 +38,18 @@ from .ledger import now
 SITE = os.environ.get("ODDSKY_SITE", "https://oddsky.ai")
 REQUEST_TTL = 900
 CODE_TTL = 300
+
+
+class _RevocationRequest(_revoke.RevocationRequest):
+    """mcp 2.3 declares client_secret with no default, so it is a required field. A public client (one that
+    registered with token_endpoint_auth_method "none", as Claude Code does) sends no secret, gets a 400, and
+    cannot revoke its own token. RFC 7009 only asks for the secret from clients that have one. The handler
+    looks the model up by module name on each request, so replacing it here is enough."""
+
+    client_secret: str | None = None
+
+
+_revoke.RevocationRequest = _RevocationRequest
 
 
 class OddskyOAuth:

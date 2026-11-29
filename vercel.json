@@ -126,6 +126,10 @@
       "destination": "https://oddsky-api-n3fpys227q-uc.a.run.app/api/:path*"
     },
     {
+      "source": "/mcp/open",
+      "destination": "https://oddsky-api-n3fpys227q-uc.a.run.app/mcp/open"
+    },
+    {
       "source": "/mcp",
       "destination": "https://oddsky-api-n3fpys227q-uc.a.run.app/mcp"
     },
