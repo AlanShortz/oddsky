@@ -21,6 +21,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+# Runs made after a trial's answers were public are scored on the Trials page and kept off the ledger, which is for
+# forecasts fixed before their answers could be read.
+AFTER_REVEAL = {("strange-stars-001", "claude-fable-5.2")}
+
+
 def items() -> list[dict]:
     index = json.loads((ROOT / "web/data/index.json").read_text())
     meta = {c["id"]: c for c in index["cases"]}
@@ -33,6 +38,8 @@ def items() -> list[dict]:
                         "agent": "local MCP", "provenance": f"git: cases/{cid}/case.yaml",
                         "prediction": {k: pr.get(k) for k in ("id", "hypothesis", "statement", "probability", "check", "resolve_by")}})
     for sc in index.get("scorecards", []):
+        if (sc["trial"], sc["agent"]) in AFTER_REVEAL:
+            continue
         packets = {x["case"]: x for x in sc.get("cases", [])}
         for pr in sc.get("predictions") or []:
             pk = packets.get(pr["case"], {})
