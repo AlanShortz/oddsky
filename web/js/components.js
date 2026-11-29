@@ -71,7 +71,7 @@ export function agentBlock(caseId) {
     h('h2', { class: 'agent-title', id: `agent-${caseId}` }, 'Investigate this with your agent'),
     h('ol', { class: 'agent-steps' },
       h('li', null, h('span', { class: 'step-label' }, 'Give your agent the observatory'), copyRow(HOSTED_CMD, 'install command'),
-        h('p', { class: 'agent-note' }, 'The first time, it opens your browser to sign in with GitHub, Google or a passkey. Any MCP client works. Or run it locally: ', h('code', null, MCP_CMD), '.')),
+        h('p', { class: 'agent-note' }, 'The first time, it opens your browser to sign in with GitHub, Google or a passkey. Any MCP client works. No account? ', h('code', null, 'https://oddsky.ai/mcp/open'), ' is the read-only version. Or run it locally: ', h('code', null, MCP_CMD), '.')),
       h('li', null, h('span', { class: 'step-label' }, 'Then ask it'), copyRow(starterPrompt(caseId), 'starter prompt', { prompt: true }))),
     h('p', { class: 'agent-fork' }, 'or ', REPO_PUBLIC ? h('a', { href: `${REPO}/tree/main/cases/${caseId}`, rel: 'noopener', target: '_blank' }, 'fork the case on GitHub') : h('a', { href: `/case/${caseId}.md` }, 'hand your agent this case as Markdown'),
       REPO_PUBLIC ? ' — a case is a directory; review is a pull request.' : ': everything it needs, in one file.'),

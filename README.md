@@ -19,7 +19,12 @@ claude mcp add --transport http oddsky https://oddsky.ai/mcp
 ```
 
 The first time your agent uses it, your browser opens to sign in (GitHub, Google or a passkey) and choose an
-observer code. No key to copy.
+observer code. No key to copy. Just looking? The read-only half needs no account at all: every analysis tool on
+the casebook, nothing saved.
+
+```bash
+claude mcp add --transport http oddsky-open https://oddsky.ai/mcp/open
+```
 
 Predictions sealed there go on the public, hash-chained [Sky Ledger](https://oddsky.ai/ledger) and are graded by the
 archives. Or run everything locally:
