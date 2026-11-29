@@ -165,6 +165,12 @@ before 2 December (agenda item A-001).
    (`tests/test_gaia_epoch_release.py`); a reply that is not a table is no longer "no data". The hosted service runs
    the copy of the library it was built with, so neither fix is live until someone deploys it.
 
+**Done since (29 November, after the maintainer said to proceed):** the service was redeployed from `main`; the daily
+grader is paused; the grader now holds a Gaia check answered by the wrong release (risk 3) or by a light curve whose
+median is not the star's brightness (a partial guard for risk 1), and reports what it would have graded; the count in
+`site/DEPLOY.md` is corrected (risk 5); six predictions sealed in git were put on the ledger. Risks 2 and 4 stand:
+a grade is still permanent, and the DR4 names are still the draft's.
+
 Seven further findings about the hosted service's sign-in and credentials were given to the maintainer directly and
 are not in this repository.
 

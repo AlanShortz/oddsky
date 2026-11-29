@@ -66,6 +66,36 @@ def grade_entry(seal_entry: dict, outcome: str, observed=None, n_points=0, note=
 
 # ---- the grader ----------------------------------------------------------------------------------
 
+IDENTITY_TOLERANCE_MAG = 0.5
+
+
+def gaia_hold(store: CaseStore, chk: Check, frame) -> str | None:
+    """A reason not to grade a Gaia check yet, or None. A grade is permanent, so it is given only on the release the
+    window belongs to and on the star the prediction was about.
+
+    - Release: the data must reach the end of the window, or come from a release whose interval covers it. A failed
+      DR4 request falls back to DR3 (2014-2017); DR3 points inside a DR4-era window's baseline must not grade it.
+    - Identity: the grader asks with the DR3 source id. If a later release gave that id to another star, the light
+      curve's median G will not be the star's catalogue G. A lens or a dip moves a few transits, not the median."""
+    from ..tools import Toolbox
+
+    if chk.series.partition(":")[0].strip().lower() != "gaia":
+        return None
+    used = (store.provenance().get("gaia_epoch") or {}).get("query", {}).get("release_used")
+    last = float(frame.t_mjd.max()) if len(frame) else None
+    if (last is None or last < chk.end) and not Toolbox._release_covers(store, chk):
+        ends = "nothing" if last is None else f"MJD {last:.1f}"
+        return (f"window ends at MJD {chk.end:.1f}; the data are from {used or 'no release'} and end at {ends}: "
+                "waiting for a release that covers the window")
+    g_cat = (store.context().get("gaia") or {}).get("G")
+    if g_cat is not None and len(frame) >= 5:
+        med = float(frame.mag.median())
+        if abs(med - float(g_cat)) > IDENTITY_TOLERANCE_MAG:
+            return (f"identity doubt: median G of the light curve is {med:.2f}, the star's catalogue G is {float(g_cat):.2f}. "
+                    "Check the source id against the release's neighbourhood table and grade by hand")
+    return None
+
+
 def grade_due(dry_run: bool = False) -> list[dict]:
     from ..fetch import fetch
     from ..tools import Toolbox, evaluate
@@ -92,6 +122,8 @@ def grade_due(dry_run: bool = False) -> list[dict]:
                 survey = FETCH_KEY.get(chk.series.split(":")[0].strip().lower())
                 if survey:
                     fetch(store, surveys=[survey])
+                frame = Toolbox(mode="open")._frame(store, chk.series, grading=True)
+                hold = gaia_hold(store, chk, frame)
                 res = evaluate(chk, lambda ser, store=store: Toolbox(mode="open")._frame(store, ser, grading=True))
         except Exception as e:  # an archive outage must not grade anything
             log.exception("grading seal %s", pend["seq"])
@@ -99,6 +131,9 @@ def grade_due(dry_run: bool = False) -> list[dict]:
             continue
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+        if hold:
+            out.append({"seq": pend["seq"], "outcome": "held", "note": hold, "would_be": res.outcome})
+            continue
         late = pend.get("resolve_by") and today > dt.date.fromisoformat(pend["resolve_by"]) + dt.timedelta(days=GRACE_DAYS)
         if res.outcome == "unresolvable" and not late:
             out.append({"seq": pend["seq"], "outcome": "waiting", "note": res.note})
