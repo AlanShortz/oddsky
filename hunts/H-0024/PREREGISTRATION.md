@@ -1,0 +1,81 @@
+# H-0024 preregistration: the transits that are not there, over the whole sky
+
+Written 2026-11-29, before any all-sky table was built. What had been looked at by then: OS-0014 (the star this is modelled
+on: `cases/OS-0014`, claims C30-C36), one sky partition read to check that the columns exist (1.17 million rows; I printed
+the mean of three columns for its 2,944 stars brighter than G = 14 and nothing else), and hunt H-0021's exploratory section,
+where a cruder form of this search (DR3 minus DR2 counts, neighbours not matched in magnitude) gave 2,306 candidates per
+million stars at |b| > 20 degrees and no real event among 28 vetted.
+
+## Question
+
+How often does a star become so faint that Gaia stops recognising it?
+
+Gaia DR3 says, for every source, how many transits were newly matched to it in the DR3 processing cycle
+(`new_matched_transits`: in practice the transits of 23 May 2016 to 28 May 2017) and how many were taken away
+(`matched_transits_removed`). Stars a few arcminutes apart are scanned together, so they gain the same number, give or
+take the transits that fall off a detector's edge. OS-0014, which was more than 99% occulted for three months of that year,
+gained 3 where its neighbours gained 6 to 12, and a referee found no other star among 60,902 that fell as short with
+nothing removed. If that is how a vanished star looks in the catalogue, the catalogue is a record of every star that
+vanished that year, over the whole sky, and nobody has read it that way.
+
+The hazard is in the other direction: Gaia keeps most stars that fade (Miras lose five magnitudes and keep their
+transits), so the signature may mark only the stars the pipeline's merging step failed on. Then it is a census of an
+unknown fraction, and it must say so. The design below measures that fraction instead of assuming it.
+
+## Data
+
+Every Gaia DR3 source with G < 16.5, from the public Parquet copy of `gaia_source` (LSDB HATS, 2,016 partitions,
+1,811,709,771 rows), read on Google Cloud (`infra/gcp/gaia_slim.py`). Twenty-four columns; no row is dropped for any reason
+but magnitude. The ESA archive is closed until DR4; nothing here needs it.
+
+## Statistic (fixed in `scripts/02_deficit.py`)
+
+For each star with 9 <= G < 16:
+
+- **Neighbours**: the 40 nearest stars in the same partition within 0.5 degree, with |G - G_star| < 1.0, G < 16.5,
+  `matched_transits_removed` = 0 and `duplicated_source` false. Fewer than 20 such stars: no statistic (counted).
+- `expected` = median of their `new_matched_transits`; `spread` = 1.4826 x their median absolute deviation, floored at 1.
+- `ratio` = `new_matched_transits` / `expected`; `short` = `expected` - `new_matched_transits`.
+- **Candidate**: `expected` >= 6, `ratio` <= 0.5, `short` >= 4, `short` >= 4 x `spread`, and the star's own
+  `matched_transits_removed` = 0 (transits moved to another source are a different story).
+- Recorded for each candidate and not used to select: whether `duplicated_source` is true; RUWE; `ipd_frac_multi_peak`;
+  `phot_variable_flag`; proper motion; whether a brighter star lies within 10 arcsec.
+
+## Tests
+
+- **T1, the control is found blind.** OS-0014 (Gaia DR3 6733428488637673984) is a candidate. If it is not, the statistic
+  does not see the one event it was built on, and nothing further is claimed.
+- **T2, the false-alarm rate is bearable.** At most 30 candidates per million stars with |b| > 20 degrees and 11 <= G < 15.
+  (The referee's control implies fewer than 16 per million at 0 of 60,902; the cruder statistic gave 2,306.) Above 300 per
+  million the list is not vetted star by star and the hunt reports a false-alarm rate and stops.
+- **T3, what fraction of deep faders does it see?** Stars known to be more than 2.5 mag below their own maximum for part of
+  that year, from a source that does not use Gaia's matching: ASAS-SN and AAVSO light curves of the R Coronae Borealis
+  stars of Tisserand et al. (2020) with G < 15 at maximum (`hunts/H-0004` holds the list and the photometry code), and DR3
+  long-period variables with a G range above 3 mag (`vari_summary`; these kept their transits, which is the point).
+  Reported: the fraction of each that are candidates. No bar: this is the efficiency, whatever it is. If it is below 5% for
+  both, the census is called a search for pipeline failures, not for events.
+- **T4, the sky agrees.** Every candidate with 10.5 <= G < 15 at |b| > 10 degrees (and the brightest 500 otherwise) is
+  looked up in ASAS-SN V. "Confirmed": at least three nights between MJD 57531 and 57901 more than 1.0 mag fainter than
+  the star's own median outside that year, or at least five non-detections there against none expected from the rest of
+  its record. An equal number of magnitude-matched non-candidates from the same partitions go through the same code.
+  Reported: confirmed candidates, confirmed controls. The claim "this finds stars that dimmed" needs the candidates'
+  confirmed fraction to exceed the controls' at one-sided p < 0.001 (Fisher).
+- **T5, new.** Each confirmed star goes through the Librarian and VSX. A confirmed star with no variability record is
+  reported as a candidate event, with its light curve, and nothing more: no star is named anything on this evidence.
+
+## What will be reported whatever happens
+
+The number of stars searched; the number of candidates by magnitude and latitude; how many ASAS-SN could judge; T1 to T5;
+the list. If T1 passes and T3 gives an efficiency, the rate of year-long-window events per star with its interval,
+stated as a lower limit if the efficiency rests on few stars. If T2 fails, the false-alarm rate and its causes.
+
+## What is not claimed
+
+That a star with the signature dimmed (H-0021: 28 of 28 did not). That a confirmed star was occulted by anything in
+particular. That the rate applies outside the magnitude range and the year searched.
+
+## Gaia DR4
+
+DR4 (2 December 2026) extends the same counts to January 2020 and, by the draft data model, lists every on-board
+detection whether or not it was matched to a source. The second pass of this hunt is written for that table and is
+registered separately, after the release shows what it holds.
