@@ -1,0 +1,72 @@
+{
+ "sky3lens": {
+  "pixels": 12288,
+  "stars_searched": 194712036,
+  "events": 2465,
+  "fades": 1095,
+  "fades_not_edge": 821,
+  "fades_edge": 274,
+  "fades_nhit": {
+   "1": 1052,
+   "2": 37,
+   "3": 6
+  },
+  "fade_dw1_quantiles_0_50_90_99_100": [
+   0.2,
+   0.296,
+   0.607,
+   1.241,
+   2.313
+  ],
+  "fades_dw1_ge_0.5": 167,
+  "fades_dw1_ge_1.0": 32,
+  "stars_w1_8_13.5": 72633711,
+  "light_curves_stored": "event stars only"
+ },
+ "sky4long": {
+  "pixels": 12288,
+  "stars_searched": 211675962,
+  "events": 3757,
+  "fades": 0,
+  "note": "detect_long records brightenings only; it has no fade branch",
+  "dw1_min": -12.322000503540039,
+  "dw1_max": -0.2004995346069336
+ },
+ "h0007_pass2_lens_events": {
+  "rows": 194,
+  "kind": {
+   "brighten": 107,
+   "fade": 87
+  },
+  "fainter_rows": 87
+ },
+ "h0007_pass1_novsx": {
+  "rows": 16
+ },
+ "h0007_pass3_faint_events": {
+  "rows": 64,
+  "kind": {
+   "brighten": 55,
+   "fade": 9
+  },
+  "fainter_rows": 9
+ },
+ "h0016_fades_all": {
+  "rows": 1095
+ },
+ "h0016_fades_clean": {
+  "rows": 701
+ },
+ "h0016_fades_classified": {
+  "rows": 701
+ },
+ "h0016_fades_unclassified": {
+  "rows": 425
+ },
+ "h0016_fades_frames": {
+  "rows": 14
+ },
+ "h0016_fades_ztf": {
+  "rows": 425
+ }
+}
