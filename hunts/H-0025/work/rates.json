@@ -1,0 +1,164 @@
+{
+ "stars": 25861633,
+ "years": 10.631,
+ "star_years": 274935020.423,
+ "vetting_testable_fraction": 0.297,
+ "untested_candidates": 63,
+ "main_sequence_occultations_including_os0014": {
+  "n": 1,
+  "durations_days": [
+   50,
+   100,
+   200
+  ],
+  "efficiency": 0.3645,
+  "exposure_star_years": 100233582.65587026,
+  "rate": 9.976696168122393e-09,
+  "rate_lo90": 5.117376135666497e-10,
+  "rate_hi90": 4.7328094962719055e-08,
+  "upper90_one_sided": 3.881050048904447e-08,
+  "rate_vetting_corrected": 3.3591569589637686e-08
+ },
+ "main_sequence_occultations_new": {
+  "n": 0,
+  "durations_days": [
+   50,
+   100,
+   200
+  ],
+  "efficiency": 0.3645,
+  "exposure_star_years": 100220992.4923925,
+  "rate": 0.0,
+  "rate_lo90": 0.0,
+  "rate_hi90": 2.98912652833825e-08,
+  "upper90_one_sided": 2.2974840863259694e-08,
+  "rate_vetting_corrected": 0.0
+ },
+ "main_sequence_occultations_new_long": {
+  "n": 0,
+  "durations_days": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "efficiency": 0.5734,
+  "exposure_star_years": 157638532.99995595,
+  "rate": 0.0,
+  "rate_lo90": 0.0,
+  "rate_hi90": 1.9003807105682892e-08,
+  "upper90_one_sided": 1.4607058239579563e-08,
+  "rate_vetting_corrected": 0.0
+ },
+ "all_confirmed_events_any_class": {
+  "n": 9,
+  "durations_days": [
+   50,
+   100,
+   200,
+   400,
+   700,
+   1000
+  ],
+  "efficiency": 0.4627,
+  "exposure_star_years": 127215176.87695363,
+  "rate": 7.07462758842451e-08,
+  "rate_lo90": 3.690776254539078e-08,
+  "rate_hi90": 1.2345395264675082e-07,
+  "upper90_one_sided": 1.1167481813998093e-07,
+  "rate_vetting_corrected": 2.3820294910520237e-07
+ },
+ "by_class": {
+  "active galactic nucleus": {
+   "n": 2,
+   "durations_days": [
+    50,
+    100,
+    200,
+    400,
+    700,
+    1000
+   ],
+   "efficiency": 0.4627,
+   "exposure_star_years": 127222710.23230696,
+   "rate": 1.572046371554282e-08,
+   "rate_lo90": 2.793223867419401e-09,
+   "rate_hi90": 4.948639759659226e-08,
+   "upper90_one_sided": 4.183643039832836e-08,
+   "rate_vetting_corrected": 5.293085426108694e-08
+  },
+  "cataclysmic variable low state": {
+   "n": 3,
+   "durations_days": [
+    50,
+    100,
+    200,
+    400,
+    700,
+    1000
+   ],
+   "efficiency": 0.4627,
+   "exposure_star_years": 127222881.55317485,
+   "rate": 2.3580663819079602e-08,
+   "rate_lo90": 6.42723570776996e-09,
+   "rate_hi90": 6.094545598459786e-08,
+   "upper90_one_sided": 5.2515749587135785e-08,
+   "rate_vetting_corrected": 7.93961744750155e-08
+  },
+  "long-period variable": {
+   "n": 1,
+   "durations_days": [
+    50,
+    100,
+    200,
+    400,
+    700,
+    1000
+   ],
+   "efficiency": 0.4627,
+   "exposure_star_years": 127217711.39574479,
+   "rate": 7.86054071425033e-09,
+   "rate_lo90": 4.0319302890136925e-10,
+   "rate_hi90": 3.728934018969666e-08,
+   "upper90_one_sided": 3.057618675896582e-08,
+   "rate_vetting_corrected": 2.6466467051347912e-08
+  },
+  "occultation of a main-sequence star": {
+   "n": 1,
+   "durations_days": [
+    50,
+    100,
+    200,
+    400,
+    700,
+    1000
+   ],
+   "efficiency": 0.4627,
+   "exposure_star_years": 127218723.15120587,
+   "rate": 7.860478200299571e-09,
+   "rate_lo90": 4.0318982235488963e-10,
+   "rate_hi90": 3.728904363198375e-08,
+   "upper90_one_sided": 3.0576058090627225e-08,
+   "rate_vetting_corrected": 2.6466256566665223e-08
+  },
+  "young star": {
+   "n": 2,
+   "durations_days": [
+    50,
+    100,
+    200,
+    400,
+    700,
+    1000
+   ],
+   "efficiency": 0.4627,
+   "exposure_star_years": 127229076.96765512,
+   "rate": 1.5719677039773313e-08,
+   "rate_lo90": 2.7930840902744596e-09,
+   "rate_hi90": 4.9483921222446184e-08,
+   "upper90_one_sided": 4.183392098552619e-08,
+   "rate_vetting_corrected": 5.292820552112227e-08
+  }
+ },
+ "note": "depth >= 1 mag in W1, both colour laws pooled; durations pooled with equal weight per grid value"
+}

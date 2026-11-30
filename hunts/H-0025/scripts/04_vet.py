@@ -34,7 +34,7 @@ def select():
         c = pd.concat([c[must].assign(stratum="must"), pick.assign(stratum="random")], ignore_index=True)
     else:
         c = c.assign(stratum="all")
-    s = pd.read_csv(os.path.join(WORK, "sample_stars.csv"))
+    s = pd.read_parquet(os.path.join(WORK, "sample_stars.parquet"))
     s = s[~s.event & ~s.mirror_event & s.parent].reset_index(drop=True)
     used = np.zeros(len(s), dtype=bool)
     rows = []

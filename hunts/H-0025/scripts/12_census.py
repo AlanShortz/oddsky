@@ -48,6 +48,9 @@ def main():
                            np.where(k.verdict == "refuted", "refuted", "untested"))
     # a control is "testable" if some survey had the points to decide either way, by either test
     k["testable"] = (k.verdict != "untested") | (k.bracket != "untested")
+    # the same without ASAS-SN, which cannot refute (A1): ZTF or ATLAS had the points to decide
+    k["testable_hard"] = (k.verdict.isin(["refuted", "confirmed_long", "confirmed_brief"]) & (k.asassn_verdict != k.verdict)) | (
+        k.bracket.isin(["not_seen", "seen"]) & ((k.ztf_bracket != "untested") | (k.atlas_bracket != "untested")))
     run = json.load(open(os.path.join(WORK, "run_summary.json")))
     n_star, years = run["parent_stars"], run["years"]
     conf = c[c.status == "confirmed"]
@@ -63,8 +66,10 @@ def main():
         "controls": int(len(k)), "controls_status": k.status.value_counts().to_dict(),
         "controls_verdict": k.verdict.value_counts().to_dict(), "controls_bracket": k.bracket.value_counts().to_dict(),
         "controls_testable_fraction": round(float(k.testable.mean()), 3),
-        "candidates_blend_flag": int(c.blend.fillna(False).astype(bool).sum()),
-        "open_candidates_blend_flag": int(c[c.status.isin(["confirmed", "untested"])].blend.fillna(False).astype(bool).sum()),
+        "controls_testable_without_asassn": round(float(k.testable_hard.mean()), 3),
+        "candidates_blend_flag": int((c.blend == True).sum()),  # noqa: E712
+        "open_candidates_blend_flag": int((c[c.status.isin(["confirmed", "untested"])].blend == True).sum()),  # noqa: E712
+        "untested_by_channel": c[c.status == "untested"].channel.value_counts().to_dict(),
     }
     with open(os.path.join(WORK, "census_summary.json"), "w") as fh:
         json.dump(summ, fh, indent=1)
@@ -75,7 +80,7 @@ def main():
     e = e[e.depth >= 1.0]                               # the search is blind below 1 mag (efficiency.csv)
     cells = e.groupby("duration").agg(k=("k", "sum"), n=("n", "sum")).reset_index()
     rng = np.random.default_rng(25)
-    f_test = summ["controls_testable_fraction"]
+    f_test = summ["controls_testable_without_asassn"]
     untested = int((c.status == "untested").sum())
     rows = []
     for r in cells.itertuples():

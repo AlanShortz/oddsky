@@ -67,7 +67,7 @@ def librarian():
     for _, r in v.iterrows():
         if os.path.exists(os.path.join(WORK, "librarian", f"{int(r.cntr)}.txt")):
             text = open(os.path.join(WORK, "librarian", f"{int(r.cntr)}.txt")).read()
-            if text.strip() and "could not be queried" not in text:
+            if text.strip():      # kept even when "Not final": SIMBAD was down on 2026-11-29; delete the file to ask again
                 rows.append({"cntr": int(r.cntr), "returncode": 0, "first_line": text.splitlines()[0][:300]})
                 continue
         p = subprocess.run(["uv", "run", "oddsky", "librarian", f"{r.ra:.6f}", f"{r.dec:.6f}", "--epoch", "2010.5"],

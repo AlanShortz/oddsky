@@ -4,7 +4,7 @@
     uv run python hunts/H-0025/scripts/02_collect.py
 
 Ids are written as integers (AllWISE cntr is 19 digits). The sample's frames stay in ~/oddsky-runs (too large for
-the repository); `work/sample_stars.csv` lists the sample.
+the repository); `work/sample_stars.parquet` lists the sample.
 """
 import glob
 import json
@@ -41,7 +41,7 @@ def main():
     census.to_csv(os.path.join(WORK, "census.csv"), index=False)
     stars = cat("stars")
     samp = stars[stars["sample"]]
-    samp.drop(columns=["expected"]).to_csv(os.path.join(WORK, "sample_stars.csv"), index=False)
+    samp.drop(columns=["expected"]).to_parquet(os.path.join(WORK, "sample_stars.parquet"), index=False)
     n_parent = int(ok.parent.sum())
     summary = {
         "pixels_wanted": len(want), "pixels_ok": int(len(ok)), "pixels_empty": int((reps.status == "empty").sum()),

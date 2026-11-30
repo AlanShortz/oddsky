@@ -1,32 +1,32 @@
 {
  "verdicts": {
   "candidate": {
-   "confirmed_brief": 0,
+   "confirmed_brief": 1,
    "confirmed_long": 5,
-   "refuted": 42,
+   "refuted": 44,
    "refuted_asassn_only": 31,
-   "untested": 161
+   "untested": 158
   },
   "control": {
    "confirmed_brief": 1,
    "confirmed_long": 0,
-   "refuted": 12,
-   "refuted_asassn_only": 75,
-   "untested": 151
+   "refuted": 28,
+   "refuted_asassn_only": 64,
+   "untested": 146
   }
  },
  "bracket": {
   "candidate": {
-   "not_seen": 64,
-   "not_seen_asassn_only": 68,
+   "not_seen": 72,
+   "not_seen_asassn_only": 67,
    "seen": 8,
-   "untested": 99
+   "untested": 92
   },
   "control": {
-   "not_seen": 44,
-   "not_seen_asassn_only": 149,
+   "not_seen": 71,
+   "not_seen_asassn_only": 128,
    "seen": 0,
-   "untested": 46
+   "untested": 40
   }
  },
  "archive_status": {
@@ -54,12 +54,16 @@
   },
   "atlas": {
    "candidate": {
-    "not_asked": 238,
-    "ok": 1
+    "empty": 11,
+    "not_asked": 182,
+    "ok": 45,
+    "unavailable": 1
    },
    "control": {
-    "not_asked": 239,
-    "ok": 0
+    "empty": 9,
+    "not_asked": 182,
+    "ok": 47,
+    "unavailable": 1
    }
   }
  }
