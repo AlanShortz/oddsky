@@ -139,3 +139,70 @@ the range the training stars covered. Whether the flagged cells are in fact the 
   ships that rule with its measured error instead of a model.
 - If Test A fails, the sentence "the part of an artificial-star test the sky has already run" comes out of the
   twice-seen module and the H-0020 page is marked.
+
+## Amendment 1, 2026-11-29: two critics' objections, before anything was fitted
+
+Written after the first commit of this file (`65e43fe`) and before any model was fitted or any comparison computed;
+between the two commits only catalogue downloads ran. Two independent reviews of the idea of a transferable
+completeness model (kept outside this repository) reached "naive as written, worth a pilot if redesigned" and "naive /
+blocked". Their points, and what this design does about each:
+
+**Accepted, and the design changes.**
+
+1. *M31 to M33 is not a transfer test.* PHATTER copies PHAT: cameras, filters, exposure plan, code, team. B2 is
+   therefore renamed **"sister survey"** and a pass there will be described as interpolation. I could not confirm the
+   two DOLPHOT parameter files are identical (PHAT's are on MAST, PHATTER's are not in its listing); that is stated,
+   not assumed. Two tests that do cross the observing set-up are added:
+   - **B4, held-out programme (GHOSTS).** The 76 GHOSTS fields come from 13 Hubble programmes with exposures from 400 s
+     to 30,000 s, one to many orbits, and galaxies at 2 to 17 Mpc. Leave one programme out, thirteen times. Same cells
+     and bar as B3 (median |e| ≤ 0.25 mag in F606W and below both baselines). Reported separately for held-out fields
+     whose exposure is more than a factor two outside the training fields' range. This crosses exposure, dither and
+     depth; it does not cross camera, filter pair or reduction (all GHOSTS, ACS, F606W/F814W).
+   - **B5, held-out camera and band (PHAT).** M0 is fitted on ACS F814W in all six fields. F160W (WFC3/IR, pixels 2.6
+     times larger, PSF 1.5 times wider) is then predicted with the two crowding areas Ab and Ac multiplied by
+     (0.15/0.10)², p0, w and c1 unchanged, inputs computed from the catalogue's F160W magnitudes, and one calibration
+     number, the sky term s0, taken from the least crowded field (brick 21) alone. Scored on the other five fields, and
+     on M33's four regions. Bar: median |e| ≤ 0.25 mag and below the rule-of-thumb baseline; the error of M0 fitted
+     directly on F160W is reported as the floor. A pass says the crowding terms scale with the PSF; it says nothing
+     about a camera's photon limit, which is given here.
+2. *Recovery depends on the neighbours' luminosity function, not their number.* The inputs already are the
+   luminosity function around the star (n brighter than the star itself; flux-squared sum of the fainter ones), not a
+   count to a fixed magnitude. The fixed-magnitude count is used only to label cells. Added: every B1/B2 result is also
+   split into old and young fields, by the fraction of catalogued stars with F475W−F814W < 1 among those brighter than
+   F814W = 23 (fixed here: "young" if above the median field's fraction).
+3. *The decisive control is a two-term analytic baseline, and the 50% magnitude is the easy number.* The rule-of-thumb
+   baseline is that control, except that its photon limit is read from the least crowded training field and not from an
+   exposure-time calculator (said in the write-up). M0 is the same 2003 physics with its constants fitted, so the
+   honest reading is fixed now: **if M1 does not beat M0 and the baseline out of distribution, nothing was learned
+   that was not known in 2003, and the write-up says that in those words.** For the kernel, the offset and scatter
+   bars stand, and two more quantities are reported per bin without a bar: the fraction of recovered stars more than
+   three predicted sigmas off, and the asymmetry (84th minus 50th against 50th minus 16th percentile).
+4. *Simultaneous six-band photometry: recovery in one band depends on flux in the others.* Accepted as a limit. M0 is
+   one band at a time; its held-out residual is reported against colour, and M1 is given the colour.
+
+**Accepted, and not answered here.**
+
+5. *Science-level equivalence.* Whether predicted artificial stars give the same star formation history as real ones
+   is the test that matters to a user and it is not run: it needs a CMD-fitting code this hunt does not have. The card
+   will therefore say it is not validated for CMD fitting, whatever B1 to B5 show.
+6. *Completeness belongs to a reduction, not to the sky.* PSF library, detection threshold, parameter file and CTE
+   epoch do not vary inside PHAT and PHATTER, and GHOSTS is a second reduction family whose cubes cannot be joined to
+   the first (different bands, both bands required, indexed by sky). So no test here crosses a reduction, and a card
+   is valid only for the reduction family it was trained on; it will name that family. For "an arbitrary archival
+   field reduced by someone else" this hunt is **blocked**, and the write-up will say so plainly.
+7. *Artificial stars for one ACS field are cheap in 2026.* True (COST.md puts it near $10). The saving is in fields
+   by the hundred and in catalogues whose images or pipeline the user does not control, not in one field.
+
+**Rejected, on the facts.**
+
+8. *"The artificial-star tables are not public; a data request is needed."* They are: Williams et al. 2014 deposited
+   299,998 artificial stars at VizieR (J/ApJS/215/9 table6) and Williams et al. 2021 187,116 (J/ApJS/253/53 table3),
+   both downloaded on 2026-11-29 without an account. They are not on the MAST pages, which is where both critics and
+   this hunt looked first. GHOSTS publishes binned completeness cubes for 76 fields.
+
+**Prior art added by the reviews and the search** (to be cited, not rediscovered): Harris & Speagle 2024
+(arXiv:2405.19135), a network giving recovery probability from magnitude, colour, sky and crowding, trained and tested
+inside one galaxy at a time; PHAT's own assignment of completeness by local density; the BEAST noise model; the Gaia
+selection function of Cantat-Gaudin et al. 2023.
+
+Test A is unchanged.
