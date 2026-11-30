@@ -1,4 +1,12 @@
-"""Twice-seen: the sky has already run part of your artificial-star test.
+"""Twice-seen: grade one catalogue against a deeper one of the same sky.
+
+Compared with real artificial stars in hunts/H-0027 (2026-11-29), where a shallow catalogue has both: the preregistered
+agreement test failed. In four of five ANGST fields the half-recovery magnitude is within 0.12 mag of the artificial
+stars' and in the fifth it is 1.26 mag fainter, because the artificial stars cover the whole field and the common sky
+with the deep catalogue is its sparse edge: the number this returns belongs to the overlap, not to the catalogue. The
+one field with a full artificial-star curve to compare had too few stars to decide. No field as crowded as M31's disc
+could be tested. The earlier title of this module, "the sky has already run part of your artificial-star test", claimed
+more than that and was removed.
 
 An artificial-star test puts fake stars of known brightness into an image and asks how many come back, how much too
 bright, and with what scatter. It needs the images, the photometry code and weeks of computing, and it is redone for

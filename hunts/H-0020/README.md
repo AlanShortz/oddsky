@@ -10,6 +10,15 @@ my readings wrong and two bugs; this page and the tool are the versions after th
 response have not been refereed again. Not yet compared with a real artificial-star test. Nothing here has been sent
 anywhere.
 
+**Marked 2026-11-29 (hunts/H-0027).** The comparison with real artificial stars has now been made, and the
+preregistered agreement test failed. Against ANGST's own artificial stars, the half-recovery magnitudes in the table
+below are within 0.12 mag in four fields (KKH 37 −0.11, NGC 4163 +0.04, M81 −0.12, IC 2574 −0.03 with a magnitude
+tolerance in the match) and 1.26 mag too faint in Garland, where the short visit covers the body of NGC 3077 and the
+overlap with the deep visit holds 16% of its stars at a quarter of the density: the 27.28 below is the limit of that
+sparse corner, not of the catalogue. The sentence in the abstract, "the sky has already run part of that test", claims
+more than was shown and has been removed from the tool; the text below is otherwise unchanged. See
+`hunts/H-0027/README.md`, Test A.
+
 ## Abstract
 
 An artificial-star test asks how many stars of known brightness a catalogue recovers, and how wrongly. Where a deeper
