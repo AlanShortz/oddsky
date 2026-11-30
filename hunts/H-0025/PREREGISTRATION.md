@@ -164,3 +164,22 @@ its frequency is unknown. Consequences, fixed now:
 **A2, same time.** For a block of several epochs the in-event window is [t_first - 5 d, t_last + 5 d], the first and
 last down or dark epochs, not "within 5 days of each": the job did not store the dates of the middle epochs. For a
 one-epoch event the two are the same. "Near" (1.5 d) refers to the first and last epoch.
+
+**A3, 2026-11-29, all-sky job still running; still no candidate list and no candidate's optical data.** OS-0014 went
+through the vetting as its positive control (`work/vet_control_os0014.json`) and came out **untested**: ZTF does not
+reach it, ASAS-SN (v2) shows nothing (A1), and ATLAS, which shows the star 6 mag down, has its first image 15 days
+after the NEOWISE epoch, outside the 5-day window. A rule that cannot confirm the best-attested event Oddsky has is too
+narrow to carry a census alone. Added, and tuned on OS-0014 (so OS-0014 is a design control of this test too):
+- **bracket test.** Between the two quiet NEOWISE epochs that bracket the block, (t_prev, t_next), the longest unbroken
+  run of faint points of a survey (same definitions of faint and normal; any normal point of any band of that survey
+  breaks the run). `seen` if the run has at least 3 points on at least 2 nights; `not_seen` if the survey has at least
+  10 usable points in the bracket and no such run; else `untested`. As in A1, ASAS-SN alone cannot say `not_seen`.
+- ATLAS sites are pooled per band (they share a photometric system; OS-0014's faint points and its baseline come from
+  different sites), and an ATLAS baseline is trusted to o or c = 12.0, not 12.5.
+- The 5-day verdict stays the primary one. The census counts an event as confirmed if the 5-day rule confirms it
+  **or** the bracket test sees it, and reports the two counts separately. The same test runs on the controls with
+  their paired brackets; its false rate there is reported and is expected to be the share of stars that vary by
+  0.3 mag for days (eclipsing binaries among them), which is why the 5-day rule is the stricter evidence.
+- ATLAS requests use the window [t_prev - 400 d, t_next + 400 d], because a full-survey request took more than ten
+  minutes per star.
+OS-0014 by this test: ATLAS `seen`, 24 consecutive faint points on 8 nights, MJD 57855.6-57923.5, up to 6.1 mag.

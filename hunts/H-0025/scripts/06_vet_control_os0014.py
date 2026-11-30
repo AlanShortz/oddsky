@@ -21,14 +21,22 @@ CNTR = 2779036401351050434
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "work", "candidates.csv")
     c = pd.read_parquet(src) if src.endswith(".parquet") else pd.read_csv(src)
-    e = c[c.cntr == CNTR].iloc[0]
+    e = c[c.cntr == CNTR].iloc[0].copy()
+    e["role"] = "candidate"
     out = {"cntr": str(CNTR), "t_first": float(e.t_first), "t_prev": float(e.t_prev), "t_next": float(e.t_next)}
     by = {}
     for survey, name in (("ztf", "ZTF"), ("asassn", "ASAS-SN"), ("atlas", "ATLAS")):
-        df, status = vet.fetch_one(survey, float(e.ra), float(e.dec))
+        if survey == "atlas":
+            vet.fetch_atlas(pd.DataFrame([e]), max_wait_s=3 * 3600)
+            base = f"{vet.CACHE}/atlas/{CNTR}"
+            status = json.load(open(base + ".json"))["status"]
+            df = pd.read_parquet(base + ".parquet") if status == "ok" else pd.DataFrame()
+        else:
+            df, status = vet.fetch_one(survey, float(e.ra), float(e.dec))
         counts = vet.grade_series(df, name, e) if status == "ok" else {}
         by[survey] = vet.verdict(counts) if status == "ok" else "untested"
-        out[survey] = {"status": status, "rows": int(len(df)), "verdict": by[survey], **counts}
+        out[survey] = {"status": status, "rows": int(len(df)), "verdict": by[survey],
+                       "bracket": vet.bracket(counts) if status == "ok" else "untested", **counts}
         print(survey, out[survey], flush=True)
     out["verdict"] = vet.combine(by)
     with open(os.path.join(HERE, "..", "work", "vet_control_os0014.json"), "w") as fh:

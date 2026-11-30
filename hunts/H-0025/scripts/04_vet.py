@@ -21,7 +21,7 @@ WORK = os.path.join(HERE, "..", "work")
 CACHE = os.path.expanduser("~/oddsky-runs/h0025/vet")
 SEED, MAX_VET = 25, 600
 WINDOW, NEAR, PAD = 5.0, 1.5, 30.0        # days
-SAT = {"ZTF": 13.0, "ASAS-SN": 10.5, "ATLAS": 12.5}   # a baseline brighter than this is not trusted
+SAT = {"ZTF": 13.0, "ASAS-SN": 10.5, "ATLAS": 12.0}   # a baseline brighter than this is not trusted
 
 
 def select():
@@ -64,18 +64,6 @@ def fetch_one(survey, ra, dec):
             note = "; ".join(prov.notes)
             if "south of ZTF" in note:
                 return df, "out_of_footprint"
-        elif survey == "atlas":
-            from oddsky.data import atlas
-            env = os.path.expanduser("~/.config/oddsky/atlas.env")
-            if os.path.exists(env):
-                for line in open(env):
-                    if "=" in line and not line.lstrip().startswith("#"):
-                        k, v = line.strip().removeprefix("export ").split("=", 1)
-                        os.environ.setdefault(k, v.strip("'\""))
-            os.makedirs(f"{CACHE}/atlas_raw", exist_ok=True)
-            df, prov = atlas.lightcurve(ra, dec, mjd_min=57230.0, max_wait_s=5400,
-                                        raw_cache=f"{CACHE}/atlas_raw/{ra:.5f}_{dec:.5f}.txt")
-            note = "; ".join(prov.notes)
         else:
             from oddsky.data import asassn
             df, prov = asassn.lightcurve(ra, dec, radius_arcsec=5.0)
@@ -88,11 +76,95 @@ def fetch_one(survey, ra, dec):
         return pd.DataFrame(), "unavailable"
 
 
+def atlas_env():
+    env = os.path.expanduser("~/.config/oddsky/atlas.env")
+    if os.path.exists(env):
+        for line in open(env):
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.strip().removeprefix("export ").split("=", 1)
+                os.environ.setdefault(k, v.strip("'\""))
+
+
+def atlas_window(r):
+    """[t_prev - 400 d, t_next + 400 d], not before the survey: enough for a baseline on both sides."""
+    return max(57230.0, float(r.t_prev) - 400.0), float(r.t_next) + 400.0
+
+
+def fetch_atlas(t, limit=0, max_wait_s=6 * 3600):
+    """ATLAS forced photometry is a queue: submit every target's window first, then collect.
+
+    A task that fails or does not finish is 'unavailable'."""
+    from oddsky.data import atlas
+
+    atlas_env()
+    os.makedirs(f"{CACHE}/atlas", exist_ok=True)
+    tasks_path = f"{CACHE}/atlas/tasks.json"
+    tasks = json.load(open(tasks_path)) if os.path.exists(tasks_path) else {}
+    todo = []
+    for _, r in t.iterrows():
+        base = f"{CACHE}/atlas/{int(r.cntr)}"
+        if os.path.exists(base + ".json") and json.load(open(base + ".json"))["status"] != "unavailable":
+            continue
+        if r.t_next + 400 < 57230.0:
+            with open(base + ".json", "w") as fh:
+                json.dump({"status": "before_survey", "rows": 0}, fh)
+            continue
+        todo.append(r)
+        if limit and len(todo) >= limit:
+            break
+    for r in todo:
+        key = str(int(r.cntr))
+        if key not in tasks:
+            try:
+                lo, hi = atlas_window(r)
+                tasks[key] = atlas.submit(float(r.ra), float(r.dec), mjd_min=lo, mjd_max=hi)
+                print("submitted", key, flush=True)
+            except Exception as e:  # noqa: BLE001
+                print("submit failed", key, str(e)[:120], flush=True)
+            with open(tasks_path, "w") as fh:
+                json.dump(tasks, fh)
+    t0 = time.time()
+    pending = [r for r in todo if str(int(r.cntr)) in tasks]
+    for r in todo:
+        if str(int(r.cntr)) not in tasks:
+            with open(f"{CACHE}/atlas/{int(r.cntr)}.json", "w") as fh:
+                json.dump({"status": "unavailable", "rows": 0, "note": "not submitted"}, fh)
+    while pending and time.time() - t0 < max_wait_s:
+        still = []
+        for r in pending:
+            key, base = str(int(r.cntr)), f"{CACHE}/atlas/{int(r.cntr)}"
+            try:
+                st = atlas.status(tasks[key])
+                if not st.get("finishtimestamp"):
+                    still.append(r)
+                    continue
+                if not st.get("result_url"):       # the server finished with nothing: no images, or an error
+                    status, df = ("empty" if "No data" in str(st.get("error_msg")) else "unavailable"), pd.DataFrame()
+                else:
+                    df = atlas.to_series(atlas.parse(atlas.download(st["result_url"])))
+                    status = "ok" if len(df) else "empty"
+            except Exception as e:  # noqa: BLE001
+                print("  failed:", key, type(e).__name__, str(e)[:120], flush=True)
+                status, df = "unavailable", pd.DataFrame()
+            if status == "ok":
+                df.to_parquet(base + ".parquet", index=False)
+            with open(base + ".json", "w") as fh:
+                json.dump({"status": status, "rows": int(len(df)), "task": tasks[key]}, fh)
+            print(f"atlas {key} {r.role} {status} {len(df)} rows, {len(still)}+ waiting", flush=True)
+        pending = still
+        if pending:
+            time.sleep(30)
+    for r in pending:
+        with open(f"{CACHE}/atlas/{int(r.cntr)}.json", "w") as fh:
+            json.dump({"status": "unavailable", "rows": 0, "note": "not finished in time", "task": tasks[str(int(r.cntr))]}, fh)
+
+
 def fetch(survey, limit):
     t = pd.read_csv(os.path.join(WORK, "vet_targets.csv"))
     if survey == "atlas":
         t = atlas_wanted(t)
         print("ATLAS targets:", t.role.value_counts().to_dict(), flush=True)
+        return fetch_atlas(t, limit)
     os.makedirs(f"{CACHE}/{survey}", exist_ok=True)
     done = 0
     for i, r in t.iterrows():
@@ -111,11 +183,19 @@ def fetch(survey, limit):
             break
 
 
+EMPTY = {"n_in": 0, "n_faint": 0, "n_normal": 0, "nights": 0, "near_faint": 0, "max_drop": np.nan, "groups": 0,
+         "br_points": 0, "br_run": 0, "br_run_nights": 0, "br_t0": np.nan, "br_t1": np.nan, "br_depth": np.nan}
+
+
 def grade_series(df, survey, r):
-    """Counts of in-event points of one survey for one target, by the preregistered definitions."""
-    out = {"n_in": 0, "n_faint": 0, "n_normal": 0, "nights": 0, "near_faint": 0, "max_drop": np.nan, "groups": 0}
-    nights, drops = set(), []
-    cam = df["camera"] if "camera" in df else pd.Series("", index=df.index)
+    """Counts of one survey's points for one target, by the preregistered definitions (and amendment A3).
+
+    Groups are band and camera, except ATLAS, whose sites share a photometric system and are pooled per band."""
+    out = dict(EMPTY)
+    if df.empty:
+        return out
+    cam = df["camera"] if "camera" in df and survey != "ATLAS" else pd.Series("", index=df.index)
+    pts = []
     for _, g in df.groupby([df["band"], cam]):
         good = g[g.flag == ""]
         outside = good[(good.t_mjd < r.t_prev - PAD) | (good.t_mjd > r.t_next + PAD)]
@@ -125,23 +205,44 @@ def grade_series(df, survey, r):
         if base < SAT[survey]:
             continue
         sc = float(1.4826 * (outside.mag - base).abs().median())
-        w = g[(g.t_mjd >= r.t_first - WINDOW) & (g.t_mjd <= r.t_last + WINDOW) & g.flag.isin(["", "upper_limit"])]
+        w = g[(g.t_mjd > r.t_prev) & (g.t_mjd < r.t_next) & g.flag.isin(["", "upper_limit"])]
         w = w[(w.flag == "") | (w.mag >= base + 0.5)]            # a limit brighter than that says nothing
         out["groups"] += 1
         if w.empty:
             continue
-        faint = np.where(w.flag == "", w.mag - base >= max(0.3, 5 * sc), True)
-        normal = (w.flag == "").to_numpy() & (np.abs(w.mag - base) <= max(0.15, 3 * sc)).to_numpy()
-        near = (np.abs(w.t_mjd - r.t_first) <= NEAR) | (np.abs(w.t_mjd - r.t_last) <= NEAR)
-        out["n_in"] += len(w)
-        out["n_faint"] += int(faint.sum())
-        out["n_normal"] += int(normal.sum())
-        out["near_faint"] += int((faint & near.to_numpy()).sum())
-        nights |= set(np.floor(w.t_mjd).astype(int))
-        drops += list((w.mag - base)[w.flag == ""])
-    out["nights"] = len(nights)
-    out["max_drop"] = float(np.max(drops)) if drops else np.nan
+        det = (w.flag == "").to_numpy()
+        drop = (w.mag - base).to_numpy()
+        pts.append(pd.DataFrame({"t": w.t_mjd.to_numpy(), "det": det, "drop": drop,
+                                 "faint": np.where(det, drop >= max(0.3, 5 * sc), True),
+                                 "normal": det & (np.abs(drop) <= max(0.15, 3 * sc))}))
+    if not pts:
+        return out
+    p = pd.concat(pts).sort_values("t").reset_index(drop=True)
+    w = p[(p.t >= r.t_first - WINDOW) & (p.t <= r.t_last + WINDOW)]
+    near = (np.abs(w.t - r.t_first) <= NEAR) | (np.abs(w.t - r.t_last) <= NEAR)
+    out.update(n_in=len(w), n_faint=int(w.faint.sum()), n_normal=int(w.normal.sum()),
+               near_faint=int((w.faint & near).sum()), nights=int(np.floor(w.t).nunique()),
+               max_drop=float(w["drop"][w.det].max()) if w.det.any() else np.nan)
+    # A3: the longest unbroken run of faint points anywhere between the bracketing quiet NEOWISE epochs
+    run = (p.faint != p.faint.shift()).cumsum()
+    best = None
+    for _, g in p[p.faint].groupby(run[p.faint]):
+        key = (int(np.floor(g.t).nunique()), len(g))
+        if best is None or key > best[0]:
+            best = (key, g)
+    out["br_points"] = len(p)
+    if best is not None:
+        g = best[1]
+        out.update(br_run=len(g), br_run_nights=best[0][0], br_t0=float(g.t.min()), br_t1=float(g.t.max()),
+                   br_depth=float(g["drop"][g.det].max()) if g.det.any() else np.nan)
     return out
+
+
+def bracket(c):
+    """A3: 'seen' if at least 3 consecutive points on at least 2 nights are faint with no normal point between."""
+    if c["br_run"] >= 3 and c["br_run_nights"] >= 2:
+        return "seen"
+    return "not_seen" if c["br_points"] >= 10 else "untested"
 
 
 def verdict(c):
@@ -180,27 +281,37 @@ def grade():
     rows = []
     for _, r in t.iterrows():
         row = {"cntr": int(r.cntr), "role": r.role}
-        vs = {}
+        vs, br = {}, {}
         for survey, name in (("ztf", "ZTF"), ("asassn", "ASAS-SN"), ("atlas", "ATLAS")):
             base = f"{CACHE}/{survey}/{int(r.cntr)}"
             status = json.load(open(base + ".json"))["status"] if os.path.exists(base + ".json") else "not_asked"
-            c = {"n_in": 0, "n_faint": 0, "n_normal": 0, "nights": 0, "near_faint": 0, "max_drop": np.nan, "groups": 0}
+            c = dict(EMPTY)
             if status == "ok":
                 c = grade_series(pd.read_parquet(base + ".parquet"), name, r)
             v = verdict(c) if status == "ok" else "untested"
             vs[survey] = v
+            br[survey] = bracket(c) if status == "ok" else "untested"
+            row.update({f"{survey}_bracket": br[survey], f"{survey}_br_run": c["br_run"],
+                        f"{survey}_br_nights": c["br_run_nights"], f"{survey}_br_t0": c["br_t0"],
+                        f"{survey}_br_t1": c["br_t1"], f"{survey}_br_depth": c["br_depth"]})
             row.update({f"{survey}_status": status, f"{survey}_verdict": v, f"{survey}_n_in": c["n_in"],
                         f"{survey}_n_faint": c["n_faint"], f"{survey}_n_normal": c["n_normal"],
                         f"{survey}_nights": c["nights"], f"{survey}_max_drop": c["max_drop"]})
         row["verdict"] = combine(vs)
+        seen = [k for k, v in br.items() if v == "seen"]
+        row["bracket"] = ("seen" if seen else "not_seen" if any(v == "not_seen" for k, v in br.items() if k != "asassn")
+                          else "not_seen_asassn_only" if br["asassn"] == "not_seen" else "untested")
+        row["bracket_by"] = "+".join(seen)
         rows.append(row)
     out = t.merge(pd.DataFrame(rows), on=["cntr", "role"])
     out.to_csv(os.path.join(WORK, "vetting.csv"), index=False)
     tab = out.groupby(["role", "verdict"]).size().unstack(fill_value=0)
     print(tab.to_string())
+    tb = out.groupby(["role", "bracket"]).size().unstack(fill_value=0)
+    print(tb.to_string())
     st = {s: out.groupby("role")[f"{s}_status"].value_counts().unstack(fill_value=0).to_dict("index") for s in ("ztf", "asassn", "atlas")}
     with open(os.path.join(WORK, "vetting_summary.json"), "w") as fh:
-        json.dump({"verdicts": tab.to_dict("index"), "archive_status": st}, fh, indent=1)
+        json.dump({"verdicts": tab.to_dict("index"), "bracket": tb.to_dict("index"), "archive_status": st}, fh, indent=1)
     bad = sum((out[f"{s}_status"] == "unavailable").sum() for s in ("ztf", "asassn"))
     if bad > 0.5 * 2 * len(out):
         sys.exit("most fetches failed: this grading is not a result")
