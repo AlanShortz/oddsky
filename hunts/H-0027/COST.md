@@ -14,4 +14,5 @@ Hubble images) to test a prediction on a field that has none. That is not planne
 50,000 artificial stars is of order 200 core-hours, about $10 on spot instances; it would be estimated here before it
 was started.
 
-**Spent: $0.** No cloud resource was created (updated at the end of the hunt).
+**Spent: $0.** No cloud resource was created and no gcloud command was run (checked at the end of the hunt, 2026-11-29).
+Downloads in the end: about 9 GB of PHAT brick catalogues (five files, deleted after the boxes were cut), 0.7 GB kept.

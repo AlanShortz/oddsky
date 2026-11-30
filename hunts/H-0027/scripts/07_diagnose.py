@@ -8,7 +8,9 @@
 3. Catalogue incompleteness: V(>m) is summed from catalogued stars, which thin out near the limit exactly where V
    matters. The fraction of V(>m) at the artificial stars' m50 that comes from stars within 1 mag of m50.
 
-Writes work/diagnose_insample.csv and work/diagnose.json.
+4. Whether the held-out error grows with the distance in density from the nearest training field.
+
+Writes work/diagnose_insample.csv, work/test_b_distance.csv and work/diagnose.json.
 """
 
 from __future__ import annotations
@@ -52,6 +54,17 @@ def main() -> None:
     out = {"in_sample_median_abs_e": float(ins.e.abs().median()), "in_sample_max_abs_e": float(ins.e.abs().max()),
            "m33_median_abs_e": float(t[~t.in_sample].e.abs().median()), "m33_median_e": float(t[~t.in_sample].e.median()),
            "params": {b: {k: params[b][k] for k in ("s0", "c1", "ac", "ab", "p0", "w")} for b in ("F475W", "F814W", "F160W")}}
+    # 4. does the error grow with distance from the training fields? (held-out cells of 04_test_b.py)
+    c = pd.read_csv(HERE / "work/test_b_cells.csv")
+    for meth in ("m0", "m1", "nearest"):
+        c[f"abs_e_{meth}"] = (c[f"m50_{meth}"] - c.m50_ast).abs()
+    d = c.groupby(["test", "survey", "field"])[["n_ref", "d_density_dex", "inside_domain", "abs_e_m0", "abs_e_m1", "abs_e_nearest"]].median().reset_index()
+    d.to_csv(HERE / "work/test_b_distance.csv", index=False)
+    ok = c.abs_e_m1.notna()
+    out["corr_abs_e_with_density_distance"] = {"m0": float(np.corrcoef(c.d_density_dex, c.abs_e_m0)[0, 1]), "m1": float(np.corrcoef(c.d_density_dex[ok], c.abs_e_m1[ok])[0, 1]),
+                                               "nearest": float(np.corrcoef(c.d_density_dex, c.abs_e_nearest)[0, 1])}
+    out["m1_cells_without_a_limit"] = c[c.m50_m1.isna()][["test", "field", "band", "third"]].to_dict("records")
+    print(d.round(3).to_string())
     (HERE / "work/diagnose.json").write_text(json.dumps(out, indent=1))
     pd.set_option("display.width", 250, "display.max_columns", 30)
     print(t.round(3).to_string())

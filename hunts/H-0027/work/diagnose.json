@@ -28,5 +28,30 @@
    "p0": 0.9933537603787146,
    "w": 0.6574761123915802
   }
- }
+ },
+ "corr_abs_e_with_density_distance": {
+  "m0": 0.09170197210356236,
+  "m1": 0.643963938724177,
+  "nearest": 0.3580002118119293
+ },
+ "m1_cells_without_a_limit": [
+  {
+   "test": "B1 held-out field",
+   "field": 1,
+   "band": "F814W",
+   "third": 1
+  },
+  {
+   "test": "B1 held-out field",
+   "field": 1,
+   "band": "F814W",
+   "third": 2
+  },
+  {
+   "test": "B1 held-out field",
+   "field": 1,
+   "band": "F814W",
+   "third": 3
+  }
+ ]
 }

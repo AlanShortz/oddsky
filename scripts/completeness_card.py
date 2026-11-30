@@ -53,7 +53,9 @@ def build(cat: pd.DataFrame, band: str, params: dict, classes: int = 3, exposure
     x = (cat.ra.values - ra0) * np.cos(np.radians(dec0)) * 3600.0
     y = (cat.dec.values - dec0) * 3600.0
     card = cp.card(p, x, y, cat.mag.values, classes=classes)
-    warn = [f"Constants trained on: {p.trained_on}. Valid only for that camera, band, exposure and reduction."]
+    warn = ["These constants FAILED their preregistered tests (hunts/H-0027): on fields they were not fitted to, the 50% magnitude was wrong by "
+            "0.3 mag (same galaxy) to 0.6 mag (M33) in the median, usually too bright. Read the limits below as rough, and not at all where flagged.",
+            f"Constants trained on: {p.trained_on}. Valid only for that camera, band, exposure and reduction."]
     if exposure_note:
         warn.append(exposure_note)
     lim = card["limits"]
@@ -100,7 +102,8 @@ def main(argv: list[str] | None = None) -> int:
         lines += [f"| {r.test} | {r.n_cells} | {r.m0_median_abs:.2f} mag | {r.m0_p90:.2f} mag |" for r in s.itertuples()]
     lines += ["", "## Limits", "", "| class | stars per arcsec² brighter than the median star | 50% | 90% | extrapolated |", "|---|---|---|---|---|"]
     for r in card["limits"].itertuples():
-        lines.append(f"| {r[1]} | {r.n_ref_per_arcsec2:.3f} | {r.m50:.2f} | {r.m90:.2f} | {'yes: do not trust' if (r.m50_extrapolated or r.m90_extrapolated) else 'no'} |")
+        m50, m90 = (f"{v:.2f}" if np.isfinite(v) else "not reached" for v in (r.m50, r.m90))
+        lines.append(f"| {r[1]} | {r.n_ref_per_arcsec2:.3f} | {m50} | {m90} | {'yes: do not trust' if r.m50_extrapolated else 'no'} |")
     t = card["table"]
     lines += ["", f"Validity: magnitudes {card['valid_mag'][0]:.1f} to {card['valid_mag'][1]:.1f} were covered by the training stars.", "",
               "## Curve, whole field", "", "| mag | completeness | median offset | scatter | extrapolated |", "|---|---|---|---|---|"]
@@ -125,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         fig.savefig(a.out / "card.png", dpi=140)
     except ImportError:
         pass
-    print("\n".join(lines[:8 + len(warn)]))
+    print("\n".join(lines[:6 + len(warn)]))
     print(card["limits"].round(3).to_string(index=False))
     return 0
 

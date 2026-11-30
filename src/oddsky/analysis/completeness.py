@@ -22,6 +22,14 @@ arithmetic for two things done in hunts/H-0027.
 
 Fluxes are in units of a star of magnitude 25 (`flux`), areas in arcsec², densities per arcsec².
 
+How well it does (hunts/H-0027, preregistered, 2026-11-29): badly. Fitted to PHAT's artificial stars in five M31 fields
+and applied to the sixth, the 50% magnitude is wrong by 0.27 mag in the median (bar: 0.15); carried to M33 it is wrong
+by 0.56 mag, worse than borrowing the nearest field's curve (0.34); it misses by 0.23 mag even on the fields it was
+fitted to, because the fit drives the sky and confusion terms to zero; and its scatter is off by a factor of three. It
+does beat the 2003 rule with nothing fitted (2.8 mag) and the nearest field inside M31 (0.89). Gradient boosting on the
+same catalogues reached 0.17 mag on M33. Use this module to read artificial-star tables and to see how a field's
+crowding is measured; do not use its predicted limits for science.
+
 What this is not. The fitted numbers belong to one reduction (camera, filter, exposure, photometry code and its
 settings): `Formula.trained_on` names it and `Domain` records the range of inputs the training stars covered.
 Outside that range `in_domain` is False and a card must say "extrapolated: do not trust". The formula is one band at a
