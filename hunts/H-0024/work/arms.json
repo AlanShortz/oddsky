@@ -1,0 +1,15 @@
+{
+ "short": 71903,
+ "short_in_range": 45350,
+ "arm_S_population": 185,
+ "arm_I_population": 3906,
+ "short_with_brighter_neighbour": 64403,
+ "short_with_transits_removed": 59800,
+ "short_duplicated": 2755,
+ "drawn": {
+  "I": 500,
+  "I_control": 500,
+  "S": 185,
+  "S_control": 185
+ }
+}

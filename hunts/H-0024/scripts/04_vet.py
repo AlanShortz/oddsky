@@ -1,6 +1,6 @@
 """H-0024 step 4 (test T4): what ASAS-SN saw of each candidate, and of a matched control, in the year the transits are missing.
 
-    uv run python hunts/H-0024/scripts/04_vet.py select              # work/vet_targets.csv (candidates + matched controls)
+    uv run python hunts/H-0024/scripts/04_vet.py select              # work/vet_targets.csv (arms S and I, and their controls)
     uv run python hunts/H-0024/scripts/04_vet.py fetch W OF          # ~/oddsky-runs/h0024/asassn/<id>.parquet; resumable
     uv run python hunts/H-0024/scripts/04_vet.py grade               # work/vet.csv, work/t4.json
 
@@ -28,29 +28,30 @@ SEED = 24
 
 
 def select() -> None:
-    c = pd.read_parquet(WORK / "candidates.parquet")
-    main = c[(c.phot_g_mean_mag >= 10.5) & (c.phot_g_mean_mag < 15) & (c.b.abs() > 10)]
-    rest = c[~c.index.isin(main.index)].nsmallest(500, "phot_g_mean_mag")
-    t = pd.concat([main, rest]).assign(arm="candidate")
-    # controls: for each candidate one non-candidate from the same partition, nearest in magnitude, with a statistic
-    rng = np.random.default_rng(SEED)
-    ctl = []
-    for (no, npx), grp in t.groupby(["norder", "npix"]):
-        d = pd.read_parquet(RUNS / "parts" / f"N{no}_P{npx}.parquet", columns=["source_id", "ra", "dec", "b", "phot_g_mean_mag", "new_matched_transits", "matched_transits_removed"])
-        d = d[~d.source_id.isin(c.source_id) & (d.matched_transits_removed == 0)]
-        d = d.iloc[rng.permutation(len(d))]
-        used: set[int] = set()
-        for g in grp.phot_g_mean_mag:
-            j = (d.phot_g_mean_mag - g).abs()
-            j[d.source_id.isin(used)] = np.inf
-            k = j.idxmin()
-            used.add(int(d.source_id[k]))
-            ctl.append(d.loc[k])
-    ctl = pd.DataFrame(ctl).assign(arm="control")
-    cols = ["source_id", "ra", "dec", "b", "phot_g_mean_mag", "arm"]
-    out = pd.concat([t[cols], ctl[cols]]).astype({"source_id": "int64"})
+    """Amendment 1: arm S (every star, or the brightest 1,500), a seeded 500 of arm I, and each one's control."""
+    lo = pd.read_parquet(WORK / "loose.parquet")
+    ctl = pd.read_parquet(WORK / "ctl.parquet")
+    assert len(lo) == len(ctl), (len(lo), len(ctl))      # written pairwise by the cloud task, in the same order
+    lo = lo.reset_index(drop=True)
+    ctl = ctl.reset_index(drop=True)
+    inrange = lo.phot_g_mean_mag.between(10.5, 15.5, inclusive="left")
+    isolated = ~lo.brighter_within_10as & (lo.matched_transits_removed == 0)
+    S = lo[inrange & isolated & lo.duplicated_source]
+    arm_i = lo[inrange & isolated & ~lo.duplicated_source]
+    counts = {"short": int(len(lo)), "short_in_range": int(inrange.sum()), "arm_S_population": int(len(S)), "arm_I_population": int(len(arm_i)),
+              "short_with_brighter_neighbour": int(lo.brighter_within_10as.sum()), "short_with_transits_removed": int((lo.matched_transits_removed > 0).sum()),
+              "short_duplicated": int(lo.duplicated_source.sum())}
+    if len(S) > 1500:
+        S = S.nsmallest(1500, "phot_g_mean_mag")
+    arm_i = arm_i.sample(min(500, len(arm_i)), random_state=SEED)
+    cols = ["source_id", "ra", "dec", "b", "phot_g_mean_mag"]
+    out = pd.concat([S[cols].assign(arm="S"), ctl.loc[S.index, cols].assign(arm="S_control"),
+                     arm_i[cols].assign(arm="I"), ctl.loc[arm_i.index, cols].assign(arm="I_control")]).astype({"source_id": "int64"})
+    out = out.drop_duplicates("source_id")
     out.to_csv(WORK / "vet_targets.csv", index=False)
-    print(out.arm.value_counts().to_dict(), "| candidates in the main sample:", len(main), "| brightest of the rest:", len(rest))
+    counts["drawn"] = out.arm.value_counts().to_dict()
+    (WORK / "arms.json").write_text(json.dumps(counts, indent=1))
+    print(json.dumps(counts, indent=1))
 
 
 def fetch(worker: int = 0, of: int = 1) -> None:
@@ -120,14 +121,20 @@ def grade() -> None:
     d.to_csv(WORK / "vet.csv", index=False)
     out: dict = {"status": d.groupby(["arm", "status"]).size().unstack(fill_value=0).to_dict("index")}
     for arm, x in d.groupby("arm"):
-        j = x[x.judged]
+        j = x[x.judged.fillna(False).astype(bool)]
+        quiet = ~j.also_faint_elsewhere.fillna(False).astype(bool)
         out[arm] = {"targets": int(len(x)), "judged": int(len(j)), "confirmed": int(j.confirmed.sum()),
-                    "confirmed_and_quiet_elsewhere": int((j.confirmed & ~j.also_faint_elsewhere.fillna(False).astype(bool)).sum())}
-    a, b = out.get("candidate", {}), out.get("control", {})
-    if a.get("judged") and b.get("judged"):
-        tab = [[a["confirmed"], a["judged"] - a["confirmed"]], [b["confirmed"], b["judged"] - b["confirmed"]]]
-        p = float(sps.fisher_exact(tab, alternative="greater").pvalue)
-        out["T4"] = {"fisher_p": p, "pass": bool(p < 0.001)}
+                    "confirmed_and_quiet_elsewhere": int((j.confirmed & quiet).sum())}
+
+    def fisher(a: str, b: str) -> float | None:
+        if not out.get(a, {}).get("judged") or not out.get(b, {}).get("judged"):
+            return None
+        tab = [[out[a]["confirmed"], out[a]["judged"] - out[a]["confirmed"]], [out[b]["confirmed"], out[b]["judged"] - out[b]["confirmed"]]]
+        return float(sps.fisher_exact(tab, alternative="greater").pvalue)
+
+    p = fisher("S", "S_control")
+    out["T4prime"] = {"fisher_p_S_vs_control": p, "pass": bool(p is not None and p < 0.001),
+                      "fisher_p_I_vs_control": fisher("I", "I_control"), "fisher_p_S_vs_I": fisher("S", "I")}
     (WORK / "t4.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
