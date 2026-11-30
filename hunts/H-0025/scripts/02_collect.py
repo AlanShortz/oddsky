@@ -10,6 +10,7 @@ import glob
 import json
 import os
 
+import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +33,7 @@ def main():
     ev = cat("events")
     ev["cntr"] = ev["cntr"].astype("int64")
     fades, mirror = ev[ev.kind == "fade"].copy(), ev[ev.kind == "mirror"].copy()
-    fades["channel"] = ["dark" if d == 0 else ("down" if k == 0 else "both") for d, k in zip(fades.n_down, fades.n_dark)]
+    fades["channel"] = np.where(fades.n_down == 0, "dark", np.where(fades.n_dark == 0, "down", "both"))
     fades = fades.sort_values(["pixel", "cntr"]).reset_index(drop=True)
     fades.to_csv(os.path.join(WORK, "candidates.csv"), index=False)
     mirror.sort_values(["pixel", "cntr"]).to_csv(os.path.join(WORK, "mirror.csv"), index=False)

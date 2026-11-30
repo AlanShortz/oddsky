@@ -64,6 +64,18 @@ def fetch_one(survey, ra, dec):
             note = "; ".join(prov.notes)
             if "south of ZTF" in note:
                 return df, "out_of_footprint"
+        elif survey == "atlas":
+            from oddsky.data import atlas
+            env = os.path.expanduser("~/.config/oddsky/atlas.env")
+            if os.path.exists(env):
+                for line in open(env):
+                    if "=" in line and not line.lstrip().startswith("#"):
+                        k, v = line.strip().removeprefix("export ").split("=", 1)
+                        os.environ.setdefault(k, v.strip("'\""))
+            os.makedirs(f"{CACHE}/atlas_raw", exist_ok=True)
+            df, prov = atlas.lightcurve(ra, dec, mjd_min=57230.0, max_wait_s=5400,
+                                        raw_cache=f"{CACHE}/atlas_raw/{ra:.5f}_{dec:.5f}.txt")
+            note = "; ".join(prov.notes)
         else:
             from oddsky.data import asassn
             df, prov = asassn.lightcurve(ra, dec, radius_arcsec=5.0)
@@ -78,6 +90,9 @@ def fetch_one(survey, ra, dec):
 
 def fetch(survey, limit):
     t = pd.read_csv(os.path.join(WORK, "vet_targets.csv"))
+    if survey == "atlas":
+        t = atlas_wanted(t)
+        print("ATLAS targets:", t.role.value_counts().to_dict(), flush=True)
     os.makedirs(f"{CACHE}/{survey}", exist_ok=True)
     done = 0
     for i, r in t.iterrows():
@@ -139,14 +154,25 @@ def verdict(c):
     return "untested"
 
 
-def combine(vs):
+def combine(by):
+    """One verdict from the surveys' verdicts. Amendment A1: ASAS-SN alone cannot refute."""
+    vs = list(by.values())
     conf = [v for v in vs if v.startswith("confirmed")]
     if conf and "refuted" in vs:
         return "conflict"
-    for v in ("confirmed_long", "confirmed_brief", "refuted"):
+    for v in ("confirmed_long", "confirmed_brief"):
         if v in vs:
             return v
-    return "untested"
+    if "refuted" in (by["ztf"], by["atlas"]):
+        return "refuted"
+    return "refuted_asassn_only" if by["asassn"] == "refuted" else "untested"
+
+
+def atlas_wanted(t):
+    """Amendment A1: dark or >= 1 mag candidates that ZTF neither confirms nor refutes, and their paired controls."""
+    g = pd.read_csv(os.path.join(WORK, "vetting.csv"))
+    c = g[(g.role == "candidate") & ((g.n_dark > 0) | (g.depth1 >= 1.0)) & (g.ztf_verdict == "untested")]
+    return t[t.cntr.isin(set(c.cntr)) | t.paired_with.isin(set(c.cntr))]
 
 
 def grade():
@@ -154,7 +180,7 @@ def grade():
     rows = []
     for _, r in t.iterrows():
         row = {"cntr": int(r.cntr), "role": r.role}
-        vs = []
+        vs = {}
         for survey, name in (("ztf", "ZTF"), ("asassn", "ASAS-SN"), ("atlas", "ATLAS")):
             base = f"{CACHE}/{survey}/{int(r.cntr)}"
             status = json.load(open(base + ".json"))["status"] if os.path.exists(base + ".json") else "not_asked"
@@ -162,7 +188,7 @@ def grade():
             if status == "ok":
                 c = grade_series(pd.read_parquet(base + ".parquet"), name, r)
             v = verdict(c) if status == "ok" else "untested"
-            vs.append(v)
+            vs[survey] = v
             row.update({f"{survey}_status": status, f"{survey}_verdict": v, f"{survey}_n_in": c["n_in"],
                         f"{survey}_n_faint": c["n_faint"], f"{survey}_n_normal": c["n_normal"],
                         f"{survey}_nights": c["nights"], f"{survey}_max_drop": c["max_drop"]})
@@ -183,7 +209,7 @@ def grade():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["select", "fetch", "grade"])
-    ap.add_argument("--survey", default="ztf")
+    ap.add_argument("--survey", default="ztf", choices=["ztf", "asassn", "atlas"])
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
     if a.step == "select":

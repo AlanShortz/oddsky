@@ -104,8 +104,20 @@ def read_pixel(pixel, threads=4):
     return pd.concat(frames, ignore_index=True), pd.concat(pos).groupby(level=0).first()
 
 
-def analyse(frames, pos, pixel):
-    """Frames of one pixel -> (events, kept frames, kept stars, census, report)."""
+def near_mask(ra, dec, near, radius_arcsec=5.0):
+    """For each star, the index of the first listed position within the radius, or -1."""
+    out = np.full(len(ra), -1)
+    for i, (r0, d0) in enumerate(zip(near["ra"], near["dec"], strict=True)):
+        sep = np.hypot((ra - r0) * np.cos(np.radians(d0)), dec - d0) * 3600.0
+        out[(sep < radius_arcsec) & (out < 0)] = i
+    return out
+
+
+def analyse(frames, pos, pixel, near=None):
+    """Frames of one pixel -> (events, kept frames, kept stars, census, report).
+
+    With `near` (a table of name, ra, dec) the stars at those positions keep their frames and their full detector
+    row whatever it says; the rows are returned in the report under "named" (the controls of the preregistration)."""
     cntrs, star = np.unique(frames["cntr"].to_numpy(dtype="int64"), return_inverse=True)
     frames["star"] = star
     pos = pos.reindex(cntrs)
@@ -125,6 +137,14 @@ def analyse(frames, pos, pixel):
     mir = nf.detect(va, expected, multi, mirror=True, epoch_t=epoch_t)
     sample = det["parent"].to_numpy() & in_sample(cntrs)
     keep = det["event"].to_numpy() | mir["event"].to_numpy() | sample
+    named = []
+    if near is not None and len(near):
+        which = near_mask(pos["ra"].to_numpy(), pos["dec"].to_numpy(), near)
+        keep = keep | (which >= 0)
+        for i in np.nonzero(which >= 0)[0]:
+            row = {k: (v.item() if hasattr(v, "item") else v) for k, v in det.iloc[i].items()}
+            named.append({"name": str(near["name"].iloc[which[i]]), "cntr": str(int(cntrs[i])), "w1_aw": float(w1_aw[i]),
+                          "mirror_event": bool(mir["event"].iloc[i]), "expected": int(expected[i].sum()), **row})
     meta = pd.DataFrame({"cntr": cntrs, "pixel": pixel, "ra": pos["ra"].to_numpy(), "dec": pos["dec"].to_numpy(),
                          "w1_aw": w1_aw, "w2_aw": pos["w2_aw"].to_numpy(), "w3_aw": pos["w3_aw"].to_numpy(),
                          "w4_aw": pos["w4_aw"].to_numpy(), "multi_frac": multi, "sample": sample,
@@ -147,18 +167,18 @@ def analyse(frames, pos, pixel):
            "ref_stars": int(is_ref.sum()), "parent": int(det["parent"].sum()), "fades": int(det["event"].sum()),
            "mirrors": int(mir["event"].sum()), "sample": int(sample.sum()), "n_epochs": int(n_ep),
            "expected_frac": round(float(expected[det["parent"].to_numpy()].mean()), 4) if det["parent"].any() else 0.0,
-           "epoch_t": [None if not np.isfinite(x) else round(float(x), 2) for x in epoch_t]}
+           "epoch_t": [None if not np.isfinite(x) else round(float(x), 2) for x in epoch_t], "named": named}
     return events, kf, stars, census, rep
 
 
-def process(pixel, base, fs):
+def process(pixel, base, fs, near=None):
     t0 = time.time()
     frames, pos = read_pixel(pixel)
     if frames.empty:
         rep = {"pixel": pixel, "status": "empty"}
     else:
         t1 = time.time()
-        events, kf, stars, census, rep = analyse(frames, pos, pixel)
+        events, kf, stars, census, rep = analyse(frames, pos, pixel, near)
         for name, tab in (("events", events), ("frames", kf), ("stars", stars), ("census", census)):
             pq.write_table(pa.Table.from_pandas(tab, preserve_index=False), f"{base}/{name}/pixel={pixel}.parquet", filesystem=fs)
         rep.update(read_s=round(t1 - t0, 1), s=round(time.time() - t0, 1))
@@ -174,9 +194,11 @@ def main(argv=None):
     ap.add_argument("--task-index", type=int, default=int(os.environ.get("BATCH_TASK_INDEX", "-1")))
     ap.add_argument("--pixels-per-task", type=int, default=40)
     ap.add_argument("--pixel-list", default=None)
+    ap.add_argument("--keep-near", default=None, help="csv of name, ra, dec: stars whose detector rows go in the report")
     a = ap.parse_args(argv)
     allpix = [int(x) for x in open(a.pixel_list).read().split()] if a.pixel_list else list(range(12288))
     pixels = a.pixels or allpix[a.task_index * a.pixels_per_task:(a.task_index + 1) * a.pixels_per_task]
+    near = pd.read_csv(a.keep_near) if a.keep_near else None
     fs, base = (pafs.FileSystem.from_uri(a.out) if "://" in a.out else (pafs.LocalFileSystem(), a.out))
     for d in ("events", "frames", "stars", "census", "reports"):
         fs.create_dir(f"{base}/{d}", recursive=True)
@@ -186,7 +208,7 @@ def main(argv=None):
             continue
         for attempt in range(3):
             try:
-                print(json.dumps({k: v for k, v in process(p, base, fs).items() if k != "epoch_t"}), flush=True)
+                print(json.dumps({k: v for k, v in process(p, base, fs, near).items() if k not in ("epoch_t", "named")}), flush=True)
                 break
             except Exception as e:  # noqa: BLE001
                 print(json.dumps({"pixel": p, "status": "error", "attempt": attempt, "error": str(e)[:300]}), flush=True)
