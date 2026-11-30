@@ -6,18 +6,25 @@ It was fainter than normal for about 95–105 days, more than 3 mag fainter for 
 (5.4–6.0 mag, nearly grey in g/r/i/v) at mid-event. Afterwards its W1−W2 colour reddened by ~0.15 mag and
 stayed so to 2024. As far as we can find, nobody has reported either.
 
+**Note (2026-11-30): two ASAS-SN products disagree about this star.** The ASAS-SN numbers below come from the older
+Sky Patrol service (camera bf, fetched 27 October 2026), which has 17 non-detections during the event. The current
+Sky Patrol (v2, camera bh) shows the star at a steady V = 12.53 at the same exposure times. We don't know why. ATLAS,
+SkyMapper, NEOWISE and Gaia's transit counts all support the event, so anyone checking Sky Patrol today will see a
+flat line that the other four instruments contradict. Details: `cases/OS-0014/predictions/NOTES_after_sealing.md`
+and hunt H-0024.
+
 ![figure](../../cases/OS-0014/figures/vanishing-2017.png)
 
 ## What is measured (all in `cases/OS-0014`; fact-checked against the data on 2026-10-27)
 
 | | |
 |---|---|
-| Onset | ASAS-SN: normal on MJD 57828.4, −11% on 57831.35, V = 15.46 (−2.76 mag) on 57837.41 |
+| Onset | ASAS-SN (older Sky Patrol, camera bf): normal on MJD 57828.4, −11% on 57831.35, V = 15.46 (−2.76 mag) on 57837.41 |
 | Infrared ingress | NEOWISE single exposures, MJD 57839.9–57840.9 (9 exposures after cuts): W1 from 1.13 to 3.65 mag down, W2 from 0.41 to 2.03 mag down. The occulter is more transparent at 4.6 µm |
-| Deep phase | ASAS-SN: undetected on 17 epochs, MJD 57839.3–57911.4 (each V > 15.7, i.e. ΔV > 3.0; stacked forced flux ΔV > 4.1 mag at 3σ) |
+| Deep phase | ASAS-SN (older Sky Patrol, camera bf): undetected on 17 epochs, MJD 57839.3–57911.4 (each V > 15.7, i.e. ΔV > 3.0; stacked forced flux ΔV > 4.1 mag at 3σ) |
 | Depth | SkyMapper DR4, 2017-05-25 (MJD 57898.6), at the star's position: g 18.58, r 18.30, i 18.31, v 19.13 and 19.65, i.e. 5.4–6.0 mag down. ATLAS: at most 0.3–0.7% residual flux through the deep phase |
 | Recovery | V = 14.64 on MJD 57923.3; normal (12.68) by 57933.3 |
-| Controls | 8 ASAS-SN comparison stars within 0.14 mag (median flux ratios 0.995–1.012); SkyMapper field zero points within 0.006 mag; no Gaia alert (nearest Gaia16bnn, 1.07° away). TNS: not yet checked |
+| Controls | 8 ASAS-SN comparison stars within 0.14 mag (median flux ratios 0.995–1.012); SkyMapper field zero points within 0.006 mag; no Gaia alert (nearest Gaia16bnn, 1.07° away). TNS: nothing within 60″ (searched 2026-11-30; the same search finds SN 2023ixf) |
 | Afterwards | Optical: about 0.05 mag *brighter* than before (ASAS-SN 12.700 → 12.648; SkyMapper +0.04–0.07 mag in all filters). Infrared: W1−W2 redder by ~0.15 from late 2017 to 2024 (onset between MJD 58008 and 58204, i.e. 3–9 months after recovery). Excess fractions and the ~650 K colour temperature depend on whether the photosphere also brightened in the IR, so they are not robust |
 | Before | Photospheric: AllWISE 2010 W1−W3 = −0.18 ± 0.16; NEOWISE 2014–2017 flat |
 | Binary? | Gaia DR3 RV variable (robust amplitude 51 km/s, 7 transits), RUWE 1.15, duplicated_source = 1. TESS: a ~1.8-d signal on the star in Sector 13 (2019), weak in Sectors 66/93/104 |
