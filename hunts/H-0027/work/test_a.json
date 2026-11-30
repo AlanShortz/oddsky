@@ -1,0 +1,18 @@
+{
+ "a1_D": [
+  1.259,
+  -0.109,
+  0.036,
+  -0.117,
+  -0.026
+ ],
+ "a1_mean_D": 0.2086098789637724,
+ "a1_median_abs_D": 0.10868473511903787,
+ "a1_pass": false,
+ "a2_countable": [
+  "NGC 891 field 3 in field 2"
+ ],
+ "a2_pass": false,
+ "fields_tested": 6,
+ "verdict": "fails"
+}

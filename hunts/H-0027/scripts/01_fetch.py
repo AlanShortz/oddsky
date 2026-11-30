@@ -123,7 +123,8 @@ def boxes() -> None:
                 for band in ("f475w", "f814w", "f160w"):
                     for col in ("vega", "snr", "sharp", "crowd", "flag", "gst"):
                         if f"{band}_{col}" in name:
-                            df[f"{band}_{col}"] = np.asarray(t[name[f"{band}_{col}"]][k])
+                            v = np.asarray(t[name[f"{band}_{col}"]][k])
+                            df[f"{band}_{col}"] = v.astype(v.dtype.newbyteorder("="))      # FITS is big-endian; parquet refuses it
                 df.to_parquet(out / f"phat_box{f}.parquet")
                 print("phat", f, brick, len(df), "catalogue rows of", len(ra), flush=True)
                 del todo[f]
