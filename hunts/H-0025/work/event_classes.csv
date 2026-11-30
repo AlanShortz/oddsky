@@ -1,0 +1,10 @@
+cntr,class,name,basis
+264131801351057737,cataclysmic variable low state,BG Tri,"Librarian: 2 papers on BG Tri (nova-like); Gaia DR3 305417430816953344 BP-RP 0.04, M_G 4.1"
+1584159001351018794,cataclysmic variable low state,DW UMa,"Librarian: 51 papers on DW UMa (nova-like, VY Scl); Gaia DR3 855119196836523008 BP-RP 0.31, M_G 5.4"
+2841031901351067289,cataclysmic variable low state,V1223 Sgr,"Librarian: 88 papers on V1223 Sgr (intermediate polar); Gaia DR3 6760253239457454592 BP-RP 0.13, M_G 4.2"
+1091149901351062167,active galactic nucleus,VarWISE J071243.68+503322.6,"Milliquas and Secrest et al. 2015 list an AGN; Gaia parallax 0.21 +/- 0.10 mas; W1-W2 = 0.98"
+2377024301351022949,active galactic nucleus,PKS 1550-242,"Librarian: NED PKS 1550-242, AGN catalogues; dark channel; optical evidence is ASAS-SN upper limits 52 days after the epoch"
+688074301351042875,long-period variable,Gaia DR3 4652548101061314048,"VSX type L, VarWISE lpv; BP-RP 3.07, parallax consistent with zero; optical evidence is ASAS-SN upper limits 90-120 days after the epoch"
+1566025801351043119,young star,AISV-ID J156.217-25.342,"VSX type UXOR:; Gaia DR3 5472490854315476992 BP-RP 1.49, M_G 5.8, about 1.2 mag above the main sequence; chromatic (0.94 mag in W1, 0.39 in W2)"
+2779036401351050434,occultation of a main-sequence star,OS-0014,"cases/OS-0014; design control of this search; Gaia DR3 6733428488637673984 BP-RP 0.80, M_G 4.3"
+2477024301351036299,young star,Gaia DR3 6050720553325583872,"Gaia parallax 7.07 mas (141 pc, toward Ophiuchus), BP-RP 3.57, M_G 9.2, Gaia VARIABLE; ATLAS: 5 of 24 points within 5 days faint, up to 3.1 mag, among normal ones (brief dips)"

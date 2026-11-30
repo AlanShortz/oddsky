@@ -1,0 +1,10 @@
+Not final (SIMBAD could not be queried); so far studied: VSX lists a variable here, Gaia DR3 4652548101061314048 (type L); VarWISE lists a variable here, VarWISE J043632.86-734832.3 (type lpv).
+  SIMBAD: no object [unavailable]
+  NED:    WISEA J043632.85-734832.4 (no type), 0.0" away
+  ADS:    did not recognise WISEA J043632.85-734832.4: not an answer
+          ADS did not recognise "WISEA J043632.85-734832.4" as an object (simbid:"0", no NED id): for that name only the text of abstracts was searched
+  VSX: Gaia DR3 4652548101061314048 (type L), 0.1" away, 2006SASS...25...47W [published as variable]
+  VarWISE: VarWISE J043632.86-734832.3 (type lpv), 0.1" away, 2026ApJS..284...41P [published as variable]
+  no entry in: Milliquas, Secrest et al. 2015, Assef et al. 2018
+  simbad could not be queried: https://simbad.harvard.edu/simbad/sim-tap/sync unavailable after 2 attempts: The read operation timed out
+  0 paper(s), 0 on the topics (transient, dimming, infrared_excess, binary)

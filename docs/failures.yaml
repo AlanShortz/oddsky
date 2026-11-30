@@ -26,6 +26,7 @@
   incidents:
     - {where: H-0002, what: "sky1 visits() merged neighbouring stars' visits; a quarter of the testable sample lost (BUG-2026-10-28.md)", caught_by: referee}
     - {where: "H-0004, H-0007, H-0008 (twice), H-0011, H-0012", what: "Gaia ids saved as 4.08e+18; a catalogue check silently returned nothing", caught_by: "later hunts"}
+    - {where: H-0024, what: "calibration-star ids taken from a row pulled out as a record (int64 becomes float64); none of 73 matched the catalogue and the efficiency test reported one usable star", caught_by: "oddsky doctor, on the output table, before merge"}
   guard: "oddsky doctor (float_ids): ids written as floats, or columns whose ids are float64-rounded more often than real ids are"
   guard_tested_on_unseen: "first run over 924 committed tables found 12 damaged ones, 7 of them never reported (five H-0016 work tables, one H-0008 referee table, one H-0012 table). Its own first version assumed real Gaia ids are multiples of 1024 one time in 1024; they are one time in 8 (ids end in seven zero bits). A control on 87,000 real ids caught that before anything was reported."
   open: "whether any number in a write-up was computed through a damaged column has not been traced (docs/doctor_known.yaml lists the files)"
@@ -133,3 +134,13 @@
     - {where: H-0017, what: "96 : 13 read as an arrow of time; it was set by the quiet cut", caught_by: referee}
   guard: none
   open: "hunts/H-0021/scripts/10_explore.py prints the within-class table beside the trend; nothing makes the next script do so"
+
+- class: instrument_blind_to_its_control
+  rule: Before a test is read, its instrument must be shown to see a known positive. A control that the test cannot reach is not a control.
+  incidents:
+    - {where: "H-0024, H-0021", what: "ASAS-SN Sky Patrol (current service) shows OS-0014 flat through its occultation; 'none of 28 dimmed' and 'arm S does not differ from controls' were both read from it", caught_by: "the control happened to be among the targets, and its row was looked at"}
+    - {where: H-0024, what: "the registered statistic missed OS-0014 by one transit; the first ATLAS rule failed on OS-0014 because its event outlasts the window", caught_by: "registering the control as a test; an instrument check"}
+    - {where: H-0025, what: "the first vetting rule left OS-0014 untested", caught_by: investigator}
+    - {where: H-0020, what: "twice-seen was called 'the part of an artificial-star test the sky has already run' without ever being compared with one; against real tests it is off by up to 1.26 mag in one field of five", caught_by: "H-0027"}
+  guard: none
+  open: "every vetting script should carry its positive controls in the target list and refuse to grade if they are not recovered"

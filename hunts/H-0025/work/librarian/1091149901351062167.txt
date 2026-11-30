@@ -1,0 +1,12 @@
+Not final (SIMBAD could not be queried); so far studied: VarWISE lists a variable here, VarWISE J071243.68+503322.6 (type sn). It is listed as an AGN or AGN candidate in Milliquas, Secrest et al. 2015 and Assef et al. 2018.
+  SIMBAD: no object [unavailable]
+  NED:    WISEA J071243.68+503322.6 (QSO, z = 0.4700), 0.0" away
+  ADS:    asked about WISEA J071243.68+503322.6
+          ADS did not recognise "WISEA J071243.68+503322.6" as an object (simbid:"0", no NED id): for that name only the text of abstracts was searched
+  VarWISE: VarWISE J071243.68+503322.6 (type sn), 0.0" away, 2026ApJS..284...41P [published as variable]
+  Milliquas: CGRaBS J0712+5033 (type BRX), 0.0" away, 2023OJAp....6E..49F [listed as an AGN or AGN candidate; does not change the verdict]
+  Secrest et al. 2015: J071243.68+503322.6, 0.0" away, 2015ApJS..221...12S [listed as an AGN or AGN candidate; does not change the verdict]
+  Assef et al. 2018: J071243.68+503322.6, 0.0" away, 2018ApJS..234...23A [listed as an AGN or AGN candidate; does not change the verdict]
+  no entry in: VSX
+  simbad could not be queried: https://simbad.harvard.edu/simbad/sim-tap/sync unavailable after 2 attempts: The read operation timed out
+  1 paper(s), 0 on the topics (transient, dimming, infrared_excess, binary)

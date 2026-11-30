@@ -1,0 +1,27 @@
+{
+ "pixels_wanted": 10145,
+ "pixels_ok": 10145,
+ "pixels_empty": 0,
+ "pixels_missing": [],
+ "frames_read": 15289492957,
+ "sources_read": 41626440,
+ "parent_stars": 25861633,
+ "census_total": 25861633,
+ "years": 10.631,
+ "star_years": 274936950,
+ "fades": 239,
+ "fades_by_channel": {
+  "dark": 217,
+  "down": 22
+ },
+ "mirror_events": 26,
+ "mirror_in_parent_and_fade": 0,
+ "sample_stars": 51580,
+ "sample_fraction": 0.001994,
+ "sample_with_event": 1,
+ "expected_frac_median": 0.9513,
+ "n_epochs_median": 21.0,
+ "pixels_with_under_12_epochs": 0,
+ "os0014_returned": true,
+ "compute_seconds": 159083.2
+}

@@ -1,0 +1,16 @@
+{
+ "sample_stars": 51580,
+ "frames": 19419629,
+ "trials": 96000,
+ "per_cell": 1000,
+ "seed": 25,
+ "depth_zero_events": 1,
+ "depth_zero_parent": 51580,
+ "depth_zero_rate_90": [
+  9.944410407806857e-07,
+  9.196766883241551e-05
+ ],
+ "depth_zero_matches_run": true,
+ "parent_matches_run": true,
+ "overall_recovered": 0.2994895833333333
+}

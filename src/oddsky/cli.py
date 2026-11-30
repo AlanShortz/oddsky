@@ -271,7 +271,8 @@ def twice_seen(truth: Annotated[Path, typer.Argument(help="The deeper or sharper
                footprint: Annotated[str, typer.Option(help="'hull' for single pointings, 'cells' for a stitched test catalogue.")] = "hull",
                out: Annotated[Path | None, typer.Option(help="Write the full table here as csv.")] = None) -> None:
     """Grade one star catalogue against a deeper one of the same sky: completeness, offset, scatter and gross errors by
-    magnitude and crowding. The part of an artificial-star test the sky has already run."""
+    magnitude and crowding. A cross-check, not an artificial-star test: its numbers belong to the sky the two catalogues
+    share (hunts/H-0027 compared it with real artificial stars)."""
     import pandas as pd
 
     from .analysis import twiceseen

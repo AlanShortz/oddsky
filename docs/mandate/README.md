@@ -13,6 +13,7 @@ written part. The working part is in the places each document points to.
 | [AGENDA.md](AGENDA.md) and `docs/agenda.yaml` | open questions, what needs a person, what starts new work; `oddsky agenda` |
 | [CONTINUE.md](CONTINUE.md) | how to pick it up: commands, reproduction, traps |
 | `docs/failures.yaml` | twelve classes of mistake, where each happened, what guards against it now |
+| [FIELD_STUDY.md](FIELD_STUDY.md) and [field/](field/) | a survey of five areas of astrophysics for practices AI could change, each attacked by a critic; the synthesis |
 | [digests/](digests/) | unrefereed summaries of all twenty earlier hunts, the code, the archives and the literature |
 
 Executed research:

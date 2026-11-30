@@ -1,0 +1,9 @@
+{
+ "pixels": 10145,
+ "area_deg2": 34058.5,
+ "sky_fraction": 0.8256,
+ "abs_b_centre_min": 2.99,
+ "pixels_centre_below_10": 1,
+ "pixels_centre_below_5": 1,
+ "abs_b_median": 35.9
+}

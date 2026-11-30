@@ -1,0 +1,75 @@
+{
+ "B1 held-out field: m0": {
+  "median_abs_e": 0.27155815333204103,
+  "p90": 0.7060079330475837,
+  "calibration_error": 0.057830923783238695,
+  "nearest_median_abs_e": 0.889949592903065,
+  "olsen_median_abs_e": 2.841697141495402,
+  "olsenfit_median_abs_e": 1.1456598871424948,
+  "beats_both_baselines": true,
+  "pass": false
+ },
+ "B1 held-out field: m1": {
+  "median_abs_e": 0.2763695770041821,
+  "p90": 0.7567856312040391,
+  "calibration_error": 0.0276295775043342,
+  "nearest_median_abs_e": 0.889949592903065,
+  "olsen_median_abs_e": 2.841697141495402,
+  "olsenfit_median_abs_e": 1.1456598871424948,
+  "beats_both_baselines": true,
+  "pass": false
+ },
+ "B1 held-out field: kernel": {
+  "offset_err_m0": 0.011659033655732547,
+  "scatter_ratio_m0": 3.327142910034711,
+  "offset_err_nearest": 0.010499999999998622,
+  "scatter_ratio_nearest": 1.636773244253547,
+  "pass": false
+ },
+ "B2 sister survey (M31 to M33): m0": {
+  "median_abs_e": 0.557986596753091,
+  "p90": 0.9517183900777972,
+  "calibration_error": 0.09629995359924176,
+  "nearest_median_abs_e": 0.34086244344711325,
+  "olsen_median_abs_e": 3.146867252379012,
+  "olsenfit_median_abs_e": 0.7915283859817226,
+  "beats_both_baselines": false,
+  "pass": false
+ },
+ "B2 sister survey (M31 to M33): m1": {
+  "median_abs_e": 0.16816952560497533,
+  "p90": 0.45800011827358844,
+  "calibration_error": 0.016966698232035875,
+  "nearest_median_abs_e": 0.34086244344711325,
+  "olsen_median_abs_e": 3.146867252379012,
+  "olsenfit_median_abs_e": 0.7915283859817226,
+  "beats_both_baselines": true,
+  "pass": true
+ },
+ "B2 sister survey (M31 to M33): kernel": {
+  "offset_err_m0": 0.021221477787510587,
+  "scatter_ratio_m0": 1.2253157734584352,
+  "offset_err_nearest": 0.01350000000000081,
+  "scatter_ratio_nearest": 0.9159149669272142,
+  "pass": false
+ },
+ "B5 held-out camera, M31": {
+  "cells": 15,
+  "median_abs_e": 0.5152389645077093,
+  "olsen_median_abs_e": 3.304952799866161,
+  "direct_fit_median_abs_e": 0.21855152004688705,
+  "olsenfit_median_abs_e": 1.3510708672265501,
+  "no_prediction": 0,
+  "pass": false
+ },
+ "B5 held-out camera, M33": {
+  "cells": 12,
+  "median_abs_e": 0.5589167252575855,
+  "olsen_median_abs_e": 3.338028501118485,
+  "direct_fit_median_abs_e": 0.6466847014999431,
+  "olsenfit_median_abs_e": 0.8916859600214639,
+  "no_prediction": 0,
+  "pass": false
+ },
+ "m1_earns_it": true
+}

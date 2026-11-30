@@ -1,0 +1,21 @@
+Not final (SIMBAD could not be queried); so far studied: 28 of 51 papers on DW UMa match the topics (transient, dimming, infrared_excess, binary); the newest is 2026BAAVC.208...10B, "Cataclysmic Variables ─ Still behaving badly"; VSX lists a variable here, DW UMa (type NL/VY+E).
+  SIMBAD: no object [unavailable]
+  NED:    DW UMa (V*, z = 2.4645), 0.0" away; 2 objects in the cone
+  ADS:    asked about DW UMa, SSTSL2 J103353.49+584654.6
+          ADS did not recognise "DW UMa" and "SSTSL2 J103353.49+584654.6" as an object (simbid:"0", no NED id): for those names only the text of abstracts was searched
+  VSX: DW UMa (type NL/VY+E), 0.1" away, 2006SASS...25...47W [published as variable]
+  VarWISE: VarWISE J103352.88+584654.8 (type ew), 0.1" away, 2026ApJS..284...41P [published as variable]
+  no entry in: Milliquas, Secrest et al. 2015, Assef et al. 2018
+  simbad could not be queried: https://simbad.harvard.edu/simbad/sim-tap/sync unavailable after 2 attempts: The read operation timed out
+  51 paper(s), 28 on the topics (transient, dimming, infrared_excess, binary), newest first:
+    2026BAAVC.208...10B  2026  Cataclysmic Variables ─ Still behaving badly
+    2024ApJ...960...37G  2024  White Dwarf Photospheric Abundances in Cataclysmic Variables. IV. Deriving the [N/C] Ratio
+    2023TJAA....4S.401D  2023  The Potential of The Cataclysmic Variable DW UMa to Host Planets
+    2023JAVSO..51...74B  2023  Long-term Study of Changes in the Orbital Periods of 18 Eclipsing SW Sextantis Stars
+    2017MNRAS.466.3417B  2017  A 16-yr photometric campaign on the eclipsing novalike variable DW Ursae Majoris
+    2017ASPC..511...43A  2017  Instabilities in Interacting Binary Stars
+    2010HEAD...11.1903L  2010  X-ray Eclipse in DW Ursae Majoris?
+    2008JBAA..118..222B  2008  Observing DW UMa - a very active variable star
+    2006HEAD....9.0133H  2006  Recent Results from High Energy Observations of Cataclysmic Variables: AM Canum Venaticorum and DW Ursae Majoris
+    2005Ap&SS.296..473O  2005  Wavelength Dependence of the Orbital Variability of the Eclipsing Nova-Like Object DW UMa
+    ... and 18 more

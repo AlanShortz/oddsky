@@ -1,0 +1,9 @@
+Not final (SIMBAD could not be queried); so far studied: VarWISE lists a variable here, VarWISE J183306.20-360713.0 (type unclear).
+  SIMBAD: no object [unavailable]
+  NED:    WISEA J183306.20-360713.1 (no type), 0.1" away
+  ADS:    did not recognise WISEA J183306.20-360713.1: not an answer
+          ADS did not recognise "WISEA J183306.20-360713.1" as an object (simbid:"0", no NED id): for that name only the text of abstracts was searched
+  VarWISE: VarWISE J183306.20-360713.0 (type unclear), 0.2" away, 2026ApJS..284...41P [published as variable]
+  no entry in: VSX, Milliquas, Secrest et al. 2015, Assef et al. 2018
+  simbad could not be queried: https://simbad.harvard.edu/simbad/sim-tap/sync unavailable after 2 attempts: The read operation timed out
+  0 paper(s), 0 on the topics (transient, dimming, infrared_excess, binary)

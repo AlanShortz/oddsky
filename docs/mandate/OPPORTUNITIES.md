@@ -121,6 +121,10 @@ artificial-star results for M31 fields that the Hubble Source Catalog also cover
 Hubble or JWST as truth for ground catalogues in Local Group dwarfs; Spitzer GLIMPSE as truth for WISE at low latitude;
 a completeness-by-crowding card for Gaia DR4. Obstacle: none but the work.
 
+*Done 2026-11-29, hunts/H-0027: it did not hold as stated. PHAT could not settle it (its artificial stars grade PHAT,
+the deepest catalogue of those fields, so there is nothing deeper to grade it against); ANGST and GHOSTS could. Read
+that page before building on twice-seen.*
+
 ### 7. A failed-supernova limit that is honest about its size
 H-0012 searched nearby galaxies for luminous stars that vanished and found none it had not been shown. Hunt H-0023
 computes what that null constrains; see its README for the number and for what would tighten it.

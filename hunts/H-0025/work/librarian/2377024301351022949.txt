@@ -1,0 +1,10 @@
+Not final (SIMBAD could not be queried); so far catalogued: PKS 1550-242 is listed in 1 paper, and no title matches the topics (transient, dimming, infrared_excess, binary). It is listed as an AGN or AGN candidate in Milliquas and Secrest et al. 2015.
+  SIMBAD: no object [unavailable]
+  NED:    PKS 1550-242 (QSO, z = 0.3320), 0.3" away
+  ADS:    asked about PKS 1550-242
+          ADS did not recognise "PKS 1550-242" as an object (simbid:"0", no NED id): for that name only the text of abstracts was searched
+  Milliquas: PKS 1550-242 (type ARX), 0.3" away, 2023OJAp....6E..49F [listed as an AGN or AGN candidate; does not change the verdict]
+  Secrest et al. 2015: J155331.62-242206.2, 0.5" away, 2015ApJS..221...12S [listed as an AGN or AGN candidate; does not change the verdict]
+  no entry in: VSX, VarWISE, Assef et al. 2018
+  simbad could not be queried: https://simbad.harvard.edu/simbad/sim-tap/sync unavailable after 2 attempts: The read operation timed out
+  1 paper(s), 0 on the topics (transient, dimming, infrared_excess, binary)
