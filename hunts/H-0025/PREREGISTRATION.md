@@ -198,3 +198,15 @@ events, 25,861,633 searched stars; 214 of the 217 dark candidates have no associ
   injection cannot model this failure, so the efficiency is unchanged and the false alarms it removes are reported.
 The clustering in 2015 and in the LMC is the reason: it is what an association fault looks like and not what
 occultations look like.
+
+**A5, 2026-11-29, after the position test ran; optical data downloaded for ZTF and partly for ASAS-SN, none graded.**
+A4 was worded wrongly for the down channel. Its rule ("at least 3 detections within 0.75 mag of the baseline") is met
+by the star's own faint frames whenever a down event is shallower than 0.75 mag in either band: it flagged 16 of the
+22 down events, OS-0014 among them, although every detection in their windows is the star's own
+(`work/position_test.csv`, `n_seen_other` = 0 for all 22). Corrected: for a **dark** epoch A4 stands as written
+(any detection near the baseline within 25 days, the star's own included, means the star was there: 144 of 217); for a
+**down** epoch only detections the search did not read count (tied to another source, to none, or farther than
+2 arcsec from the AllWISE position: 0 of 22). Of the 144, 80 have such unread detections (median offset from the
+AllWISE position 2.07 arcsec, just past the reader's 2 arcsec limit), and 64 have the star's own detections within
+25 days of an epoch in which it had none; those 64 lie in pixels near the ecliptic poles, where NEOWISE coverage is
+not a one-day visit and the pixel-wide epoch grid cuts it.
