@@ -210,3 +210,12 @@ by the star's own faint frames whenever a down event is shallower than 0.75 mag 
 AllWISE position 2.07 arcsec, just past the reader's 2 arcsec limit), and 64 have the star's own detections within
 25 days of an epoch in which it had none; those 64 lie in pixels near the ecliptic poles, where NEOWISE coverage is
 not a one-day visit and the pixel-wide epoch grid cuts it.
+
+**A6, 2026-11-29, after the first grading with ZTF and ASAS-SN.** ATLAS was asked only for the 57 dark or
+at-least-1-mag candidates that ZTF had neither confirmed nor refuted **and** that the position test had not already
+shown to be artifacts, with their 57 paired controls, not for the 144 artifacts as A1 would have had it: an optical
+test of a star that NEOWISE itself shows was there adds nothing, and the queue took about two hours for 114 requests.
+Also decided after results were known, and marked as such in the write-up: the classes "cataclysmic variable low
+state", "active galactic nucleus" and "long-period variable", which the preregistered list of classes did not have;
+the vetting completeness without ASAS-SN (30%) used to correct the limits; and the SkyMapper look at one untested
+candidate, which is outside the vetting and changes no count.
