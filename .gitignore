@@ -37,3 +37,9 @@ hunts/H-0021/work/asassn/
 hunts/H-0021/work/asassn_missing/
 hunts/H-0021/work/*.log
 hunts/H-0021/work/classes_asked.txt
+
+# H-0026: raw DR3 cones and GOST exports (about 45 MB; re-fetched by hunts/H-0026/scripts/01_fetch.py). The per-transit
+# tables every number comes from are kept: work/fields_transits.csv.gz, work/deep_transits.csv.gz
+hunts/H-0026/work/deep/
+hunts/H-0026/work/fields/*.csv.gz
+hunts/H-0026/work/gost/
