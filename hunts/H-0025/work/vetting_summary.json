@@ -1,0 +1,66 @@
+{
+ "verdicts": {
+  "candidate": {
+   "confirmed_brief": 0,
+   "confirmed_long": 5,
+   "refuted": 42,
+   "refuted_asassn_only": 31,
+   "untested": 161
+  },
+  "control": {
+   "confirmed_brief": 1,
+   "confirmed_long": 0,
+   "refuted": 12,
+   "refuted_asassn_only": 75,
+   "untested": 151
+  }
+ },
+ "bracket": {
+  "candidate": {
+   "not_seen": 64,
+   "not_seen_asassn_only": 68,
+   "seen": 8,
+   "untested": 99
+  },
+  "control": {
+   "not_seen": 44,
+   "not_seen_asassn_only": 149,
+   "seen": 0,
+   "untested": 46
+  }
+ },
+ "archive_status": {
+  "ztf": {
+   "candidate": {
+    "empty": 11,
+    "ok": 123,
+    "out_of_footprint": 105
+   },
+   "control": {
+    "empty": 16,
+    "ok": 109,
+    "out_of_footprint": 114
+   }
+  },
+  "asassn": {
+   "candidate": {
+    "empty": 140,
+    "ok": 99
+   },
+   "control": {
+    "empty": 44,
+    "ok": 195
+   }
+  },
+  "atlas": {
+   "candidate": {
+    "not_asked": 238,
+    "ok": 1
+   },
+   "control": {
+    "not_asked": 239,
+    "ok": 0
+   }
+  }
+ }
+}

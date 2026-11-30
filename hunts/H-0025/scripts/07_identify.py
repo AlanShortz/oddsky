@@ -62,9 +62,14 @@ def gaia():
 
 def librarian():
     v = pd.read_csv(os.path.join(WORK, "vetting.csv"))
-    v = v[(v.role == "candidate") & v.verdict.isin(["confirmed_long", "confirmed_brief", "conflict"])]
+    v = v[(v.role == "candidate") & (v.verdict.isin(["confirmed_long", "confirmed_brief", "conflict"]) | (v.bracket == "seen"))]
     rows = []
     for _, r in v.iterrows():
+        if os.path.exists(os.path.join(WORK, "librarian", f"{int(r.cntr)}.txt")):
+            text = open(os.path.join(WORK, "librarian", f"{int(r.cntr)}.txt")).read()
+            if text.strip() and "could not be queried" not in text:
+                rows.append({"cntr": int(r.cntr), "returncode": 0, "first_line": text.splitlines()[0][:300]})
+                continue
         p = subprocess.run(["uv", "run", "oddsky", "librarian", f"{r.ra:.6f}", f"{r.dec:.6f}", "--epoch", "2010.5"],
                            capture_output=True, text=True, timeout=600)
         text = (p.stdout or "").strip()

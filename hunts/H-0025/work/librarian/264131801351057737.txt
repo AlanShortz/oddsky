@@ -1,0 +1,12 @@
+Not final (SIMBAD could not be queried); so far studied: 2 of 2 papers on BG Tri match the topics (transient, dimming, infrared_excess, binary); the newest is 2022MNRAS.516.2775S, "Superhumps in the cataclysmic variable BG Triangulum"; VSX lists a variable here, BG Tri (type NL/VY).
+  SIMBAD: no object [unavailable]
+  NED:    BG Tri (V*), 0.0" away
+  ADS:    asked about BG Tri
+          ADS did not recognise "BG Tri" as an object (simbid:"0", no NED id): for that name only the text of abstracts was searched
+  VSX: BG Tri (type NL/VY), 0.3" away, 2006SASS...25...47W [published as variable]
+  VarWISE: VarWISE J014447.55+323259.6 (type cv), 0.1" away, 2026ApJS..284...41P [published as variable]
+  no entry in: Milliquas, Secrest et al. 2015, Assef et al. 2018
+  simbad could not be queried: https://simbad.harvard.edu/simbad/sim-tap/sync unavailable after 2 attempts: The read operation timed out
+  2 paper(s), 2 on the topics (transient, dimming, infrared_excess, binary), newest first:
+    2022MNRAS.516.2775S  2022  Superhumps in the cataclysmic variable BG Triangulum
+    2021MNRAS.503.1431H  2021  BG Tri: an example of a low-inclination RW Sex-type nova-like

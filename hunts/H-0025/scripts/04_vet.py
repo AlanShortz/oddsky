@@ -296,9 +296,12 @@ def combine(by):
 
 
 def atlas_wanted(t):
-    """Amendment A1: dark or >= 1 mag candidates that ZTF neither confirms nor refutes, and their paired controls."""
+    """A1 and A6: dark or >= 1 mag candidates that ZTF neither confirms nor refutes and that the position test did
+    not already show to be association artifacts, and their paired controls."""
     g = pd.read_csv(os.path.join(WORK, "vetting.csv"))
-    c = g[(g.role == "candidate") & ((g.n_dark > 0) | (g.depth1 >= 1.0)) & (g.ztf_verdict == "untested")]
+    p = pd.read_csv(os.path.join(WORK, "position_test.csv"))
+    art = set(p[(p.channel == "dark") & (p.n_seen >= 3)].cntr) | set(p[(p.channel == "down") & (p.n_seen_other >= 3)].cntr)
+    c = g[(g.role == "candidate") & ((g.n_dark > 0) | (g.depth1 >= 1.0)) & (g.ztf_verdict == "untested") & ~g.cntr.isin(art)]
     return t[t.cntr.isin(set(c.cntr)) | t.paired_with.isin(set(c.cntr))]
 
 
