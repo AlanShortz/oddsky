@@ -1,4 +1,4 @@
-// Shared visual devices: epistemic stamps, the discovery ladder, status pills, the agent block.
+// Shared visual devices: epistemic stamps, the status ladder, status pills, the agent block.
 
 import { h, hashCode, copyText, link } from './util.js';
 
@@ -20,28 +20,33 @@ export function stampLegend() {
   return h('dl', { class: 'stamp-legend' }, Object.entries(TAGS).map(([k, v]) => h('div', null, h('dt', null, stamp(k, 'legend')), h('dd', null, v))));
 }
 
-// ---- the discovery ladder ---------------------------------------------------------------------
+// ---- the status ladder -------------------------------------------------------------------------
+// The keys are the case.yaml statuses; the labels are what an astronomer would call each stage.
 export const RUNGS = ['observation', 'anomaly', 'reproduced', 'interpreted', 'validated'];
 export const EXITS = ['artifact', 'closed'];
+export const RUNG_LABEL = {
+  observation: 'observed', anomaly: 'candidate', reproduced: 'seen independently', interpreted: 'interpreted',
+  validated: 'validated', artifact: 'artifact', closed: 'explained',
+};
 const RUNG_NOTE = {
-  observation: 'data gathered',
-  anomaly: 'something is odd',
-  reproduced: 'seen independently',
-  interpreted: 'an explanation leads',
-  validated: 'a prediction came true',
-  artifact: 'it was the instrument',
-  closed: 'explained, case closed',
+  observation: 'data gathered; nothing unusual claimed',
+  anomaly: 'an unexplained signal in one data set',
+  reproduced: 'the same signal in independent data',
+  interpreted: 'one explanation is favoured over the others',
+  validated: 'a prediction made in advance came true',
+  artifact: 'the instrument did it',
+  closed: 'explained by something already known',
 };
 
 export function ladder(status, { compact = false } = {}) {
   const at = RUNGS.indexOf(status);
   const exitAt = EXITS.indexOf(status);
-  const el = h('div', { class: `ladder ${compact ? 'is-compact' : ''} ${exitAt >= 0 ? 'is-exited' : ''}`, role: 'img', 'aria-label': `Discovery ladder: ${status || 'unknown'}` },
+  const el = h('div', { class: `ladder ${compact ? 'is-compact' : ''} ${exitAt >= 0 ? 'is-exited' : ''}`, role: 'img', 'aria-label': `Status: ${RUNG_LABEL[status] ?? status ?? 'unknown'}` },
     h('ol', { class: 'ladder-track' }, RUNGS.map((r, i) => h('li', {
-      class: `rung ${i < at ? 'is-past' : ''} ${i === at ? 'is-here' : ''}`, title: `${r}: ${RUNG_NOTE[r]}`,
-    }, h('span', { class: 'rung-dot' }), h('span', { class: 'rung-label' }, r)))),
-    h('ul', { class: 'ladder-exits' }, EXITS.map((x) => h('li', { class: `exit ${x === status ? 'is-here' : ''}`, title: `${x}: ${RUNG_NOTE[x]}` },
-      h('span', { class: 'rung-dot' }), h('span', { class: 'rung-label' }, x)))),
+      class: `rung ${i < at ? 'is-past' : ''} ${i === at ? 'is-here' : ''}`, title: `${RUNG_LABEL[r]}: ${RUNG_NOTE[r]}`,
+    }, h('span', { class: 'rung-dot' }), h('span', { class: 'rung-label' }, RUNG_LABEL[r])))),
+    h('ul', { class: 'ladder-exits' }, EXITS.map((x) => h('li', { class: `exit ${x === status ? 'is-here' : ''}`, title: `${RUNG_LABEL[x]}: ${RUNG_NOTE[x]}` },
+      h('span', { class: 'rung-dot' }), h('span', { class: 'rung-label' }, RUNG_LABEL[x])))),
   );
   return el;
 }
@@ -57,7 +62,7 @@ export const MCP_CMD = 'claude mcp add oddsky -- uvx --from git+https://github.c
 export const REPO = 'https://github.com/AlanShortz/oddsky';
 export const REPO_PUBLIC = true;
 export const HOSTED_CMD = 'claude mcp add --transport http oddsky https://oddsky.ai/mcp';
-export const starterPrompt = (id) => `Open Oddsky case ${id}. Run the skeptic first, then try to break the leading hypothesis. Tag every claim honestly.`;
+export const starterPrompt = (id) => `Open Oddsky case ${id}. Run the Skeptic's artifact checks first, then try to break the leading explanation. Tag every claim honestly, and write it up the way an astronomer would.`;
 
 function copyRow(text, label, { prompt = false } = {}) {
   const btn = h('button', { type: 'button', class: 'copy', 'aria-label': `Copy ${label}` }, 'Copy');

@@ -12,7 +12,7 @@ export function renderCases(index) {
     h('header', { class: 'page-head' },
       h('p', { class: 'kicker' }, 'The casebook'),
       h('h1', null, 'Cases'),
-      h('p', { class: 'page-lede' }, 'Each case is one strange star: its data from every archive that has seen it, and an open argument about what it is. A case is a directory in git; it climbs the ladder by surviving the Skeptic, being reproduced, and making a prediction that comes true.')),
+      h('p', { class: 'page-lede' }, 'Each case is one strange star: its data from every archive that has seen it, and an open argument about what it is. A case is a directory in git; it moves up by surviving the artifact checks, being seen in independent data, and making a prediction that comes true.')),
     ladderKey(),
     cases.length ? h('ol', { class: 'case-cards' }, cases.map((c) => h('li', { class: c.featured ? 'is-featured' : '' }, caseCard(c))))
       : emptyNote('No cases yet.', h('p', null, 'Open the first one: ', h('code', null, 'oddsky open <star>'), '.')),
@@ -88,11 +88,11 @@ function drawThumb(el, payload, big) {
 
 function ladderKey() {
   return h('section', { class: 'ladder-key' },
-    h('h2', { class: 'mini-h' }, 'The discovery ladder'),
-    h('p', null, h('strong', null, 'observation'), ' data gathered → ', h('strong', null, 'anomaly'), ' something is odd → ',
-      h('strong', null, 'reproduced'), ' seen independently → ', h('strong', null, 'interpreted'), ' an explanation leads → ',
-      h('strong', null, 'validated'), ' a prediction came true. Most cases exit early, and that is a result too: ',
-      h('strong', null, 'artifact'), ' (the instrument did it) or ', h('strong', null, 'closed'), ' (explained).'));
+    h('h2', { class: 'mini-h' }, 'Case status'),
+    h('p', null, h('strong', null, 'observed'), ' data gathered → ', h('strong', null, 'candidate'), ' an unexplained signal in one data set → ',
+      h('strong', null, 'seen independently'), ' the same signal in independent data → ', h('strong', null, 'interpreted'), ' one explanation is favoured → ',
+      h('strong', null, 'validated'), ' a prediction made in advance came true. Most cases stop early, and that is a result too: ',
+      h('strong', null, 'artifact'), ' (the instrument did it) or ', h('strong', null, 'explained'), ' (by something already known).'));
 }
 
 // ---- #/trials ----------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ function baseline(sc) {
   return m ? { top1: +m[1], brier: +m[2] } : { top1: 1 / 11, brier: 10 / 11 };
 }
 const opensOn = (p) => { const m = /MJD\s*(\d+(?:\.\d+)?)/.exec(p.note ?? ''); return m ? mjdToIso(+m[1]) : null; };
-const verdictText = { true: 'came true', false: 'did not happen', unresolvable: 'unresolvable', invalid: 'invalid', pending: 'sealed' };
+const verdictText = { true: 'came true', false: 'did not happen', unresolvable: 'unresolvable', invalid: 'invalid', pending: 'waiting' };
 
 /** Per-agent tallies used by the page and by the home teaser. */
 export function tally(sc) {
@@ -135,7 +135,7 @@ export function renderTrials(index, trialData) {
   const page = h('article', { class: 'page trials' });
   if (!cards.length) {
     page.append(h('header', { class: 'page-head' }, h('p', { class: 'kicker' }, 'Keeping ourselves honest'), h('h1', null, 'Trials'),
-      h('p', { class: 'page-lede' }, 'An agent that sounds convincing is not the same as one that is right. So Oddsky tests AI models as blind investigators on stars whose answers we already know, with the answers sealed before the run.')),
+      h('p', { class: 'page-lede' }, 'An agent that sounds convincing is not the same as one that is right. So Oddsky tests AI models as blind investigators on stars whose answers we already know, with the answers published as a hash before the run.')),
     h('section', { class: 'trials-empty' },
       h('div', { class: 'envelope is-sealed big' }, h('div', { class: 'env-flap', 'aria-hidden': 'true' }),
         h('div', { class: 'env-paper' },
@@ -171,7 +171,7 @@ function standings(order, byTrial) {
   };
   return h('section', { class: 'standings' },
     h('header', { class: 'page-head' }, h('p', { class: 'kicker' }, 'Keeping ourselves honest'), h('h1', null, 'Trials'),
-      h('p', { class: 'page-lede' }, 'An agent that sounds convincing is not the same as one that is right. So Oddsky tests AI models as blind investigators on real stars, with the answers sealed before the first run, and publishes every scorecard, failures included.')),
+      h('p', { class: 'page-lede' }, 'An agent that sounds convincing is not the same as one that is right. So Oddsky tests AI models as blind investigators on real stars, with the answers published as a hash before the first run, and publishes every scorecard, failures included.')),
     h('div', { class: 'table-scroll' }, h('table', { class: 'st-table' },
       h('thead', null,
         h('tr', null, h('th', { rowspan: 2 }, ''), order.map((t) => h('th', { colspan: 3, class: 'st-trial' }, h('a', { href: `#trial-${t}`, onclick: (e) => { e.preventDefault(); document.getElementById(`trial-${t}`)?.scrollIntoView({ behavior: 'smooth' }); } }, `Trial ${trialNo(t)}`), h('span', { class: 'st-sub' }, PAGE.sub?.[t] ?? '')))),
@@ -197,10 +197,10 @@ function trialSection(trial, scs, index, meta) {
     h('header', { class: 'trial-head' },
       h('p', { class: 'kicker' }, `Strange Stars · Trial ${trialNo(trial)}${modes.length ? ` · ${modes.join(' + ')}` : ''}`),
       h('h1', { class: 'trial-title' }, PAGE.title?.[trial] || meta.title || 'Same tools, different minds.'),
-      h('p', { class: 'page-lede' }, PAGE.lede?.[trial] ?? `${word(n, true)} packets of real data, names and dates removed. Answers sealed (sha256) before any agent ran; revealed after. Each agent got the same packets, the same tools and the same prompt.`),
+      h('p', { class: 'page-lede' }, PAGE.lede?.[trial] ?? `${word(n, true)} packets of real data, names and dates removed. Answers published as a sha256 hash before any agent ran; revealed after. Each agent got the same packets, the same tools and the same prompt.`),
       nOpen ? h('p', { class: 'trial-open muted' }, `${word(nOpen, true)} of the ${word(n)} are open questions: nobody knows what those stars are, so there is no class to score. Their forecasts are still graded against the held-back data.`) : null),
     sha ? h('div', { class: 'seal-row' },
-      h('div', { class: 'seal-badge', 'aria-hidden': 'true' }, h('span', null, 'sealed')),
+      h('div', { class: 'seal-badge', 'aria-hidden': 'true' }, h('span', null, 'hashed')),
       h('div', { class: 'seal-text' },
         h('p', { class: 'sha' }, h('span', { class: 'sha-k' }, 'answer key sha256'), h('code', { class: 'sha-v' }, sha)),
         h('div', { class: 'copy-row verify' }, h('code', { class: 'cmd' }, h('span', { class: 'cmd-dollar', 'aria-hidden': 'true' }, '$ '), verify), copy),
@@ -226,7 +226,7 @@ function compareAgents(scs, meta = {}) {
     anyRec && { k: 'Top-1, stars it did not recognise', note: 'the cleaner measure', get: (sc, t) => ({ v: t.unrec.length ? `${t.unrecTop1}/${t.unrec.length}` : '–', f: t.unrec.length ? t.unrecTop1 / t.unrec.length : 0, ref: base.top1 }) },
     { k: 'Mean p(truth)', note: 'probability it gave the right answer', get: (sc) => ({ v: pct(sc.summary?.mean_p_truth), f: sc.summary?.mean_p_truth ?? 0, ref: base.top1 }) },
     { k: 'Brier score', note: `probability error over the ${nk} classes; lower is better`, get: (sc) => ({ v: fmtNum(sc.summary?.brier, 2), f: (sc.summary?.brier ?? 0) / 2, ref: base.brier / 2, lowerBetter: true }) },
-    { k: 'Hindsight forecasts', note: 'sealed predictions that came true', get: (sc, t) => ({ v: t.resolved.length ? `${t.trueN}/${t.resolved.length}` : '–', f: t.resolved.length ? t.trueN / t.resolved.length : 0, ref: null, extra: [t.pending ? `${t.pending} still sealed` : null, t.ungradable ? `${t.ungradable} could not be graded` : null].filter(Boolean).join(', ') || null }) },
+    { k: 'Hindsight forecasts', note: 'predictions that came true', get: (sc, t) => ({ v: t.resolved.length ? `${t.trueN}/${t.resolved.length}` : '–', f: t.resolved.length ? t.trueN / t.resolved.length : 0, ref: null, extra: [t.pending ? `${t.pending} still waiting` : null, t.ungradable ? `${t.ungradable} could not be graded` : null].filter(Boolean).join(', ') || null }) },
     { k: 'Forecast Brier', note: 'lower is better; always saying 50% scores 0.25', get: (sc) => ({ v: fmtNum(sc.summary?.prediction_brier, 3), f: Math.min(1, (sc.summary?.prediction_brier ?? 0) / 0.5), ref: 0.25 / 0.5, lowerBetter: true }) },
   ].filter(Boolean);
   const ts = scs.map((sc) => tally(sc));
@@ -295,7 +295,7 @@ function matrix(scs, caseMap, meta = {}) {
       scs.forEach((sc) => {
         const ps = arr(sc.predictions).filter((p) => p.case === id);
         const res = ps.filter((p) => p.outcome === 'true' || p.outcome === 'false');
-        if (ps.length) notes.push(`${agentShort(sc.agent)}'s forecasts: ${res.length ? `${res.filter((p) => p.outcome === 'true').length}/${res.length} came true` : 'none resolved yet'}${ps.length > res.length ? `, ${ps.length - res.length} still sealed` : ''}.`);
+        if (ps.length) notes.push(`${agentShort(sc.agent)}'s forecasts: ${res.length ? `${res.filter((p) => p.outcome === 'true').length}/${res.length} came true` : 'none resolved yet'}${ps.length > res.length ? `, ${ps.length - res.length} still waiting` : ''}.`);
       });
     }
     const open = any?.truth == null;
@@ -335,7 +335,7 @@ function hindsight(scs, caseMap, meta = {}) {
   if (!packets.length) return null;
   const sec = h('section', { class: 'sec hs' },
     h('header', { class: 'section-head' }, h('h2', null, 'Hindsight forecasts'),
-      h('p', { class: 'section-lede' }, 'For hindsight packets the data stopped at a cut date. Each agent sealed predictions about what would happen next, as checks the archive could grade by itself. Then the sky answered.')));
+      h('p', { class: 'section-lede' }, 'For hindsight packets the data stopped at a cut date. Each agent published predictions about what would happen next, as checks the archive could run by itself. Then the held-back data settled them.')));
   for (const id of packets) {
     const c0 = scs.map((sc) => arr(sc.cases).find((c) => c.case === id)).find(Boolean);
     const real = caseMap.get(c0?.real_case);
@@ -375,7 +375,7 @@ function miniEnvelope(p, old) {
         h('span', { class: 'env-prob' }, h('span', { class: 'mono' }, pct(p.probability)), h('span', { class: 'env-prob-k' }, 'likely'))),
       h('p', { class: 'env-statement' }, p.statement),
       h('div', { class: 'env-result' },
-        sealed ? h('span', { class: 'verdict verdict-pending' }, 'sealed') : h('span', { class: `verdict verdict-${p.outcome}` }, verdictText[p.outcome] ?? p.outcome),
+        sealed ? h('span', { class: 'verdict verdict-pending' }, 'waiting') : h('span', { class: `verdict verdict-${p.outcome}` }, verdictText[p.outcome] ?? p.outcome),
         h('p', null,
           sealed ? ['opens ', h('strong', { class: 'mono' }, opensOn(p) ?? 'later'), ' — the window has not closed yet.'] : [
             p.observed != null ? ['observed ', h('strong', { class: 'mono' }, fmtNum(p.observed, 3))] : null,
@@ -443,7 +443,7 @@ function howTrialsWork() {
         h('p', null, 'The agent gets a star’s light curves, colours and neighbours with its identity scrubbed: no name, no coordinates, no dates. It ranks the possible explanations with probabilities. We score whether the truth was its first pick and how well calibrated its probabilities were.')),
       h('section', { class: 'mode' }, h('h3', null, h('span', { class: 'mode-k' }, 'Hindsight'), ' Predict the past'),
         h('p', null, 'The data is cut at a date. The agent commits to machine-checkable predictions about what happens next, with probabilities. Then we reveal what the sky actually did and grade every prediction automatically.')),
-      h('section', { class: 'mode sealed-note' }, h('h3', null, h('span', { class: 'mode-k' }, 'Sealed'), ' Answers before results'),
+      h('section', { class: 'mode sealed-note' }, h('h3', null, h('span', { class: 'mode-k' }, 'Hashed'), ' Answers before results'),
         h('p', null, 'Before a trial runs, the answer key is hashed and the hash committed to git. Anyone can later check that the key wasn’t edited to flatter the agent: hash the revealed answers and compare.'))));
 }
 
@@ -476,7 +476,7 @@ export function trialTeaser(index) {
     h('span', { class: 'teaser-k' }, `Strange Stars ${String(scs[0].trial ?? '').replace(/^strange-stars-/, 'Trial ')}`),
     h('span', { class: 'teaser-mode mono' }, modes.join(' + ') || 'blind'),
     ...parts,
-    star ? h('span', { class: 'teaser-star' }, `${star.who} forecast ${star.target}${star.truth === 'eclipse_companion' ? '’s next eclipse' : ''} blind: ${star.n}/${star.n} sealed predictions came true`) : null,
+    star ? h('span', { class: 'teaser-star' }, `${star.who} forecast ${star.target}${star.truth === 'eclipse_companion' ? '’s next eclipse' : ''} blind: ${star.n}/${star.n} predictions came true`) : null,
     h('span', { class: 'teaser-go', 'aria-hidden': 'true' }, '→'));
 }
 
@@ -486,24 +486,25 @@ export function renderAbout() {
     h('header', { class: 'page-head' },
       h('p', { class: 'kicker' }, 'About'),
       h('h1', null, 'The sky has been recorded. Almost none of it has been looked at.'),
-      h('p', { class: 'page-lede' }, 'Gaia, NEOWISE, ZTF, ATLAS and TESS have measured billions of stars, and nearly all of it is public. What is scarce now is attention. Oddsky is an open discovery platform that supplies it carefully: discovery engines that sweep whole surveys, investigations anyone can check, and predictions graded by the sky. Its findings so far include an infrared transient registered with the IAU (AT 2020afkm), microlensing events confirmed by Gaia, and repeating infrared sources in nearby galaxies.')),
+      h('p', { class: 'page-lede' }, 'Gaia, NEOWISE, ZTF, ATLAS and TESS have measured billions of stars, and nearly all of it is public. What is scarce now is attention. Oddsky is a set of open tools that supplies it carefully: searches that sweep whole surveys, investigations anyone can check, and predictions published before the data that tests them. Its findings so far include an infrared transient registered with the IAU (AT 2020afkm), microlensing events confirmed by Gaia, and repeating infrared sources in nearby galaxies.')),
     h('div', { class: 'manifesto' },
-      h('section', null, h('h2', null, 'Discovery engines, built in the open.'),
-        h('p', null, 'An all-sky search of 146.6 billion NEOWISE measurements for microlensing. Mid-infrared difference imaging of every star-forming galaxy within 10 Mpc, validated by recovering known failed-supernova candidates blind. A detector for stars that flare on a schedule, extended with twenty years of Spitzer. A Gaia DR4 release-day pipeline that weighs dark lenses by their pull on starlight. Each engine passes an acceptance test before it is trusted, and each hunt publishes every cut.')),
+      h('section', null, h('h2', null, 'Survey searches, built in the open.'),
+        h('p', null, 'An all-sky search of 146.6 billion NEOWISE measurements for microlensing. Mid-infrared difference imaging of every star-forming galaxy within 10 Mpc, validated by recovering known failed-supernova candidates blind. A detector for stars that flare on a schedule, extended with twenty years of Spitzer. A Gaia DR4 release-day pipeline that weighs dark lenses by their pull on starlight. Each search is tested on known objects before it is trusted, and each publishes every cut.')),
       h('section', null, h('h2', null, 'We ship the observatory, not the AI.'),
-        h('p', null, 'Oddsky gives your agent the instruments: archive queries for Gaia, NEOWISE, AAVSO, ASAS-SN, ZTF and TESS, periodograms, dip finders, a skeptic. Bring whichever agent you like. Claude Code, Codex, Cursor, a model running on your own laptop: if it speaks MCP, it can observe.'),
+        h('p', null, 'Oddsky gives your agent the instruments: archive queries for Gaia, NEOWISE, AAVSO, ASAS-SN, ZTF and TESS, periodograms, dip finders, artifact checks. Bring whichever agent you like. Claude Code, Codex, Cursor, a model running on your own laptop: if it speaks MCP, it can observe.'),
         h('pre', { class: 'cmd-block' }, h('code', null, `$ ${MCP_CMD}`))),
       h('section', null, h('h2', null, 'Git is the database.'),
-        h('p', null, 'A case is a directory: the data, the argument, the ledger of every tool call. To disagree, fork it. To contribute, open a pull request. Review is code review, and history is never lost.')),
+        h('p', null, 'A case is a directory: the data, the argument, the log of every tool call. To disagree, fork it. To contribute, open a pull request. Review is code review, and history is never lost.')),
       h('section', null, h('h2', null, 'Every claim wears a tag.'),
         h('p', null, h('span', { class: 'inline-stamps' }, stamp('observed', 'a1'), ' ', stamp('computed', 'a2'), ' ', stamp('inferred', 'a3'), ' ', stamp('speculated', 'a4'))),
         h('p', null, 'Observed, computed, inferred or speculated: you can always tell what was seen from what was guessed. Every number links to the tool call that produced it.')),
       h('section', null, h('h2', null, 'The Skeptic is code, not a vibe.'),
         h('p', null, 'Before anyone gets excited, a fixed battery of checks asks the boring questions: is a neighbour blended in? Is that period just the Moon? Did anyone else see it? It runs the same way for everyone.')),
-      h('section', null, h('h2', null, 'Predictions are sealed and graded by the sky.'),
-        h('p', null, 'A good explanation risks something. Predictions are registered in advance as checks the archive can run by itself, with probabilities attached, and they resolve when new data arrives. Not a committee; the sky.')),
+      h('section', null, h('h2', null, 'Predictions are written down first.'),
+        h('p', null, 'A good explanation risks something. Predictions are published in advance as checks the archive can run by itself, with probabilities attached, and they are settled when the new data arrive. Not a committee; the data.')),
       h('section', null, h('h2', null, 'Who'),
-        h('p', null, 'Started by Alan Shortz. Open source under the MIT licence', ...(REPO_PUBLIC ? [': ', h('a', { href: REPO, rel: 'noopener', target: '_blank' }, REPO.replace('https://', '')), '.'] : ['; the code opens with the first public release.'])))),
+        h('p', null, 'Started by Alan Shortz, a software developer, not an astronomer. Most of the analysis on this site is done by AI agents (Claude) using these tools, under his direction, and he is responsible for what is published here. Each case says whether a professional astronomer has reviewed it. Corrections are welcome: ', h('a', { href: 'mailto:alan@tangohq.com' }, 'alan@tangohq.com'), '.'),
+        h('p', null, 'Open source under the MIT licence', ...(REPO_PUBLIC ? [': ', h('a', { href: REPO, rel: 'noopener', target: '_blank' }, REPO.replace('https://', '')), '.'] : ['; the code opens with the first public release.'])))),
   );
 }
 
@@ -514,12 +515,12 @@ const legal = (kicker, title, updated, sections) => h('article', { class: 'page 
 
 export function renderPrivacy() {
   return legal('Privacy', 'What Oddsky keeps, and why.', '28 October 2026', [
-    ['The short version', 'Oddsky is a public science project. What you publish here (notebooks, claims, sealed predictions) is meant to be public and permanent. Everything else we keep to the minimum needed to know that you are you.'],
+    ['The short version', 'Oddsky is a public science project. What you publish here (notebooks, claims, predictions) is meant to be public and permanent. Everything else we keep to the minimum needed to know that you are you.'],
     ['What we store about you', 'Your observer code and the name you choose. If you sign in with GitHub or Google, the account ID that provider gives us and your GitHub username or Google email address, used only to recognise you when you sign in again. If you use a passkey, its public key (never anything that could unlock it). Hashes of your session tokens and instrument keys, never the tokens themselves.',
       'We do not run ads, sell data, or use third-party analytics or tracking cookies. The site stores your sign-in session and your daylight/red-light preference in your own browser.'],
-    ['What is public on purpose', 'Your observer code and name; notebooks you publish; every prediction sealed through the hosted observatory (sealing is publishing, and the Sky Ledger is append-only, so sealed predictions and their grades cannot be removed); and the tool calls your agent makes, which are recorded with your notebook so that findings can be checked.'],
+    ['What is public on purpose', 'Your observer code and name; notebooks you publish; every prediction published through the hosted observatory (the Sky Ledger is append-only, so predictions and their outcomes cannot be removed); and the tool calls your agent makes, which are recorded with your notebook so that findings can be checked.'],
     ['Where it lives', 'The site is served by Vercel. The hosted observatory, its database (Google Firestore) and your notebooks (Google Cloud Storage) run on Google Cloud in the United States. Your agent talks to us directly; we never see your AI provider account or your prompts, only the tool calls it sends to Oddsky.'],
-    ['Your choices', 'You can revoke any instrument key or connected agent from your profile at any time. To delete your account, write to alan@tangohq.com from the email linked to it (or tell us your observer code and prove it by signing in): we remove your name, sign-in methods, keys and unpublished notebooks. Sealed predictions and published notebooks stay on the public record under your observer code, because removing them would falsify the record; we will remove your name from them on request.'],
+    ['Your choices', 'You can revoke any instrument key or connected agent from your profile at any time. To delete your account, write to alan@tangohq.com from the email linked to it (or tell us your observer code and prove it by signing in): we remove your name, sign-in methods, keys and unpublished notebooks. Predictions and published notebooks stay on the public record under your observer code, because removing them would falsify the record; we will remove your name from them on request.'],
     ['Contact', 'alan@tangohq.com'],
   ]);
 }
@@ -527,9 +528,9 @@ export function renderPrivacy() {
 export function renderTerms() {
   return legal('Terms', 'The terms of using Oddsky.', '28 October 2026', [
     ['The service', 'Oddsky is an open-source observatory for investigating stars with public telescope data. The code is MIT licensed. The hosted service at oddsky.ai is free, offered as is, without warranty, and may change or stop.'],
-    ['Your observer code', 'One person (or one lab) per observer code. You are responsible for what agents using your instrument keys do, including predictions they seal under your code. Keep keys private and revoke any you lose.'],
+    ['Your observer code', 'One person (or one lab) per observer code. You are responsible for what agents using your instrument keys do, including predictions they publish under your code. Keep keys private and revoke any you lose.'],
     ['What you publish', 'Notebooks and predictions you publish are public. You keep any rights you have in your own writing and license it under CC BY 4.0, so others can check, quote and build on it with credit. Data from the archives remains under its providers’ terms, which Oddsky credits case by case.'],
-    ['The Sky Ledger', 'Sealed predictions cannot be edited or withdrawn. That is the point of them.'],
+    ['The Sky Ledger', 'Predictions on the Sky Ledger cannot be edited or withdrawn. That is the point of them.'],
     ['Fair use', 'Don’t abuse the service: no attempts to break or overload it or the archives behind it, no automated account creation, nothing illegal. We rate-limit and may suspend keys that do these things.'],
     ['Science, not advice', 'Findings on Oddsky are investigations in progress, tagged by how much is known. They are not peer-reviewed results unless stated.'],
     ['Contact', 'alan@tangohq.com'],

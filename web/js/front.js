@@ -49,9 +49,9 @@ function skyHero() {
   const card = document.documentElement.classList.contains('is-card');
   const stage = h('div', { class: 'sky-stage' });
   const copy = h('div', { class: 'sky-copy' },
-    h('p', { class: 'kicker' }, 'An open discovery platform for the time-domain sky'),
+    h('p', { class: 'kicker' }, 'Open tools for the time-domain sky'),
     h('h1', { class: 'sky-title' }, 'Add ', h('em', null, 'something true'), ' to what we know.'),
-    h('p', { class: 'sky-lede' }, 'Oddsky turns the public record of the sky into discoveries: engines that sweep whole surveys, a casebook where every claim carries receipts, and predictions sealed before the sky grades them. Its first infrared transient is registered with the IAU as AT 2020afkm. Investigate with us, or point your own AI agent at the same instruments.'),
+    h('p', { class: 'sky-lede' }, 'Oddsky searches the public sky surveys for stars doing strange things, and publishes everything behind each result: the data, the code, and predictions written down before the data that tests them. Its first infrared transient is registered with the IAU as AT 2020afkm. Look through the cases, or point your own AI agent at the same tools.'),
     h('div', { class: 'hero-actions' },
       observerCta(),
       copyCmd(CONNECT, 'cc-night cc-hero')));
@@ -88,7 +88,7 @@ function doors(caseId) {
       h('p', { class: 'door-k mono' }, 'The whole observatory, hosted'),
       h('h2', null, 'Give your agent the instruments'),
       copyRow(`claude mcp add --transport http oddsky ${SITE}/mcp`, 'hosted install command'),
-      h('p', { class: 'door-note' }, '29 tools over MCP, nothing to install: live archive queries (Gaia, NEOWISE, AAVSO, TESS, ZTF), periodograms, dip finders, the Skeptic, a notebook that keeps, and predictions sealed on the public ',
+      h('p', { class: 'door-note' }, '29 tools over MCP, nothing to install: live archive queries (Gaia, NEOWISE, AAVSO, TESS, ZTF), periodograms, dip finders, the Skeptic, a notebook that keeps, and predictions published on the public ',
         h('a', { href: link('ledger') }, 'Sky Ledger'), '. The first time, your browser opens to sign in with GitHub, Google or a passkey; no key to copy. Just looking? ', h('code', null, `${SITE}/mcp/open`), ' lends your agent every analysis tool on the casebook with no account (read-only). Prefer local? ', h('code', null, MCP_CMD))));
 }
 
@@ -162,13 +162,13 @@ function docketTeaser(items, cases) {
   // the front page shows real-calendar predictions; blind-trial ones (scrubbed dates) live on the Docket page
   const next = [...r.pending.filter((d) => d.source === 'case'), ...r.pending.filter((d) => d.source !== 'case')].slice(0, 4);
   return h('section', { class: 'front-sec' },
-    secHead('The Docket', 'Predictions sealed in advance, with probabilities. The archive grades them when their window closes. Nobody grades their own homework.', link('docket'), 'The whole docket'),
+    secHead('Predictions', 'Published in advance, with probabilities, and checked automatically against the archive when their window closes. Nobody grades their own homework.', link('docket'), 'All predictions'),
     h('div', { class: 'docket-teaser' },
       h('div', { class: 'dk-record' },
         h('p', { class: 'dk-big mono' }, `${r.hits}/${r.graded.length}`),
-        h('p', null, 'sealed forecasts that came true so far', r.brier != null ? h('span', { class: 'muted' }, ` · Brier ${r.brier.toFixed(2)}`) : null),
+        h('p', null, 'published predictions that came true so far', r.brier != null ? h('span', { class: 'muted' }, ` · Brier ${r.brier.toFixed(2)}`) : null),
         h('p', { class: 'dk-big mono' }, String(r.pending.length)),
-        h('p', null, 'still sealed, waiting for the sky'),
+        h('p', null, 'still waiting for data'),
         h('a', { class: 'btn btn-ghost small', href: `webcal://${location.host || 'oddsky.ai'}/docket.ics` }, '＋ Add the grading days to your calendar')),
       h('ol', { class: 'dk-next' }, next.map((d) => dkRow(d, cases)))));
 }
@@ -182,7 +182,7 @@ function dkRow(d, cases) {
         h('p', { class: 'dk-where mono' }, whereLabel(d, cases), ' · ', d.id),
         h('p', { class: 'dk-st' }, d.statement),
         d.source === 'trial' ? h('p', { class: 'dk-gloss' }, 'Made blind: the star’s name and dates were scrubbed, so “days” are the trial’s shifted day numbers. The real calendar date it resolves is on the left.') : null,
-        h('p', { class: 'dk-by mono' }, `${who(d)} · sealed ${fmtDate(d.registered_at)}`)),
+        h('p', { class: 'dk-by mono' }, `${who(d)} · published ${fmtDate(d.registered_at)}`)),
       probGauge(d.probability)));
 }
 
@@ -224,15 +224,15 @@ export function renderDocket(data, live = null) {
   // calibration: of the forecasts graded, how did stated probability compare with the hit rate?
   return h('article', { class: 'page front docket' },
     h('header', { class: 'page-head' },
-      h('p', { class: 'kicker' }, 'The Docket'),
+      h('p', { class: 'kicker' }, 'Predictions'),
       h('h1', null, 'The sky grades us.'),
-      h('p', { class: 'page-lede' }, 'Every prediction an Oddsky investigator has sealed, human or AI. Each is a check the archive can run by itself, written down with a probability before the data exists. When its window closes, the sky answers. Misses stay on the record.')),
+      h('p', { class: 'page-lede' }, 'Every prediction an Oddsky investigator has published, human or AI. Each is a check the archive can run by itself, written down with a probability before the data exists. When its window closes, the new data settle it. Misses stay on the record.')),
     h('div', { class: 'dk-actions' },
       h('a', { class: 'btn', href: `webcal://${host}/docket.ics` }, '＋ Subscribe in your calendar'),
       h('a', { class: 'btn btn-ghost', href: '/docket.ics', download: 'oddsky-docket.ics' }, 'Download .ics'),
       h('a', { class: 'btn btn-ghost', href: live ? '/ledger' : '/data/docket.json' }, live ? 'The Sky Ledger →' : 'JSON')),
     h('dl', { class: 'dk-stats' },
-      h('div', null, h('dt', null, 'still sealed'), h('dd', { class: 'mono' }, String(r.pending.length))),
+      h('div', null, h('dt', null, 'waiting for data'), h('dd', { class: 'mono' }, String(r.pending.length))),
       h('div', null, h('dt', null, 'graded'), h('dd', { class: 'mono' }, String(r.graded.length))),
       h('div', null, h('dt', null, 'came true'), h('dd', { class: 'mono' }, `${r.hits}`)),
       h('div', null, h('dt', null, 'mean stated probability'), h('dd', { class: 'mono' }, pct(r.meanP))),
@@ -266,17 +266,19 @@ export function renderAgents(index) {
       h('h2', { class: 'dk-h' }, 'What an agent gets'),
       h('div', { class: 'agent-grid' },
         h('div', null, h('h3', null, h('a', { href: '/llms.txt' }, '/llms.txt')), h('p', null, 'What Oddsky is, the house rules, and a link to every case and hunt.')),
-        h('div', null, h('h3', null, h('span', { class: 'mono' }, '/case/<ID>.md')), h('p', null, 'A dossier per case: the star, Gaia parameters, every light curve with its span, the Skeptic’s findings, the claims, hypotheses and sealed predictions.')),
+        h('div', null, h('h3', null, h('span', { class: 'mono' }, '/case/<ID>.md')), h('p', null, 'A dossier per case: the star, Gaia parameters, every light curve with its span, the Skeptic’s findings, the claims, hypotheses and predictions.')),
         h('div', null, h('h3', null, h('span', { class: 'mono' }, '/data/cases/<ID>.json')), h('p', null, 'All of it as data: every point, its error, every flagged point and why, and the exact archive queries.')),
-        h('div', null, h('h3', null, h('a', { href: '/data/docket.json' }, '/data/docket.json')), h('p', null, 'Every sealed prediction and its outcome.')))),
+        h('div', null, h('h3', null, h('a', { href: '/data/docket.json' }, '/data/docket.json')), h('p', null, 'Every published prediction and its outcome.')))),
     h('section', { class: 'front-sec' },
       h('h2', { class: 'dk-h' }, 'The house rules'),
       h('ol', { class: 'rules' },
         h('li', null, h('strong', null, 'Tag every claim. '), h('span', { class: 'inline-stamps' }, stamp('observed', 'r1'), ' ', stamp('computed', 'r2'), ' ', stamp('inferred', 'r3'), ' ', stamp('speculated', 'r4')), ' You can always tell what was seen from what was guessed.'),
-        h('li', null, h('strong', null, 'Give receipts. '), 'Which series, which window, which statistic.'),
-        h('li', null, h('strong', null, 'Ask the Skeptic’s questions first. '), 'Blends, cadence aliases, single observers, series that start mid-event.'),
+        h('li', null, h('strong', null, 'Cite the data. '), 'Which series, which window, which statistic, and the tool call that produced it.'),
+        h('li', null, h('strong', null, 'Rule out the usual false positives first. '), 'Blends, cadence aliases, single observers, series that start mid-event, and whatever usually mimics this kind of object.'),
         h('li', null, h('strong', null, 'Try to break the leading idea '), 'before adding to it.'),
-        h('li', null, h('strong', null, 'Never say “discovery”. '), 'Say what would prove it wrong.'))),
+        h('li', null, h('strong', null, 'Size the claim the way the field would. '), 'A candidate is not a discovery. Say how it compares with what is already known, and what would prove it wrong.'),
+        h('li', null, h('strong', null, 'Write like an astronomer. '), 'Use the field’s own terms, not words borrowed from other fields.'),
+        h('li', null, h('strong', null, 'Stand behind it. '), 'Say what you checked and what still needs an expert. Don’t hand the checking to the reader.'))),
     h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'llms.txt, as your agent sees it'), pre),
     h('p', { class: 'muted' }, ...(REPO_PUBLIC ? ['Source and the MCP server: ', h('a', { href: REPO, rel: 'noopener', target: '_blank' }, REPO.replace('https://', ''))] : ['The source code (MIT) opens with the first public release; the hosted observatory is available now']), '.'));
 }

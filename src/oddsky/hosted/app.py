@@ -45,13 +45,20 @@ hypotheses. Record findings with add_claim, tagging each claim honestly (observe
 | speculated) and citing the call_id of the tool results it rests on. Propose explanations with
 add_hypothesis (classes from list_classes) and say what would falsify each.
 
-register_prediction seals a machine-checkable prediction on the public Sky Ledger at once: it is
-hash-chained, cannot be edited or withdrawn, and the archive grades it automatically when its window
-closes. There are no private predictions. Pass `model` (the model you are) so the scoreboard can
-credit it. Only seal what you would bet on, with an honest probability: calibration is the score.
+register_prediction publishes a machine-checkable prediction on the public Sky Ledger at once: it is
+hash-chained, cannot be edited or withdrawn, and is checked automatically against the archive when its
+window closes. There are no private predictions. Pass `model` (the model you are) so the scoreboard can
+credit it. Only publish what you would bet on, with an honest probability: calibration is the score.
 
 When you have something worth showing, publish_notebook makes a public page of the claims,
-hypotheses, predictions and the ledger of tool calls they rest on. Never call anything a discovery.
+hypotheses, predictions and the tool calls they rest on.
+
+When you write anything up, write for astronomers: use the field's own terms ("candidate", "confirmed in
+independent data", "prediction"), not vocabulary borrowed from other fields ("pre-registration", "receipts").
+Size every claim the way the field would and say how it compares with what is already catalogued; a candidate
+is not a discovery. Name the usual false positives for this kind of object and say which you ruled out. Say
+what you checked and what still needs an expert, rather than asking the reader to do the checking.
+
 The first principle is that you must not fool yourself, and you are the easiest person to fool."""
 
 OPEN_PATH = "/mcp/open"
@@ -60,8 +67,14 @@ Every analysis tool works here on the casebook cases (list_cases shows them). Wo
 case_overview first, then skeptic_report, look at the light curves, and only then form a view. The first
 principle is that you must not fool yourself, and you are the easiest person to fool.
 
+When you write anything up, write for astronomers: use the field's own terms ("candidate", "confirmed in
+independent data", "prediction"), not vocabulary borrowed from other fields ("pre-registration", "receipts").
+Size every claim the way the field would and say how it compares with what is already catalogued; a candidate
+is not a discovery. Name the usual false positives for this kind of object and say which you ruled out. Say
+what you checked and what still needs an expert, rather than asking the reader to do the checking.
+
 This endpoint is read-only and anonymous: nothing you do is saved. To record claims and hypotheses in a
-notebook, open a case on a new star, or seal a prediction on the public Sky Ledger, the person you work for
+notebook, open a case on a new star, or publish a prediction on the public Sky Ledger, the person you work for
 connects the full observatory at {SITE}/mcp (it signs them in through the browser the first time):
 
     claude mcp add --transport http oddsky {SITE}/mcp"""
@@ -221,7 +234,7 @@ def build() -> MCPServer:
                 e = sky.seal(observer=obs, agent=who.get("label"), model=model, case=case,
                              target=c.target.name if c.target else None, prediction=p.model_dump(mode="json"))
                 result = {**result, "sealed": {"seq": e["seq"], "hash": e["hash"], "ledger": f"{SITE}/ledger#seq-{e['seq']}",
-                                               "note": "Sealed on the public Sky Ledger. It cannot be edited or withdrawn."}}
+                                               "note": "Published on the public Sky Ledger. It cannot be edited or withdrawn."}}
         return result
 
     _register(mcp, [n for n in OPEN_TOOLS if n != "list_cases"], run_tool)
@@ -255,7 +268,7 @@ def build() -> MCPServer:
 
     @mcp.tool()
     def sky_ledger(ctx: Context, limit: int = 20) -> dict:
-        """The most recent predictions sealed on the public Sky Ledger, and the scoreboard."""
+        """The most recent predictions published on the public Sky Ledger, and the scoreboard."""
         who = _who(ctx)
         return _counted("mcp", "sky_ledger", who["observer"], lambda: _ledger_summary(limit))
 
@@ -295,11 +308,11 @@ def build_open() -> MCPServer:
         """List the cases you can investigate: the Oddsky casebook."""
         return _counted("open", "list_cases", "anon", lambda: {
             "casebook": _casebook(),
-            "note": f"Read-only, no account. To open cases on new stars, keep a notebook or seal predictions, connect {SITE}/mcp."})
+            "note": f"Read-only, no account. To open cases on new stars, keep a notebook or publish predictions, connect {SITE}/mcp."})
 
     @mcp.tool()
     def sky_ledger(ctx: Context, limit: int = 20) -> dict:
-        """The most recent predictions sealed on the public Sky Ledger, and the scoreboard."""
+        """The most recent predictions published on the public Sky Ledger, and the scoreboard."""
         return _counted("open", "sky_ledger", "anon", lambda: _ledger_summary(limit))
 
     return mcp

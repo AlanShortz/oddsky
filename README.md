@@ -6,8 +6,12 @@
 
 **An open observatory your AI agent can use.** Point Claude Code, Codex, Cursor or a local model at
 real telescope data on strange stars. What comes back is an investigation you can check: every
-claim is tagged with how we know it, every number has a receipt you can replay, and every prediction
-is sealed and then graded by the sky.
+claim is tagged with how we know it, every number links to the archive query and code that produced it
+(and can be re-run), and every prediction is published before the data that tests it.
+
+Oddsky is run by Alan Shortz, a software developer, not an astronomer. Most of the analysis here was done by
+AI agents (Claude) using these tools, under his direction, and he is responsible for it. Each case says whether a
+professional astronomer has reviewed it. Corrections are welcome: alan@tangohq.com.
 
 Oddsky ships the observatory, not the AI. It costs nothing to run, needs no account or API key,
 and works with whatever agent you already have.
@@ -26,8 +30,8 @@ the casebook, nothing saved.
 claude mcp add --transport http oddsky-open https://oddsky.ai/mcp/open
 ```
 
-Predictions sealed there go on the public, hash-chained [Sky Ledger](https://oddsky.ai/ledger) and are graded by the
-archives. Or run everything locally:
+Predictions made there go on the public, hash-chained [Sky Ledger](https://oddsky.ai/ledger) and are checked
+automatically against the archives. Or run everything locally:
 
 ```bash
 claude mcp add oddsky -- uvx --from git+https://github.com/AlanShortz/oddsky oddsky mcp
@@ -52,7 +56,7 @@ It also found two things no paper has reported, because they happened after the 
 - an apparent 2025 "recovery" in the I and R bands is a step change on one night, a calibration
   artifact in the only optical record.
 
-It then sealed three predictions for 2027 with probabilities attached. The sky will grade them.
+It then published three predictions for 2027 with probabilities attached, to be checked against the data as they arrive.
 
 The optical light curve is 7,115 measurements by one amateur astronomer, Franz-Josef Hambsch (AAVSO
 code HMB). Oddsky credits observers by name, and the Skeptic warns that a single observer is a
@@ -66,8 +70,8 @@ single point of failure.
 | **Archives** | Gaia DR3 (context, neighbours, variability), NEOWISE 2014-2024 (quality-cut, visit-binned), AAVSO (a century of amateur photometry), TESS (SPOC/QLP), ZTF, ATLAS (whole-sky forced photometry, 2015-), ASAS-SN. Every cut is written to provenance. |
 | **The Skeptic** | Deterministic artifact checks: blends inside each survey's beam, saturation, single-observer data, series that start mid-event (against Gaia's baseline), colour coherence across bands, survey-rhythm aliases, unobserved onsets, TESS dips on momentum dumps and sector edges, RUWE. It is code, so it cannot be talked out of a warning. |
 | **Cases** | A case is a directory (`cases/OS-0001/`): `case.yaml` holds the argument, `data/` the evidence, and `ledger.jsonl` every tool call with a digest of its result. Fork = fork. Review = pull request. `oddsky replay OS-0001` re-runs the ledger. |
-| **Trials** | Blind (identity, coordinates and dates scrubbed; name the explanation), hindsight (data cut at a date; forecast what happens next, graded against what actually happened), and salted (real data with planted spacecraft artifacts). Answers are sha256-sealed before anyone runs. |
-| **The viewer** | `web/`: zero-build static site. The shared time axis, tagged claims with receipts, hypotheses, sealed predictions, the Skeptic report, provenance. Red-light mode for the observatory at night. |
+| **Trials** | Blind (identity, coordinates and dates scrubbed; name the explanation), hindsight (data cut at a date; forecast what happens next, graded against what actually happened), and with planted artifacts (real data with fake spacecraft artifacts added). Answer keys are published as sha256 hashes before anyone runs. |
+| **The viewer** | `web/`: zero-build static site. The shared time axis, tagged claims with the tool calls behind them, hypotheses, predictions, the Skeptic report, provenance. Red-light mode for the observatory at night. |
 
 ## First hunts: what Oddsky found, and what it got wrong
 
@@ -81,12 +85,12 @@ explained by any catalogue.**
   new: a VSX submission, not a press release.
 - **The invisible companion that wasn't.** We first folded OS-0012 at 2.38 days, a fifth of its true period. That stacked
   the secondary eclipse onto the primary, so it looked as if a Sun-sized, perfectly dark object blocked 58% of the star
-  every 2.38 days. We had written it up as a candidate opaque disk. An Oddsky referee agent was told to break it. It
+  every 2.38 days. We had written it up as a candidate opaque disk. A second AI agent, set up as an adversarial reviewer, was told to break it. It
   counted which cycles actually showed eclipses, found that only every fifth one did, pulled TESS sector 80 to confirm,
   and fitted an ordinary two-star model (reduced chi² 1.16). It took 30 minutes, and nothing was announced. The tool that
   fooled us now runs a missing-eclipse test automatically.
 - **EE Cep's 2025 eclipse** ([OS-0003](cases/OS-0003)) was 1.44 ± 0.03 mag deep in V, twice 2014's depth (73% of the
-  light blocked against 48%), measured by eight independent AAVSO observers. The referee corrected five overstatements,
+  light blocked against 48%), measured by eight independent AAVSO observers. The independent review corrected five overstatements,
   including the novelty claim: professional-led AAVSO campaigns observed it and plan to publish. Ours is an early
   independent measurement, labelled as such.
 - **NSV 1302** ([OS-0010](cases/OS-0010)): a "suspected variable" since the photographic era, characterised as an
@@ -94,9 +98,11 @@ explained by any catalogue.**
 - **The whole infrared sky, then a star that vanished** ([hunt H-0002](hunts/H-0002)). We read all 146.6 billion NEOWISE
   detections (2014-2024) for 164.7 million stars (Galactic latitude ≥ 10°) on Google Cloud in under two hours, for a few dollars. The question was
   which Sun-like stars suddenly grew hot dust, as ASASSN-21qj did. The pipeline recovered ASASSN-21qj blind at 46σ. After
-  Skeptic and referee vetting, two of the 314 flags survive. In **[OS-0014](cases/OS-0014)**, a G dwarf 420 pc away
+  the artifact checks and an independent review, two of the 314 flags survive. In **[OS-0014](cases/OS-0014)**, a G dwarf 420 pc away
   **vanished for ~95 days in 2017**, more than 99% of its light blocked at the deepest, nearly grey across four optical filters.
-  ASAS-SN, SkyMapper and NEOWISE saw it independently, and comparison stars stayed steady. Afterwards a warm infrared glow
+  ATLAS, SkyMapper and NEOWISE saw it independently, as did the older ASAS-SN Sky Patrol data (17 non-detections), and
+  comparison stars stayed steady. The current Sky Patrol (v2) shows the star constant through the event; we don't yet
+  know why the two ASAS-SN products disagree. Afterwards a warm infrared glow
   appeared, and it was still there in 2024. As far as SIMBAD, VSX, the alert streams and the literature show, nobody has
   reported it. In [OS-0013](cases/OS-0013), a K dwarf grew ~1000 K dust between two visits in 2018.
 - **Hunt H-0004, stars that go dark** ([hunts/H-0004](hunts/H-0004)): the 2,356 WISE-selected R CrB candidates of Tisserand+2020,
@@ -105,23 +111,23 @@ explained by any catalogue.**
   for ZTF was already in a catalogue, which is a result. What nobody had reported: **[OS-0015](cases/OS-0015)**, a dust-shrouded star
   near a star-forming region that goes dark for two to three weeks every 385.7 days, four times in four years, deeper in blue, with no
   secondary eclipse: a translucent dust structure on a one-year orbit. Periodogram-based classifiers never saw it because each
-  eclipse lasts 4% of the orbit. The referee found a fourth eclipse we had missed and removed our "red giant" framing before it
+  eclipse lasts 4% of the orbit. The independent review found a fourth eclipse we had missed and removed our "red giant" framing before it
   went anywhere. ATLAS then showed the same eclipses on the same ephemeris, including a 2023 one ZTF had missed, so the case stands at
-  "reproduced". Two predictions are sealed for 2027-2028. The southern half of the
+  "reproduced". Two predictions for 2027-2028 are published. The southern half of the
   candidate list is still queued on the ATLAS server.
 - **One night in the infrared** ([hunt H-0007](hunts/H-0007)): which of 79,191 bright stars were dramatically brighter or fainter
   on just one of NEOWISE's day-long visits, equally at 3.4 and 4.6 µm? Blind, the search found OS-0014, a dozen dwarf novae in
   outburst and two microlensing events Gaia had already caught. New: **[OS-0016](cases/OS-0016)**, a red giant 3 kpc away toward the
   Galactic anticentre that brightened sevenfold for a few weeks in 2017. NEOWISE and ATLAS saw it on the same night. It is a
-  gravitational microlensing event: a foreground star, probably a faint M dwarf, passed almost exactly in front of it. Two referees
+  gravitational microlensing event: a foreground star, probably a faint M dwarf, passed almost exactly in front of it. Two independent reviews
   checked it. The second cut our parallax claim down: the light curve is lopsided as parallax predicts, but the lens mass is not
-  measured. Gaia DR4 (December 2026) scanned the star three times during the event, and a sealed prediction says what it will show.
+  measured. Gaia DR4 (December 2026) scanned the star three times during the event, and a prediction published in advance says what it will show.
   A second pass over fainter stars found another: **[OS-0017](cases/OS-0017)**, a halo giant more than 6 kpc away that brightened
   at least 2.4 times in March 2020, seen by NEOWISE, ATLAS and ZTF.
 - **The lensing sky** ([hunt H-0008](hunts/H-0008)): the same question for every star in the sky, the Galactic plane included.
   The search read 106.7 billion NEOWISE detections of 195 million stars on Google Cloud in about three hours. Without being told where
   to look, it recovered 64 microlensing events that KMTNet, OGLE, Gaia and ZTF had already found. Our first draft claimed four new
-  events; the referee found three of them in an online-only ZTF table and on TNS. Of the two that survived, ATLAS caught one whole:
+  events; the independent review found three of them in an online-only ZTF table and on TNS. Of the two that survived, ATLAS caught one whole:
   **[OS-0018](cases/OS-0018)**, a reddened giant beyond 5 kpc that brightened 5.4 times on 2022 Sep 19 over about four months, a
   textbook microlensing event that nobody seems to have reported. The other, **[OS-0019](cases/OS-0019)**, brightened once by 60%
   but no simple lens fits it, so it stays a candidate. Fitting these events by hand became a tool any agent can call: `lens_fit`.
@@ -132,14 +138,15 @@ explained by any catalogue.**
 - **One hunt parked**: new R CrB stars (H-0003). Gaia DR3 has already been mined by the experts, and our candidates were a VY
   Scl binary, a Mira, an S star and a T Tauri star.
 
-OS-0014 is the first result here that a professional might call a discovery, pending their check, spectra and Gaia DR4.
+OS-0014 may be the first result here of a genuinely new event. No professional astronomer has reviewed it yet, and a
+spectrum and Gaia DR4 are the next tests.
 The pipeline also caught our own false positive before the internet did. Feynman would have liked that part best.
 
 ## Strange Stars Trial 001
 
 Ten packets of real archive data with names, coordinates and dates removed, including one ordinary
 star and one quiet star with **planted** spacecraft artifacts. Two are hindsight packets, cut at a
-date. The answers were sealed (`sha256 4608af90…`, committed in `eac42b3`) before any investigator
+date. The answer key was published as a hash (`sha256 4608af90…`, committed in `eac42b3`) before any investigator
 ran, then revealed and verified (`oddsky trial verify trials/strange-stars-001`). Two agents used
 the same tools and the same prompt:
 
@@ -154,12 +161,12 @@ What's worth knowing, including the parts that don't flatter anyone:
 
 - **Opus recognised 8 of the 10 packets** (self-reported, tagged as speculation): R CrB, SS Cyg,
   EE Cep, ASASSN-21qj and others. Blinding hides names, not physics. On the two packets it did not
-  recognise (the ordinary star and the salted one) it went 2/2. Trial 002 (below) was built
+  recognise (the ordinary star and the one with planted artifacts) it went 2/2. Trial 002 (below) was built
   to have no famous stars.
 - **EE Cep, from data cut a year before its 2025 eclipse:** Opus timed the next eclipse from the
   previous six (period 2048 d) and registered four forecasts. All four came true, including the one
   it had rated at 45%. Haiku called the star a pulsator.
-- **The salted packet nearly fooled Opus:** artifact 0.33 against dust 0.30. Its reason is a fair
+- **The planted-artifact packet nearly fooled Opus:** artifact 0.33 against dust 0.30. Its reason is a fair
   criticism of us: our planted dips were smoother and longer than real momentum-dump glitches.
   Haiku missed them entirely and called the star normal.
 - **We found a bug in our own grader.** "Brightest" was the 2nd percentile of all points, so dense
@@ -168,7 +175,7 @@ What's worth knowing, including the parts that don't flatter anyone:
   [the scorecards](trials/strange-stars-001/results).
 
 - **Fable 5.2, two weeks later:** same packets, prompt and tool version. It said it recognised the same
-  eight packets and missed one: it saw that every dip in the salted packet sat on a momentum dump and
+  eight packets and missed one: it saw that every dip in the planted-artifact packet sat on a momentum dump and
   then called the star normal (0.80) instead of an instrumental artifact (0.10).
 
 Every claim, hypothesis and prediction the agents made is in `trials/strange-stars-001/runs/`, and
@@ -179,7 +186,7 @@ every tool call in it replays.
 Trial 001 could not tell skill from memory, so Trial 002 uses eight stars from Oddsky's own casebook:
 none famous, several catalogued, none with a paper describing what it does. Five have a scored answer
 (Oddsky's own, and Opus 5.5 contributed to the casebook it comes from); three are open questions where
-only the forecasts are graded, against held-back data. Sealed `sha256 acd28697…` in `00d4310`.
+only the forecasts are graded, against held-back data. Answer key published as `sha256 acd28697…` in `00d4310`.
 
 | | matched the key | Brier | forecasts true | forecast Brier |
 |---|---|---|---|---|
@@ -196,7 +203,7 @@ disk, and two grader rules changed after the reveal. All of that, and every numb
 Every mistake in the first twenty hunts is filed by class in [docs/failures.yaml](docs/failures.yaml), with what caught
 it and what guards against it now. `oddsky doctor` runs those guards over the whole repository (the first run found 12
 tables with star ids rounded by floating point, seven of them unknown). `oddsky agenda` says what is due next: which
-sealed forecasts a coming data release will grade, what waits on a person. [docs/mandate](docs/mandate) is the
+published forecasts a coming data release will settle, what waits on a person. [docs/mandate](docs/mandate) is the
 November 2026 review that produced them: what is established, what failed, and what to build.
 
 ## Run it locally
@@ -243,8 +250,8 @@ Each one is an open invitation to investigate.
 
 AI agents are tireless and fluent, and that makes them dangerous in science, because they produce
 convincing nonsense without effort. Oddsky's answer is structural rather than a matter of tone:
-epistemic tags, receipts, a Skeptic that is code, predictions sealed in advance, and trials with
-sealed answers. Read [the manifesto](docs/MANIFESTO.md) and [how Oddsky keeps itself
+epistemic tags, every number traceable to its query and code, artifact checks written as code, predictions
+published in advance, and trials whose answer keys are published as hashes first. Read [the manifesto](docs/MANIFESTO.md) and [how Oddsky keeps itself
 honest](docs/EPISTEMICS.md).
 
 ## Credits

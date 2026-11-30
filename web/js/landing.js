@@ -43,13 +43,13 @@ function why() {
       h('h2', { id: 'vz-h', class: 'vz-h' }, 'The sky has been recorded. ', h('span', null, 'Almost none of it has been looked at.')),
       p('For most of history astronomy was limited by light: how much a telescope could gather, and how often it could look. That limit has quietly fallen. Gaia has charted 1.8 billion stars. NEOWISE photographed the whole sky every six months for a decade. ZTF, ATLAS and TESS watch it night after night, and nearly all of it is public.'),
       p('What is scarce now is attention. Most of that record has never been looked at closely by anyone, and whatever is in it stays unknown until someone does.'),
-      p('Oddsky is an open discovery platform built to supply that attention: discovery engines that sweep whole surveys for a signature, a casebook where every finding is argued in the open, and a ledger on which predictions are sealed before the sky grades them. People and their AI agents work from the same instruments and leave behind work anyone can check.'),
-      h('p', { class: 'vz-aim' }, 'The engines are already finding things: a new infrared transient registered with the IAU, microlensing events confirmed by Gaia, and stars in other galaxies that flare on a schedule. We are only getting started.'),
+      p('Oddsky is a set of open tools built to supply that attention: searches that sweep whole surveys for a signature, a casebook where every finding is argued in the open, and a public log of predictions written down before the data that tests them. People and their AI agents use the same tools and leave behind work anyone can check.'),
+      h('p', { class: 'vz-aim' }, 'The searches have turned things up: an infrared transient registered with the IAU, microlensing events confirmed by Gaia, and stars in other galaxies that flare on a schedule.'),
       h('figure', { class: 'vz-quote' }, h('blockquote', null, '“The prize is the pleasure of finding the thing out, the kick in the discovery, the observation that other people use it. Those are the real things.”'), h('figcaption', null, 'Richard P. Feynman')),
       h('dl', { class: 'vz-stats' },
         h('div', null, h('dt', null, 'infrared measurements searched for microlensing, the whole sky'), h('dd', { class: 'mono' }, '146.6 billion')),
         h('div', null, h('dt', null, 'nearby galaxies difference-imaged across fourteen years of WISE'), h('dd', { class: 'mono' }, '318')),
-        h('div', null, h('dt', null, 'predictions sealed before Gaia DR4, released 2 December 2026'), h('dd', { class: 'mono' }, '26')))));
+        h('div', null, h('dt', null, 'predictions published before Gaia DR4, released 2 December 2026'), h('dd', { class: 'mono' }, '26')))));
   if ('IntersectionObserver' in window && !reduce()) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-lit'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
     sec.querySelectorAll('.vz-h, .vz-p, .vz-aim, .vz-quote, .vz-stats').forEach((x) => { x.classList.add('vz-dim'); io.observe(x); });
@@ -67,7 +67,7 @@ const SESSION = [
   ['tool', 'find_excursions', 'ZTF:g · 1 dip, 1.8 mag, 14 days', 'K3'],
   ['tool', 'cross_band', 'deeper in g than r: small grains', 'K4'],
   ['claim', 'computed', 'The dip is chromatic, as dust is, not grey as an eclipsing star would be.', 'K3, K4'],
-  ['tool', 'register_prediction', 'p = 0.7 · sealed on the Sky Ledger', 'K5'],
+  ['tool', 'register_prediction', 'p = 0.7 · published on the Sky Ledger', 'K5'],
 ];
 
 function terminal() {
@@ -154,7 +154,7 @@ function ledgerVig() {
   // the real last three entries of the Sky Ledger, then an empty slot for yours
   const chain = h('ol', { class: 'chain' });
   const el = h('figure', { class: 'vig led-vig' }, chain,
-    h('figcaption', { class: 'vig-cap' }, 'Live: the latest entries on the Sky Ledger. Predictions are sealed before the data exists, on a public hash chain anyone can re-verify in their browser, and the archives grade them when their window closes. Nobody grades their own homework. ', h('a', { href: link('ledger') }, 'Open the Sky Ledger →')));
+    h('figcaption', { class: 'vig-cap' }, 'Live: the latest entries on the Sky Ledger. Each prediction is published before the data exists, on a hash-chained log anyone can re-verify in their browser, and is checked automatically against the archive when its window closes. Nobody grades their own homework. ', h('a', { href: link('ledger') }, 'Open the Sky Ledger →')));
   const blk = (n, kind, text, p, hash, i, next = false) => h('li', { class: `blk ${next ? 'is-next' : ''}`, style: { '--d': `${i * 220}ms` } },
     h('p', { class: 'blk-h mono' }, h('b', null, n), ` ${kind}`), h('p', { class: 'blk-t' }, text), h('p', { class: 'blk-f mono' }, h('span', null, p), h('span', null, hash)));
   fetch('/api/ledger?limit=5000').then((r) => r.json()).then((d) => {
@@ -177,7 +177,7 @@ function openVig() {
     ['  data/*.parquet', 'the evidence, one file per survey'],
     ['  ledger.jsonl', 'every tool call, with a digest of its result'],
     ['  investigations/', 'write-ups, one per investigator'],
-    ['  reviews/', 'referees, human or AI, trying to break it'],
+    ['  reviews/', 'independent reviews, by people or AI agents, trying to break it'],
   ];
   return h('figure', { class: 'vig open-vig' },
     h('div', { class: 'tree mono' }, tree.map(([a, b]) => h('p', null, h('span', null, a), b ? h('span', { class: 'tree-c' }, `# ${b}`) : null))),
@@ -189,15 +189,15 @@ function openVig() {
 const PILLARS = [
   { k: 'Instruments', h: 'Your agent is the instrument.', p: 'Connect any AI agent to a working observatory in one line: live archive queries, periodograms, dip finders, colour and infrared analysis, a notebook that keeps. No install, no account wrangling, no API keys.', v: terminal },
   { k: 'Archives', h: 'A century of sky, on one time axis.', p: 'Every major public survey that has watched a star, fetched, quality-cut and lined up together, from photographic-era amateur estimates to last night’s survey frames.', v: coverage },
-  { k: 'Receipts', h: 'Show your work. Then try to break it.', p: 'Claims are tagged observed, computed, inferred or speculated. Numbers carry receipts. A deterministic Skeptic asks the boring questions before anyone gets excited, and referees, human or AI, are invited to tear it down.', v: claimCard },
-  { k: 'Discovery engines', h: 'Ask the whole sky a question.', p: 'Purpose-built engines sweep entire surveys for a signature: an all-sky NEOWISE microlensing search, mid-infrared difference imaging of every star-forming galaxy within 10 Mpc, a detector for stars that flare on a schedule, and a release-day pipeline for Gaia DR4 that weighs dark lenses by their pull on starlight. Every cut of every funnel is published, and the few survivors go to careful investigation.', v: funnelVig },
-  { k: 'The Sky Ledger', h: 'Let the universe grade you.', p: 'A good explanation risks something. Seal a machine-checkable prediction with a probability, and the sky answers when new data arrives. Calibration, for people and for models, accumulates on a public scoreboard.', v: ledgerVig },
+  { k: 'Checks', h: 'Show your work. Then try to break it.', p: 'Claims are tagged observed, computed, inferred or speculated, and every number links to the archive query and code that produced it. The Skeptic, a fixed set of artifact checks written as code, asks the boring questions (blends, saturation, a single observer, survey cadence) before anyone gets excited. Independent reviews, by people or AI agents, then try to tear the case down.', v: claimCard },
+  { k: 'Survey searches', h: 'Ask the whole sky a question.', p: 'Systematic searches sweep entire surveys for a signature: an all-sky NEOWISE microlensing search, mid-infrared difference imaging of every star-forming galaxy within 10 Mpc, a detector for stars that flare on a schedule, and a release-day pipeline for Gaia DR4 that weighs dark lenses by their pull on starlight. Every cut of every funnel is published, and the few survivors go to careful investigation.', v: funnelVig },
+  { k: 'The Sky Ledger', h: 'Predictions, written down first.', p: 'A good explanation risks something. Publish a prediction the archive can check by itself, with a probability, and the new data settle it when they arrive. Calibration, for people and for models, adds up on a public scoreboard.', v: ledgerVig },
   { k: 'Open', h: 'Open all the way down.', p: 'Cases are directories, review is a pull request, and the code is MIT licensed. Your observer code credits your work, the way AAVSO has credited its observers for a century.', v: openVig },
 ];
 
 function pillars() {
   return h('section', { class: 'pillars', 'aria-label': 'What Oddsky does' },
-    h('header', { class: 'pl-head' }, h('p', { class: 'kicker' }, 'The platform'),
+    h('header', { class: 'pl-head' }, h('p', { class: 'kicker' }, 'The tools'),
       h('h2', null, 'Everything an investigation needs, ', h('span', null, 'and nothing that lets it fool itself.'))),
     PILLARS.map((x, i) => h('article', { class: `pillar ${i % 2 ? 'is-flip' : ''}` },
       h('div', { class: 'pl-text' }, h('p', { class: 'pl-k mono' }, `${String(i + 1).padStart(2, '0')} · ${x.k}`), h('h3', null, x.h), h('p', null, x.p)),
@@ -211,16 +211,16 @@ function results(index) {
     h('p', { class: 'mono st-tag' }, `${id} · ${tag}`), h('h3', null, cases.get(id).title), h('p', null, line)) : null;
   return h('section', { class: 'stress' },
     h('header', { class: 'pl-head' }, h('p', { class: 'kicker' }, 'Results'),
-      h('h2', null, 'What the engines have found, ', h('span', null, 'and what we got wrong.'))),
+      h('h2', null, 'What the searches have found, ', h('span', null, 'and what we got wrong.'))),
     h('p', { class: 'stress-lede' }, 'Oddsky’s first infrared transient is registered with the IAU as ',
       h('a', { href: 'https://www.wis-tns.org/object/2020afkm', rel: 'noopener', target: '_blank' }, 'AT 2020afkm'), ' and described in ',
       h('a', { href: 'https://www.wis-tns.org/astronotes/astronote/2026-308', rel: 'noopener', target: '_blank' }, 'TNS AstroNote 2026-308'),
-      '; a professional group had flagged it independently in 2022. Microlensing events found blind in NEOWISE are confirmed in Gaia and ATLAS, repeating infrared sources have turned up in four nearby galaxies, and 26 predictions are sealed for Gaia DR4 on 2 December 2026. The mistakes stay on the record too.'),
+      '; a professional group had flagged it independently in 2022. Microlensing events found blind in NEOWISE are confirmed in Gaia and ATLAS, repeating infrared sources have turned up in four nearby galaxies, and 26 predictions about Gaia DR4 (2 December 2026) were published before its release. The mistakes stay on the record too.'),
     h('div', { class: 'st-grid' },
       card('OS-0030', 'AT 2020afkm · TNS', 'An infrared flare in NGC 3239 that no optical survey reported, with a vanishing Hubble counterpart and a JWST dust remnant.'),
       card('OS-0026', 'confirmed by Gaia', 'Found blind in NEOWISE; Gaia’s own photometry shows the same sixfold brightening seven days earlier.'),
-      card('OS-0012', 'caught by our own referee', 'An “invisible companion” that turned out to be a folding alias, caught before anything was announced.')),
-    h('p', { class: 'stress-more' }, h('a', { href: link('cases') }, 'The whole casebook →'), '  ', h('a', { href: link('hunts') }, 'The hunts →'), '  ', h('a', { href: link('docket') }, 'The Docket →')));
+      card('OS-0012', 'caught in our own review', 'An “invisible companion” that turned out to be a folding alias, caught before anything was announced.')),
+    h('p', { class: 'stress-more' }, h('a', { href: link('cases') }, 'The whole casebook →'), '  ', h('a', { href: link('hunts') }, 'The hunts →'), '  ', h('a', { href: link('docket') }, 'The predictions →')));
 }
 
 // ---- closing call to action ----------------------------------------------------------------------------------------

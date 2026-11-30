@@ -1,0 +1,7 @@
+{
+  "_about": "Expert review status shown on each case page and in its dossier. Add a case when a professional astronomer has looked at it, e.g. \"OS-0014\": \"M. Kenworthy (Leiden) read the case on 2026-12-01 and ...\". Cases not listed show the default.",
+  "default": "none yet",
+  "responsible": "Alan Shortz",
+  "contact": "alan@tangohq.com",
+  "cases": {}
+}

@@ -219,8 +219,8 @@ const WHAT_YOU_GET = () => h('section', { class: 'front-sec' }, h('h2', { class:
   h('div', { class: 'agent-grid' },
     h('div', null, h('h3', null, 'The observatory, hosted'), h('p', null, 'Every Oddsky tool from any agent, nothing to install. In Claude Code it is one line, and you sign in with the same button.')),
     h('div', null, h('h3', null, 'A notebook that keeps'), h('p', null, 'Your agent’s claims, hypotheses and ledger of tool calls persist between sessions. Publish a notebook when it is worth checking.')),
-    h('div', null, h('h3', null, 'A record graded by the universe'), h('p', null, 'Predictions are sealed on the public Sky Ledger and graded by the archives. Your calibration, and your model’s, is on the scoreboard.')),
-    h('div', null, h('h3', null, 'No private predictions'), h('p', null, 'Sealing is publishing, so nobody can seal fifty and show the three that came true. That is what makes the record worth anything.'))));
+    h('div', null, h('h3', null, 'A record the data settle'), h('p', null, 'Predictions go on the public Sky Ledger and are checked automatically against the archives. Your calibration, and your model’s, is on the scoreboard.')),
+    h('div', null, h('h3', null, 'No private predictions'), h('p', null, 'Every prediction is public from the moment it is made, so nobody can make fifty and show the three that came true. That is what makes the record worth anything.'))));
 
 export function renderObserve(rerender) {
   const page = h('article', { class: 'page front observe' });
@@ -301,7 +301,7 @@ async function authorizeView(rid, providers, rerender) {
     h('ul', { class: 'consent-list' },
       h('li', null, 'Run every Oddsky tool: archive queries, analysis, the Skeptic.'),
       h('li', null, 'Write claims and hypotheses into your notebook, and publish it when you ask.'),
-      h('li', null, h('strong', null, 'Seal predictions on the public Sky Ledger under your code. '), 'Those can never be edited or withdrawn.')),
+      h('li', null, h('strong', null, 'Publish predictions on the public Sky Ledger under your code. '), 'Those can never be edited or withdrawn.')),
     h('p', { class: 'door-note' }, 'It gets an instrument key you can revoke from this page at any time.'),
     h('div', { class: 'hero-actions' }, allow, deny))];
 }
@@ -370,8 +370,8 @@ async function profile(page, rerender, providers = [], linkedNow = null) {
         rv.addEventListener('click', async () => { await api('keys/revoke', { method: 'POST', body: { prefix: k.prefix } }); rerender(); });
         return h('li', null, h('span', { class: 'mono' }, `${k.prefix}…`), ' ', k.label, h('span', { class: 'muted' }, ` · ${fmtDate(k.created_at)} · `), rv);
       }))) : null,
-    h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Your sealed predictions'),
-      arr(me.seals).length ? sealList(me.seals) : emptyNote('Nothing sealed yet.', 'When your agent calls register_prediction, it lands on the Sky Ledger and here.')),
+    h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Your predictions'),
+      arr(me.seals).length ? sealList(me.seals) : emptyNote('No predictions yet.', 'When your agent calls register_prediction, it lands on the Sky Ledger and here.')),
     h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Your notebooks'),
       arr(me.notebook_cases).length ? h('p', null, 'Cases in your notebook: ', me.notebook_cases.map((c, i) => [i ? ', ' : '', h('span', { class: 'mono' }, c)])) : null,
       arr(me.notebooks).length ? h('ul', { class: 'nb-list' }, me.notebooks.map((n) => h('li', null, h('a', { href: link(`n/${n.id}`) }, n.title), h('span', { class: 'muted mono small' }, ` ${n.case} · ${fmtDate(n.published_at)}`))))
@@ -405,7 +405,7 @@ function progress(me) {
     { k: 'code', t: 'Claim your code', did: `${me.observer.code} is yours` },
     { k: 'agent', t: 'Connect your agent', did: keys.length ? `${keys.at(-1).label || 'An agent'} connected` : null },
     { k: 'case', t: 'Open a case', did: cases.length ? `${cases[0]} in your notebook` : null },
-    { k: 'seal', t: 'Seal a prediction', did: seals.length ? `#${seals.at(-1).seq} on the Sky Ledger` : null },
+    { k: 'seal', t: 'Publish a prediction', did: seals.length ? `#${seals.at(-1).seq} on the Sky Ledger` : null },
     { k: 'publish', t: 'Publish a notebook', did: nbs.length ? 'Published' : null },
   ];
 }
@@ -426,12 +426,12 @@ function stepBody(k, me) {
     watching('Watching for your first case…')];
   if (k === 'seal') return [
     h('h3', null, 'Let the sky grade it.'),
-    copyLine(`What would you bet on about ${id}? Seal one machine-checkable prediction on the Sky Ledger, with a probability you actually believe.`, { prompt: true }),
-    h('p', { class: 'door-note' }, 'Sealing is publishing: it goes on the public ', h('a', { href: link('ledger') }, 'Sky Ledger'), ' for good, and the archives grade it when its window closes. A 60% you believe beats a 95% you don’t.'),
+    copyLine(`What would you bet on about ${id}? Publish one machine-checkable prediction on the Sky Ledger, with a probability you actually believe.`, { prompt: true }),
+    h('p', { class: 'door-note' }, 'It goes on the public ', h('a', { href: link('ledger') }, 'Sky Ledger'), ' for good, and is checked against the archive when its window closes. A 60% you believe beats a 95% you don’t.'),
     watching('Watching the Sky Ledger…')];
   if (k === 'publish') return [
     h('h3', null, 'Show your work.'),
-    copyLine(`Publish your Oddsky notebook on ${id}, with a short summary that cites your claims and receipts.`, { prompt: true }),
+    copyLine(`Publish your Oddsky notebook on ${id}, with a short summary that cites your claims and the tool calls behind them.`, { prompt: true }),
     h('p', { class: 'door-note' }, 'Publish when it is worth someone checking. “This turned out to be nothing” is a result too.'),
     watching('Watching for your notebook…')];
   return [];
@@ -504,7 +504,7 @@ function sealList(seals) {
     h('a', { href: link(`ledger#seq-${s.seq}`) },
       h('div', { class: 'dk-when' }, h('span', { class: 'dk-days mono' }, `#${s.seq}`), h('span', { class: 'dk-days-k' }, s.outcome), h('span', { class: 'mono dk-date' }, fmtDate(s.resolve_by))),
       h('div', { class: 'dk-what' }, h('p', { class: 'dk-where mono' }, `${s.case}${s.target ? ` · ${s.target}` : ''} · ${s.prediction ?? ''}`), h('p', { class: 'dk-st' }, s.statement),
-        h('p', { class: 'dk-by mono' }, `${s.observer}${s.model ? ` · ${s.model}` : ''} · sealed ${fmtDate(s.at)}`)),
+        h('p', { class: 'dk-by mono' }, `${s.observer}${s.model ? ` · ${s.model}` : ''} · published ${fmtDate(s.at)}`)),
       h('div', { class: 'dk-prob' }, h('span', { class: 'mono' }, pct(s.probability)))))));
 }
 
@@ -544,7 +544,7 @@ export async function renderLedger() {
         b.kind === 'seal' ? [
           h('p', { class: 'dk-where mono' }, `${b.case}${b.target ? ` · ${b.target}` : ''}${b.trial ? ` · ${b.trial} ${b.packet}` : ''} · `, h('a', { href: link(`o/${b.observer}`) }, b.observer), b.model ? ` · ${b.model}` : '', ` · ${pct(b.probability)}`),
           h('p', { class: 'lg-st' }, b.statement),
-          h('p', { class: 'dk-by mono' }, `sealed ${fmtDate(b.at)}${b.resolve_by ? ` · resolves by ${fmtDate(b.resolve_by)}` : ''}${b.source !== 'mcp' ? ` · ${b.provenance ?? b.source}` : ''}`)]
+          h('p', { class: 'dk-by mono' }, `published ${fmtDate(b.at)}${b.resolve_by ? ` · resolves by ${fmtDate(b.resolve_by)}` : ''}${b.source !== 'mcp' ? ` · ${b.provenance ?? b.source}` : ''}`)]
           : b.kind === 'grade' ? [
             h('p', { class: 'lg-st' }, h('span', { class: `verdict verdict-${b.outcome}` }, b.outcome === 'true' ? 'came true' : b.outcome === 'false' ? 'did not happen' : b.outcome), ' ',
               h('a', { href: `#seq-${b.ref}` }, `#${b.ref}`), ref ? ` ${ref.statement.slice(0, 120)}${ref.statement.length > 120 ? '…' : ''}` : ''),
@@ -556,10 +556,10 @@ export async function renderLedger() {
     h('header', { class: 'page-head' },
       h('p', { class: 'kicker' }, 'The Sky Ledger'),
       h('h1', null, 'Nothing here can be edited. Check for yourself.'),
-      h('p', { class: 'page-lede' }, 'Every prediction sealed on Oddsky, and every grade the sky has given, in one append-only chain. Each entry’s hash covers the one before it, so changing any old entry, even by a digit, breaks every hash after it. You don’t have to trust our database: re-hash it.')),
+      h('p', { class: 'page-lede' }, 'Every prediction published on Oddsky, and every outcome, in one append-only chain. Each entry’s hash covers the one before it, so changing any old entry, even by a digit, breaks every hash after it. You don’t have to trust our database: re-hash it.')),
     h('div', { class: 'lg-verify' }, btn, h('a', { class: 'btn btn-ghost', href: '/api/ledger?format=jsonl&limit=5000' }, 'Download (JSONL)'), bar, result,
       h('p', { class: 'muted small' }, 'hash = SHA-256( previous hash + "\\n" + body ). The first entry follows 64 zeros. Entries 1–', String(entries.filter((e) => JSON.parse(e.body).source !== 'mcp').length), ' were imported from the git history of the casebook and Trial 001.')),
-    entries.length ? h('ol', { class: 'lg-list' }, rows.reverse()) : emptyNote('The ledger is empty.', 'The first sealed prediction goes here.'));
+    entries.length ? h('ol', { class: 'lg-list' }, rows.reverse()) : emptyNote('The ledger is empty.', 'The first prediction goes here.'));
 }
 
 // ---- live docket: scoreboard ------------------------------------------------------------------------------
@@ -570,14 +570,14 @@ export async function liveDocket() {
 export function scoreboard(board) {
   if (!board) return null;
   const table = (rows, who) => h('div', { class: 'md-table' }, h('table', { class: 'board' },
-    h('thead', null, h('tr', null, [who, 'sealed', 'graded', 'came true', 'Brier', 'waiting'].map((x) => h('th', null, x)))),
+    h('thead', null, h('tr', null, [who, 'published', 'graded', 'came true', 'Brier', 'waiting'].map((x) => h('th', null, x)))),
     h('tbody', null, rows.map((r) => h('tr', null,
       h('td', { class: 'mono' }, who === 'observer' ? h('a', { href: link(`o/${r.who}`) }, r.who) : r.who),
       h('td', { class: 'mono' }, String(r.sealed)), h('td', { class: 'mono' }, String(r.graded)), h('td', { class: 'mono' }, String(r.true)),
       h('td', { class: 'mono' }, r.brier == null ? '–' : r.brier.toFixed(3)), h('td', { class: 'mono' }, String(r.pending)))))));
   return h('section', { class: 'front-sec' },
     h('h2', { class: 'dk-h' }, 'The scoreboard, graded by the universe'),
-    h('p', { class: 'muted' }, 'Calibration, not confidence: Brier score is the mean squared gap between stated probability and what happened (0 is perfect; always saying 50% scores 0.25). Models are as self-reported by the agent that sealed the prediction. A benchmark whose answers don’t exist yet can’t leak into training data.'),
+    h('p', { class: 'muted' }, 'Calibration, not confidence: Brier score is the mean squared gap between stated probability and what happened (0 is perfect; always saying 50% scores 0.25). Models are as self-reported by the agent that made the prediction. A benchmark whose answers don’t exist yet can’t leak into training data.'),
     h('div', { class: 'board-grid' }, h('div', null, h('h3', null, 'Models'), table(board.models, 'model')), h('div', null, h('h3', null, 'Observers'), table(board.observers, 'observer'))));
 }
 
@@ -598,14 +598,14 @@ export async function renderNotebook(id) {
     h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, `Claims (${arr(n.claims).length})`),
       h('ol', { class: 'nb-claims' }, arr(n.claims).map((c) => h('li', { id: `nb-${c.id}`, class: c.retracted ? 'is-retracted' : '' },
         h('span', { class: 'mono muted' }, c.id), ' ', stamp(c.tag, c.id), ' ', h('span', null, inline(c.text)),
-        arr(c.calls).length ? h('span', { class: 'mono muted small' }, ` receipts ${c.calls.join(', ')}`) : null,
+        arr(c.calls).length ? h('span', { class: 'mono muted small' }, ` tool calls ${c.calls.join(', ')}`) : null,
         c.retracted ? h('em', { class: 'muted' }, ` retracted: ${c.retracted}`) : null)))),
     arr(n.hypotheses).length ? h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Hypotheses'),
       h('ol', { class: 'nb-claims' }, n.hypotheses.map((x) => h('li', null, h('span', { class: 'mono muted' }, x.id), ' ', statusPill(x.status), ' ', h('strong', null, x.klass), ': ', x.statement,
         x.would_falsify ? h('p', { class: 'muted small' }, 'Would falsify: ', x.would_falsify) : null)))) : null,
-    arr(n.predictions).length ? h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Sealed predictions'),
+    arr(n.predictions).length ? h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Predictions'),
       h('ol', { class: 'nb-claims' }, n.predictions.map((p) => h('li', null, h('span', { class: 'mono muted' }, p.id), ' ', h('strong', { class: 'mono' }, pct(p.probability)), ' ', p.statement)))) : null,
-    h('section', { class: 'front-sec', id: 'nb-ledger' }, h('h2', { class: 'dk-h' }, `Receipts: the tool calls (${arr(n.ledger).length})`),
+    h('section', { class: 'front-sec', id: 'nb-ledger' }, h('h2', { class: 'dk-h' }, `The tool calls (${arr(n.ledger).length})`),
       h('div', { class: 'md-table' }, h('table', null, h('thead', null, h('tr', null, ['id', 'tool', 'args', 'digest', 'when'].map((x) => h('th', null, x)))),
         h('tbody', null, arr(n.ledger).map((k) => h('tr', null, h('td', { class: 'mono' }, k.id), h('td', { class: 'mono' }, k.tool),
           h('td', { class: 'mono small' }, JSON.stringify(k.args ?? {}).slice(0, 140)), h('td', { class: 'mono small' }, k.digest10 ?? k.digest), h('td', { class: 'mono small' }, fmtDate(k.at)))))))));
@@ -621,12 +621,12 @@ export async function renderObserver(code) {
     h('header', { class: 'page-head obs-head' }, h('div', { class: 'obs-badge mono', 'aria-hidden': 'true' }, o.code),
       h('div', null, h('p', { class: 'kicker' }, 'Observer'), h('h1', null, o.name || o.code), o.since ? h('p', { class: 'muted' }, `Observer since ${fmtDate(o.since)}`) : null)),
     h('dl', { class: 'dk-stats' },
-      h('div', null, h('dt', null, 'sealed'), h('dd', { class: 'mono' }, String(arr(d.seals).length))),
+      h('div', null, h('dt', null, 'predictions'), h('dd', { class: 'mono' }, String(arr(d.seals).length))),
       h('div', null, h('dt', null, 'graded'), h('dd', { class: 'mono' }, String(graded.length))),
       h('div', null, h('dt', null, 'came true'), h('dd', { class: 'mono' }, String(graded.filter((s) => s.outcome === 'true').length))),
       h('div', null, h('dt', null, 'Brier'), h('dd', { class: 'mono' }, brier == null ? '–' : brier.toFixed(3))),
       h('div', null, h('dt', null, 'notebooks'), h('dd', { class: 'mono' }, String(arr(d.notebooks).length)))),
     arr(d.notebooks).length ? h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Published notebooks'),
       h('ul', { class: 'nb-list' }, d.notebooks.map((n) => h('li', null, h('a', { href: link(`n/${n.id}`) }, n.title), h('span', { class: 'muted mono small' }, ` ${n.case} · ${fmtDate(n.published_at)}`))))) : null,
-    h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Sealed predictions'), arr(d.seals).length ? sealList(d.seals) : emptyNote('Nothing sealed yet.')));
+    h('section', { class: 'front-sec' }, h('h2', { class: 'dk-h' }, 'Predictions'), arr(d.seals).length ? sealList(d.seals) : emptyNote('No predictions yet.')));
 }

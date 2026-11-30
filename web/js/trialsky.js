@@ -109,7 +109,7 @@ export function skyChart(sky, agents, target) {
         h('span', { class: 'tsky-swatch is-true' }), 'forecast came true ', h('span', { class: 'tsky-swatch is-false' }), 'did not')),
     h('div', { class: 'tsky-scroll' }, svg),
     h('figcaption', { class: 'tsky-cap muted small' },
-      `Nightly medians of ${sky.series}, the data the grader read. Each bracket is one sealed forecast: its window, its magnitude line, and the side of the line the agent said the sky would be on.`,
+      `Nightly medians of ${sky.series}, the data the grader read. Each bracket is one forecast, published before the data were revealed: its window, its magnitude line, and the side of the line the agent said the sky would be on.`,
       undrawn.length ? ` ${undrawn.length} forecast${undrawn.length > 1 ? 's' : ''} about other series or statistics ${undrawn.length > 1 ? 'are' : 'is'} listed below but not drawn.` : ''));
   /** Envelopes call this on hover/focus so the reader can find a forecast on the chart. */
   wrap.highlight = (key) => {

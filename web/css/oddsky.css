@@ -1657,3 +1657,8 @@ html, body { overflow-x: clip; }
 .tonight { overflow-wrap: anywhere; }
 .tn-facts { min-width: 0; }
 @media (max-width: 520px) { .tn-facts { grid-template-columns: 1fr; } .tn-card { padding: 14px 12px 10px; } }
+
+/* who answers for a case, under its title */
+.case-review { font-size: 14px; color: var(--ink-2); margin: -6px 0 18px; max-width: 72ch; line-height: 1.5; }
+.case-review-k { font-weight: 600; color: var(--ink); }
+.is-card .case-review { display: none; }
