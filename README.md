@@ -11,7 +11,7 @@ claim is tagged with how we know it, every number links to the archive query and
 
 Oddsky is run by Alan Shortz, a software developer, not an astronomer. Most of the analysis here was done by
 AI agents (Claude) using these tools, under his direction, and he is responsible for it. Each case says whether a
-professional astronomer has reviewed it. Corrections are welcome: alan@tangohq.com.
+professional astronomer has reviewed it. Corrections are welcome: alan@oddsky.ai.
 
 Oddsky ships the observatory, not the AI. It costs nothing to run, needs no account or API key,
 and works with whatever agent you already have.

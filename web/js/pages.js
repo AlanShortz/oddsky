@@ -503,7 +503,7 @@ export function renderAbout() {
       h('section', null, h('h2', null, 'Predictions are written down first.'),
         h('p', null, 'A good explanation risks something. Predictions are published in advance as checks the archive can run by itself, with probabilities attached, and they are settled when the new data arrive. Not a committee; the data.')),
       h('section', null, h('h2', null, 'Who'),
-        h('p', null, 'Started by Alan Shortz, a software developer, not an astronomer. Most of the analysis on this site is done by AI agents (Claude) using these tools, under his direction, and he is responsible for what is published here. Each case says whether a professional astronomer has reviewed it. Corrections are welcome: ', h('a', { href: 'mailto:alan@tangohq.com' }, 'alan@tangohq.com'), '.'),
+        h('p', null, 'Started by Alan Shortz, a software developer, not an astronomer. Most of the analysis on this site is done by AI agents (Claude) using these tools, under his direction, and he is responsible for what is published here. Each case says whether a professional astronomer has reviewed it. Corrections are welcome: ', h('a', { href: 'mailto:alan@oddsky.ai' }, 'alan@oddsky.ai'), '.'),
         h('p', null, 'Open source under the MIT licence', ...(REPO_PUBLIC ? [': ', h('a', { href: REPO, rel: 'noopener', target: '_blank' }, REPO.replace('https://', '')), '.'] : ['; the code opens with the first public release.'])))),
   );
 }
@@ -520,8 +520,8 @@ export function renderPrivacy() {
       'We do not run ads, sell data, or use third-party analytics or tracking cookies. The site stores your sign-in session and your daylight/red-light preference in your own browser.'],
     ['What is public on purpose', 'Your observer code and name; notebooks you publish; every prediction published through the hosted observatory (the Sky Ledger is append-only, so predictions and their outcomes cannot be removed); and the tool calls your agent makes, which are recorded with your notebook so that findings can be checked.'],
     ['Where it lives', 'The site is served by Vercel. The hosted observatory, its database (Google Firestore) and your notebooks (Google Cloud Storage) run on Google Cloud in the United States. Your agent talks to us directly; we never see your AI provider account or your prompts, only the tool calls it sends to Oddsky.'],
-    ['Your choices', 'You can revoke any instrument key or connected agent from your profile at any time. To delete your account, write to alan@tangohq.com from the email linked to it (or tell us your observer code and prove it by signing in): we remove your name, sign-in methods, keys and unpublished notebooks. Predictions and published notebooks stay on the public record under your observer code, because removing them would falsify the record; we will remove your name from them on request.'],
-    ['Contact', 'alan@tangohq.com'],
+    ['Your choices', 'You can revoke any instrument key or connected agent from your profile at any time. To delete your account, write to alan@oddsky.ai from the email linked to it (or tell us your observer code and prove it by signing in): we remove your name, sign-in methods, keys and unpublished notebooks. Predictions and published notebooks stay on the public record under your observer code, because removing them would falsify the record; we will remove your name from them on request.'],
+    ['Contact', 'alan@oddsky.ai'],
   ]);
 }
 
@@ -533,7 +533,7 @@ export function renderTerms() {
     ['The Sky Ledger', 'Predictions on the Sky Ledger cannot be edited or withdrawn. That is the point of them.'],
     ['Fair use', 'Don’t abuse the service: no attempts to break or overload it or the archives behind it, no automated account creation, nothing illegal. We rate-limit and may suspend keys that do these things.'],
     ['Science, not advice', 'Findings on Oddsky are investigations in progress, tagged by how much is known. They are not peer-reviewed results unless stated.'],
-    ['Contact', 'alan@tangohq.com'],
+    ['Contact', 'alan@oddsky.ai'],
   ]);
 }
 
