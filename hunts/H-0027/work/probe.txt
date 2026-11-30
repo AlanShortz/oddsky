@@ -1,0 +1,692 @@
+== https://archive.stsci.edu/hlsps/phat/v1/  [200, 1506797 bytes, text/html;charset=ISO-8859-1]
+   /hlsps/phat/ 
+   hlsp_phat_hst_readme.txt 
+   2 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/phat/v2/  [200, 105823 bytes, text/html;charset=ISO-8859-1]
+   /hlsps/phat/ 
+   hlsp_phat_hst_v2photometry_readme.txt 
+   2 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/phat/v3/  [200, 32411 bytes, text/html;charset=ISO-8859-1]
+   /hlsps/phat/ 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b01-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b01-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b01-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b01-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b02-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b02-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b02-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b02-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b02-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b03-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b03-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b03-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b03-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b03-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b04-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b04-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b04-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b04-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b04-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b05-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b05-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b05-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b05-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b05-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b06-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b06-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b06-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b06-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b06-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b07-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b07-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b07-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b07-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b07-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b08-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b08-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b08-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b08-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b08-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b09-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b09-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b09-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b09-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b09-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b10-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b10-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b10-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b10-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b10-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b11-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b11-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b11-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b11-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b11-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b12-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b12-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b12-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b12-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b12-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b13-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b13-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b13-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b13-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b13-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b14-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b14-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b14-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b14-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b14-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b15-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b15-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b15-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b15-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b15-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b16-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b16-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b16-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b16-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b16-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b17-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b17-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b17-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b17-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b17-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b18-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b18-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b18-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b18-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b18-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b19-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b19-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b19-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b19-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b19-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b20-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b20-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b20-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b20-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b20-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b21-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b21-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b21-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b21-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b21-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b22-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b22-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b22-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b22-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b22-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b23-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b23-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b23-east_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot.fits 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b23-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns.txt 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_m31-b23-west_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all.txt.gz 
+   115 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/phat/download_scripts/  [200, 62185 bytes, text/html;charset=ISO-8859-1]
+   /hlsps/phat/ 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12055-m31-b21_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12056-m31-b15_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12057-m31-b09_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12058-m31-b01_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12059-m31-b17_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12070-m31-b23_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12071-m31-b12_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12072-m31-b14_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12073-m31-b02_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12074-m31-b05_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12075-m31-b08_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12076-m31-b22_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12105-m31-b06_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12106-m31-b16_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12107-m31-b04_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12108-m31-b18_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12109-m31-b03_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12110-m31-b19_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12111-m31-b10_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12112-m31-b20_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12113-m31-b07_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12114-m31-b13_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v1_dolparam-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v1_drz-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v1_gst-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v1_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v1_rgb-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v1_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v2_phot-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v2_st-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v3_columns-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-all-download.sh 
+   hlsp_phat_hst_wfc3-uvis-acs-wfc-wfc3-ir_12115-m31-b11_f275w-f336w-f475w-f814w-f110w-f160w_v3_phot-download.sh 
+   254 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/phatter/  [200, 7470 bytes, text/html;charset=ISO-8859-1]
+   /hlsps/ 
+   hlsp_phatter_hst_acs-wfc3_m33_all_v1_readme.txt 
+   2 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/scylla/  [200, 5766 bytes, text/html;charset=ISO-8859-1]
+   /hlsps/ 
+   hlsp_scylla_hst_wfc3_lmc-smc_multi_v1_av-map-readme.txt 
+   hlsp_scylla_hst_wfc3_lmc-smc_multi_v1_beast-cat-readme.txt 
+   hlsp_scylla_readme.txt 
+   lmc-01/ 
+   lmc-02/ 
+   lmc-03/ 
+   lmc-04/ 
+   lmc-05/ 
+   lmc-06/ 
+   lmc-07/ 
+   lmc-08/ 
+   lmc-09/ 
+   lmc-10/ 
+   lmc-11/ 
+   lmc-13/ 
+   lmc-15/ 
+   lmc-16/ 
+   lmc-17/ 
+   lmc-19/ 
+   lmc-20/ 
+   lmc-21/ 
+   lmc-22/ 
+   lmc-24/ 
+   lmc-27/ 
+   lmc-29/ 
+   lmc-30/ 
+   lmc-32/ 
+   lmc-33/ 
+   lmc-34/ 
+   lmc-35/ 
+   lmc-36/ 
+   lmc-37/ 
+   lmc-38/ 
+   lmc-39/ 
+   lmc-40/ 
+   lmc-41/ 
+   lmc-42/ 
+   lmc-43/ 
+   lmc-44/ 
+   lmc-45/ 
+   lmc-47/ 
+   lmc-48/ 
+   lmc-49/ 
+   lmc-50/ 
+   lmc-52/ 
+   lmc-53/ 
+   lmc-54/ 
+   lmc-55/ 
+   lmc-56/ 
+   lmc-57/ 
+   lmc-59/ 
+   lmc-m01/ 
+   lmc-m02/ 
+   lmc-m03/ 
+   lmc-m04/ 
+   lmc-m05/ 
+   lmc-m06/ 
+   lmc-m07/ 
+   lmc-m08/ 
+   lmc-m09/ 
+   lmc-m10/ 
+   lmc-m11/ 
+   lmc-m12/ 
+   lmc-m13/ 
+   lmc-m14/ 
+   lmc-m15/ 
+   lmc-m16/ 
+   lmc-m17/ 
+   lmc-m18/ 
+   lmc-m19/ 
+   lmc-m20/ 
+   lmc-m21/ 
+   lmc-m22/ 
+   lmc-m23/ 
+   lmc-m24/ 
+   lmc-m25/ 
+   lmc-m26/ 
+   lmc-m27/ 
+   lmc-m28/ 
+   lmc-m29/ 
+   lmc-m30/ 
+   lmc-m31/ 
+   lmc-m32/ 
+   smc-01/ 
+   smc-02/ 
+   smc-05/ 
+   smc-06/ 
+   smc-07/ 
+   smc-08/ 
+   smc-09/ 
+   smc-10/ 
+   smc-11/ 
+   smc-12/ 
+   smc-13/ 
+   smc-14/ 
+   smc-15/ 
+   smc-16/ 
+   smc-17/ 
+   smc-18/ 
+   smc-19/ 
+   smc-20/ 
+   smc-21/ 
+   smc-22/ 
+   smc-23/ 
+   smc-25/ 
+   smc-27/ 
+   smc-28/ 
+   smc-29/ 
+   smc-30/ 
+   smc-31/ 
+   smc-33/ 
+   smc-34/ 
+   smc-35/ 
+   smc-36/ 
+   smc-37/ 
+   smc-38/ 
+   smc-40/ 
+   smc-41/ 
+   smc-42/ 
+   smc-43/ 
+   smc-44/ 
+   smc-45/ 
+   smc-46/ 
+   smc-47/ 
+   smc-48/ 
+   smc-49/ 
+   smc-51/ 
+   smc-52/ 
+   smc-53/ 
+   smc-54/ 
+   smc-55/ 
+   132 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/jwststars/  [200, 426 bytes, text/html;charset=ISO-8859-1]
+   /hlsps/ 
+   dracoii/ 
+   hlsp_jwststars_readme.txt 
+   m92/ 
+   wlm/ 
+   5 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/phast/  [200, 7982 bytes, text/html;charset=ISO-8859-1]
+   /hlsps/ 
+   curl_scripts/ 
+   hlsp_phast_hst_acs-wfc3_m31-south-all_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-all_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick24_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick24_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick25_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick25_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick26_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick26_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick27_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick27_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick28_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick28_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick29_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick29_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick30_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick30_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick31_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick31_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick32_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick32_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick33_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick33_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick34_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick34_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick35_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick35_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick36_multi_v1.0_cat.fits 
+   hlsp_phast_hst_acs-wfc3_m31-south-brick36_multi_v1.0_cat.fits.gz 
+   hlsp_phast_hst_acs_m31-all-part1_f475w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all-part1_f475w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all-part1_f814w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all-part1_f814w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all-part2_f475w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all-part2_f475w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all-part2_f814w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all-part2_f814w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all-part3_f475w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all-part3_f475w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all-part3_f814w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all-part3_f814w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all-part4_f475w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all-part4_f475w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all-part4_f814w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all-part4_f814w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all_f475w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all_f475w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-all_f814w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-all_f814w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-south-all_f475w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-south-all_f475w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-south-all_f814w_v1.0_drz.fits 
+   hlsp_phast_hst_acs_m31-south-all_f814w_v1.0_drz.fits.gz 
+   hlsp_phast_hst_acs_m31-south-all_multi_v1.0_expmap.fits 
+   hlsp_phast_hst_wfc3_m31-south-all_multi_v1.0_expmap.fits 
+   hlsp_phast_readme.txt 
+   57 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/pub/hlsp/angst/  [200, 754 bytes, text/html;charset=ISO-8859-1]
+   /pub/hlsp/ -
+   acs/ 2012-11-14 17:38 -
+   hlsp_angst_readme.txt 2008-09-30 13:40 6.2K
+   jpgs/ 2008-09-30 13:15 -
+   wfpc2/ 2009-04-21 14:01 -
+   5 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/pub/hlsp/ghosts/  [200, 2753 bytes, text/html; charset=UTF-8]
+   0 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/pub/hlsp/ghosts/data/  [200, 1627 bytes, text/html;charset=ISO-8859-1]
+   /pub/hlsp/ghosts/ -
+   ic5052/ 2012-01-04 14:11 -
+   ngc0253/ 2012-01-04 14:12 -
+   ngc0891/ 2012-01-04 14:13 -
+   ngc2403/ 2012-01-04 14:14 -
+   ngc3031/ 2012-01-04 14:15 -
+   ngc4244/ 2012-01-04 14:16 -
+   ngc4565/ 2012-01-04 14:16 -
+   ngc4631/ 2012-01-04 14:17 -
+   ngc4736/ 2012-01-04 14:17 -
+   ngc5023/ 2012-01-04 14:17 -
+   ngc5236/ 2012-01-04 14:18 -
+   ngc5907/ 2012-01-04 14:19 -
+   ngc7793/ 2012-01-04 14:19 -
+   ngc7814/ 2012-01-04 14:20 -
+   15 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/pub/hlsp/acsggct/  [200, 6896 bytes, text/html;charset=ISO-8859-1]
+   /pub/hlsp/ -
+   arp2/ 2013-07-02 19:16 -
+   e3/ 2013-07-02 19:17 -
+   hlsp_acsggct_photometry_readme.txt 2013-07-02 19:21 4.2K
+   ic4499/ 2013-07-02 19:21 -
+   lynga7/ 2013-07-02 19:17 -
+   ngc0104/ 2013-07-02 19:17 -
+   ngc0288/ 2013-07-02 19:17 -
+   ngc0362/ 2013-07-02 19:17 -
+   ngc1261/ 2013-07-02 19:17 -
+   ngc1851/ 2013-07-02 19:17 -
+   ngc2298/ 2013-07-02 19:17 -
+   ngc2808/ 2013-07-02 19:17 -
+   ngc3201/ 2013-07-02 19:17 -
+   ngc4147/ 2013-07-02 19:17 -
+   ngc4590/ 2013-07-02 19:17 -
+   ngc4833/ 2013-07-02 19:18 -
+   ngc5024/ 2013-07-02 19:18 -
+   ngc5053/ 2013-07-02 19:18 -
+   ngc5139/ 2013-07-02 19:18 -
+   ngc5272/ 2013-07-02 19:18 -
+   ngc5286/ 2013-07-02 19:18 -
+   ngc5466/ 2013-07-02 19:18 -
+   ngc5904/ 2013-07-02 19:18 -
+   ngc5927/ 2013-07-02 19:18 -
+   ngc5986/ 2013-07-02 19:18 -
+   ngc6093/ 2013-07-02 19:18 -
+   ngc6101/ 2013-07-02 19:18 -
+   ngc6121/ 2013-07-02 19:18 -
+   ngc6144/ 2013-07-02 19:19 -
+   ngc6171/ 2013-07-02 19:19 -
+   ngc6205/ 2013-07-02 19:19 -
+   ngc6218/ 2013-07-02 19:19 -
+   ngc6254/ 2013-07-02 19:19 -
+   ngc6304/ 2013-07-02 19:19 -
+   ngc6341/ 2013-07-02 19:19 -
+   ngc6352/ 2013-07-02 19:19 -
+   ngc6362/ 2013-07-02 19:19 -
+   ngc6366/ 2013-07-02 19:19 -
+   ngc6388/ 2013-07-02 19:19 -
+   ngc6397/ 2013-07-02 19:19 -
+   ngc6426/ 2013-07-02 19:21 -
+   ngc6441/ 2013-07-02 19:19 -
+   ngc6496/ 2013-07-02 19:19 -
+   ngc6535/ 2013-07-02 19:20 -
+   ngc6541/ 2013-07-02 19:20 -
+   ngc6584/ 2013-07-02 19:20 -
+   ngc6624/ 2013-07-02 19:20 -
+   ngc6637/ 2013-07-02 19:20 -
+   ngc6652/ 2013-07-02 19:20 -
+   ngc6656/ 2013-07-02 19:20 -
+   ngc6681/ 2013-07-02 19:20 -
+   ngc6715/ 2013-07-02 19:20 -
+   ngc6717/ 2013-07-02 19:20 -
+   ngc6723/ 2013-07-02 19:20 -
+   ngc6752/ 2013-07-02 19:20 -
+   ngc6779/ 2013-07-02 19:20 -
+   ngc6809/ 2013-07-02 19:20 -
+   ngc6838/ 2013-07-02 19:20 -
+   ngc6934/ 2013-07-02 19:20 -
+   ngc6981/ 2013-07-02 19:21 -
+   ngc7006/ 2013-07-02 19:21 -
+   ngc7078/ 2013-07-02 19:21 -
+   ngc7089/ 2013-07-02 19:21 -
+   ngc7099/ 2013-07-02 19:21 -
+   palomar1/ 2013-07-02 19:21 -
+   palomar12/ 2013-07-02 19:21 -
+   palomar15/ 2013-07-02 19:21 -
+   palomar2/ 2013-07-02 19:21 -
+   pyxis/ 2013-07-02 19:21 -
+   ruprecht106/ 2013-07-02 19:21 -
+   terzan7/ 2013-07-02 19:21 -
+   terzan8/ 2013-07-02 19:21 -
+   73 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/luvit/  [404, 196 bytes, text/html; charset=iso-8859-1]
+   0 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/smidge/  [404, 196 bytes, text/html; charset=iso-8859-1]
+   0 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh
+== https://archive.stsci.edu/hlsps/metal/  [404, 196 bytes, text/html; charset=iso-8859-1]
+   0 links matching fake|ast[._]|artif|art\.|readme|\.txt|/$|\.sh

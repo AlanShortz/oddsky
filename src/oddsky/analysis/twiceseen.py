@@ -1,4 +1,12 @@
-"""Twice-seen: the sky has already run part of your artificial-star test.
+"""Twice-seen: grade one catalogue against a deeper one of the same sky.
+
+Compared with real artificial stars in hunts/H-0027 (2026-11-29), where a shallow catalogue has both: the preregistered
+agreement test failed. In four of five ANGST fields the half-recovery magnitude is within 0.12 mag of the artificial
+stars' and in the fifth it is 1.26 mag fainter, because the artificial stars cover the whole field and the common sky
+with the deep catalogue is its sparse edge: the number this returns belongs to the overlap, not to the catalogue. The
+one field with a full artificial-star curve to compare had too few stars to decide. No field as crowded as M31's disc
+could be tested. The earlier title of this module, "the sky has already run part of your artificial-star test", claimed
+more than that and was removed.
 
 An artificial-star test puts fake stars of known brightness into an image and asks how many come back, how much too
 bright, and with what scatter. It needs the images, the photometry code and weeks of computing, and it is redone for
@@ -11,9 +19,10 @@ found them or did not.
 test catalogue, by magnitude and by local crowding: the fraction recovered, the median offset, the scatter and the rate of
 gross errors. `limit(table)` reads off the magnitude where recovery falls to one half.
 
-Known gaps in the tool itself (hunts/H-0020 referee): matching is by position only, with no magnitude tolerance, so in
-dense fields a wrong neighbour can stand in for a lost star; there is no colour axis, so a catalogue that requires a
-second filter loses red or blue stars in a way this table averages over; and detector gaps are removed by a heuristic.
+Known gaps in the tool itself (hunts/H-0020 referee): by default matching is by position only, so in dense fields a
+wrong neighbour can stand in for a lost star (`mag_tol` adds a magnitude tolerance); by default there is no colour axis,
+so a catalogue that requires a second filter loses red or blue stars in a way the table averages over (`by="colour"`
+adds one); and detector gaps are removed by a heuristic.
 
 What this is not. It measures the test catalogue relative to the truth catalogue, so it is only valid well above the
 truth catalogue's own limit (`horizon`, by default one magnitude brighter than the peak of the truth luminosity function);
@@ -143,18 +152,26 @@ def horizon(truth_mag: np.ndarray, margin: float = 1.0, step: float = 0.1, snr: 
 
 def quality(truth: pd.DataFrame, test: pd.DataFrame, mag_step: float = 0.25, radius: float = MATCH_ARCSEC,
             crowd_radius: float = 0.5, zero_point: bool = True, gross: float = 0.3, footprint: str = "hull",
-            cell: float = 8.0, mag_max: float | None = None, displaced_radius: float = 0.25, gaps: bool = True) -> dict:
+            cell: float = 8.0, mag_max: float | None = None, displaced_radius: float = 0.25, gaps: bool = True,
+            mag_tol: float | None = None, by: str | None = None, by_classes: int = 3) -> dict:
     """The test catalogue measured against the truth catalogue. Both need columns `ra`, `dec`, `mag` (same band).
 
     Returns `table` (one row per magnitude bin and crowding class: n, completeness corrected for chance matches (the raw
     recovered fraction and the chance rate are kept beside it) and its binomial error, median offset
     test minus truth, robust scatter, fraction of gross errors beyond `gross` mag, `valid`), `stars` (the truth stars in the
-    common sky with `found`, `displaced`, `dmag`, `crowd`), and the tie's numbers. `mag_max` grades only truth stars
+    common sky with `row` (its position in `truth`), `found`, `displaced`, `dmag`, `crowd`), and the tie's numbers. `mag_max` grades only truth stars
     brighter than it while still counting fainter ones as neighbours (cutting the truth catalogue first undercounts
     crowding: hunts/H-0020, referee). An optional truth column `snr` sets the horizon. `footprint="hull"` takes the common sky as the two
     catalogues' convex hulls (one pointing each); `"cells"` takes it from where the test catalogue has stars, in squares of
     `cell` arcsec (a stitched or patchy test catalogue). Crowding classes: "all", "isolated" (no disturbing
     neighbour within `crowd_radius`), "crowded" (one or more).
+
+    Two options added in hunts/H-0027 (both asked for by the H-0020 referee), off by default so that earlier tables
+    reproduce. `mag_tol`: a match counts only if the test magnitude, after the zero point, is within `mag_tol` of the
+    truth's (0.75 is the usual artificial-star convention); a positional match outside it is recorded in `stars.wrong`
+    and is not "found", and chance matches are held to the same rule. `by`: the name of a truth column (a colour, the
+    truth's own crowding measure, a sky level); the table gains rows for `by_classes` equal-count classes of it, labelled
+    "<by> 1 of 3" and so on, so that a loss that depends on colour is not averaged away.
     """
     ra0, dec0 = float(truth.ra.median()), float(truth.dec.median())
     t_xy, s_xy = plane(truth.ra, truth.dec, ra0, dec0), plane(test.ra, test.dec, ra0, dec0)
@@ -183,13 +200,18 @@ def quality(truth: pd.DataFrame, test: pd.DataFrame, mag_step: float = 0.25, rad
         dd, _ = tree.query(s_on_t, k=2)
         common &= d_any <= max(1.0, 6.0 * float(np.median(dd[:, 1])))
     # chance: a truth star moved 3 arcsec away still "finds" a test star this often (it grows with the test density)
-    dc, _ = tree.query(t_xy + [3.0, 0.0], distance_upper_bound=radius)
+    dc, jc = tree.query(t_xy + [3.0, 0.0], distance_upper_bound=radius)
     chance = np.isfinite(dc)
     dmag = np.full(len(truth), np.nan)
     dmag[found] = test.mag.values[j[found]] - truth.mag.values[found]
+    dmag_chance = np.full(len(truth), np.nan)
+    dmag_chance[chance] = test.mag.values[jc[chance]] - truth.mag.values[chance]
     crowd = crowding(t_xy, truth.mag.values, crowd_radius)
-    stars = pd.DataFrame({"ra": truth.ra.values, "dec": truth.dec.values, "mag": truth.mag.values, "found": found, "dmag": dmag,
-                          "crowd": crowd, "chance": chance, "displaced": displaced})[common].reset_index(drop=True)
+    stars = pd.DataFrame({"row": np.arange(len(truth)), "ra": truth.ra.values, "dec": truth.dec.values, "mag": truth.mag.values, "found": found, "dmag": dmag,
+                          "crowd": crowd, "chance": chance, "displaced": displaced, "dmag_chance": dmag_chance})
+    if by is not None:
+        stars[by] = truth[by].values
+    stars = stars[common].reset_index(drop=True)
     hz = horizon(truth.mag.values[common], snr=truth.snr.values[common] if "snr" in truth else None)
     if mag_max is not None:      # grade only these; fainter truth stars were still counted as neighbours above
         stars = stars[stars.mag < mag_max].reset_index(drop=True)
@@ -198,10 +220,21 @@ def quality(truth: pd.DataFrame, test: pd.DataFrame, mag_step: float = 0.25, rad
         ref = stars[stars.found & (stars.crowd == 0) & (stars.mag < np.nanpercentile(stars.mag[stars.found], 25))]
         zp = float(ref.dmag.median()) if len(ref) >= 20 else 0.0
         stars["dmag"] -= zp
+    stars["wrong"] = False
+    if mag_tol is not None:
+        stars["wrong"] = stars.found & (stars.dmag.abs() > mag_tol)
+        stars["found"] &= ~stars.wrong
+        stars.loc[stars.wrong, "dmag"] = np.nan
+        stars["chance"] &= (stars.dmag_chance - zp).abs() <= mag_tol
     lo = np.floor(stars.mag.min() / mag_step) * mag_step
     stars["bin"] = lo + (np.floor((stars.mag - lo) / mag_step) + 0.5) * mag_step
     rows = []
-    for cls, sel in (("all", np.ones(len(stars), bool)), ("isolated", (stars.crowd == 0).values), ("crowded", (stars.crowd > 0).values)):
+    classes = [("all", np.ones(len(stars), bool)), ("isolated", (stars.crowd == 0).values), ("crowded", (stars.crowd > 0).values)]
+    if by is not None:
+        rank = stars[by].rank(method="first", na_option="keep")
+        q = np.ceil(rank / rank.max() * by_classes)
+        classes += [(f"{by} {i} of {by_classes}", (q == i).values) for i in range(1, by_classes + 1)]
+    for cls, sel in classes:
         for m, g in stars[sel].groupby("bin"):
             n, k = len(g), int(g.found.sum())
             if n < 20:
