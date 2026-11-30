@@ -104,7 +104,7 @@ def normalise_epoch(raw: pd.DataFrame, layout: str | dict | None = None) -> pd.D
     without a flux kept (mag NaN). `layout` is a key of EPOCH_LAYOUTS, a dict {transit_id, time, mag, flux, flux_error,
     n_obs} of raw names, or None to recognise it. A row whose time is missing takes the time packed in its transit id."""
     if raw is None or len(raw) == 0:
-        return pd.DataFrame(columns=EPOCH_COLS)
+        return pd.DataFrame({c: pd.Series(dtype="int64" if c == "transit_id" else "float64") for c in EPOCH_COLS})
     if isinstance(layout, dict):
         names = tuple(layout.get(k) for k in ("transit_id", "time", "mag", "flux", "flux_error", "n_obs"))
     elif layout is not None:
@@ -143,7 +143,8 @@ def normalise_onboard(raw: pd.DataFrame, ra0: float, dec0: float, names: dict | 
     ccd_row, virtual]. Virtual objects (field-of-view code 3 or 4, or the flag set) are artificial windows, not
     detections; they are marked, and `classify` ignores them."""
     if raw is None or len(raw) == 0:
-        return pd.DataFrame(columns=ONBOARD_COLS)
+        return pd.DataFrame({c: pd.Series(dtype={"transit_id": "int64", "fov": "int64", "ccd_row": "int64", "virtual": "bool"}.get(c, "float64"))
+                             for c in ONBOARD_COLS})
     n = {**ONBOARD_NAMES, **(names or {})}
     d = decode_transit_id(pd.to_numeric(raw[n["transit_id"]]).astype("int64"))
     flag = pd.to_numeric(raw[n["virtual"]], errors="coerce").fillna(0).to_numpy() != 0 if n["virtual"] in raw.columns \
@@ -334,7 +335,7 @@ class Params:
 
 LC_COLS = ["t_mjd", "cls", "mag", "mag_err", "delta_mag", "limit_mag", "limit_method", "onboard_mag", "onboard_mag_err",
            "onboard_sep", "other_source_id", "transit_id", "source", "in_gost", "in_clock", "clock_frac", "n_seen",
-           "n_stars", "n_onboard_nearby", "fov", "zeta_rad", "note"]
+           "n_stars", "n_onboard_nearby", "fov", "ccd_row", "zeta_rad", "note"]
 
 
 def baseline_mag(target: pd.DataFrame, before: float | None = None) -> float:
@@ -403,7 +404,7 @@ def classify(expected: pd.DataFrame, target: pd.DataFrame, *, onboard: pd.DataFr
     for e in expected.itertuples():
         rec = dict.fromkeys(LC_COLS, np.nan)
         rec.update(t_mjd=e.t_mjd, source=e.source, in_gost=e.in_gost, in_clock=e.in_clock, clock_frac=e.clock_frac,
-                   n_seen=e.n_seen, n_stars=e.n_stars, fov=e.fov, zeta_rad=e.zeta_rad, note="", limit_method="",
+                   n_seen=e.n_seen, n_stars=e.n_stars, fov=e.fov, ccd_row=e.ccd_row, zeta_rad=e.zeta_rad, note="", limit_method="",
                    other_source_id="", transit_id=0, n_onboard_nearby=np.nan)
         near = onb[(np.abs(onb_t - e.t_mjd) <= p.tol_onboard_d)] if len(onb) else onb
         if have_onb:
@@ -486,6 +487,12 @@ class LossModel:
         """Expected number of such runs in one star's `n_expected` transits."""
         return float(max(n_expected - n_transits + 1, 0) * self.run_probability(n_transits))
 
+
+# Measured on Gaia DR3 by hunt H-0026 (hunts/H-0026/work/rehearsal_fields.json): 309 stars of G 11-15.5 in 9 fields, 16,146
+# expected transits vouched for by both GOST and the comparison stars. 750 were missing from the star's own table
+# (4.65%, 95% interval 4.33-4.98%); after a loss the next expected transit was lost 31 times in 739 (4.2%): losses do not
+# cluster. No run of three. These are DR3's rates for stars DR3 called variable; DR4's must be re-measured on the day.
+DR3_LOSS = LossModel(p_loss=0.0465, p_repeat=0.042, source="H-0026, Gaia DR3, 309 stars, 16,146 transits")
 
 EVENT_COLS = ["t_first", "t_last", "start_after", "start_before", "end_after", "end_before", "n_transits", "n_absent",
               "n_measured", "n_visits", "n_periods", "depth_min", "depth_max", "depth_limit", "classes",

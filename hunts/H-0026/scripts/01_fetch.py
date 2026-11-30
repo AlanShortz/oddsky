@@ -11,7 +11,7 @@ fields  Seeded random directions at 6 < |b| < 30 deg. For each, every transit of
         (at most MAX_PER_FIELD per field, lowest ids first); every source in the cone is a possible comparison star.
         Rejected directions are logged with the reason (work/fields.csv), so the selection is reproducible.
 deep    Sources whose DR3 light curve already spans a deep minimum: trimmed G range above 3 mag and median G 10-14.5
-        (I/358/varisum), |b| > 8 deg, a seeded sample of N_DEEP. For each, the transits of everything within 0.25 deg.
+        (gaiadr3.vari_summary, from the DR3 mirror), |b| > 8 deg, a seeded sample of N_DEEP. For each, the transits of everything within 0.25 deg.
 gost    The scanning-law forecast for every target, one upload per field (GOST takes a CSV of positions).
 
 Everything is resumable: a file on disk is not fetched again. A request that fails is logged and not stored.
@@ -29,7 +29,7 @@ import httpx
 import numpy as np
 import pandas as pd
 
-from oddsky.data import gost
+from oddsky.data import gaia, gost
 
 WORK = Path(__file__).resolve().parents[1] / "work"
 VIZIER = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
@@ -46,8 +46,8 @@ def vizier(params: dict, timeout: float = 600) -> pd.DataFrame:
     r.raise_for_status()
     lines = [ln for ln in r.text.splitlines() if ln and not ln.startswith("#")]
     if not lines:
-        if "#INFO" in r.text and "Error" not in r.text:
-            return pd.DataFrame()          # a well-formed answer with no rows
+        if "#Column" in r.text:
+            return pd.DataFrame()          # a table header and no rows. Callers decide whether "no rows" is believable
         raise RuntimeError(f"not a table: {r.text[:160]!r}")
     if len(lines) < 3 or not lines[0].startswith(("Source", "_r")):
         raise RuntimeError(f"not a table: {r.text[:160]!r}")
@@ -125,11 +125,19 @@ def deep() -> None:
     out.mkdir(parents=True, exist_ok=True)
     lst = WORK / "deep_candidates.csv"
     if not lst.exists():
-        d = vizier({"-source": "I/358/varisum", "tdGmag": ">3", "Gmagmed": "10..14.5", "-out.max": "20000",
-                    "-out": ["Source", "RA_ICRS", "DE_ICRS", "NG", "Gmagmin", "Gmagmax", "Gmagmed", "tdGmag"]})
+        # VizieR answers this all-table constraint with an empty table in under a second (seen 2026-11-29): silence, not
+        # an answer. The DR3 mirror (ARI Heidelberg, through oddsky.data.gaia.adql) answers it in about 200 s.
+        d = gaia.adql(
+            "SELECT v.source_id, g.ra, g.dec, v.num_selected_g_fov, v.min_mag_g_fov, v.max_mag_g_fov, v.median_mag_g_fov, "
+            "v.trimmed_range_mag_g_fov FROM gaiadr3.vari_summary AS v JOIN gaiadr3.gaia_source AS g ON g.source_id = v.source_id "
+            "WHERE v.trimmed_range_mag_g_fov > 3 AND v.median_mag_g_fov BETWEEN 10 AND 14.5", timeout=900)
+        if len(d) == 0:
+            raise SystemExit("unavailable: the mirror returned no deep variables, which cannot be right")
+        d = d.rename(columns={"source_id": "Source", "ra": "RA_ICRS", "dec": "DE_ICRS", "num_selected_g_fov": "NG",
+                              "min_mag_g_fov": "Gmagmin", "max_mag_g_fov": "Gmagmax", "median_mag_g_fov": "Gmagmed",
+                              "trimmed_range_mag_g_fov": "tdGmag"})
         d.to_csv(lst, index=False)
         print(len(d), "sources with a trimmed G range above 3 mag and median G 10-14.5", flush=True)
-        time.sleep(2)
     c = pd.read_csv(lst, dtype=DTYPES)
     c["b"] = [galactic_b(r, d) for r, d in zip(c.RA_ICRS, c.DE_ICRS, strict=True)]
     c = c[c.b.abs() > 8].sort_values("Source")

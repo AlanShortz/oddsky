@@ -1,0 +1,39 @@
+{
+ "n_transits": 185376,
+ "dt_s_min": -392.64481253921986,
+ "dt_s_max": 359.8952447762713,
+ "dt_s_median": 52.11065610637888,
+ "note": "dt = time from the id (TCB at Gaia) minus barycentric epoch time; light travel allows +-500 s",
+ "fov_values": [
+  1,
+  2
+ ],
+ "ccd_rows": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "n_matched_to_gost": 15854,
+ "fov_agrees_with_gost": {
+  "k": 15854,
+  "n": 15854,
+  "rate": 1.0,
+  "ci95": [
+   0.99976,
+   1.0
+  ]
+ },
+ "ccd_row_agrees_with_gost": {
+  "k": 15807,
+  "n": 15854,
+  "rate": 0.99704,
+  "ci95": [
+   0.99606,
+   0.99777
+  ]
+ }
+}
