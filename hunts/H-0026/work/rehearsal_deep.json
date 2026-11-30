@@ -1,0 +1,180 @@
+{
+ "targets": 150,
+ "status": {
+  "ok": 143,
+  "not fetched": 0,
+  "no forecast": 0,
+  "fewer than 6 comparison stars": 7
+ },
+ "expected_transits": 7142,
+ "classes": {
+  "matched_faint": 4841,
+  "matched_normal": 1549,
+  "no_detection": 573,
+  "no_coverage": 90,
+  "matched_no_flux": 89
+ },
+ "by_source": {
+  "both": 6337,
+  "clock_only": 499,
+  "gost_only": 306
+ },
+ "loss_given_both_witnesses": {
+  "k": 246,
+  "n": 6255,
+  "rate": 0.03933,
+  "ci95": [
+   0.03479,
+   0.04444
+  ]
+ },
+ "transits_with_an_interpolated_magnitude": 3947,
+ "lost_transits_with_an_interpolated_magnitude": 147,
+ "loss_by_interpolated_depth_below_bright_state_est_mag_lt_19": {
+  "-9 to 1 mag": {
+   "k": 66,
+   "n": 1735,
+   "rate": 0.03804,
+   "ci95": [
+    0.03001,
+    0.04811
+   ]
+  },
+  "1 to 2 mag": {
+   "k": 38,
+   "n": 937,
+   "rate": 0.04055,
+   "ci95": [
+    0.02969,
+    0.05517
+   ]
+  },
+  "2 to 3 mag": {
+   "k": 36,
+   "n": 1053,
+   "rate": 0.03419,
+   "ci95": [
+    0.0248,
+    0.04697
+   ]
+  },
+  "3 to 4 mag": {
+   "k": 5,
+   "n": 200,
+   "rate": 0.025,
+   "ci95": [
+    0.01072,
+    0.05718
+   ]
+  },
+  "4 to 9 mag": {
+   "k": 2,
+   "n": 22,
+   "rate": 0.09091,
+   "ci95": [
+    0.02529,
+    0.27815
+   ]
+  }
+ },
+ "loss_by_conservative_depth_brighter_bracket_est_mag_lt_19": {
+  "-9 to 1 mag": {
+   "k": 88,
+   "n": 2266,
+   "rate": 0.03883,
+   "ci95": [
+    0.03163,
+    0.0476
+   ]
+  },
+  "1 to 2 mag": {
+   "k": 35,
+   "n": 801,
+   "rate": 0.0437,
+   "ci95": [
+    0.03158,
+    0.06016
+   ]
+  },
+  "2 to 3 mag": {
+   "k": 20,
+   "n": 745,
+   "rate": 0.02685,
+   "ci95": [
+    0.01744,
+    0.0411
+   ]
+  },
+  "3 to 4 mag": {
+   "k": 3,
+   "n": 121,
+   "rate": 0.02479,
+   "ci95": [
+    0.00847,
+    0.07037
+   ]
+  },
+  "4 to 9 mag": {
+   "k": 1,
+   "n": 14,
+   "rate": 0.07143,
+   "ci95": [
+    0.01272,
+    0.31469
+   ]
+  }
+ },
+ "loss_when_both_brackets_3_mag_down_and_est_mag_lt_18.5": {
+  "k": 4,
+  "n": 135,
+  "rate": 0.02963,
+  "ci95": [
+   0.01158,
+   0.07371
+  ]
+ },
+ "stars_contributing_to_that": 25,
+ "loss_when_est_mag_fainter_than_19.5": {
+  "k": 0,
+  "n": 0,
+  "rate": null,
+  "ci95": [
+   null,
+   null
+  ]
+ },
+ "recovery": {
+  "stars": 143,
+  "with_an_event_measured_3_mag_deep": 97,
+  "with_an_event_measured_2_mag_deep": 143,
+  "median_deepest_measured": 3.1108898000000007,
+  "median_catalogue_trimmed_range": 3.1606467,
+  "stars_with_absences_inside_events": 136,
+  "absent_transits_inside_events": 573
+ },
+ "clustering": {
+  "p_repeat": {
+   "k": 9,
+   "n": 241,
+   "rate": 0.03734,
+   "ci95": [
+    0.01977,
+    0.06944
+   ]
+  },
+  "p_repeat_next_within_a_day": {
+   "k": 7,
+   "n": 113,
+   "rate": 0.06195,
+   "ci95": [
+    0.03033,
+    0.12237
+   ]
+  },
+  "run_lengths": {
+   "1": 230,
+   "2": 5,
+   "3": 2
+  }
+ }
+}

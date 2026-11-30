@@ -14,3 +14,6 @@ ESA Gaia TAP unavailable (gea.esac.esa.int answered with a web page, not data: '
 100 5370994837182361088 7520 rows 88 sources 
 110 5663269114012166784 1110 rows 19 sources 
 120 5839109644963178112 2965 rows 62 sources 
+130 6033467738458252160 10524 rows 221 sources 
+140 6712055868059594496 546 rows 24 sources 
+done, 0 failed (not stored; rerun to retry)

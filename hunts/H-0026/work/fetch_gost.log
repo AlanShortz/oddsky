@@ -8,3 +8,7 @@ F34 40 targets 2606 predicted transits
 F52 37 targets 1215 predicted transits
 F70 25 targets 1036 predicted transits
 done, 0 failed (not stored; rerun to retry)
+deep0 50 targets 2296 predicted transits
+deep1 50 targets 2372 predicted transits
+deep2 50 targets 2246 predicted transits
+done, 0 failed (not stored; rerun to retry)

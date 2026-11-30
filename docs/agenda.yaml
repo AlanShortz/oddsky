@@ -75,6 +75,25 @@
   needs: agent
   refs: [docs/mandate/OPPORTUNITIES.md]
 
+- id: A-040
+  what: Run the absence-photometry instrument on DR4, OS-0014 first, and re-measure its loss rate before quoting any false alarm
+  why: >-
+    It is the tool for A-007 and it writes the quantities A-003 is graded on (outcome by the test order, ingress band,
+    on-board detections) as a draft for a person to check. Built and tested offline on 29 Nov against simulated tables
+    and rehearsed on DR3 (hunts/H-0026: 4.65% of expected transits of ordinary stars missing, not clustered; no
+    cross-match hole in 143 slow deep variables, which does not test OS-0014's case). Nothing has run on DR4: the
+    column names are the draft data model's, and two things are assumed outright (the on-board table can be asked by
+    position; the DataLink label and layout).
+  how: >-
+    uv run python scripts/dr4_absence.py --stages probe (exit 1 lists wrong names and the nearest real ones; fix with
+    --set abs.<key>=<name>); then --no-cases for OS-0014 and its neighbours; then --targets <csv> for the cases and a
+    candidate list. Exit 2 and `unavailable` means part of the archive did not answer. Then the release-day query in
+    hunts/H-0026/SCALE.md for the all-sky run, and the loss rate again on DR4 (hunts/H-0026/scripts/02_rehearsal.py is
+    the DR3 version).
+  due: 2026-12-02
+  needs: agent
+  refs: [hunts/H-0026, scripts/dr4_absence.py, src/oddsky/analysis/absence.py, src/oddsky/dr4day/absence.py]
+
 # ---- Dated, later ---------------------------------------------------------------------------------------------------
 
 - id: A-010

@@ -1,0 +1,107 @@
+{
+ "esa": {
+  "epoch_photometry_rows": 121845163512,
+  "epoch_photometry_tb": 7.2,
+  "onboard_rows": 154760472468,
+  "onboard_tb": 1.9,
+  "all_source_rows": 2793009568,
+  "all_source_astrometry_gb": 610,
+  "all_source_photometry_gb": 755,
+  "commanded_scan_law_rows": 17327341,
+  "commanded_scan_law_mb": 985,
+  "total_tb": 400,
+  "datalink_ids_per_request": 5000
+ },
+ "assumed": {
+  "n_stars": 37000000,
+  "transits_per_star": 75,
+  "datalink_s_per_request": 240,
+  "datalink_parallel": 2,
+  "csv_bytes_per_row": 180,
+  "cdn_mb_per_s": 100,
+  "parse_mb_per_s_per_core": 40,
+  "spot_usd_per_vm_hour": 0.05,
+  "small_vm_usd_per_hour": 0.02,
+  "gcs_usd_per_gb_month": 0.02,
+  "kept_bytes_per_row": 24,
+  "analysis_ms_per_star": 20,
+  "tap_cone_s": 20
+ },
+ "measured": {
+  "p_loss": 0.04645,
+  "p_repeat": 0.04195,
+  "gost_forecast_observed": 0.93689,
+  "forecast_with_clock": 0.95414
+ },
+ "size": {
+  "rows_wanted": 2775000000,
+  "share_of_epoch_photometry_rows": 0.0228,
+  "bytes_per_row_in_esa_volume": 59.1,
+  "onboard_bytes_per_row": 12.3,
+  "kept_gb": 66.6
+ },
+ "false_runs_of_at_least_k_absences": {
+  "2": {
+   "per_star": 0.14419473500000002,
+   "all_sky": 5335205
+  },
+  "3": {
+   "per_star": 0.005967226307125001,
+   "all_sky": 220787
+  },
+  "4": {
+   "per_star": 0.00024689603202795,
+   "all_sky": 9135
+  },
+  "5": {
+   "per_star": 1.0213437313800663e-05,
+   "all_sky": 378
+  },
+  "6": {
+   "per_star": 4.2241913622500915e-07,
+   "all_sky": 16
+  }
+ },
+ "path_datalink": {
+  "requests": 7400,
+  "days": 10.3,
+  "days_if_60_s": 2.6,
+  "days_if_900_s": 38.5,
+  "csv_gb_through_the_vm": 500,
+  "usd_vm": 4.93,
+  "usd_storage_first_month": 1.33
+ },
+ "path_bulk": {
+  "tb_streamed": 7.2,
+  "hours_of_download_at_assumed_rate": 20.0,
+  "core_hours": 50,
+  "vm_hours": 25,
+  "usd_compute": 1.25,
+  "usd_compute_if_10x_slower": 12.5,
+  "usd_storage_first_month": 1.33,
+  "usd_if_all_7.2_tb_were_kept_a_month": 144.0
+ },
+ "onboard_followup": {
+  "3": {
+   "candidates": 220787,
+   "days_of_cone_queries": 51.1
+  },
+  "4": {
+   "candidates": 9135,
+   "days_of_cone_queries": 2.1
+  },
+  "5": {
+   "candidates": 378,
+   "days_of_cone_queries": 0.1
+  }
+ },
+ "onboard_bulk": {
+  "tb": 1.9,
+  "core_hours": 13,
+  "usd_compute": 0.33
+ },
+ "analysis": {
+  "core_hours": 206,
+  "usd": 2.57
+ }
+}
