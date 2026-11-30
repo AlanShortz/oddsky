@@ -8,8 +8,8 @@
 Rule (fixed in amendment 2). Nightly median flux from every row with a positive flux error, saturated or not: a star that
 is saturated when bright is still bright. Reference = the median nightly flux outside the window MJD 57531-57901.
 A "deep night" has flux below a quarter of the reference. Judged: at least 5 nights in the window, at least 15 outside,
-reference at least 10 times the median nightly error. Confirmed: at least 3 deep nights in the window and at most 1
-outside. A task that failed or returned nothing is `unavailable` or `empty`, never "not confirmed".
+reference at least 10 times the median nightly error. Confirmed: at least 3 deep nights in the window and, more than 60
+days from it, at most 2% of nights deep (or one night). A task that failed or returned nothing is `unavailable` or `empty`, never "not confirmed".
 """
 
 from __future__ import annotations
@@ -28,13 +28,14 @@ RUNS = Path.home() / "oddsky-runs" / "h0024" / "atlas"
 T2, T3 = 57531.0, 57901.0
 MJD_MIN, MJD_MAX = 57230.0, 58270.0      # a year either side of the window
 N_CONTROLS, SEED = 120, 24
+GUARD = 60.0                              # days either side of the window that count as neither in nor out
 
 
 def judge(raw: pd.DataFrame) -> dict:
     d = raw[(raw.dujy > 0) & np.isfinite(raw.ujy)]
     night = d.assign(n=np.floor(d.mjd)).groupby("n").agg(f=("ujy", "median"), e=("dujy", "median"))
     inw = (night.index > T2) & (night.index <= T3)
-    out = night[~inw]
+    out = night[(night.index < T2 - GUARD) | (night.index > T3 + GUARD)]     # an event need not end with the window
     if inw.sum() < 5 or len(out) < 15:
         return {"judged": False, "nights_in": int(inw.sum()), "nights_out": int(len(out))}
     ref = float(out.f.median())
@@ -43,7 +44,8 @@ def judge(raw: pd.DataFrame) -> dict:
     deep_in = int((night.f[inw] < 0.25 * ref).sum())
     deep_out = int((out.f < 0.25 * ref).sum())
     return {"judged": True, "ref_ujy": ref, "nights_in": int(inw.sum()), "nights_out": int(len(out)), "deep_in": deep_in,
-            "deep_out": deep_out, "min_frac_in": float(night.f[inw].min() / ref), "confirmed": bool(deep_in >= 3 and deep_out <= 1)}
+            "deep_out": deep_out, "min_frac_in": float(night.f[inw].min() / ref),
+            "confirmed": bool(deep_in >= 3 and deep_out <= max(1, 0.02 * len(out)))}
 
 
 def select() -> None:

@@ -139,3 +139,11 @@ Amendment 2, written before any ATLAS request for a star other than OS-0014:
 - Instrument check, not a test: the rule applied to the ATLAS file already in the case must confirm OS-0014.
 - **T4-ATLAS**: the confirmed fraction of arm S exceeds its controls' at one-sided p < 0.001 (Fisher).
 - ATLAS covered the south thinly in 2016-17, so many stars will not be judged; that number is reported.
+
+Correction to amendment 2, made twenty minutes later with requests queued and no result collected. The instrument check
+failed on the rule as first written: OS-0014 has 6 deep nights of 6 in the window, and 10 outside it, because its event
+runs 25 days past the end of the window and a few nights of a saturated star's record are bad. I had committed the
+amendment in the same command that ran the check, so the sentence "must confirm OS-0014" was written before I read the
+answer. The rule is now: nights within 60 days of the window count as neither in nor out, and "outside" may hold deep
+nights on at most 2% of its nights (or one night). With that the check passes on the case's file, over the full record and
+over the span fetched for the other stars. No other star's ATLAS data had been seen when this was changed.
