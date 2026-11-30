@@ -1,0 +1,9 @@
+Not final (SIMBAD could not be queried); so far studied: VSX lists a variable here, Gaia DR3 6050720553325583872 (type YSO).
+  SIMBAD: no object [unavailable]
+  NED:    WISEA J163020.03-233108.5 (no type), 0.1" away
+  ADS:    did not recognise WISEA J163020.03-233108.5: not an answer
+          ADS did not recognise "WISEA J163020.03-233108.5" as an object (simbid:"0", no NED id): for that name only the text of abstracts was searched
+  VSX: Gaia DR3 6050720553325583872 (type YSO), 0.3" away, 2006SASS...25...47W [published as variable]
+  no entry in: VarWISE, Milliquas, Secrest et al. 2015, Assef et al. 2018
+  simbad could not be queried: https://simbad.harvard.edu/simbad/sim-tap/sync unavailable after 2 attempts: The read operation timed out
+  0 paper(s), 0 on the topics (transient, dimming, infrared_excess, binary)

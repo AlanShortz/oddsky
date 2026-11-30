@@ -1,0 +1,61 @@
+{
+ "candidates": 239,
+ "by_channel": {
+  "dark": 217,
+  "down": 22
+ },
+ "status": {
+  "artifact": 144,
+  "untested": 63,
+  "refuted": 23,
+  "confirmed": 9
+ },
+ "status_by_channel": {
+  "dark": {
+   "artifact": 144,
+   "untested": 49,
+   "refuted": 23,
+   "confirmed": 1
+  },
+  "down": {
+   "untested": 14,
+   "confirmed": 8
+  }
+ },
+ "confirmed_by_5day_rule": 6,
+ "confirmed_by_bracket_only": 3,
+ "untested_refuted_by_asassn_only": 7,
+ "untested_not_seen_in_bracket": 19,
+ "confirmed_classes": {
+  "cataclysmic variable low state": 3,
+  "active galactic nucleus": 2,
+  "young star": 2,
+  "long-period variable": 1,
+  "occultation of a main-sequence star": 1
+ },
+ "controls": 239,
+ "controls_status": {
+  "untested": 210,
+  "refuted": 28,
+  "confirmed": 1
+ },
+ "controls_verdict": {
+  "untested": 146,
+  "refuted_asassn_only": 64,
+  "refuted": 28,
+  "confirmed_brief": 1
+ },
+ "controls_bracket": {
+  "not_seen_asassn_only": 128,
+  "not_seen": 71,
+  "untested": 40
+ },
+ "controls_testable_fraction": 0.833,
+ "controls_testable_without_asassn": 0.297,
+ "candidates_blend_flag": 101,
+ "open_candidates_blend_flag": 11,
+ "untested_by_channel": {
+  "dark": 49,
+  "down": 14
+ }
+}

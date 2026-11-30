@@ -1,0 +1,51 @@
+{
+ "cntr": "2779036401351050434",
+ "t_first": 57840.307710495006,
+ "t_prev": 57647.47763927,
+ "t_next": 58007.97646182,
+ "ztf": {
+  "status": "out_of_footprint",
+  "rows": 0,
+  "verdict": "untested",
+  "bracket": "untested"
+ },
+ "asassn": {
+  "status": "ok",
+  "rows": 1614,
+  "verdict": "untested",
+  "bracket": "not_seen",
+  "n_in": 2,
+  "n_faint": 0,
+  "n_normal": 2,
+  "nights": 2,
+  "near_faint": 0,
+  "max_drop": -0.004308138032786957,
+  "groups": 5,
+  "br_points": 58,
+  "br_run": 0,
+  "br_run_nights": 0,
+  "br_t0": NaN,
+  "br_t1": NaN,
+  "br_depth": NaN
+ },
+ "atlas": {
+  "status": "ok",
+  "rows": 476,
+  "verdict": "untested",
+  "bracket": "seen",
+  "n_in": 0,
+  "n_faint": 0,
+  "n_normal": 0,
+  "nights": 0,
+  "near_faint": 0,
+  "max_drop": NaN,
+  "groups": 1,
+  "br_points": 36,
+  "br_run": 24,
+  "br_run_nights": 8,
+  "br_t0": 57855.59047,
+  "br_t1": 57923.488599,
+  "br_depth": 6.0844369479377125
+ },
+ "verdict": "untested"
+}

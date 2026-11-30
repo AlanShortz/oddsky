@@ -1,0 +1,21 @@
+Not final (SIMBAD could not be queried); so far studied: 31 of 88 papers on V1223 Sgr match the topics (transient, dimming, infrared_excess, binary); the newest is 2022A&A...664A...7H, "Magnetically gated accretion model: Application to short bursts in the intermediate polar V1223 Sgr"; VSX lists a variable here, V1223 Sgr (type UG/DQ+VY).
+  SIMBAD: no object [unavailable]
+  NED:    V1223 Sgr (V*), 0.1" away
+  ADS:    asked about V1223 Sgr
+          ADS did not recognise "V1223 Sgr" as an object (simbid:"0", no NED id): for that name only the text of abstracts was searched
+  VSX: V1223 Sgr (type UG/DQ+VY), 0.3" away, 2006SASS...25...47W [published as variable]
+  VarWISE: VarWISE J185502.31-310950.0 (type cv), 0.1" away, 2026ApJS..284...41P [published as variable]
+  no entry in: Milliquas, Secrest et al. 2015, Assef et al. 2018
+  simbad could not be queried: https://simbad.harvard.edu/simbad/sim-tap/sync unavailable after 2 attempts: The read operation timed out
+  88 paper(s), 31 on the topics (transient, dimming, infrared_excess, binary), newest first:
+    2022A&A...664A...7H  2022  Magnetically gated accretion model: Application to short bursts in the intermediate polar V1223 Sgr
+    2017MNRAS.466..129J  2017  CXOGBS J174954.5-294335: a new deeply eclipsing intermediate polar
+    2015ApJ...807L..30M  2015  Unambiguous Detection of Reflection in Magnetic Cataclysmic Variables: Joint NuSTAR-XMM-Newton Observations of Three Intermediate Polars
+    2014EPJWC..6407001H  2014  The Magnetospheric Boundary in Cataclysmic Variables
+    2011MNRAS.411.1701B  2011  X-rays and γ-rays from cataclysmic variables: the example case of intermediate polar V1223 Sgr
+    2010ApJ...710..325H  2010  Additional Spitzer IRS Spectroscopy of Three Intermediate Polars: The Detection of a Mid-infrared Synchrotron Flare from V1223 Sagittarii
+    2010A&A...513A..63R  2010  Aperiodic optical variability of intermediate polars - cataclysmic variables with truncated accretion disks
+    2008xru..confE..80S  2008  Long-term activity and outbursts of the intermediate polar V1223 Sgr
+    2008xru..confE..78G  2008  V1223 Sgr: long term variability and periodic modulation of hard X-ray emission
+    2008UnXR.book..145B  2008  X-Ray Emission of Cataclysmic Variables and Related Objects
+    ... and 21 more
