@@ -284,6 +284,11 @@ So the signature is common enough that it cannot find vanished stars in DR2 and 
 scanning law puts the missing transits inside the event. With DR4 the comparison can be made transit by transit against
 neighbours observed in the same scan, which is a different and much sharper test (`docs/agenda.yaml`, A-007).
 
+> **Correction, 2026-11-29 evening.** The ASAS-SN check in this section ("None shows a night more than 1 mag below its
+> median") is void. The same service and rule, applied to OS-0014 itself in hunt H-0024, show a flat line through its
+> occultation. A flat Sky Patrol light curve does not show that a star did not dim. The 30 stars are untested, not
+> cleared. The sealed OS-0014 forecast quotes this check; see `cases/OS-0014/predictions/NOTES_after_sealing.md`.
+
 ## What Oddsky got wrong here, and what caught it
 
 - **The first statistic was mis-derived** (z of order 10 for a trend; the true bound is about 5). Caught by writing the

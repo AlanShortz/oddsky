@@ -92,6 +92,8 @@ def grade() -> None:
                      **{k: g.get(k) for k in ("source_id", "phot_g_mean_mag", "new_matched_transits", "expected", "ratio",
                                               "matched_transits_removed", "duplicated_source", "is_candidate")}})
     t = pd.DataFrame(rows)
+    # a star with no Gaia match has no id; keep the column an integer one all the same (a float would round 19 digits)
+    t["source_id"] = pd.array([None if v is None or pd.isna(v) else int(v) for v in t.source_id.astype(object)], dtype="Int64")
     t.to_csv(WORK / "t3_stars.csv", index=False)
     j = t[t.judged.fillna(False).astype(bool) & t.expected.notna() & (t.expected >= 6) & (t.matched_transits_removed == 0)]
     dp, sh = j[j.deep.astype(bool)], j[~j.deep.astype(bool)]
