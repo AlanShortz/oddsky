@@ -56,7 +56,7 @@ async function route() {
       const [hunts, index] = await Promise.all([loadHunts(), loadIndex()]);
       const hu = hunts.hunts.find((x) => x.id === r.id);
       view = hu ? renderHunt(hu, index) : renderNotFound(`Hunt ${r.id}`); title = hu ? `${hu.title} — ${hu.id}` : 'Not found';
-    } else if (r.name === 'docket') { const [d, live] = await Promise.all([loadDocket(), liveDocket()]); view = renderDocket(d, live); title = 'The Docket'; }
+    } else if (r.name === 'docket') { const [d, live] = await Promise.all([loadDocket(), liveDocket()]); view = renderDocket(d, live); title = 'Predictions'; }
     else if (r.name === 'tonight') { view = renderTonight(await loadTonight()); title = 'Tonight'; }
     else if (r.name === 'observe') { view = renderObserve(route); title = 'Observe'; }
     else if (r.name === 'ledger') { view = await renderLedger(); title = 'The Sky Ledger'; }
@@ -71,7 +71,7 @@ async function route() {
     else { view = renderNotFound(r.what); title = 'Not found'; }
     if (mine !== token) return;
     app.replaceChildren(view);
-    document.title = title ? `${title} — ${SITE}` : `${SITE} — an open discovery platform for the time-domain sky`;
+    document.title = title ? `${title} — ${SITE}` : `${SITE} — open tools for the time-domain sky`;
   } catch (err) {
     if (mine !== token) return;
     console.error(err);

@@ -39,9 +39,10 @@ REPO = "https://github.com/AlanShortz/oddsky"
 REPO_PUBLIC = True
 MCP_CMD = "claude mcp add oddsky -- uvx --from git+https://github.com/AlanShortz/oddsky oddsky mcp"
 TAGLINE = "The universe is an open question."
-DEFAULT_DESC = ("An open discovery platform for the time-domain sky: discovery engines that sweep whole surveys, "
-                "findings anyone can check (every claim tagged, every number with a receipt), and predictions sealed "
-                "before the sky grades them. First result: AT 2020afkm, registered with the IAU.")
+DEFAULT_DESC = ("Open tools for the time-domain sky: searches that sweep whole public surveys, findings anyone can check "
+                "(every claim tagged, every number linked to the data and code behind it), and predictions published "
+                "before the data that tests them. First result: AT 2020afkm, registered with the IAU.")
+HOME_TITLE = "Oddsky — open tools for the time-domain sky"
 
 
 # ---- helpers ------------------------------------------------------------------------------------
@@ -85,13 +86,25 @@ def pct(p) -> str:
 
 # ---- load --------------------------------------------------------------------------------------
 
+REVIEWS = json.loads((ROOT / "site" / "reviews.json").read_text())
+# What an astronomer would call each case status (the keys are case.yaml's).
+STATUS_LABEL = {"observation": "observed", "anomaly": "candidate", "reproduced": "seen independently",
+                "interpreted": "interpreted", "validated": "validated", "artifact": "artifact", "closed": "explained"}
+
+
+def expert_review(cid: str) -> dict:
+    """Who answers for a case and whether a professional has looked at it (site/reviews.json)."""
+    return {"status": REVIEWS["cases"].get(cid, REVIEWS["default"]), "responsible": REVIEWS["responsible"],
+            "contact": REVIEWS["contact"]}
+
+
 def load_cases() -> tuple[dict, dict]:
     index = json.loads((WEB / "data" / "index.json").read_text())
     cases = {}
     for c in index.get("cases", []):
         p = WEB / "data" / "cases" / f"{c['id']}.json"
         if p.exists():
-            cases[c["id"]] = json.loads(p.read_text())
+            cases[c["id"]] = {**json.loads(p.read_text()), "expert_review": expert_review(c["id"])}
     return index, cases
 
 
@@ -322,7 +335,7 @@ def tonight_markdown(tn: dict) -> str:
             lines.append(f"- {e['what']}: MJD {e['t0_mjd']} + {e['period_d']} E (case claim {e['claim']})")
         for j in x["judged"]:
             base = f"; compared with {j['baseline'][0]} to {j['baseline'][1]}" if j["baseline"] else ""
-            lines.append(f"- sealed {x['case']} {j['id']} ({pct(j['probability'])}), checked on {j['survey']} {j['band']} between {j['window'][0]} and {j['window'][1]}{base}: {j['statement']}")
+            lines.append(f"- prediction {x['case']} {j['id']} ({pct(j['probability'])}), checked on {j['survey']} {j['band']} between {j['window'][0]} and {j['window'][1]}{base}: {j['statement']}")
         lines.append(f"- case: {SITE_URL}/case/{x['case']}")
         lines.append("")
     return "\n".join(lines)
@@ -347,7 +360,7 @@ def ics_fold(line: str) -> str:
 def build_ics(docket: list) -> str:
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Oddsky//The Docket//EN", "CALSCALE:GREGORIAN",
              "METHOD:PUBLISH", "X-WR-CALNAME:Oddsky: the sky grades us",
-             "X-WR-CALDESC:Every sealed Oddsky prediction\\, on the day the sky answers it.",
+             "X-WR-CALDESC:Every published Oddsky prediction\\, on the day the data settle it.",
              "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
     for d in docket:
         if d["outcome"] != "pending" or not d["resolve_by"]:
@@ -355,7 +368,7 @@ def build_ics(docket: list) -> str:
         day = date.fromisoformat(d["resolve_by"])
         who = d.get("target") or d.get("case") or "a strange star"
         tag = f"{d['case']} {d['id']}" if d["source"] == "case" else f"{d['trial']} {d['packet']} {d['id']}"
-        desc = (f"{d['statement']}\n\nSealed {d['registered_at']} by {d['author']}, who gave it {pct(d['probability'])}. "
+        desc = (f"{d['statement']}\n\nPublished {d['registered_at']} by {d['author']}, who gave it {pct(d['probability'])}. "
                 f"The archive checks it by itself; nobody grades their own homework.\n\n{SITE_URL}{d['href']}")
         summary = f"The sky grades {who}: {tag} ({pct(d['probability'])})"
         lines += [
@@ -381,12 +394,20 @@ AGENT_RULES = """\
 
 1. **Tag every claim** as `observed` (read straight off the data), `computed` (derived by code someone can rerun),
    `inferred` (a reasoned step beyond the data) or `speculated` (an idea worth testing, not yet evidence).
-2. **Give receipts.** Say which series, which time window and which statistic every number came from.
-3. **Run the Skeptic's questions first.** Is a neighbour blended into the beam? Is a period just the survey's cadence
-   or the Moon? Did more than one instrument see it? Did the series start mid-event?
+2. **Cite the data.** Say which series, which time window and which statistic every number came from, and which tool
+   call produced it.
+3. **Rule out the usual false positives first.** Is a neighbour blended into the beam? Is a period just the survey's
+   cadence or the Moon? Did more than one instrument see it? Did the series start mid-event? Then the impostors
+   particular to this kind of object: an eclipsing binary for a transit, a cadence alias for a period, a calibration
+   step for a fade.
 4. **Try to break the leading hypothesis** before you add to it. A hypothesis that predicts nothing can't lose.
-5. **Never call something a discovery.** Say what would have to be true, and what observation would prove it wrong.
-6. **Credit observers.** AAVSO data are measurements by named amateur astronomers; the dossier lists them.
+5. **Size the claim the way the field would.** Never call something a discovery. Use the field's own levels
+   (candidate, confirmed in independent data, explained) and say how it compares with what is already catalogued.
+6. **Write like an astronomer.** Use the terms a journal referee would use: "prediction", not "pre-registration";
+   "the data and code", not "receipts". Don't borrow vocabulary from other fields.
+7. **Stand behind what you write.** Say what you checked, and what still needs an expert and why. Don't ask the reader
+   to do the checking.
+8. **Credit observers.** AAVSO data are measurements by named amateur astronomers; the dossier lists them.
 """
 
 SERIES_NOTE = """\
@@ -407,8 +428,10 @@ def case_markdown(cid: str, payload: dict, meta: dict) -> str:
         L += [f"> {plain(c['hook'])}", ""]
     L += [f"- **Star:** {t.get('name', '?')}" + (f" ({', '.join(t.get('aliases', []))})" if t.get("aliases") else ""),
           f"- **Position (J2000, deg):** RA {t.get('ra')}, Dec {t.get('dec')}",
-          f"- **Status on the discovery ladder:** {c.get('status')} "
-          "(observation → anomaly → reproduced → interpreted → validated; exits: artifact, closed)",
+          f"- **Status:** {STATUS_LABEL.get(c.get('status'), c.get('status'))} "
+          "(observed → candidate → seen independently → interpreted → validated; or artifact, explained)",
+          f"- **Expert review:** {payload['expert_review']['status']}. The analysis was done with AI agents (Claude) on Oddsky's "
+          f"tools; {payload['expert_review']['responsible']} is responsible for it ({payload['expert_review']['contact']}).",
           f"- **Web page:** {SITE_URL}/case/{cid}",
           f"- **All data (JSON, ~0.1-0.5 MB):** {SITE_URL}/data/cases/{cid}.json",
           *([f"- **Case directory in git:** {REPO}/tree/main/cases/{cid}"] if REPO_PUBLIC else []), ""]
@@ -444,7 +467,7 @@ def case_markdown(cid: str, payload: dict, meta: dict) -> str:
         for cl in c["claims"]:
             mark = " ~~retracted~~" if cl.get("retracted") else ""
             L.append(f"- **{cl['id']}** `{cl.get('tag', 'untagged')}`{mark} {plain(cl.get('text', ''))}"
-                     + (f" (receipts: {', '.join(cl['calls'])})" if cl.get("calls") else ""))
+                     + (f" (tool calls: {', '.join(cl['calls'])})" if cl.get("calls") else ""))
         L.append("")
     if c.get("hypotheses"):
         L += ["## Hypotheses", ""]
@@ -454,41 +477,41 @@ def case_markdown(cid: str, payload: dict, meta: dict) -> str:
                 L.append(f"  - *Would falsify:* {plain(hy['would_falsify'])}")
         L.append("")
     if c.get("predictions"):
-        L += ["## Sealed predictions", ""]
+        L += ["## Predictions (published in advance)", ""]
         for p in c["predictions"]:
             r = p.get("resolution") or {}
-            L.append(f"- **{p['id']}** ({pct(p.get('probability'))}, sealed {str(p.get('registered_at', ''))[:10]} by "
+            L.append(f"- **{p['id']}** ({pct(p.get('probability'))}, published {str(p.get('registered_at', ''))[:10]} by "
                      f"{p.get('author')}, resolves by {p.get('resolve_by')}; {r.get('outcome', 'pending')}): {plain(p.get('statement', ''))}")
         L.append("")
     for rv in payload.get("reviews") or []:
         md = rv.get("markdown", "")
         # the verdict paragraph(s): from "## Verdict" to the next heading
         m = re.search(r"##\s*(?:\d+\.\s*)?Verdict\s*\n(.*?)(?=\n##\s|\Z)", md, flags=re.S)
-        L += [f"## Referee report ({rv.get('file', '')})", "",
-              "An independent, adversarial pass whose job was to break the case. Verdict:", "",
+        L += [f"## Independent review ({rv.get('file', '')})", "",
+              "An adversarial review whose job was to break the case (by a separate AI agent unless the file says otherwise). Verdict:", "",
               (m.group(1).strip() if m else plain(md[:1200])), "",
               f"Full report: {SITE_URL}/data/cases/{cid}.json (key `reviews`)" + (f" or {REPO}/tree/main/cases/{cid}/reviews" if REPO_PUBLIC else ""), ""]
     if c.get("literature"):
         L += ["## Literature", ""] + [f"- {x.get('note', '')} ({x.get('bibcode', '')})" for x in c["literature"]] + [""]
     L += ["## Investigate", "",
           f"Read the JSON above and work from the data. To run the full observatory (archive queries, periodograms, "
-          f"the Skeptic, recorded claims and sealed predictions), install the MCP server: `{MCP_CMD}`, then "
-          f"\"Open Oddsky case {cid}. Run the skeptic first, then try to break the leading hypothesis.\"", "",
+          f"the Skeptic, recorded claims and published predictions), install the MCP server: `{MCP_CMD}`, then "
+          f"\"Open Oddsky case {cid}. Run the Skeptic's artifact checks first, then try to break the leading hypothesis.\"", "",
           AGENT_RULES]
     return "\n".join(L)
 
 
 def llms_txt(index: dict, cases: dict, hunts: list, docket: list) -> str:
     L = ["# Oddsky", "",
-         f"> {TAGLINE} Oddsky is an open discovery platform for the time-domain sky, usable by people and AI agents: real telescope data on strange stars "
+         f"> {TAGLINE} Oddsky is a set of open tools for the time-domain sky, usable by people and AI agents: real telescope data on strange stars "
          "(Gaia, NEOWISE, AAVSO, TESS, ZTF, ATLAS, ASAS-SN), a deterministic Skeptic, and cases kept in git, where every "
-         "claim is tagged with how we know it and every prediction is sealed in advance and graded by the sky.", "",
+         "claim is tagged with how we know it and every prediction is published before the data that tests it.", "",
          "You can investigate without installing anything: every case has a Markdown dossier and a JSON file with all of its "
          "light curves. Start with the dossier, then work from the data. If you can run tools, the hosted MCP server gives you "
          f"the whole observatory: `{SITE_URL}/mcp` (Streamable HTTP with MCP sign-in: your human approves you once in the browser), "
          f"or, with no account at all, the read-only `{SITE_URL}/mcp/open` (every analysis tool on the casebook; nothing is saved), "
-         f"or run it locally with `{MCP_CMD}`. Predictions sealed through the hosted server go on the public, hash-chained "
-         f"Sky Ledger ({SITE_URL}/ledger) and are graded automatically by the archives.", "",
+         f"or run it locally with `{MCP_CMD}`. Predictions made through the hosted server go on the public, hash-chained "
+         f"Sky Ledger ({SITE_URL}/ledger) and are checked automatically against the archives.", "",
          AGENT_RULES,
          "## Cases", ""]
     for c in index.get("cases", []):
@@ -574,6 +597,8 @@ def build(out: Path = DIST) -> None:
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(WEB, out, ignore=shutil.ignore_patterns("dev", "README.md", ".DS_Store"))
+    for cid, payload in cases.items():  # the published case data carry their review status
+        write(out / "data" / "cases" / f"{cid}.json", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
 
     for hunt in hunts:  # a hunt's headline figure (hunts.json "figure", relative to hunts/<ID>/) is copied next to the data
         if hunt.get("figure"):
@@ -601,10 +626,10 @@ def build(out: Path = DIST) -> None:
     pending = [d for d in docket if d["outcome"] == "pending"]
     routes = []
 
-    home_desc = ("Oddsky is an open discovery platform for the time-domain sky: engines that sweep whole surveys, a casebook "
-                 "where every claim carries receipts, and predictions the sky grades. Its first infrared transient is registered "
-                 "with the IAU as AT 2020afkm.")
-    routes.append(("/", "Oddsky — an open discovery platform for the time-domain sky", home_desc, og("home"), prerender_list(
+    home_desc = ("Oddsky searches the public sky surveys for stars doing strange things and publishes everything behind each "
+                 "result: the data, the code, and predictions written down before the data that tests them. Its first infrared "
+                 "transient is registered with the IAU as AT 2020afkm.")
+    routes.append(("/", HOME_TITLE, home_desc, og("home"), prerender_list(
         "Oddsky", TAGLINE + " " + DEFAULT_DESC,
         [(f"/case/{c['id']}", f"{c['id']}: {c.get('title')}", clip(c.get("hook") or "", 140)) for c in index["cases"] if c["id"] in cases]), None))
     routes.append(("/cases", "Cases — Oddsky", "Each case is one strange star: its data from every archive that has seen it, and an open argument about what it is.",
@@ -625,29 +650,29 @@ def build(out: Path = DIST) -> None:
         routes.append((f"/hunt/{hu['id']}", f"{hu['title']} — {hu['id']} — Oddsky", clip(hu["question"] + " " + hu["verdict"], 220),
                        og(hu["cases"][0]) if hu["cases"] and hu["cases"][0] in cases else og("home"),
                        prerender_list(hu["title"], hu["question"], [(f"/case/{x}", x, None) for x in hu["cases"] if x in cases]), md))
-    routes.append(("/docket", "The Docket — Oddsky",
-                   f"{len(pending)} sealed predictions waiting for the sky, each with a probability and a date. Subscribe and your calendar tells you when the universe grades us.",
-                   og("home"), prerender_list("The Docket", "Every sealed prediction, and the day the sky answers it.",
+    routes.append(("/docket", "Predictions — Oddsky",
+                   f"{len(pending)} published predictions waiting for data, each with a probability and a date. Subscribe and your calendar tells you the day each is settled.",
+                   og("home"), prerender_list("Predictions", "Every published prediction, and the day the data settle it.",
                                               [(d["href"], f"{d.get('case') or d.get('packet')} {d['id']} ({pct(d['probability'])}, {d['outcome']}, {d.get('resolve_by') or ''})", d["statement"]) for d in docket]), None))
     judged_n = sum(1 for x in tonight["targets"] for j in x["judged"] if j["amateur"])
     routes.append(("/tonight", "Tonight — Oddsky",
                    f"{len(tonight['targets'])} stars in the casebook that a small telescope can reach, and what watching each would help settle. "
-                   f"{judged_n} sealed predictions will be checked on photometry that amateur observers file with the AAVSO.",
+                   f"{judged_n} published predictions will be checked on photometry that amateur observers file with the AAVSO.",
                    og("home"), prerender_list("Tonight", "Stars a small telescope can reach, and what watching them would help settle.",
                                               [(f"/case/{x['case']}", f"{x['name']} ({x['case']})", (x["ask"] or {}).get("settles")) for x in tonight["targets"]]), "/tonight.md"))
-    routes.append(("/trials", "Trials — Oddsky", "Strange Stars Trials 001 and 002: three AI models as blind investigators of real stars, answer keys sealed by hash, forecasts graded against held-back data.",
-                   og("home"), prerender_list("Trials", "Blind and hindsight trials with sealed answers.", []), None))
+    routes.append(("/trials", "Trials — Oddsky", "Strange Stars Trials 001 and 002: three AI models as blind investigators of real stars, answer keys hashed and published before the runs, forecasts graded against held-back data.",
+                   og("home"), prerender_list("Trials", "Blind and hindsight trials, answers published as hashes before the runs.", []), None))
     routes.append(("/agents", "For agents — Oddsky", "Point any AI agent at Oddsky: a zero-install path through llms.txt and per-case dossiers, and an MCP server for the full observatory.",
                    og("home"), prerender_list("For agents", "Start at /llms.txt.", [("/llms.txt", "llms.txt", None)]), "/llms.txt"))
     routes.append(("/observe", "Get your observer code — Oddsky", "An observer code like AAVSO's, secured by a passkey. Then your agent gets the whole observatory in one line, and everything it finds is credited to you.",
                    og("home"), prerender_list("Sign in or join", "Get your observer code.", []), None))
-    routes.append(("/ledger", "The Sky Ledger — Oddsky", "Every prediction sealed on Oddsky and every grade the sky has given, in one hash-chained log anyone can re-verify in their browser.",
-                   og("home"), prerender_list("The Sky Ledger", "An append-only, hash-chained log of sealed predictions.", [("/api/ledger?format=jsonl", "the ledger as JSONL", None)]), None))
+    routes.append(("/ledger", "The Sky Ledger — Oddsky", "Every prediction published on Oddsky and every outcome, in one hash-chained log anyone can re-verify in their browser.",
+                   og("home"), prerender_list("The Sky Ledger", "An append-only, hash-chained log of published predictions.", [("/api/ledger?format=jsonl", "the ledger as JSONL", None)]), None))
     routes.append(("/app", "Oddsky", DEFAULT_DESC, og("home"), "", None))
     routes.append(("/privacy", "Privacy — Oddsky", "What Oddsky keeps about observers, and why.", og("home"),
                    "<h1>Privacy</h1><p>Oddsky keeps your observer code, chosen name, the provider ID and username/email of any linked GitHub or Google account, passkey public keys, and hashes of session tokens and keys. No ads, no tracking. Contact alan@tangohq.com.</p>", None))
     routes.append(("/terms", "Terms — Oddsky", "The terms of using Oddsky.", og("home"),
-                   "<h1>Terms</h1><p>Oddsky is free and offered as is. Published notebooks and sealed predictions are public; sealed predictions cannot be withdrawn. Contact alan@tangohq.com.</p>", None))
+                   "<h1>Terms</h1><p>Oddsky is free and offered as is. Published notebooks and predictions are public; predictions cannot be withdrawn. Contact alan@tangohq.com.</p>", None))
     routes.append(("/about", "About — Oddsky", DEFAULT_DESC, og("home"), prerender_list("About", DEFAULT_DESC, []), None))
 
     for path, title, desc, image, body, md in routes:
@@ -662,7 +687,7 @@ def build(out: Path = DIST) -> None:
           + "</urlset>\n")
     write(out / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     print(f"built {out.relative_to(ROOT)}/: {len(routes)} pages, {len(cases)} case dossiers, {len(hunts)} hunts, "
-          f"{len(docket)} predictions ({len(pending)} sealed)")
+          f"{len(docket)} predictions ({len(pending)} waiting for data)")
 
 
 # ---- local preview with clean URLs ---------------------------------------------------------------

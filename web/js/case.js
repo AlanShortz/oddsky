@@ -30,7 +30,7 @@ export function renderCase(payload, { home = false, index = null } = {}) {
   const head = h('header', { class: 'case-head' },
     home ? h('p', { class: 'home-intro' },
       h('strong', null, 'A real star, its data, and the argument about what it is.'), ' ',
-      'Oddsky is an open observatory for curious people and their AI agents: every claim is tagged, every number has a receipt, and predictions are graded by the sky.') : null,
+      'Oddsky is a set of open tools for searching public sky surveys, used by people and their AI agents. Every claim says how we know it, every number links to the data and code behind it, and predictions are published before the data that tests them.') : null,
     h('div', { class: 'case-tabline' },
       h('span', { class: 'case-tab' }, h('span', { class: 'case-tab-k' }, 'Case file'), h('span', { class: 'mono' }, id)),
       h('span', { class: 'case-coords mono' },
@@ -38,10 +38,11 @@ export function renderCase(payload, { home = false, index = null } = {}) {
         target.ra != null ? h('span', null, `α ${fmtRA(target.ra)}`) : null,
         target.dec != null ? h('span', null, `δ ${fmtDec(target.dec)}`) : null,
         gaiaAlias || target.gaia_source_id ? h('span', { class: 'hide-md' }, gaiaAlias ?? `Gaia DR3 ${target.gaia_source_id}`) : null,
-        c.hunt ? h('span', { title: 'opened by a systematic hunt' }, `hunt ${c.hunt}`) : null),
-      h('div', { class: 'case-status', title: 'Where this case stands on the discovery ladder' }, ladder(c.status, { compact: true }))),
+        c.hunt ? h('span', { title: 'found by a systematic search' }, `hunt ${c.hunt}`) : null),
+      h('div', { class: 'case-status', title: 'Where this case stands' }, ladder(c.status, { compact: true }))),
     h('h1', { class: 'case-title' }, c.title || target.name || id),
     c.hook ? h('p', { class: 'case-hook' }, inline(c.hook)) : null,
+    reviewLine(payload.expert_review),
   );
 
   // ---- figure ----
@@ -119,7 +120,7 @@ function caption(payload, credits, annotations) {
   }
   if (keys.some((k) => k.startsWith('TESS'))) parts.push(h('em', null, 'TESS: '), 'each sector is a ~27-day sliver, so it gets its own small panel below. ');
   parts.push('Magnitude axes are inverted: up is brighter. ');
-  if (annotations.length) parts.push('Dashed brackets mark the windows in which sealed predictions will be checked; light shading marks their baselines. ');
+  if (annotations.length) parts.push('Dashed brackets mark the windows in which the predictions will be checked; light shading marks their baselines. ');
   return parts;
 }
 
@@ -196,7 +197,7 @@ function toc(c, payload) {
     ['skeptic', 'Skeptic', payload.skeptic ? arr(payload.skeptic.checks).length : 0],
     ['provenance', 'Provenance', Object.keys(payload.provenance ?? {}).length],
     ['investigations', 'Investigations', arr(payload.investigations).length],
-    ['reviews', 'Referee', arr(payload.reviews).length],
+    ['reviews', 'Reviews', arr(payload.reviews).length],
   ];
   return h('nav', { class: 'toc', 'aria-label': 'On this page' },
     h('h3', { class: 'rail-h' }, 'In this file'),
@@ -207,7 +208,7 @@ function toc(c, payload) {
 // ---- claims ----------------------------------------------------------------------------------
 function claimsSection(claims, ledger, caseId) {
   const nRetracted = claims.filter((x) => x.retracted).length;
-  const sec = h('section', { class: 'sec', id: 'claims' }, sectionHead('claims', 'Claims', nRetracted ? `${claims.length - nRetracted} + ${nRetracted} retracted` : claims.length, 'Every claim says how we know it. Every number has a receipt: the tool calls it rests on.'));
+  const sec = h('section', { class: 'sec', id: 'claims' }, sectionHead('claims', 'Claims', nRetracted ? `${claims.length - nRetracted} + ${nRetracted} retracted` : claims.length, 'Every claim says how we know it, and cites the tool calls it rests on: the archive query, the code and the result.'));
   sec.append(stampLegend());
   if (!claims.length) {
     sec.append(emptyNote('No claims yet.', 'The data is in; the argument hasn’t started. Point your agent at this case and it can add the first one, tagged honestly.'));
@@ -235,8 +236,8 @@ function claimsSection(claims, ledger, caseId) {
         h('p', { class: 'claim-text' }, inline(cl.text)),
         cl.retracted ? h('p', { class: 'claim-retracted' }, h('span', { class: 'retracted-k' }, 'Retracted'), ' ', typeof cl.retracted === 'string' ? inline(cl.retracted) : '') : null,
         h('div', { class: 'claim-meta' },
-          h('span', { class: 'by' }, cl.author || 'unknown'), cl.at ? h('span', null, fmtDate(cl.at)) : null,
-          h('span', { class: 'receipts' }, calls.length ? ['receipts ', ...btns] : h('span', { class: 'no-receipt' }, 'no receipt'))),
+          h('span', { class: 'by' }, authorLabel(cl.author)), cl.at ? h('span', null, fmtDate(cl.at)) : null,
+          h('span', { class: 'receipts' }, calls.length ? ['tool calls ', ...btns] : h('span', { class: 'no-receipt' }, 'no tool call cited'))),
         receipt)));
   }
   sec.append(list);
@@ -244,7 +245,7 @@ function claimsSection(claims, ledger, caseId) {
 }
 
 function ledgerEntry(id, k) {
-  if (!k) return h('div', { class: 'ledger missing' }, h('p', null, h('strong', { class: 'mono' }, id), ' is cited but missing from this case’s ledger. A claim without a receipt should not be trusted.'));
+  if (!k) return h('div', { class: 'ledger missing' }, h('p', null, h('strong', { class: 'mono' }, id), ' is cited but missing from this case’s log of tool calls. Don’t trust a claim whose source is missing.'));
   return h('div', { class: 'ledger' },
     h('div', { class: 'ledger-head' }, h('span', { class: 'mono ledger-id' }, k.id), h('code', { class: 'ledger-tool' }, `${k.tool}()`),
       h('span', { class: 'muted' }, [k.author, k.at ? fmtDate(k.at) : null].filter(Boolean).join(' · '))),
@@ -304,13 +305,25 @@ export function checkInEnglish(ch) {
   return `${stat.charAt(0).toUpperCase()}${stat.slice(1)} of ${ser} ${win} will be ${rel}.`;
 }
 
+// Claim authors are agent ids; 'claude-referee' was the reviewing agent, which an astronomer would read as a journal referee.
+const authorLabel = (a) => (a ? a.replace(/-referee\b/, ' (independent review)') : 'unknown');
+
+// Who answers for the case, and whether a professional astronomer has looked at it (site/reviews.json).
+function reviewLine(r) {
+  if (!r) return null;
+  return h('p', { class: 'case-review' },
+    h('span', { class: 'case-review-k' }, 'Expert review: '), r.status, '. ',
+    `The analysis was done with AI agents (Claude) on Oddsky’s tools; ${r.responsible} is responsible for it. Work on stars like this? Corrections are welcome at `,
+    h('a', { href: `mailto:${r.contact}` }, r.contact), '.');
+}
+
 const OUTCOME = { true: 'came true', false: 'did not happen', unresolvable: 'unresolvable' };
 
 function predictionsSection(preds, hyps) {
   const sec = h('section', { class: 'sec', id: 'predictions' }, sectionHead('predictions', 'Predictions', preds.length,
-    'Sealed in advance, stated as a check the archive can run by itself, with a probability attached. The sky grades them, not us.'));
+    'Published in advance, each as a check the archive can run by itself, with a probability attached. The new data settle them, not us.'));
   if (!preds.length) {
-    sec.append(emptyNote('No sealed predictions yet.', 'A hypothesis that predicts nothing can’t lose. The first one to commit to a number goes here.'));
+    sec.append(emptyNote('No predictions yet.', 'A hypothesis that predicts nothing can’t lose. The first one to commit to a number goes here.'));
     return sec;
   }
   const hypMap = new Map(hyps.map((x) => [x.id, x]));
@@ -329,10 +342,10 @@ function predictionsSection(preds, hyps) {
           h('span', { class: 'env-prob', title: 'stated probability that the check comes out true' }, h('span', { class: 'mono' }, pct(p.probability)), h('span', { class: 'env-prob-k' }, 'likely'))),
         hyp ? h('button', { type: 'button', class: 'env-hyp', onclick: () => jumpTo(`hyp-${hyp.id}`) }, `if ${hyp.id} · ${klassLabel(hyp.klass)} is right`) : p.hypothesis ? h('span', { class: 'env-hyp' }, `if ${p.hypothesis} is right`) : null,
         h('p', { class: 'env-statement' }, inline(p.statement)),
-        p.check ? h('p', { class: 'env-check' }, h('span', { class: 'env-check-k' }, 'The check'), ' ', checkInEnglish(p.check)) : h('p', { class: 'env-check is-missing' }, 'No machine-checkable form yet; this one will need a human referee.'),
+        p.check ? h('p', { class: 'env-check' }, h('span', { class: 'env-check-k' }, 'The check'), ' ', checkInEnglish(p.check)) : h('p', { class: 'env-check is-missing' }, 'No machine-checkable form yet; a person will have to judge this one.'),
         p.check ? h('details', { class: 'env-raw' }, h('summary', null, 'machine-readable'), h('pre', null, h('code', null, pretty(p.check)))) : null,
         h('dl', { class: 'env-meta' },
-          h('div', null, h('dt', null, 'sealed'), h('dd', null, fmtDate(p.registered_at) || '–')),
+          h('div', null, h('dt', null, 'published'), h('dd', null, fmtDate(p.registered_at) || '–')),
           !open && p.check ? h('div', null, h('dt', null, 'window closes'), h('dd', null, fmtDate(mjdToIso(p.check.end)))) : null,
           h('div', null, h('dt', null, open ? 'opened' : 'opens by'), h('dd', null, open ? fmtDate(r.resolved_at) : (fmtDate(p.resolve_by) || '–'),
             !open && due != null ? h('span', { class: 'muted' }, due > 0 ? ` · in ${fmtInt(due)} days` : checkStarted ? ' · due now' : ' · overdue') : null)),
@@ -460,12 +473,12 @@ function investigationsSection(invs, caseId, ledger = new Map()) {
   return sec;
 }
 
-// The referee's reports: an independent, adversarial pass whose job is to break the case. Nothing is called a
-// finding until it has been through one. Same citation machinery as the investigations.
+// Independent reviews: an adversarial pass whose job is to break the case, by a separate AI agent unless the report
+// says otherwise. Same citation machinery as the investigations.
 function reviewsSection(revs, ledger = new Map()) {
-  const sec = h('section', { class: 'sec', id: 'reviews' }, sectionHead('reviews', 'Referee', revs.length, 'Independent adversarial reviews, with the verdict, every attack tried and what it found, and the wording changes required. The investigators must answer them claim by claim.'));
+  const sec = h('section', { class: 'sec', id: 'reviews' }, sectionHead('reviews', 'Independent reviews', revs.length, 'Adversarial reviews by a separate AI agent (unless the report names a person), with the verdict, every attack tried and what it found, and the wording changes required. The investigators answer them claim by claim. These are not expert review; the line under the title says whether a professional has looked at this case.'));
   if (!revs.length) {
-    sec.append(emptyNote('No referee report yet. Nothing here is a finding until one exists.'));
+    sec.append(emptyNote('No independent review yet.'));
     return sec;
   }
   renderNotebooks(sec, revs, 'reviews', ledger);

@@ -65,7 +65,7 @@ function judgedRow(x, j, now) {
   const baseOpen = j.baseline && !untilText(j.baseline[0], now) && untilText(j.baseline[1], now);
   const state = opens ? `window opens ${opens}` : closes ? `window open, closes ${closes}` : 'window closed';
   return h('li', { class: 'tn-judged' },
-    h('p', { class: 'tn-j-head mono' }, h('a', { href: j.href }, `${x.case} ${j.id}`), ` · sealed at ${pct(j.probability)} · ${state}`),
+    h('p', { class: 'tn-j-head mono' }, h('a', { href: j.href }, `${x.case} ${j.id}`), ` · published at ${pct(j.probability)} · ${state}`),
     h('p', { class: 'tn-j-say' }, j.statement),
     h('p', { class: 'tn-j-judge' },
       j.amateur ? h('span', null, h('strong', null, `Checked on AAVSO ${j.band} photometry`), `, ${j.window[0]} to ${j.window[1]}. `,
@@ -117,7 +117,7 @@ export function renderTonight(data) {
   const draw = () => {
     placeNote.textContent = `${Math.abs(place.lat).toFixed(0)}°${place.lat >= 0 ? 'N' : 'S'}, ${Math.abs(place.lon).toFixed(0)}°${place.lon >= 0 ? 'E' : 'W'}${place.assumed ? ' (40°N assumed; longitude from your clock)' : ''}`;
     const groups = [
-      ['Predictions checked on AAVSO photometry', 'Sealed in advance, with a probability. Each check runs on what observers have filed with the AAVSO when its window closes.', targets.filter(amateur)],
+      ['Predictions checked on AAVSO photometry', 'Published in advance, with a probability. Each check runs on what observers have filed with the AAVSO when its window closes.', targets.filter(amateur)],
       ['Watching would help settle something', 'Open questions in the casebook that a small telescope can move.', targets.filter((x) => !amateur(x) && x.ask)],
       ['Already well watched', 'In the casebook, with long AAVSO records and nothing specific asked.', targets.filter((x) => !amateur(x) && !x.ask)],
     ];
@@ -140,11 +140,11 @@ export function renderTonight(data) {
   return h('article', { class: 'page front tonight' },
     h('header', { class: 'page-head' },
       h('p', { class: 'kicker' }, 'Tonight'),
-      h('h1', null, 'The sky grades us. Here is where to look.'),
-      h('p', { class: 'page-lede' }, 'Oddsky seals predictions about real stars, and several are checked on photometry that amateur observers file with the AAVSO. These are the stars in the casebook a small telescope can reach, what watching each would help settle, and when each is up from where you are. Observations go to the AAVSO, as for any variable star, not to us; we read them from there.')),
+      h('h1', null, 'Where to look, and what it would settle.'),
+      h('p', { class: 'page-lede' }, 'Oddsky publishes predictions about real stars in advance, and several are checked on photometry that amateur observers file with the AAVSO. These are the stars in the casebook a small telescope can reach, what watching each would help settle, and when each is up from where you are. Observations go to the AAVSO, as for any variable star, not to us; we read them from there.')),
     h('dl', { class: 'dk-stats' },
       h('div', null, h('dt', null, 'stars within reach'), h('dd', { class: 'mono' }, String(targets.length))),
-      h('div', null, h('dt', null, 'sealed predictions checked on AAVSO data'), h('dd', { class: 'mono' }, String(judged))),
+      h('div', null, h('dt', null, 'predictions checked on AAVSO data'), h('dd', { class: 'mono' }, String(judged))),
       h('div', null, h('dt', null, 'with an ephemeris'), h('dd', { class: 'mono' }, String(timed)))),
     h('div', { class: 'tn-place' },
       h('span', { class: 'tn-place-label' }, 'Observing from '), placeNote,

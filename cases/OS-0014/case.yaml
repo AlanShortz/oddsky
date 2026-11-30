@@ -23,7 +23,7 @@ summary: Gaia DR3 6733428488637673984, a G0 dwarf ~420 pc away (possibly a spect
   star was ~0.05 mag brighter than before. A century of Harvard plates (DASCH) excludes periods under
   12.9 yr, but one good plate (1924 Apr 30, 93.0 yr before 2017) misses the star while every comparison
   star is detected, unexplained (C26); ATLAS shows no repeat from 2018 to 2026. Found by Oddsky hunt H-0002;
-  refereed and fact-checked. Not reported elsewhere as far as we can find.
+  checked by an independent AI review and fact-checked against the data. Not reported elsewhere as far as we can find.
 claims:
 - id: C1
   text: 'Field test (IRSA Gator neowiser_p1bs_psd within 150" of the target; outside the tools): 18 field

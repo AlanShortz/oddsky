@@ -101,7 +101,7 @@ class Toolbox:
 
     # -- discovery ------------------------------------------------------------------------------
     def list_cases(self) -> dict:
-        """List the cases you can investigate, with their status on the discovery ladder."""
+        """List the cases you can investigate, with their status (observation, anomaly = candidate, reproduced = seen in independent data, interpreted, validated; or artifact, closed = explained)."""
         dirs = [self.blind_root] if self.mode == "blind" else sorted(cases_dir().glob("OS-*"))
         out = []
         for d in dirs:
@@ -565,7 +565,7 @@ class Toolbox:
         """Register a falsifiable, machine-checkable prediction. Example: 'the median of AAVSO:V between
         start and end will be more than 0.3 mag fainter (op '>', value 0.3) than its median over the
         baseline window'. Without a baseline, value is an absolute magnitude. probability = your stated
-        chance the check comes out true. The registration time is sealed by the ledger and git."""
+        chance the check comes out true. The time it was made is fixed by the ledger and git."""
         s = self.store(case)
         c = s.load()
         base = None
@@ -656,7 +656,7 @@ class Toolbox:
     def prior_art(self, ra: float | None = None, dec: float | None = None, radius_arcsec: float = 5.0,
                   topics: list[str] | None = None, case: str | None = None, max_papers: int = 25,
                   epoch: float | None = None) -> dict:
-        """Run the Librarian: is it new? For a sky position (ra, dec in degrees; or give a case to use its target), look up
+        """Literature and catalogue check (the Librarian): is it already known? For a sky position (ra, dec in degrees; or give a case to use its target), look up
         the objects in SIMBAD and NED, merge the papers SIMBAD and ADS attach to them, ask the big catalogues (VSX, VarWISE,
         Milliquas, WISE AGN) and check the shelves of published samples. verdict: unlisted (no object anywhere) |
         catalogued (an object, but no paper title matches the topics; not evidence that nothing is published) | mentioned
