@@ -1,0 +1,2 @@
+cntr,channel,status,n_all,n_window,n_window_own,n_seen,n_seen_other,min_w1,med_sep,med_r_allwise,n_other_cntr,reassociated
+556130201351000021,down,ok,281,54,54,35,0,12.577,0.10575696545706731,0.11316699999999999,0,True

@@ -1,0 +1,2 @@
+cntr,role,gaia_status,gaia_archive,n_within_8,gaia_id,sep,g,bp_rp,parallax,parallax_over_error,ruwe,teff,var_flag,nss,abs_g,blend,brightest_other_dg
+556130201351000021,candidate,ok,ARI Heidelberg Gaia TAP mirror gaiadr3.gaia_source,2,72032859323056640,0.044,18.122944,2.8477497,2.384675091609022,12.749645,1.0142859,,NOT_AVAILABLE,0,10.01,True,0.28

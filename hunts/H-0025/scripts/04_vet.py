@@ -55,15 +55,41 @@ def select():
     print(out.role.value_counts().to_dict(), out.stratum.value_counts().to_dict())
 
 
+SNAD = "https://db.ztf.snad.space/api/v3/data/latest/circle/full/json"
+
+
+def fetch_ztf_snad(ra, dec, radius_arcsec=2.0):
+    """ZTF data-release light curves from the SNAD mirror (db.ztf.snad.space).
+
+    IRSA's own light-curve service did not answer on 2026-11-29 (every request timed out), so `oddsky.data.ztf` could
+    not be used. SNAD serves the same public data release, good detections only, one object per field, filter and
+    readout channel. An empty answer is 'empty'; anything else that is not data is 'unavailable'."""
+    import httpx
+
+    if dec < -31:
+        return pd.DataFrame(), "out_of_footprint"
+    r = httpx.get(SNAD, params={"ra": ra, "dec": dec, "radius_arcsec": radius_arcsec}, timeout=90,
+                  headers={"User-Agent": "astro-research-script"})
+    r.raise_for_status()
+    js = r.json()
+    if not isinstance(js, dict):
+        raise RuntimeError("SNAD did not answer with a table of objects")
+    rows = []
+    for oid, o in js.items():
+        m = o["meta"]
+        for x in o["lc"]:
+            rows.append((x["mjd"], x["mag"], x["magerr"], "ZTF_" + m["filter"][-1], f"{m['fieldid']}:{m['rcid']}", oid))
+    if not rows:
+        return pd.DataFrame(), "empty"
+    df = pd.DataFrame(rows, columns=["t_mjd", "mag", "err", "band", "camera", "oid"])
+    return df.assign(survey="ZTF", flag="").sort_values("t_mjd").reset_index(drop=True), "ok"
+
+
 def fetch_one(survey, ra, dec):
     """(light curve, status). A failure of any kind is 'unavailable'; 'empty' only when the archive said so."""
     try:
         if survey == "ztf":
-            from oddsky.data import ztf
-            df, prov = ztf.lightcurve(ra, dec, radius_arcsec=2.0)
-            note = "; ".join(prov.notes)
-            if "south of ZTF" in note:
-                return df, "out_of_footprint"
+            return fetch_ztf_snad(ra, dec)
         else:
             from oddsky.data import asassn
             df, prov = asassn.lightcurve(ra, dec, radius_arcsec=5.0)

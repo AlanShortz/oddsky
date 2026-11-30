@@ -183,3 +183,18 @@ narrow to carry a census alone. Added, and tuned on OS-0014 (so OS-0014 is a des
 - ATLAS requests use the window [t_prev - 400 d, t_next + 400 d], because a full-survey request took more than ten
   minutes per star.
 OS-0014 by this test: ATLAS `seen`, 24 consecutive faint points on 8 nights, MJD 57855.6-57923.5, up to 6.1 mag.
+
+**A4, 2026-11-29, after the all-sky run and the injection finished; six candidates' ZTF light curves had been
+downloaded and none had been opened or graded.** What was known: 239 candidates (217 dark, 22 down), 26 sign-flip
+events, 25,861,633 searched stars; 214 of the 217 dark candidates have no associated frame at all in their dark epoch,
+57 of them in the second half of 2015, 17 in one LMC pixel. Two changes:
+- **ZTF comes from the SNAD mirror** (db.ztf.snad.space, the public data release, good detections only). IRSA's
+  ZTF light-curve service timed out on every request today. Candidates and controls use the same source.
+- **Position test** (`scripts/08_position_test.py`), for every candidate, before its optical verdict is read: all
+  NEOWISE detections within 5 arcsec at IRSA, whatever AllWISE source they were tied to. A dark or down epoch with
+  at least 3 detections at SNR >= 3 within 0.75 mag of the star's baseline (window: 25 days either side) is
+  `reassociated`: the star was there and the catalogue tied it to another source or to none. Such a candidate is an
+  artifact of the association whatever the optical surveys say, and is counted as refuted by NEOWISE itself. The
+  injection cannot model this failure, so the efficiency is unchanged and the false alarms it removes are reported.
+The clustering in 2015 and in the LMC is the reason: it is what an association fault looks like and not what
+occultations look like.
