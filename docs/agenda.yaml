@@ -75,6 +75,10 @@
   needs: agent
   refs: [docs/mandate/OPPORTUNITIES.md]
 
+  outcome_so_far: >-
+    30 Nov: the DR2-to-DR3 count version was run over 77.8 million stars (hunt H-0024). It does not find dimmed stars:
+    of 147 stars with OS-0014's signature that ATLAS could judge, only OS-0014 dimmed. Use the on-board detection table
+    in DR4 (hunt H-0026, scripts/dr4_absence.py), not counts.
 - id: A-040
   what: Run the absence-photometry instrument on DR4, OS-0014 first, and re-measure its loss rate before quoting any false alarm
   why: >-

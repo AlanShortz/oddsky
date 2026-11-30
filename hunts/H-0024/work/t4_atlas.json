@@ -1,0 +1,47 @@
+{
+ "status": {
+  "S": {
+   "ok": 163,
+   "unavailable": 1
+  },
+  "S_control": {
+   "ok": 120,
+   "unavailable": 0
+  }
+ },
+ "S": {
+  "targets": 164,
+  "judged": 147,
+  "confirmed": 1,
+  "confirmed_ids": [
+   6733428488637673984
+  ]
+ },
+ "S_control": {
+  "targets": 120,
+  "judged": 105,
+  "confirmed": 2,
+  "confirmed_ids": [
+   3490737732137319424,
+   4122265256611339648
+  ]
+ },
+ "instrument_check_os0014": {
+  "arm": "S",
+  "G": 12.455334,
+  "status": "ok",
+  "judged": true,
+  "ref_ujy": 42121.5,
+  "nights_in": 6.0,
+  "nights_out": 50.0,
+  "deep_in": 6.0,
+  "deep_out": 0.0,
+  "min_frac_in": 0.0026114929430338424,
+  "confirmed": true,
+  "note": NaN
+ },
+ "T4_atlas": {
+  "fisher_p": 0.928871181938911,
+  "pass": false
+ }
+}

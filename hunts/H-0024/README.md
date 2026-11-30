@@ -3,9 +3,8 @@
 Opened and run 2026-11-29. Preregistered in `PREREGISTRATION.md`, with two amendments and one correction, each dated and
 each saying what was known when it was written.
 
-**Status.** One investigator. The hunt as registered failed its first two tests. The amended, exploratory search has no
-valid sky test yet: the first instrument failed on the hunt's own control, and the second (ATLAS) was still returning
-results when this was written. Not refereed. Nothing here has been sent anywhere, and no star is named.
+**Status.** One investigator. The hunt as registered failed its first two tests. The amended, exploratory search failed
+its sky test: with ATLAS, which does see the control, no star with the signature dimmed except OS-0014 itself. Not refereed. Nothing here has been sent anywhere, and no star is named.
 
 ## Question
 
@@ -26,8 +25,10 @@ catalogue, the catalogue is a record of every star that vanished in the year DR3
   their neighbours did; 90% of those sit beside a brighter star and 83% had transits moved to another source. Short,
   nothing removed, duplicate flag on, and isolated: 185 stars with 10.5 <= G < 15.5. Three quarters of those show
   double-peaked images.
-- **Whether any of the 185 dimmed is not known.** ASAS-SN found none, and ASAS-SN's current service also shows OS-0014
-  itself as a flat line through its occultation, so that test is void. The ATLAS repeat is in progress.
+- **None of the others dimmed.** ATLAS judged 147 of the 164 it could reach. One is confirmed: OS-0014, the star the
+  signature was written from. The other 146 are not. Among 105 judged controls, 2 are "confirmed", both on bad rows.
+  The signature does not find dimmed stars. (An earlier ASAS-SN version of this test was void: that service shows
+  OS-0014 itself as a flat line.)
 - **Found on the way:** the current ASAS-SN Sky Patrol attributes OS-0014's V-band photometry to a different camera
   than the older service did and reports V = 12.53 on 23 nights when ATLAS, SkyMapper, NEOWISE and the older ASAS-SN
   data have the star five to six magnitudes down.
@@ -125,12 +126,24 @@ line independently and ruled out a neighbour's light. Nobody here knows why the 
 camera association for this star is a guess. It matters beyond this hunt: a reader who checks OS-0014 on Sky Patrol
 today sees nothing happen.
 
-### T4-ATLAS (amendment 2): in progress
+### T4-ATLAS (amendment 2): failed, with an instrument that sees the control
 
-ATLAS forced photometry for the 164 arm-S stars north of declination -50 and 120 controls. The rule confirms OS-0014
-from the ATLAS file already in the case (6 deep nights of 6 in the window). 284 requests were queued; ATLAS returns
-about twenty an hour. `scripts/05_atlas.py grade` writes `work/t4_atlas.json` when they are in. Until then arm S is a
-list of 185 stars with an unexplained catalogue signature and nothing more.
+ATLAS forced photometry, MJD 57230 to 58270, for the 164 arm-S stars north of declination -50 and 120 of their controls
+(`scripts/05_atlas.py`, `work/t4_atlas.json`, `work/atlas_vet.csv`). 283 of 284 requests returned; one failed and is
+`unavailable`.
+
+| arm | targets | judged | confirmed |
+|---|---|---|---|
+| S | 164 | 147 | 1 (OS-0014) |
+| S controls | 120 | 105 | 2 |
+
+One-sided p = 0.93: arm S does not exceed its controls. The instrument check passes on freshly fetched data: OS-0014 has
+6 deep nights of 6 in the window and none outside it. The two "confirmed" controls have nightly fluxes of minus ten
+million times their reference: bad rows, not dimmings; the rule should have clipped them and did not.
+
+So of 147 stars with OS-0014's catalogue signature that ATLAS could judge, the only one that dimmed is OS-0014. The
+signature is what a close pair leaves far more often than what a vanished star leaves. As a way to find such stars in
+DR2 and DR3 it does not work, and its efficiency for any event other than OS-0014's is unmeasured.
 
 ## What Oddsky got wrong here, and what caught it
 
@@ -161,6 +174,5 @@ list of 185 stars with an unexplained catalogue signature and nothing more.
 ## Where it goes
 
 Gaia DR4 (2 December 2026) is expected to list every on-board detection, matched or not. That table, not a count, is
-the way to ask whether a star was seen faint, and the tool for it is built and rehearsed (hunt H-0026). The 185 stars
-of arm S are a ready target list for it. For the rate of such events, hunt H-0025 has the first measured answer, from
+the way to ask whether a star was seen faint, and the tool for it is built and rehearsed (hunt H-0026). For the rate of such events, hunt H-0025 has the first measured answer, from
 the infrared: fewer than about 8 in 100 million main-sequence stars a year for occultations of 50 to 200 days.
