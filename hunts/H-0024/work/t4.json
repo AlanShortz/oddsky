@@ -1,0 +1,54 @@
+{
+ "status": {
+  "I": {
+   "empty": 78,
+   "ok": 421,
+   "unavailable": 1
+  },
+  "I_control": {
+   "empty": 75,
+   "ok": 424,
+   "unavailable": 1
+  },
+  "S": {
+   "empty": 56,
+   "ok": 127,
+   "unavailable": 2
+  },
+  "S_control": {
+   "empty": 32,
+   "ok": 152,
+   "unavailable": 1
+  }
+ },
+ "I": {
+  "targets": 500,
+  "judged": 418,
+  "confirmed": 4,
+  "confirmed_and_quiet_elsewhere": 0
+ },
+ "I_control": {
+  "targets": 500,
+  "judged": 421,
+  "confirmed": 3,
+  "confirmed_and_quiet_elsewhere": 1
+ },
+ "S": {
+  "targets": 185,
+  "judged": 121,
+  "confirmed": 1,
+  "confirmed_and_quiet_elsewhere": 0
+ },
+ "S_control": {
+  "targets": 185,
+  "judged": 147,
+  "confirmed": 1,
+  "confirmed_and_quiet_elsewhere": 0
+ },
+ "T4prime": {
+  "fisher_p_S_vs_control": 0.7000670803286937,
+  "pass": false,
+  "fisher_p_I_vs_control": 0.4960750710406744,
+  "fisher_p_S_vs_I": 0.7210089913959261
+ }
+}

@@ -110,3 +110,32 @@ counts above, and nothing about any candidate's photometry.
 
 If arm S holds more than a few thousand stars the signature is too common to be the trace of a rare event, and that is
 reported with its causes before any vetting.
+
+## Result of T4' with ASAS-SN (2026-11-29 19:15 CST): void, and Amendment 2
+
+T4' as registered: arm S, 1 confirmed of 121 judged; its controls, 1 of 147 (p = 0.70). Arm I, 4 of 418; its controls, 3
+of 421. No difference anywhere, and none of the "confirmed" stars is quiet in other years.
+
+**But the test is void, because its instrument fails on the one star known to have vanished.** OS-0014 is in arm S. The
+ASAS-SN Sky Patrol light curve fetched for it (the current service, version 2; the catalogued source at the star's exact
+position) shows V = 12.53, steady to 0.01 mag, on 23 nights between MJD 57839 and 57911. Those are the same exposure times
+at which the case's own ASAS-SN data (the older service, fetched on 27 October) record 17 non-detections, while ATLAS has
+the star at 17.7-18.8 mag, SkyMapper at 18.3-19.7 mag in four filters on MJD 57898 against 12.3-13.7 before and after, and
+NEOWISE shows it falling 2.5 mag in a day. The camera label differs (bf in the old data, bh in the new), the new errors
+are a tenth of the old, and the new light curve lacks the two ingress nights. I do not know why the two ASAS-SN products
+disagree. Four other instruments (counting Gaia's missing transits) side with the old one.
+
+So a flat Sky Patrol v2 light curve does not show that a star did not dim, and T4' cannot say that arm S holds no
+events. The same applies to hunt H-0021's exploratory check ("none of 28 dimmed"), which used the same service.
+
+Amendment 2, written before any ATLAS request for a star other than OS-0014:
+
+- The sky test is repeated with ATLAS forced photometry (reduced images, MJD 57230-58270) for every arm-S star north of
+  declination -50 and 120 of its controls drawn with seed 24.
+- Rule: nightly median flux from every row with a positive flux error. Reference = the median nightly flux outside the
+  window. A deep night is below a quarter of the reference. Judged: at least 5 nights in the window (the first draft said 8;
+  OS-0014's own ATLAS record has 6, and a test that cannot judge its control is the mistake just made), at least 15
+  outside, reference at least 10 times the nightly error. Confirmed: at least 3 deep nights in the window, at most 1 outside.
+- Instrument check, not a test: the rule applied to the ATLAS file already in the case must confirm OS-0014.
+- **T4-ATLAS**: the confirmed fraction of arm S exceeds its controls' at one-sided p < 0.001 (Fisher).
+- ATLAS covered the south thinly in 2016-17, so many stars will not be judged; that number is reported.
