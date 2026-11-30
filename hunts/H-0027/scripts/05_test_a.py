@@ -203,7 +203,8 @@ def part_a2() -> list[dict]:
             if tol:
                 res = st
                 ts, ast = ts_curve(st), cp.curve(st.mag, st.ast, STEP, min_n=20)
-                mm = ts.merge(ast, on="mag", how="outer", suffixes=("_ts", "_ast")).assign(pair=name, valid=lambda d: d.mag <= valid_to)
+                mm = ts.merge(ast, on="mag", how="outer", suffixes=("_ts", "_ast")).assign(pair=name)
+                mm["valid"] = mm.mag <= valid_to
                 curves.append(mm)
         if res is None:
             continue

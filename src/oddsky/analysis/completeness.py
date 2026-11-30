@@ -142,7 +142,7 @@ class DensityMap:
 
         def grid(w: NDArray[np.float64] | None) -> NDArray[np.float64]:
             h = np.bincount(flat, weights=w, minlength=int(np.prod(shape))).reshape(shape).astype(float)
-            return ndimage.uniform_filter(h, size=size, mode="nearest") / area
+            return np.maximum(ndimage.uniform_filter(h, size=size, mode="nearest"), 0.0) / area      # the filter leaves −1e-17s
 
         n, v = grid(None), grid(f * f)
         zero = np.zeros((self.nx, self.ny, 1))
@@ -158,7 +158,7 @@ class DensityMap:
         ix = np.clip(((x - self.x0) // self.cell).astype(int), 0, self.nx - 1)
         iy = np.clip(((y - self.y0) // self.cell).astype(int), 0, self.ny - 1)
         nk = self._n.shape[2] - 1
-        u = np.clip((mag - self.m0) / self.mag_step, 0.0, float(nk))
+        u = np.clip(np.nan_to_num((mag - self.m0) / self.mag_step, nan=0.0), 0.0, float(nk))      # a missing magnitude is the caller's to drop
         k = np.minimum(u.astype(int), nk - 1)
         t = u - k
         n = self._n[ix, iy, k] * (1 - t) + self._n[ix, iy, k + 1] * t

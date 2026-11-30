@@ -49,6 +49,26 @@ def get(url: str, params: dict | None = None, tries: int = 4, timeout: float = 1
     raise RuntimeError(f"unavailable after {tries} tries: {url} ({err})")     # a failed fetch is not an empty table
 
 
+def download(url: str, dst: pathlib.Path, chunk: int = 32 << 20, tries: int = 6) -> None:
+    """A large file to disk in Range requests of `chunk` bytes. MAST serves one long stream at a fraction of a megabyte
+    per second and drops it mid-file; the same file in 32 MB ranges arrives at about 15 MB per second."""
+    size = int(httpx.head(url, headers=UA, timeout=120.0, follow_redirects=True).headers["content-length"])
+    with open(dst, "wb") as fh:
+        for a in range(0, size, chunk):
+            b = min(a + chunk, size) - 1
+            for k in range(tries):
+                try:
+                    r = httpx.get(url, headers={**UA, "Range": f"bytes={a}-{b}"}, timeout=600.0, follow_redirects=True)
+                    if r.status_code == 206 and len(r.content) == b - a + 1:
+                        break
+                except httpx.HTTPError:
+                    pass
+                time.sleep(5 * (k + 1))
+            else:
+                raise RuntimeError(f"unavailable: {url} bytes {a}-{b}")
+            fh.write(r.content)
+
+
 def vizier_tsv(source: str, extra: dict) -> pd.DataFrame:
     r = get(f"{VIZIER}/viz-bin/asu-tsv", {"-source": source, "-out.max": "unlimited", **extra})
     lines = [ln for ln in r.text.splitlines() if ln.strip() and not ln.startswith("#")]
@@ -106,10 +126,7 @@ def boxes() -> None:
             continue
         from astropy.io import fits
         tmp = out / "brick.fits"
-        with httpx.stream("GET", mast + n, headers=UA, timeout=3600.0, follow_redirects=True) as r, open(tmp, "wb") as fh:
-            r.raise_for_status()
-            for chunk in r.iter_bytes(1 << 22):
-                fh.write(chunk)
+        download(mast + n, tmp)
         with fits.open(tmp, memmap=True) as hd:
             t = hd[1].data
             name = {c.lower(): c for c in t.columns.names}

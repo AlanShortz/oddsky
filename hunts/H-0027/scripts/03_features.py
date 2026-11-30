@@ -55,9 +55,12 @@ def main() -> None:
     p = pd.read_parquet(RUN / "phat/phatter_ast.parquet")
     d = (p.RAJ2000.values[:, None] - PHATTER_CENTRES[:, 0]) ** 2 * np.cos(np.radians(30.7)) ** 2 + (p.DEJ2000.values[:, None] - PHATTER_CENTRES[:, 1]) ** 2
     p["field"] = d.argmin(1)
-    parts, fields = [], []
+    parts, fields, missing = [], [], []
     for survey, t in (("phat", a), ("phatter", p)):
         for f, g in t.groupby("field"):
+            if not (RUN / f"phat/{survey}_box{f}.parquet").exists():
+                missing.append(f"{survey} {f}")
+                continue
             cat = catalogue(survey, int(f))
             ra0, dec0 = float(g.RAJ2000.median()), float(g.DEJ2000.median())
             cx, cy = plane(cat.ra, cat.dec, ra0, dec0)
@@ -95,6 +98,8 @@ def main() -> None:
     fl["young"] = fl.blue_fraction > fl.blue_fraction.median()
     fl.to_csv(HERE / "work/fields.csv", index=False)
     print(len(feat), "rows")
+    if missing:           # a field without its catalogue is untested, and the run is not complete
+        raise SystemExit(f"catalogue boxes missing for {missing}: run 01_fetch.py boxes")
 
 
 if __name__ == "__main__":

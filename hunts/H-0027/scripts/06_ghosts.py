@@ -116,14 +116,14 @@ def run(fields: list[dict], group: str, use_dm: bool = True) -> tuple[pd.DataFra
         train, test = [f for f in fields if f[group] != g], [f for f in fields if f[group] == g]
         q = fit(train, use_dm)
         params[str(g)] = q
-        tr = pd.DataFrame([{"i": i, "lt": np.log10(f["t2"]), "ls": np.log10(np.median(f["sky"]))} for i, f in enumerate(train)])
+        tr = pd.DataFrame([{"i": i, "logt": np.log10(f["t2"]), "logs": np.log10(np.median(f["sky"]))} for i, f in enumerate(train)])
         tcell = [cells(f, f["cube"]) for f in train]
         # pure exposure scaling: the training fields' least-crowded third, m50 = a + 1.25·log10(t1), one a per colour half
         a = {cn: np.nanmedian([c[(1, cn)] - 1.25 * np.log10(f["t1"]) for f, c in zip(train, tcell, strict=True)]) for cn in COLOURS}
         t_lo, t_hi = min(f["t2"] for f in train), max(f["t2"] for f in train)
         for f in test:
             truth, pred = cells(f, f["cube"]), cells(f, model(q, f, f["sky"], f["mag"], f["col"], use_dm))
-            near = int(((tr.lt - np.log10(f["t2"])) ** 2 + (tr.ls - np.log10(np.median(f["sky"]))) ** 2).idxmin())
+            near = int(((tr.logt - np.log10(f["t2"])) ** 2 + (tr.logs - np.log10(np.median(f["sky"]))) ** 2).idxmin())
             for (si, cn), m50 in truth.items():
                 rows.append({"held_out": g, "field": f["field"], "galaxy": f["galaxy"], "proposal": f["proposal"], "t2": f["t2"], "sky_third": si, "colour": cn,
                              "sky_median": float(np.median(np.array_split(f["sky"], 3)[si - 1])), "m50_ast": m50, "m50_formula": pred[(si, cn)],
