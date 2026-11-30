@@ -92,6 +92,33 @@ def one(path: str, out_dir: str) -> str:
         ci = np.flatnonzero(cand)
         c["brighter_within_10as"] = [bool(any(g[m] < g[i] for m in nn if m != i)) for i, nn in zip(ci, near, strict=True)]
     c.to_parquet(Path(out_dir) / f"{tag}.cand.parquet", index=False)
+    # Amendment 1: every star that is short by the ratio and the count alone (no spread rule, transits removed or not),
+    # with one control each: the star nearest in magnitude in the same partition that is not short and lost nothing.
+    loose = (stat & (d.expected >= EXPECTED_MIN) & (d.ratio <= RATIO_MAX) & (d.short >= SHORT_MIN)).to_numpy()
+    lo = d[loose].copy()
+    if len(lo):
+        full = cKDTree(xyz)
+        li = np.flatnonzero(loose)
+        near = full.query_ball_point(xyz[loose], 2 * np.sin(np.radians(10 / 3600) / 2))
+        lo["brighter_within_10as"] = [bool(any(g[m] < g[i] for m in nn if m != i)) for i, nn in zip(li, near, strict=True)]
+        lo["is_candidate_v1"] = cand[loose]
+        pool = np.flatnonzero(stat & ~loose & (d.matched_transits_removed == 0).to_numpy() & (d.ratio > 0.8).to_numpy())
+        rng = np.random.default_rng(int(d.source_id.iloc[0]) % (2 ** 32))
+        pool = pool[rng.permutation(len(pool))]
+        order = np.argsort(g[pool], kind="stable")
+        pg, pidx = g[pool][order], pool[order]
+        taken = np.zeros(len(pidx), bool)
+        picks = []
+        for gi in g[li]:
+            if not len(pidx) or taken.all():
+                break
+            j = int(np.clip(np.searchsorted(pg, gi), 0, len(pg) - 1))
+            while taken[j]:
+                j = (j + 1) % len(pg)
+            taken[j] = True
+            picks.append(pidx[j])
+        d.iloc[picks].to_parquet(Path(out_dir) / f"{tag}.ctl.parquet", index=False)
+    lo.to_parquet(Path(out_dir) / f"{tag}.loose.parquet", index=False)
     watch_f = Path(WATCH) if WATCH else HERE / "work" / "watch_ids.csv"
     if watch_f.exists():      # stars whose statistic is wanted whatever it is (T1, T3)
         w = pd.read_csv(watch_f, dtype={"source_id": "int64"})
@@ -148,6 +175,11 @@ def main() -> None:
     c = pd.concat([x for x in cands if len(x)], ignore_index=True)
     assert str(c.source_id.dtype) == "int64"
     c.to_parquet(work / "candidates.parquet", index=False)
+    for kind in ("loose", "ctl"):
+        got = [pd.read_parquet(f) for f in sorted(out_dir.glob(f"*.{kind}.parquet"))]
+        got = [x for x in got if len(x)]
+        if got:
+            pd.concat(got, ignore_index=True).to_parquet(work / f"{kind}.parquet", index=False)
     watch = [pd.read_parquet(f) for f in sorted(out_dir.glob("*.watch.parquet"))]
     watch = [x for x in watch if len(x)]
     if watch:

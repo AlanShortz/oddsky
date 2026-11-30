@@ -79,3 +79,34 @@ particular. That the rate applies outside the magnitude range and the year searc
 DR4 (2 December 2026) extends the same counts to January 2020 and, by the draft data model, lists every on-board
 detection whether or not it was matched to a source. The second pass of this hunt is written for that table and is
 registered separately, after the release shows what it holds.
+
+## Result of T1 and T2 as registered (2026-11-29 18:20 CST), and Amendment 1, written before anything below was run
+
+**T1 failed.** OS-0014 is not a candidate. It gained 3 transits where its 24 magnitude-matched neighbours gained a median
+of 8: ratio 0.375, 5 short. The rule also asked for `short >= 4 x spread`; the neighbours' spread there is 1.48, so the bar
+was 5.9 and the star missed it by one transit. The registered consequence stands: the statistic as registered does not
+see the event it was built on, and nothing is claimed from its candidate list.
+
+**T2 failed.** 77,774,893 stars were searched and 74,026,922 had enough neighbours and an expectation of at least 6. 6,904
+are candidates. At |b| > 20 degrees and 11 <= G < 15: 567 of 8,759,081, or 65 per million, against a bar of 30. Of the
+6,904, 86% have a brighter star within 10 arcsec and 3% have `duplicated_source` true.
+
+So the registered hunt is a failure on both counts, and what follows is a second, exploratory search. Its rule is written
+knowing OS-0014's numbers, so OS-0014 cannot test it. Its only test is the sky (T4). What I knew when writing it: the
+counts above, and nothing about any candidate's photometry.
+
+- **Short** (replaces "candidate"): `expected` >= 6, `ratio` <= 0.5, `short` >= 4. No spread rule.
+- **Arm S, the signature**: short, nothing removed, `duplicated_source` true, no brighter star within 10 arcsec. This is
+  what a failed merge of a faint cluster would leave (Torra et al. 2021), and it is OS-0014's own description.
+- **Arm I, short and isolated**: short, nothing removed, not duplicated, no brighter star within 10 arcsec.
+- **Controls**: for each short star, the star nearest in magnitude in the same partition that is not short
+  (`ratio` > 0.8) and lost nothing, drawn by the cloud task (`02_deficit.py`).
+- **Vetted in ASAS-SN V**, 10.5 <= G < 15.5, any latitude: every star of arm S (the brightest 1,500 if more), a seeded
+  random 500 of arm I, and the control of each. The "confirmed" rule is the registered one (T4).
+- **T4'.** The confirmed fraction of arm S exceeds that of its controls at one-sided p < 0.001 (Fisher). Reported beside
+  it: arm I against its controls, and S against I. If T4' fails, the catalogue signature does not find dimmed stars, as
+  H-0021's 28 already suggested, and that is the result.
+- T3 and T5 as registered, with "short" and the arms in place of "candidate".
+
+If arm S holds more than a few thousand stars the signature is too common to be the trace of a rare event, and that is
+reported with its causes before any vetting.
