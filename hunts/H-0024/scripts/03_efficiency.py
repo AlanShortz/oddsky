@@ -71,7 +71,8 @@ def grade() -> None:
     out: dict = {}
     # the control
     o = w[w.list == "os0014"]
-    out["T1_os0014"] = o.drop(columns=["list", "name"]).iloc[0].to_dict() if len(o) else {"found_in_table": False}
+    out["T1_os0014"] = ({**o.drop(columns=["list", "name"]).iloc[0].to_dict(), "source_id": int(o.source_id.iloc[0])}
+                        if len(o) else {"found_in_table": False})
     out["T1_pass"] = bool(len(o) and bool(o.is_candidate.iloc[0]))
     # long-period variables with a G range above 3 mag: they kept their transits; how many look short anyway?
     lpv = w[w.list == "lpv"]
@@ -82,18 +83,22 @@ def grade() -> None:
                   "with_transits_removed": int((lpv.matched_transits_removed > 0).sum()),
                   "duplicated": int(lpv.duplicated_source.sum())}
     # calibration stars: deep or not from ASAS-SN alone, then their statistic
-    rows = []
+    rows, ids = [], []
     for r in cal.itertuples():
         f = RUNS / f"{r.id}.parquet"
         j = deep(pd.read_parquet(f)) if f.exists() else {"judged": False}
         m = w[w.name == r.name]
         g = m.iloc[0].to_dict() if len(m) else {}
+        if len(m):
+            g["source_id"] = int(m.source_id.iloc[0])     # a row taken as a Series turns int64 into float64: take the id from its column
+        ids.append(g.get("source_id"))
         rows.append({"id": r.id, "name": r.name, "cls": r.cls, "has_asassn": f.exists(), **j,
-                     **{k: g.get(k) for k in ("source_id", "phot_g_mean_mag", "new_matched_transits", "expected", "ratio",
+                     **{k: g.get(k) for k in ("phot_g_mean_mag", "new_matched_transits", "expected", "ratio",
                                               "matched_transits_removed", "duplicated_source", "is_candidate")}})
     t = pd.DataFrame(rows)
-    # a star with no Gaia match has no id; keep the column an integer one all the same (a float would round 19 digits)
-    t["source_id"] = pd.array([None if v is None or pd.isna(v) else int(v) for v in t.source_id.astype(object)], dtype="Int64")
+    # Ids are kept out of the list of dicts: a column of integers and Nones becomes float64 on construction and rounds
+    # 19 digits before any cast can save them. (This script did exactly that, twice, and `oddsky doctor` caught both.)
+    t["source_id"] = pd.array(ids, dtype="Int64")
     t.to_csv(WORK / "t3_stars.csv", index=False)
     j = t[t.judged.fillna(False).astype(bool) & t.expected.notna() & (t.expected >= 6) & (t.matched_transits_removed == 0)]
     dp, sh = j[j.deep.astype(bool)], j[~j.deep.astype(bool)]

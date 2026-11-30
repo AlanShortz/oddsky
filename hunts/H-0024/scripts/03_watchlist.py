@@ -29,8 +29,10 @@ def main() -> None:
         if d.empty:
             unmatched += 1
             continue
-        best = d.sort_values("phot_g_mean_mag").iloc[0]
-        rows.append({"source_id": int(best.source_id), "list": f"cal_{r.cls}", "name": r.name})
+        # the id is taken from its own column: a row pulled out as a Series turns int64 into float64 and rounds it
+        # (the first version did that, and none of the 73 calibration stars then matched the catalogue)
+        best_id = int(d.sort_values("phot_g_mean_mag").source_id.iloc[0])
+        rows.append({"source_id": best_id, "list": f"cal_{r.cls}", "name": r.name})
     out = pd.DataFrame(rows).drop_duplicates("source_id").astype({"source_id": "int64"})
     out.to_csv(HERE / "work" / "watch_ids.csv", index=False)
     print(out.list.value_counts().to_dict(), "| calibration stars with no Gaia match within 2 arcsec:", unmatched)

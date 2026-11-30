@@ -84,11 +84,12 @@ OS-0014 is in arm S by construction and cannot test it. Recorded and not used to
 
 - Long-period variables with G range above 3 mag (`vari_summary`): 9,944 listed, 5,283 eligible, **0 short**, median
   ratio 1.0.
-- R CrB and related stars (the H-0004 calibration list, 74 stars): ASAS-SN shows 8 more than 2.5 mag below maximum
-  during the year, but only one of those has a statistic (the others are too bright for the neighbour rule or are not
-  in the table). That one, ASAS-RCB-20, 4.9 mag down, gained 66 transits against 13 expected: DR3 gathered transits an
-  earlier cycle had lost. (This judgement rests on the ASAS-SN service that failed on OS-0014; it shows these declines,
-  so it is not blind to fading in general.)
+- R CrB and related stars (the H-0004 calibration list, 74 stars; 66 with ASAS-SN data; 27 with a judgement and a
+  statistic): ASAS-SN shows 3 of the 27 more than 2.5 mag below maximum during the year. **None is short.** Their
+  ratios are 1.18, 1.26 and 5.08; the last, ASAS-RCB-20, gained 66 transits against 13 expected, because DR3 gathered
+  transits an earlier cycle had lost. The other 24 have a median ratio of 1.0. (This judgement rests on the ASAS-SN
+  service that failed on OS-0014; it does show these declines, so it is not blind to fading in general.) The first
+  version of this test matched one star, because the watch list's ids had been rounded by a float; see below.
 
 So the efficiency for slow, deep fading is consistent with zero, which is good news about Gaia and bad news for the
 method. Nothing here measures it for an abrupt drop like OS-0014's, because OS-0014 is the only one known.
@@ -141,6 +142,11 @@ list of 185 stars with an unexplained catalogue signature and nothing more.
   command that ran its instrument check, which failed. Corrected twenty minutes later, before any other star's data.
 - **Forty partitions with a report and no table.** Two cloud jobs met on the same files while writing straight to a
   mounted bucket. Caught by counting. The task now writes locally, copies, and reads the copy back.
+- **My own ids, rounded by a float, three times in one script chain.** The watch list took each calibration star's id from
+  a row pulled out as a record, which turns a 19-digit integer into a float; none of the 73 then matched the catalogue,
+  and the first write-up said "the one R CrB star that could be tested". `oddsky doctor`, written the day before from
+  eight earlier cases of this mistake, flagged the output table and the test suite refused the commit's check. Fixing
+  it took three passes, because the rounding happened in three places. The cloud job was rerun for a dollar.
 - **A quota taken by another job** left the second run queued for twenty minutes before I read the reason.
 
 ## Limits

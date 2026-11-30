@@ -27,13 +27,13 @@
  "calibration": {
   "stars": 74,
   "with_asassn": 66,
-  "judged_and_eligible": 7,
-  "deep_in_window": 1,
+  "judged_and_eligible": 27,
+  "deep_in_window": 3,
   "deep_and_candidate": 0,
-  "deep_median_ratio": 5.076923076923077,
-  "not_deep": 6,
+  "deep_median_ratio": 1.2608695652173914,
+  "not_deep": 24,
   "not_deep_and_candidate": 0,
   "not_deep_median_ratio": 1.0,
-  "deep_with_transits_removed": 0
+  "deep_with_transits_removed": 1
  }
 }
