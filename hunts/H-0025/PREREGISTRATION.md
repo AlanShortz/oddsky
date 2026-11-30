@@ -142,3 +142,25 @@ If the confirmed list is empty, the result is the upper limit and is reported as
 - Controls confirmed at a rate comparable to the candidates (then the vetting confirms anything).
 - Depth-zero trials returning events at a rate that explains the candidates.
 - OS-0014 not returned by the cloud run.
+
+## Amendments
+
+**A1, 2026-11-29, while the all-sky job was running; no candidate list existed and no candidate's optical data had
+been fetched.** The vetting code was tried on OS-0014, whose optical event is known. ASAS-SN Sky Patrol through
+`pyasassn` (the v2 service) returns for the right star (asas_sn_id 506806465731, 0.03 arcsec from the position) a
+V-band light curve that is flat at 12.53 through the whole event (MJD 57839-57911), where the Sky Patrol v1 series
+stored in the case (`cases/OS-0014/data/asassn.parquet`) has 17 non-detections and SkyMapper, ATLAS and NEOWISE saw the
+star 3-6 mag down. With the preregistered window the two v2 points near the NEOWISE epoch are both "normal". The same
+service does show ASASSN-21qj's 2021-22 dimming in g and U Gem's variability in V, so the fault is not general, but
+its frequency is unknown. Consequences, fixed now:
+- an ASAS-SN verdict of "refuted" is recorded as `refuted_asassn_only` unless ZTF or ATLAS also refutes, and is
+  reported in its own column, not added to "refuted";
+- ASAS-SN can still confirm (a fault that hides an event does not invent one);
+- every candidate that is dark or at least 1 mag deep in W1 and is not confirmed or refuted by ZTF goes to ATLAS, not
+  only those ASAS-SN leaves untested;
+- OS-0014 is run through the same grading with ATLAS as a positive control of the vetting, and the result is reported
+  whatever it is.
+
+**A2, same time.** For a block of several epochs the in-event window is [t_first - 5 d, t_last + 5 d], the first and
+last down or dark epochs, not "within 5 days of each": the job did not store the dates of the middle epochs. For a
+one-epoch event the two are the same. "Near" (1.5 d) refers to the first and last epoch.
