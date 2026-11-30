@@ -541,8 +541,12 @@ def llms_txt(index: dict, cases: dict, hunts: list, docket: list) -> str:
 
 def prerender_case(cid: str, payload: dict) -> str:
     c = payload.get("case", {})
-    parts = [f"<p class='kicker'>Case file {esc(cid)} · {esc((c.get('target') or {}).get('name'))} · {esc(c.get('status'))}</p>",
-             f"<h1>{esc(c.get('title'))}</h1>", f"<p>{esc(plain(c.get('hook') or ''))}</p>"]
+    r = payload.get("expert_review") or expert_review(cid)
+    parts = [f"<p class='kicker'>Case file {esc(cid)} · {esc((c.get('target') or {}).get('name'))} · "
+             f"{esc(STATUS_LABEL.get(c.get('status'), c.get('status')))}</p>",
+             f"<h1>{esc(c.get('title'))}</h1>", f"<p>{esc(plain(c.get('hook') or ''))}</p>",
+             f"<p>Expert review: {esc(r['status'])}. The analysis was done with AI agents (Claude) on Oddsky's tools; "
+             f"{esc(r['responsible'])} is responsible for it ({esc(r['contact'])}).</p>"]
     for para in (c.get("summary") or "").split("\n\n"):
         if para.strip():
             parts.append(f"<p>{esc(plain(para))}</p>")
