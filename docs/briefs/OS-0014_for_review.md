@@ -1,9 +1,5 @@
 # A G dwarf that was more than 99% occulted for three months in 2017 (Oddsky OS-0014)
 
-For review. Laid out as a paper: figure, abstract, introduction, data, results, analysis, conclusion. The abstract and
-the conclusion stand on their own; the data section is there to be checked, not read. Every number is recomputed from
-the files in `cases/OS-0014` (fact-checked against the data on 2026-10-27, corrected 2026-10-28 and 2026-11-30).
-
 ![The 2017 occultation of Gaia DR3 6733428488637673984](../../cases/OS-0014/figures/vanishing-2017.png)
 
 **Figure 1.** The star in 2017. It falls from normal to 2.8 mag down in six days in late March, is undetected by
