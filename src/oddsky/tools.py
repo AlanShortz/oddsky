@@ -519,12 +519,23 @@ class Toolbox:
 
     def add_hypothesis(self, case: str, klass: str, statement: str, supports: list[str] | None = None,
                        conflicts: list[str] | None = None, would_falsify: str = "",
-                       confidence: float | None = None) -> dict:
+                       confidence: float | None = None, skeptic_override: str = "") -> dict:
         """Propose an explanation. klass from list_classes(). List claim ids that support it and that are
-        in tension with it, and say what observation would falsify it."""
+        in tension with it, and say what observation would falsify it.
+
+        Skeptic gate: while the Skeptic reports a hard failure (status "fail"), an astrophysical class
+        with confidence above 0.2 is refused unless skeptic_override explains why the failure does not
+        apply. In blind trials (Project Frontier E7), investigators overrode Skeptic failures on planted
+        spacecraft-systematics dips in 4 of 8 runs; the gate would have stopped all 8."""
         if klass not in CLASSES:
             raise ValueError(f"klass must be one of {list(CLASSES)}")
         s = self.store(case)
+        if klass not in NON_ASTRO and (confidence is None or confidence > GATE_CONFIDENCE):
+            fails = [f"{ch.get('id')}: {ch.get('title')}" for ch in _skeptic.run(s).get("checks", []) if ch.get("status") == "fail"]
+            if fails and not skeptic_override.strip():
+                raise ValueError("the Skeptic reports hard failures " + "; ".join(fails) + f". An astrophysical "
+                                 f"hypothesis above confidence {GATE_CONFIDENCE} needs skeptic_override='<why these do not "
+                                 "explain the signal>', or record the artifact class instead.")
         c = s.load()
         ids = {cl.id for cl in c.claims}
         bad = [x for x in (supports or []) + (conflicts or []) if x not in ids]
@@ -538,7 +549,10 @@ class Toolbox:
                        author=self.author)
         c.hypotheses.append(h)
         s.save(c)
-        return self._log(s, "add_hypothesis", dict(case=case, id=h.id, klass=klass), {"hypothesis": h.id})
+        params = dict(case=case, id=h.id, klass=klass)
+        if skeptic_override.strip():
+            params["skeptic_override"] = skeptic_override.strip()
+        return self._log(s, "add_hypothesis", params, {"hypothesis": h.id})
 
     def update_hypothesis(self, case: str, hypothesis: str, status: str, confidence: float | None = None,
                           reason: str = "") -> dict:
@@ -721,6 +735,9 @@ OPEN_TOOLS = ["list_cases", "list_classes", "case_overview", "get_lightcurve", "
               "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
               "skeptic_report", "add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction",
               "open_case", "literature", "prior_art"]
+NON_ASTRO = {"normal", "artifact_instrumental", "artifact_blend"}
+GATE_CONFIDENCE = 0.2
+
 BLIND_TOOLS = [t for t in OPEN_TOOLS if t not in ("check_prediction", "open_case", "literature", "prior_art")]
 
 
