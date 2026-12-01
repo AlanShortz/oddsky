@@ -430,6 +430,44 @@ class Toolbox:
         return self._log(s, "periodogram", dict(case=case, series=series, min_period=min_period,
                                                  max_period=max_period, start=start, end=end), out)
 
+    def sector_replication(self, case: str, series: str = "TESS", min_period: float = 0.2,
+                           max_period: float = 13.0, fap: float = 1e-6, tolerance: float = 0.05) -> dict:
+        """Does a periodic signal reproduce in independent sectors? Sectors (cameras) are ordered in time;
+        odd ones are the discovery half, even ones the confirmation half. A period found in >= 2 discovery
+        sectors (Lomb-Scargle peak, false-alarm probability < fap, within tolerance of P, P/2 or 2P) is
+        reproduced if >= 2 confirmation sectors show it too. Independent sectors are fresh data: in
+        Project Frontier (E7, E10) this separated real rotators from in-sample flukes."""
+        from astropy.timeseries import LombScargle
+        s = self.store(case)
+        df = self._frame(s, series)
+        secs = []
+        for cam, g in df.groupby("camera") if "camera" in df else []:
+            g = g[np.isfinite(g.mag)]
+            if len(g) < 300:
+                continue
+            t, y = g.t_mjd.to_numpy(), g.mag.to_numpy()
+            ls = LombScargle(t, y)
+            f, pw = ls.autopower(minimum_frequency=1 / max_period, maximum_frequency=1 / min_period, samples_per_peak=10)
+            i = int(np.argmax(pw))
+            secs.append({"sector": str(cam), "t_mid": float(np.median(t)), "period": float(1 / f[i]),
+                         "fap": float(ls.false_alarm_probability(pw[i]))})
+        secs.sort(key=lambda x: x["t_mid"])
+
+        def match(p, q):
+            return any(abs(p / (q * m) - 1) < tolerance for m in (1.0, 0.5, 2.0))
+        disc, conf = secs[0::2], secs[1::2]
+        sig = [x for x in disc if x["fap"] < fap]
+        best = max(sig, key=lambda x: sum(match(o["period"], x["period"]) for o in sig), default=None)
+        n_disc = sum(match(o["period"], best["period"]) for o in sig) if best else 0
+        n_conf = sum(x["fap"] < fap and match(x["period"], best["period"]) for x in conf) if best else 0
+        verdict = ("too few sectors" if len(secs) < 4 else "no candidate" if n_disc < 2
+                   else "reproduced" if n_conf >= 2 else "not reproduced")
+        out = {"verdict": verdict, "period": best["period"] if best and n_disc >= 2 else None,
+               "discovery_sectors_agreeing": n_disc, "confirmation_sectors_agreeing": n_conf,
+               "sectors": [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in x.items()} for x in secs]}
+        return self._log(s, "sector_replication", dict(case=case, series=series, min_period=min_period,
+                                                       max_period=max_period, fap=fap, tolerance=tolerance), out)
+
     def find_excursions(self, case: str, series: str, baseline_days: float = 300.0, k_sigma: float = 4.0,
                         min_depth: float = 0.05, start: float | str | None = None,
                         end: float | str | None = None) -> dict:
@@ -732,7 +770,7 @@ def evaluate(check: Check, frame: Callable[[str], pd.DataFrame]):
 
 
 OPEN_TOOLS = ["list_cases", "list_classes", "case_overview", "get_lightcurve", "describe_series", "compare_windows",
-              "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
+              "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "sector_replication", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
               "skeptic_report", "add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction",
               "open_case", "literature", "prior_art"]
 NON_ASTRO = {"normal", "artifact_instrumental", "artifact_blend"}
