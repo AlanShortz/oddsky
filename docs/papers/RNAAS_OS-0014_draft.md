@@ -78,7 +78,7 @@ event until the plate has been inspected, but we cannot attribute the miss to pl
 
 **Interpretation.** The simplest explanation is a dusty, mostly opaque structure, such as a disk or dust
 cloud around an unseen companion, crossing the star. Comparable systems include ε Aurigae (Kloppenborg et al.
-2010), EE Cep (Gałan et al. 2012) and the giant Gaia17bpp (Tzanidakis et al. 2023). A residual of 0.33% that is steady over 16 days and has the star's colour may be scattered starlight or a small transmitted fraction; the data do not distinguish them. The infrared and Gaia ingress, the grey depth in ten filters and a century of plates make this a well-constrained long, single occultation of a field main-sequence star.
+2010), EE Cep (Gałan et al. 2012) and the giant Gaia17bpp (Tzanidakis et al. 2023). A residual of 0.33% that is steady over 16 days and has the star's colour may be scattered starlight or a small transmitted fraction; the data do not distinguish them. The infrared and Gaia ingress, the grey depth across the optical in two independent photometric systems and a century of plates make this a well-constrained long, single occultation of a field main-sequence star.
 
 **Requested follow-up.** Spectroscopy for lithium, Hα, Na D and radial velocities; mid-infrared and SPHEREx
 spectroscopy; the Gaia DR4 epoch radial velocities and astrometry; and continued monitoring
