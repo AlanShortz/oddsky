@@ -349,6 +349,9 @@
     "ATLAS:ATLAS_i",
     "ATLAS:ATLAS_o",
     "ATLAS:ATLAS_r",
+    "GAIA:BP",
+    "GAIA:G",
+    "GAIA:RP",
     "NEOWISE:W1",
     "NEOWISE:W2",
     "NEOWISE_EXP:W1",
@@ -361,7 +364,7 @@
     "SKYMAPPER:z",
     "TESS:TESS"
    ],
-   "n_claims": 36,
+   "n_claims": 38,
    "n_hypotheses": 0,
    "n_predictions": 1,
    "featured": false,
