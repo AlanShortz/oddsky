@@ -23,7 +23,8 @@ summary: Gaia DR3 6733428488637673984, a G0 dwarf ~420 pc away (possibly a spect
   star was ~0.05 mag brighter than before. A century of Harvard plates (DASCH) excludes periods under
   12.9 yr, but one good plate (1924 Apr 30, 93.0 yr before 2017) misses the star while every comparison
   star is detected, unexplained (C26); ATLAS shows no repeat from 2018 to 2026. Found by Oddsky hunt H-0002;
-  checked by an independent AI review and fact-checked against the data. Not reported elsewhere as far as we can find.
+  checked by an independent AI review and fact-checked against the data. Not reported elsewhere as far
+  as we can find.
 claims:
 - id: C1
   text: 'Field test (IRSA Gator neowiser_p1bs_psd within 150" of the target; outside the tools): 18 field
@@ -476,6 +477,31 @@ claims:
   calls: []
   author: claude-fable-5.2
   at: '2026-11-29T06:31:46+00:00'
+- id: C37
+  text: 'Gaia DR4 epoch photometry (released 2026-12-02; 46 G transits, MJD 56911 to 58772; raw reply
+    in predictions/dr4/) records the 2017 occultation under the star''s own source id. Baseline G before
+    MJD 57800 is 12.470 (18 transits). Ingress: 0.275 mag down at MJD 57832.868 and 0.539 mag down at
+    57833.044. Deep phase: G = 18.657, 18.685 and 18.674 at MJD 57867.102, 57883.285 and 57883.359, which
+    is 6.19 to 6.22 mag down, 0.33 to 0.34% of normal light. Two of the seven transits the scanning law
+    predicted during the event (MJD 57867.03, 57883.11) are not listed. This supersedes C7 and the reading
+    in C35: DR3 did not keep these transits, DR4 does.'
+  tag: observed
+  calls:
+  - K68
+  author: claude-fable-5.2
+  at: '2026-12-02T15:26:43+00:00'
+- id: C38
+  text: 'Gaia DR4 colours (same transits; BP and RP signal-to-noise about 18 in the deep phase): BP-RP
+    is 0.65, 0.76 and 0.82 at the three deep transits against 0.81 before the event, so the occultation
+    is grey to about 0.1 mag from BP to RP at 6.2 mag depth. At ingress (MJD 57833.044) the star is 0.74
+    mag down in BP, 0.54 in G and 0.34 in RP, BP-RP = 1.21: the edge reddens, the body does not. After
+    MJD 57950 the median G is 0.037 mag brighter than before at the same colour, with twice the scatter
+    (0.0125 against 0.0059 mag over 23 and 18 transits).'
+  tag: computed
+  calls:
+  - K68
+  author: claude-fable-5.2
+  at: '2026-12-02T15:26:43+00:00'
 hypotheses: []
 predictions:
 - id: P1
@@ -499,6 +525,12 @@ predictions:
   resolve_by: '2027-03-01'
   author: claude-fable-5.2
   registered_at: '2026-11-29T05:50:46+00:00'
+  resolution:
+    outcome: 'true'
+    observed: 6.209519
+    n_points: 3
+    resolved_at: '2026-12-02T15:26:43+00:00'
+    note: faintest over window = 18.679 (3 points, 2 nights); minus baseline median 12.470
 literature: []
 featured: false
 created_at: '2026-10-27T17:44:22+00:00'

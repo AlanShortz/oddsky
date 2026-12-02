@@ -12,16 +12,22 @@ gaia:
   notes: []
   status: ok
 gaia_epoch:
-  archive: ESA Gaia DR3 epoch photometry (datalink)
+  archive: ESA Gaia DR4 epoch photometry (DataLink)
+  status: ok
+  rows_raw: 132
+  rows_kept: 132
+  cuts: []
   query:
     source_id: 6733428488637673984
-  retrieved_at: '2026-10-27T17:44:27+00:00'
-  rows_raw: 0
-  rows_kept: 0
-  cuts: []
+    release_used: Gaia DR4
+    RETRIEVAL_TYPE: EPOCH_PHOTOMETRY
+    DATA_STRUCTURE: DATAMODEL_STANDARD
+  retrieved_at: '2026-12-02T15:24:00+00:00'
   notes:
-  - no Gaia DR3 epoch photometry (only published for sources Gaia flagged as variable)
-  status: empty
+  - fetched 2026-12-02 15:24 UTC, four hours after the release; raw reply kept unchanged at predictions/dr4/epoch_photometry_6733428488637673984.csv
+    (sha256 831e75d405d28f08...)
+  - a second request minutes later was dropped by the archive and the client fell back to DR3 (which has
+    nothing for this star); that answer was discarded, not stored
 neowise:
   archive: IRSA Gator neowiser_p1bs_psd
   query:
