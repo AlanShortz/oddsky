@@ -10,8 +10,7 @@ mid-June. ATLAS and NEOWISE record the same event independently. Comparison star
 
 Gaia DR3 6733428488637673984 (2MASS J18330620−3607130; G = 12.46; about 420 pc; Teff ≈ 6000 K) was occulted in spring
 2017. It was fainter than normal for about 95 to 105 days, more than 3 mag fainter for at least 72 days, and at least
-99.3% blocked at mid-event, nearly grey in g, r, i and v. ATLAS, SkyMapper, NEOWISE and the older ASAS-SN Sky Patrol
-each recorded it. The ingress took six days and was shallower at 4.6 µm than at 3.4 µm. Afterwards the star's W1−W2
+99.3% blocked at mid-event, nearly grey in g, r, i and v. ATLAS, SkyMapper, NEOWISE, the older ASAS-SN Sky Patrol and Gaia (DR4, released 2 December 2026) each recorded it; Gaia has the star at G = 18.7, 6.2 mag below normal, with BP−RP unchanged to about 0.1 mag. The ingress took six days and was shallower at 4.6 µm than at 3.4 µm. Afterwards the star's W1−W2
 colour reddened by about 0.15 mag and stayed so to 2024. The occulter is at least 0.1 AU across and moved at 2 km/s or
 more; a dusty disk around an unseen companion is the leading reading. No repeat is seen in 2018 to 2026 or, with one
 possible exception in 1924, on a century of Harvard plates. We find no report of the event in SIMBAD, VSX, TNS or the
@@ -40,6 +39,7 @@ distance 420 to 426 pc.
 | NEOWISE single exposures, W1 and W2, 2014 to 2024 | the infrared ingress; the later colour change | one visit every six months |
 | AllWISE 2010 | the star before | |
 | Gaia DR2 and DR3 | astrometry, RV scatter, transit counts | no light curve published |
+| Gaia DR4 epoch photometry, G, BP, RP, 2014 to 2019 | five transits during the event; before and after | released 2026-12-02; added here the same day |
 | DASCH DR7 | 2,348 Harvard plates, 1889 to 1989 | plate limits vary |
 | TESS, Sectors 13, 66, 93, 104 | a 1.8-day signal | 21-arcsec pixels |
 
@@ -64,8 +64,7 @@ enough to matter. No Gaia alert (nearest is Gaia16bnn, 1.07° away). TNS: nothin
 2026-11-30; the same search finds SN 2023ixf).
 
 **3.6 The disagreement.** The current ASAS-SN Sky Patrol (v2, camera bh, fetched 2026-11-29) reports V = 12.53, steady
-to 0.01 mag, at the same exposure times where the older product has 17 non-detections. We do not know why. Three other
-surveys side with the older product. Anyone checking Sky Patrol today will see a flat line.
+to 0.01 mag, at the same exposure times where the older product has 17 non-detections. We do not know why. Three other surveys and Gaia side with the older product. Anyone checking Sky Patrol today will see a flat line.
 
 **3.7 Before and after.** Before: photospheric (AllWISE 2010 W1−W3 = −0.18 ± 0.16; NEOWISE flat from 2014 to 2017).
 After: about 0.05 mag brighter in the optical than before (ASAS-SN 12.700 to 12.648; SkyMapper 0.04 to 0.07 mag in all
@@ -78,10 +77,23 @@ about 93 yr and about 46.5 yr are allowed. In 1924 three plates (30 April to 14 
 gap; on plate ax 488 (limit 14.4) every comparison star from 12.9 to 13.9 mag is detected and only the target is
 missing. That is 93.0 yr before 2017.
 
-**3.9 Gaia.** RV variable in DR3 (robust amplitude 51 km/s from 7 transits), RUWE 1.15, `duplicated_source` true. The
-scanning law puts Gaia on the star seven times during the event; DR3 matched 3 new transits to it where 285 neighbours
-gained 6 to 12. Gaia DR4 (2 December 2026) publishes the transits; a forecast of what it shows was sealed on
-2026-11-29 (`cases/OS-0014/predictions/dr4_occultation.md`).
+**3.9 Gaia.** RV variable in DR3 (robust amplitude 51 km/s from 7 transits), RUWE 1.15, `duplicated_source` true. DR3
+published no light curve and matched only 3 new transits to the star in the year of the event, where 285 neighbours
+gained 6 to 12. DR4 has the light curve (46 transits; baseline G = 12.470):
+
+| MJD | G | below normal | BP−RP (normal 0.81) |
+|---|---|---|---|
+| 57832.868 | 12.745 | 0.28 mag | (no RP) |
+| 57833.044 | 13.008 | 0.54 mag | 1.21 |
+| 57867.102 | 18.657 | 6.19 mag | 0.65 |
+| 57883.285 | 18.685 | 6.22 mag | 0.76 |
+| 57883.359 | 18.674 | 6.20 mag | 0.82 |
+
+So 0.33 to 0.34% of the light at three transits sixteen days apart, grey from BP to RP to about 0.1 mag, and reddened
+at ingress (0.74 mag down in BP, 0.34 in RP). After the event the median G is 0.037 mag brighter than before at the
+same colour. A forecast of what DR4 would show was sealed on 2026-11-29; its favoured outcome (that these transits
+would be missing, 0.55) was wrong and the outcome given 0.30 happened
+(`cases/OS-0014/predictions/dr4_occultation_grade.md`).
 
 **3.10 TESS.** A 1.8-day signal of 1.2 to 1.6% in all four sectors, localised on the star in Sector 13 only.
 
@@ -92,9 +104,11 @@ diameters, so the occulter moved at 2 km/s or more and, to cover the star for so
 Requiring it to be smaller than its orbit gives a semi-major axis of at least 1.4 AU; a circular orbit at that speed
 gives at most about 250 AU. A soft edge, which the infrared ingress suggests, means a higher speed and a closer orbit.
 
-**What it is made of.** Nearly grey from v to i at 5 to 6 mag of extinction means large grains or an optically thick
-screen, not interstellar-type dust. It is not a solid body either: it passes more light at 4.6 µm than at 3.4 µm
-during ingress, so its edge at least is dust that thins with wavelength.
+**What it is made of.** Grey from v to i (SkyMapper) and from BP to RP (Gaia) at 6 mag of extinction means large
+grains or an optically thick screen, not interstellar-type dust. It is not a solid body either: at ingress the star is
+redder in Gaia's bands and dimmer at 3.4 µm than at 4.6 µm, so the edge is fine dust that thins with wavelength. The
+residual 0.33% is steady over sixteen days and has the star's own colour; scattered starlight around an opaque body
+and a small transmitted fraction would both look like that, and nothing here chooses between them.
 
 **Leading reading.** An extended, mostly opaque dusty structure crossing the star: a disk around an unseen companion,
 as in ε Aur and EE Cep, on an orbit of decades. A dust cloud from a collision is not excluded. The later W1−W2
@@ -111,13 +125,12 @@ is the puzzle.
 ## 5. Conclusion
 
 A Sun-like star was at least 99.3% occulted for about two months in 2017 by something at least 0.1 AU across that is
-opaque in the optical and leakier in the infrared. Four surveys saw it; one current data product does not, for reasons
-unknown. Nobody appears to have reported it.
+opaque in the optical and leakier in the infrared. Five instruments saw it, Gaia among them; one current data product does not, for reasons unknown. Nobody appears to have reported it.
 
 What would settle the open questions, in order of cost:
 
 1. **A spectrum.** Lithium (age), Hα (activity or accretion), Na D (gas), and two or three RV epochs (the binary).
-2. **Gaia DR4** epoch photometry and RVs, which cover 2017 directly.
+2. **Gaia DR4** epoch radial velocities and astrometry (the photometry is in section 3.9).
 3. **The 1924 plates** (ax 488, 528, 535), looked at by someone who knows plate defects.
 4. **A mid-infrared or SPHEREx spectrum** of the colour change.
 
