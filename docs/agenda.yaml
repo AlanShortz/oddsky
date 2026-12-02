@@ -211,3 +211,12 @@
   why: After DR4 the method is unnecessary for Gaia. Its use is elsewhere (AllWISE to CatWISE and unWISE, Pan-STARRS DR1 to DR2, the Hubble Source Catalog's versions).
   how: src/oddsky/analysis/releasediff.py; hunts/H-0021/README.md
   needs: agent
+
+- id: A-041
+  what: Fix the DR4 on-board detection names in the absence tool and ask by transit id, not by position
+  why: >-
+    The table's position columns are ra_low_precision and dec_low_precision, and a cone search on them does not return
+    in an hour. A transit-id window plus a small box answers in minutes (cases/OS-0014/predictions/dr4_occultation_grade.md).
+    Anonymous queries were refused all of release day; a signed-in account was needed.
+  how: src/oddsky/dr4day/absence.py and its name table; scripts/dr4_absence.py --stages probe
+  needs: agent
