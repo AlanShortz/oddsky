@@ -1,0 +1,13 @@
+{
+ "salt_sha256": "305894e8b53e95cc2249bca18410e660cb806a00496da375b4e073ca0913fd6f",
+ "planted": 330,
+ "candidates": 24,
+ "recovered": 22,
+ "with_prediction": 244,
+ "recovered_with_prediction": 17,
+ "expected": 14.048985040915358,
+ "p_value_fewer": 0.9148,
+ "f2_failed": false,
+ "never_dimmed": 91,
+ "note": "expected: sum over plants of the recovered share of same-rule injections in the plant's cell; p_value_fewer: chance of this few or fewer recoveries if the plants follow the injections"
+}

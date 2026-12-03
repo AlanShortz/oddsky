@@ -141,7 +141,10 @@ explained by any catalogue.**
   light curve (7 TB, the Galactic plane included, down to Gaia's limit) for stars that go almost completely dark for
   weeks to years, with the completeness measured by injection. The second known example was found by Josh
   (x.com/joshuawolk) the day DR4 came out, in a part of the sky our earlier search had excluded. The
-  [prediction document](hunts/H-0028/PREREGISTRATION.md) is written; no light curve has been read yet.
+  [prediction document](hunts/H-0028/PREREGISTRATION.md) was merged before any light curve was read. On a 1% slice
+  (17.7 million stars) the search then recovered both known events without being told where they were. It also
+  failed one of its own registered tests: most of its candidate list is chance, so the cuts are being amended before
+  the whole sky is run, and it is nearly blind to dark events on stars fainter than G = 17. Nothing new is claimed.
 - **One hunt parked**: new R CrB stars (H-0003). Gaia DR3 has already been mined by the experts, and our candidates were a VY
   Scl binary, a Mira, an S star and a T Tauri star.
 

@@ -167,7 +167,8 @@ def absences(scans: np.ndarray | None, row_t: np.ndarray, p: Params = P) -> np.n
     """Times (scan midpoints) of expected scans in which the star has no row. `scans` is (k, 2): first and last time."""
     if scans is None or len(scans) == 0:
         return np.empty(0)
-    rt = np.sort(np.asarray(row_t, float))
+    rt = np.asarray(row_t, float)
+    rt = np.sort(rt[np.isfinite(rt)])
     lo = np.searchsorted(rt, scans[:, 0] - p.row_tol, "left")
     hi = np.searchsorted(rt, scans[:, 1] + p.row_tol, "right")
     return scans[hi == lo].mean(axis=1)
@@ -537,6 +538,8 @@ def shuffle_rate(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Pa
     and a tier X candidate."""
     rng = np.random.default_rng(int(source_id) % 2**63)
     t, f, e = np.asarray(t, float), np.asarray(f, float), np.asarray(e, float)
+    timed = np.isfinite(t)
+    t, f, e = t[timed], f[timed], e[timed]
     sc = np.empty((0, 2)) if scans is None else np.asarray(scans, float)
     times = np.r_[t, sc.mean(axis=1)] if len(sc) else t
     order = np.argsort(times, kind="stable")
@@ -553,3 +556,26 @@ def shuffle_rate(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Pa
         hits_m += any(b["candidate"] and b["tier"] == "M" for b in bl)
         hits_x += any(b["candidate"] and b["tier"] == "X" for b in bl)
     return hits_m / p.n_shuffle, hits_x / p.n_shuffle
+
+
+# ---------------------------------------------------------------- where a source is, from its id
+
+_JRLL = np.array([2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4])
+_JPLL = np.array([1, 3, 5, 7, 0, 2, 4, 6, 1, 3, 5, 7])
+
+
+def cell_radec(source_id) -> tuple[np.ndarray, np.ndarray]:
+    """ICRS right ascension and declination (degrees) of the centre of a source's level-12 HEALPix cell (nested)."""
+    h = np.atleast_1d(np.asarray(source_id, np.int64)) >> CELL_SHIFT[12]
+    nside = 1 << 12
+    face = h >> 24
+    ix, iy = _compact(h & 0xFFFFFF).astype(np.int64), _compact((h & 0xFFFFFF) >> 1).astype(np.int64)
+    jr = _JRLL[face] * nside - ix - iy - 1
+    north, south = jr < nside, jr > 3 * nside
+    nr = np.where(north, jr, np.where(south, 4 * nside - jr, nside))
+    z = np.where(north, 1 - nr**2 / (3.0 * nside**2), np.where(south, nr**2 / (3.0 * nside**2) - 1, (2 * nside - jr) * 2 / (3.0 * nside)))
+    kshift = np.where(north | south, 0, (jr - nside) & 1)
+    jp = (_JPLL[face] * nr + ix - iy + 1 + kshift) // 2
+    jp = np.where(jp > 4 * nside, jp - 4 * nside, np.where(jp < 1, jp + 4 * nside, jp))
+    phi = (jp - (kshift + 1) * 0.5) * (np.pi / 2) / nr
+    return np.degrees(phi) % 360, np.degrees(np.arcsin(z))
