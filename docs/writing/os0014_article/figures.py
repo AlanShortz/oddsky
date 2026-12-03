@@ -51,7 +51,7 @@ def style(ax, t):
 def save(fig, name, t, theme):
     fig.savefig(f"{O}{name}-{theme}.svg", facecolor=t["bg"], bbox_inches="tight", pad_inches=0.15, metadata={"Date": None})
     if os.environ.get("PREVIEW"):
-        fig.savefig(f"{os.environ['PREVIEW']}/{name}-{theme}.png", facecolor=t["bg"], bbox_inches="tight", pad_inches=0.15, dpi=110)
+        fig.savefig(f"{os.environ['PREVIEW']}/{name}-{theme}.png", facecolor=t["bg"], bbox_inches="tight", pad_inches=0.15, dpi=int(os.environ.get("PREVIEW_DPI", "110")))
     plt.close(fig)
 
 
