@@ -246,7 +246,7 @@ class Region:
             sh = dict(M=np.nan, X=np.nan, H=np.nan, any=np.nan, p=[np.nan] * len(bl))
             if tab["n_deep"][i] >= 2 or any(b["candidate"] for b in bl):
                 sh = gd.shuffle_rate(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp,
-                                     levels=tuple(b["n_both_visits"] for b in bl))
+                                     levels=tuple(b["n_event_visits"] for b in bl))
                 if tab["n_deep"][i] >= 2:
                     null = gd.null_pass(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp)
                     self.n["null_m"] += null["M"]
@@ -322,9 +322,9 @@ class Region:
                     rec.update({c: hit[c] for c in ("tier", "closed", "depth", "depth_median", "depth_class", "n_deep", "n_absent",
                                                     "variable_baseline")})
                     rec.update(checks(i, sc, t2, f2, one["state"], (bp[r] * k)[keep], (rp[r] * k)[keep], hit))
-                    rec["n_both_visits"] = hit["n_both_visits"]
+                    rec["n_event_visits"] = hit["n_event_visits"]
                     rec["shuffle_p"] = gd.shuffle_rate(t2, f2, e2, int(sid_u[i]), sc["scans"], zp=self.zp,
-                                                       levels=(hit["n_both_visits"],), stop_at_first=True)["p"][0]
+                                                       levels=(hit["n_event_visits"],), stop_at_first=True)["p"][0]
                 self.trials.append(rec)
 
     def write(self, out: Path, sealed: Path | None, report: dict) -> None:

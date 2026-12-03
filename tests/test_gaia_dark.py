@@ -181,7 +181,7 @@ def test_plants_and_dimming():
     assert gd.best(bl) is not None and gd.best(bl)["depth_class"] == "dark"
     _, _, keep = gd.dim(t, f, e, 2600.0, 300.0, 0.05, model, rng, limit_mag=17.0)
     assert not keep[mid].any() and keep[~(np.abs(t - 2600) < 150)].all()
-    assert gd.shuffle_rate(t, f1, e1, 42, levels=(gd.best(bl)["n_both_visits"],), stop_at_first=True)["p"][0] <= 0.01
+    assert gd.shuffle_rate(t, f1, e1, 42, levels=(gd.best(bl)["n_event_visits"],), stop_at_first=True)["p"][0] <= 0.02
     ev = gd.trial_event(42, 0)
     assert ev["residual"] in gd.GRID_RESIDUAL and ev["duration"] in gd.GRID_DURATION
     assert gd.DetectionCurve([15, 20, 21], [0.95, 0.9, 0.2])(np.array([10, 20.5, 22])).tolist() == [0.95, 0.55, 0.0]
@@ -252,7 +252,7 @@ def test_hole_tier_h_and_the_floor_depth():
     summary, bl = gd.evaluate(t[~gone], f[~gone], e[~gone], scans=scans, zp=gd.ZP_G)
     assert len(bl) == 1 and bl[0]["tier"] == "H" and bl[0]["candidate"] and bl[0]["closed"] and bl[0]["n_absent"] == gone.sum()
     assert gd.best(bl, 2500, 2600) is bl[0] and gd.best(bl, 3000, 3100) is None
-    sh = gd.shuffle_rate(t[~gone], f[~gone], e[~gone], 7, scans, levels=(bl[0]["n_both_visits"], 3))
+    sh = gd.shuffle_rate(t[~gone], f[~gone], e[~gone], 7, scans, levels=(bl[0]["n_event_visits"], 3))
     assert sh["p"][0] == 0 and sh["p"][1] >= sh["H"] > 0      # as tight as the real one: never; some hole of 3 visits: sometimes
     assert gd.null_pass(t[~gone], f[~gone], e[~gone], 7, scans)["H"] == 0      # its visits shuffled once: no event survives
     faint = gd.evaluate(t[~gone], f[~gone] * 1e-3, e[~gone] * 1e-3, scans=scans)[1]       # G about 23: not eligible
@@ -286,3 +286,17 @@ def test_hole_checks_catch_a_split_source():
     assert field.hole_prefilter()[0] and not field.hole_prefilter()[5]
     h = field.hole_checks(0, t[gone], t[~gone])
     assert h["k10"] == "fail" and h["k4"] == "pass"
+
+
+def test_two_unrelated_faint_visits_do_not_beat_their_shuffles_but_an_event_with_an_ingress_does():
+    rng = np.random.default_rng(15)
+    t, f, e = star(rng, n_visits=30)
+    v = np.cumsum(np.r_[0, np.diff(t) > 1.0])
+    f[np.isin(v, [14, 15])] *= 0.05                  # two faint visits side by side and nothing else: could be chance
+    b = gd.evaluate(t, f, e)[1][0]
+    assert b["candidate"] and b["n_event_visits"] == 2
+    assert gd.shuffle_rate(t, f, e, 3, levels=(2,))["p"][0] > gd.P.shuffle_max
+    f[np.isin(v, [13])] *= 0.6                       # with an ingress visit and an egress visit it is an event
+    f[np.isin(v, [16])] *= 0.5
+    b = gd.evaluate(t, f, e)[1][0]
+    assert b["n_event_visits"] == 4 and gd.shuffle_rate(t, f, e, 3, levels=(4,))["p"][0] <= gd.P.shuffle_max

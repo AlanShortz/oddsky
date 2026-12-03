@@ -358,16 +358,24 @@ rules were also tried on one file (`region=2220`, file 1, which holds neither co
 one of them was changed because of what that file showed (the second item under 2). On `main` before the slice is
 run again.
 
-1. **A candidate must beat its own shuffles.** For each event, the star's visits are permuted 100 times (section 5.5)
-   and the share that give a candidate, of any tier, with at least as many faint visits as the real event (deep
-   transits and absences together, `n_both_visits`) is its `shuffle_p`. A candidate needs `shuffle_p` = 0. The
-   comparison is with arrangements as tight as the real one because a real event with five faint visits, shuffled,
-   nearly always leaves some pair of them side by side; counting any pair would throw out the long events. The same
-   test is run on every recovered injection, so the efficiency pays for it.
+1. **Two grades of candidate: significant in Gaia alone, or weak.** For each event, the star's visits are permuted 100
+   times (section 5.5) and the share that give a candidate, of any tier, with at least as many event visits as the
+   real one is its `shuffle_p`. An event's visits (`n_event_visits`) are those holding one of its transits that is
+   not quiet, or one of its absences, so an ingress or egress visit counts. An event with `shuffle_p` of 0.02 or less
+   is **significant in Gaia alone**. Any other candidate is **weak**: Gaia cannot tell it from two unrelated faint
+   visits that fell side by side, and it enters the catalogue only if a survey outside Gaia confirms it, as tier H
+   does. The same test is run on every recovered injection, and the efficiency is given for both grades.
+   *Why not simply require zero.* Checked on the slice's second pass before this was merged: among stars with exactly
+   two deep visits, 120 are candidates and 117.8 are expected by chance; with three, 157 and 171.0. Two given visits
+   land side by side in about 2 of every N shuffles of a star with N visits, so no two-visit event can ever have a
+   small `shuffle_p`, real or not. A first draft of this item required zero of 100 and would have excluded both
+   controls by arithmetic; it was replaced before any run. OS-0014 has three event visits (its ingress and two deep
+   ones) and Josh's star four; whether they come out significant is reported, not assumed.
    *F3 restated.* For every star with at least 2 deep transits, and for the sample stars with at least 6 absences
    (scaled by 400), the visits are permuted once more and that null star is judged exactly as a real one, shuffle
-   test included. The sum of what survives is the number of chance events expected in the final list. F3: that number
-   is 20% or more of the candidates passing all in-search checks, per tier.
+   test included. The sum of what survives as significant is the number of chance events expected among the
+   significant candidates. F3: that number is 20% or more of the significant candidates passing all in-search
+   checks, per tier. For weak candidates no purity is claimed from Gaia.
 2. **Tier H, the faint-star channel.** The slice showed that a dark event on a star fainter than G of about 17 leaves
    no measured transit, so the search as registered covers under a fifth of the stars. Added: between two consecutive
    quiet transits of a searched star with bright level G ≤ 19.5, at least 6 absences (section 3) in at least 3 visits

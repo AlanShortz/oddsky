@@ -73,6 +73,7 @@ class Params:
     sample_one_in: int = 400
     plant_limit_mag: float = 20.7
     n_shuffle: int = 100
+    shuffle_max: float = 0.02          # amendment A3: at most this share of shuffles as tight as the real event
     # amendment A3: the hole tier, the significance in K4, the split check
     h_min_absent: int = 6
     h_min_visits: int = 3
@@ -264,7 +265,8 @@ def blocks(t: np.ndarray, state: np.ndarray, r: np.ndarray, visit: np.ndarray, s
             n_block=int(len(s)), n_down=int(down.sum()), n_deep=int(deep.sum()), n_deep_visits=int(n_deep_visits),
             n_bridged=int(nbr), n_bright=int((rr > p.quiet_hi).sum() - (s == QUIET)[rr > p.quiet_hi].sum()),
             span_deep=float(td[-1] - td[0]), n_absent=int(len(ta)), n_both=int(len(both)),
-            n_both_visits=_n_visits(both, p.visit_gap), span_both=float(both[-1] - both[0]), r_min=float(rd[0]),
+            n_both_visits=_n_visits(both, p.visit_gap), n_event_visits=_n_visits(np.r_[tt[s != QUIET], ta], p.visit_gap),
+            span_both=float(both[-1] - both[0]), r_min=float(rd[0]),
             depth=depth, depth_median=depth_median, depth_single=bool(len(rd) == 1), n_quiet_before=int(nqb), n_quiet_after=int(nqa),
             n_quiet=int(n_quiet), n_quiet_visits=int(n_quiet_visits), quiet_fraction=float(quiet_fraction),
             quiet_of_all=float(quiet_of_all), n_blocks=int(len(runs)), n_expected=int(n_expected), loss=loss,
@@ -328,7 +330,7 @@ def holes(t: np.ndarray, state: np.ndarray, visit: np.ndarray, scans: np.ndarray
             n_block=int(mine.sum()), n_down=int((sv[mine] >= DOWN).sum()), n_deep=int((sv[mine] == DEEP).sum()),
             n_deep_visits=0, n_bridged=0, n_bright=0, span_deep=float(ta[-1] - ta[0]),
             n_absent=int(len(ta)), n_both=int(len(ta)), n_both_visits=_n_visits(ta, p.visit_gap),
-            span_both=float(ta[-1] - ta[0]), r_min=nan, depth=r_limit, depth_median=nan, depth_single=False,
+            n_event_visits=_n_visits(np.r_[tv[mine], ta], p.visit_gap), span_both=float(ta[-1] - ta[0]), r_min=nan, depth=r_limit, depth_median=nan, depth_single=False,
             n_quiet_before=int(nqb), n_quiet_after=int(nqa), n_quiet=n_quiet, n_quiet_visits=int(n_quiet_visits),
             quiet_fraction=float(quiet_fraction), quiet_of_all=float(n_quiet / len(v)),
             n_blocks=int(len(found) + n_deep_blocks), n_expected=int(len(scans)), loss=loss,
@@ -685,10 +687,10 @@ def shuffle_rate(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Pa
                  levels: tuple = (), stop_at_first: bool = False) -> dict:
     """Shuffle control: whole visits (the star's transits and its expected scans, absences included) are permuted
     among the visit dates, order inside a visit kept. Returns the shares of n_shuffle permutations that give a
-    candidate of tier M, X, H, and of any tier; and, for each number in `levels` (the faint visits, n_both_visits, of
-    one of the star's real events), "p": the share that give a candidate with at least that many faint visits. A real
-    event with many faint visits is thus compared with arrangements as tight as itself, not with any pair. With
-    `stop_at_first` it returns as soon as every level has been reached once."""
+    candidate of tier M, X, H, and of any tier; and, for each number in `levels` (the n_event_visits of one of the
+    star's real events: its visits with a transit that is not quiet, or an absence), "p": the share that give a
+    candidate with at least that many. A real event is thus compared with arrangements as tight as itself. With
+    `stop_at_first` it returns as soon as every level has been reached more often than shuffle_max allows."""
     rng = np.random.default_rng(int(source_id) % 2**63)
     t, f, e = np.asarray(t, float), np.asarray(f, float), np.asarray(e, float)
     timed = np.isfinite(t)
@@ -713,9 +715,9 @@ def shuffle_rate(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Pa
         for k in tiers:
             hits[k] += 1
         hits["any"] += bool(tiers)
-        top = max((b["n_both_visits"] for b in bl if b["candidate"]), default=0)
+        top = max((b["n_event_visits"] for b in bl if b["candidate"]), default=0)
         reached += np.array([top >= lv for lv in levels], int)
-        if stop_at_first and len(levels) and reached.all():
+        if stop_at_first and len(levels) and (reached > p.shuffle_max * p.n_shuffle).all():
             break
     return {**{k: v / p.n_shuffle for k, v in hits.items()}, "p": [float(x) / p.n_shuffle for x in reached]}
 
@@ -747,10 +749,10 @@ def null_pass(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Param
     cand = [b for b in bl if b["candidate"]]
     out = dict(M=0, X=0, H=0)
     if cand:
-        pv = shuffle_rate(t2, f2, e2, int(source_id) + 1, sc2, p, zp, levels=tuple(b["n_both_visits"] for b in cand),
+        pv = shuffle_rate(t2, f2, e2, int(source_id) + 1, sc2, p, zp, levels=tuple(b["n_event_visits"] for b in cand),
                           stop_at_first=True)["p"]
         for b, x in zip(cand, pv, strict=True):
-            out[b["tier"]] += int(x == 0)
+            out[b["tier"]] += int(x <= p.shuffle_max)
     return out
 
 
