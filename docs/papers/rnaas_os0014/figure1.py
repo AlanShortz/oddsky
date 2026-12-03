@@ -30,7 +30,7 @@ def below(df, band, label, limit_ok=False):
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 5.6))
 
-asn, _ = below(pd.read_parquet(C + "asassn.parquet"), "V", "ASAS-SN V (first Sky Patrol)", limit_ok=True)
+asn, _ = below(pd.read_parquet(C + "asassn.parquet"), "V", "ASAS-SN V (Photometry Database)", limit_ok=True)
 det, lim = asn[asn.flag == ""], asn[asn.flag == "upper_limit"]
 a.errorbar(det.t_mjd, det.dm, det.err, fmt="o", ms=4, c="0.35", label="ASAS-SN V", zorder=2)
 a.scatter(lim.t_mjd, lim.dm, marker="v", facecolors="none", edgecolors="0.35", s=28, label="ASAS-SN V, not detected (lower limit)", zorder=2)

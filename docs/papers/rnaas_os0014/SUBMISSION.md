@@ -1,6 +1,16 @@
 # Submission record
 
-**Not submitted.** Ready as of 2026-12-02; the submission itself is Alan's to make.
+- **Submitted to Research Notes of the AAS on 2026-12-02** (23:45 site time), manuscript number **AAS84426**
+  (aas.msubmit.net, account Alan Shortz, corridor "Stars and Stellar Physics"), on Alan's instruction, through his
+  signed-in browser session. The merged PDF the journal built is `AAS84426_merged_as_submitted.pdf`.
+- Form answers: ethics statement agreed; AI use Yes ("Claude AI models (Anthropic; Claude Fable 5.2), operated through
+  the open-source Oddsky tooling ... under my direction, were used for data retrieval and analysis, figure preparation
+  and a first draft of the text. The analysis was then checked in a separate AI review step (Claude Fable 5.2) and,
+  for one calculation, independently with OpenAI GPT-6.2. I reviewed the analysis and the text and take full
+  responsibility for the content."); MAST data No; IPAC data Yes; data behind the figure Yes; funded No; UAT concepts
+  Occultation, Circumstellar dust, Circumstellar disks, Variable stars, Time domain astronomy, G dwarf stars.
+- `dbf_figure1.csv` as uploaded labels the ASAS-SN series "Photometry Database" (it said "first Sky Patrol" until the
+  day of submission); the server's copy was downloaded and matches the file here.
 
 - Text: `../RNAAS_OS-0014_draft.md` at sha256 `d9020bfc1e95b5fc0a2c8723bb00af51d6cf7bee1966e41cb051d6be1b148ce1` (its first
   line reads "DRAFT v8, not submitted"; the line is part of the hashed text the referee signed, so leave it as it is).
@@ -12,7 +22,7 @@
 - Form answers, as for AAS83275: ethics statement; AI use Yes (the wording in the Acknowledgments); IPAC data Yes (DOIs
   in the Acknowledgments); MAST data No (the TESS sentence was cut for length); data behind the figure Yes; funded No.
 
-## Before pressing submit
+## Notes made before submission (kept for the record)
 
 1. Read the note. The Acknowledgments say "I reviewed the analysis and the text"; only the author can make that true.
 2. The Gaia DR4 release paper (Gaia Collaboration, Brown, Vallenari et al. 2026, "Gaia Data Release 4: content and
