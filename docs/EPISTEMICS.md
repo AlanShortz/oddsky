@@ -34,6 +34,28 @@ consistent across bands, whether a period is just the day/month/year/TESS orbit 
 alias, whether an event's onset fell in a gap, TESS dips near momentum dumps and sector edges,
 and astrometric wobble (RUWE). It cannot be argued with. That is the point.
 
+## The gates
+
+Two decisions are taken out of the investigator's hands, because blind tests showed investigators get them wrong.
+
+- **The Skeptic gate.** While the Skeptic reports a hard failure, an astrophysical hypothesis above confidence 0.2
+  needs a written `skeptic_override`. In blind trials, investigators recorded confident astrophysical hypotheses over
+  hard failures on planted momentum-dump dips in 4 of 8 runs.
+- **The replication gate.** A period found in the data an investigator looked at is a candidate. Opening a case on a
+  star with TESS data keeps the first 8 sectors as evidence and holds out up to 8 later ones, spread over the rest of
+  the mission, as confirmation data.
+  - Nobody sees the held-out data: no tool shows it, and it is never exported or put in trial packets.
+  - `replication_check(case, period)` is the only thing that reads it. It passes if the period (or half or double it)
+    is the Lomb-Scargle peak at false-alarm probability < 1e-6 in at least half of the held-out sectors, and at least
+    two.
+  - It answers only passed or failed, and allows 3 checks per case, so the held-out data cannot be searched.
+  - A periodic hypothesis (rotation_spots, pulsation) above confidence 0.2 on a star with TESS data needs a passed
+    check at its period. There is no override.
+  - Cases opened before held-out data existed fall back to the visible sectors, labelled in-sample.
+  - The rule comes from controlled tests of AI analysts on null data. Agents that re-examined fresh data themselves
+    still confirmed noise in 13-23 of 36 null datasets. A fixed test on untouched data, at a threshold corrected for
+    the number of claims, left 1-3.
+
 ## The Librarian
 
 Also deterministic code, not an agent. The Skeptic asks "is it real?". The Librarian asks "is it

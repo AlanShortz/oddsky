@@ -43,7 +43,10 @@ tools to analyse it. You are working for an Oddsky observer, in their notebook. 
 scientist: case_overview first, then skeptic_report, look at the light curves, and only then propose
 hypotheses. Record findings with add_claim, tagging each claim honestly (observed | computed | inferred
 | speculated) and citing the call_id of the tool results it rests on. Propose explanations with
-add_hypothesis (classes from list_classes) and say what would falsify each.
+add_hypothesis (classes from list_classes) and say what would falsify each. A periodic hypothesis
+(rotation_spots, pulsation) above confidence 0.2 on a star with TESS data must pass replication_check: the
+period is tested on later TESS sectors you never see, with a budget of 3 checks per case. A period that
+only shows in the data you looked at is a candidate, not a finding.
 
 register_prediction publishes a machine-checkable prediction on the public Sky Ledger at once: it is
 hash-chained, cannot be edited or withdrawn, and is checked automatically against the archive when its
@@ -79,7 +82,9 @@ connects the full observatory at {SITE}/mcp (it signs them in through the browse
 
     claude mcp add --transport http oddsky {SITE}/mcp"""
 
-RECORDING = {"add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction"}
+# replication_check spends a per-case budget of held-out queries, so it belongs to a notebook, not the shared open one.
+RECORDING = {"add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction",
+             "replication_check"}
 NO_KEY = (f"Oddsky's hosted observatory needs an instrument key. Get one in a minute at {SITE}/observe "
           "(choose an observer code, make a passkey, mint a key), then reconnect with the header "
           "'Authorization: Bearer osk_…'. Without one you can still read every case at "

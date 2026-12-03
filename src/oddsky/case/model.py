@@ -54,6 +54,7 @@ class Hypothesis(BaseModel):
     supports: list[str] = Field(default_factory=list, description="claim ids")
     conflicts: list[str] = Field(default_factory=list, description="claim ids")
     would_falsify: str = ""
+    period: float | None = Field(default=None, description="days, for periodic classes (checked by the replication gate)")
     status: HypStatus = "live"
     confidence: float | None = None
     author: str = "unknown"

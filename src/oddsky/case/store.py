@@ -27,6 +27,10 @@ from .model import Case, now
 ID_RE = re.compile(r"^(OS|T|H)-?\d+", re.I)
 
 
+# Series stored with a case but never shown to investigators, exported, or put in trial packets: confirmation data.
+HIDDEN_SERIES = frozenset({"tess_holdout"})
+
+
 class CaseStore:
     """A case directory. Works the same for open cases and blind trial packets."""
 
@@ -71,8 +75,11 @@ class CaseStore:
     def data(self) -> Path:
         return self.path / "data"
 
-    def surveys(self) -> list[str]:
-        return sorted(p.stem for p in self.data.glob("*.parquet")) if self.data.exists() else []
+    def surveys(self, include_hidden: bool = False) -> list[str]:
+        """Series in the case. Held-out series (HIDDEN_SERIES) are evidence nobody looks at: only the replication
+        check reads them, so they are left out unless include_hidden."""
+        have = sorted(p.stem for p in self.data.glob("*.parquet")) if self.data.exists() else []
+        return have if include_hidden else [x for x in have if x not in HIDDEN_SERIES]
 
     def series(self, survey: str) -> pd.DataFrame:
         f = self.data / f"{survey.lower()}.parquet"
@@ -101,13 +108,13 @@ class CaseStore:
         (self.data / "provenance.yaml").write_text(yaml.safe_dump(prov, sort_keys=False, width=100))
 
     # -- the ledger -----------------------------------------------------------------------------
-    def log_call(self, tool: str, args: dict[str, Any], result: Any, author: str) -> str:
+    def log_call(self, tool: str, args: dict[str, Any], result: Any, author: str, extra: dict | None = None) -> str:
         from .. import __version__
 
         entries = self.ledger()
         cid = f"K{len(entries) + 1}"
         rec = {"id": cid, "tool": tool, "args": args, "digest": digest(result), "digest10": digest10(result),
-               "author": author, "at": now(), "oddsky": __version__, "platform": platform_tag()}
+               "author": author, "at": now(), "oddsky": __version__, "platform": platform_tag(), **(extra or {})}
         with (self.path / "ledger.jsonl").open("a") as f:
             f.write(json.dumps(rec, default=_jsonable) + "\n")
         return cid
