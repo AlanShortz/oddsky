@@ -142,8 +142,11 @@ def fetch(store: CaseStore, surveys: tuple[str, ...] | list[str] = SURVEYS) -> d
         record("asassn", *asassn.lightcurve(t.ra, t.dec))
 
     if "tess" in surveys:
-        df, p, meta = tess.lightcurve(t.ra, t.dec)
+        # The first 8 sectors are the evidence investigators see; up to 8 later sectors are held out as confirmation data
+        # for the replication gate (tools.replication_check). Investigators never see them.
+        df, p, meta, hdf, hp = tess.lightcurves(t.ra, t.dec)
         record("tess", df, p)
+        record("tess_holdout", hdf, hp)
         if meta.get("sectors"):
             ctx["tess"] = meta
 

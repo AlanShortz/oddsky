@@ -23,7 +23,7 @@ import pandas as pd
 from . import skeptic as _skeptic
 from .analysis import color, excursions, lensing, periodogram, stats
 from .case.model import CLASSES, Check, Claim, Hypothesis, HypStatus, Prediction
-from .case.store import CaseStore
+from .case.store import HIDDEN_SERIES, CaseStore
 from .paths import cases_dir
 
 MJD_EPOCH = dt.date(1858, 11, 17)
@@ -54,6 +54,9 @@ class Toolbox:
         during a real event (a lens peak, an eclipse) those outliers are the event itself."""
         survey, _, band = series.partition(":")
         key = SURVEY_FILES.get(survey.strip().lower(), survey.strip().lower())
+        if key in HIDDEN_SERIES:
+            raise PermissionError(f"{key} is held-out confirmation data: no tool shows it. Test a period against it "
+                                  "with replication_check(case, period).")
         df = store.series(key)
         df = df[(df.flag == "") | (grading & (df.flag == "rejected_by_variability"))]
         if band:
@@ -149,6 +152,7 @@ class Toolbox:
             "hypotheses": [h.model_dump(include={"id", "klass", "status", "confidence", "statement", "supports",
                                                  "conflicts", "would_falsify"}) for h in c.hypotheses],
             "predictions": [p.model_dump(include={"id", "statement", "probability"}) for p in c.predictions],
+            "held_out": _held_out_note(s),
             "advice": "Run skeptic_report early. Tag claims honestly: observed (straight from data), computed "
                       "(a tool's output), inferred (reasoning from evidence), speculated (a guess).",
         }
@@ -468,6 +472,31 @@ class Toolbox:
         return self._log(s, "sector_replication", dict(case=case, series=series, min_period=min_period,
                                                        max_period=max_period, fap=fap, tolerance=tolerance), out)
 
+    def replication_check(self, case: str, period: float) -> dict:
+        """The replication gate's fixed test. Does a period you found recur in TESS sectors you have never seen?
+
+        Up to 8 later TESS sectors are held out when a case is opened (investigators see the first 8). The check
+        computes a Lomb-Scargle periodogram (0.2-13 d) of each held-out sector and passes if the peak matches period,
+        period/2 or 2 x period within 5% at false-alarm probability < 1e-6 in at least half of them (and at least 2).
+        It answers only passed or failed, and each case allows 3 checks, so the held-out data cannot be searched.
+        Cases without held-out sectors fall back to the visible sectors (labelled in-sample: weaker evidence).
+        A periodic hypothesis (rotation_spots, pulsation) above confidence 0.2 needs a passed check at its period.
+        Why: in Project Frontier (E22/E23), agents judging their own confirmation confirmed noise in 13-23 of 36
+        null datasets; a fixed test on untouched data left 1-3 of 36."""
+        s = self.store(case)
+        period = float(period)
+        used = sum(e["tool"] == "replication_check" and e.get("result_verdict") in ("passed", "failed") for e in s.ledger())
+        out = replication_test(s, period)
+        extra = None
+        if out["verdict"] in ("passed", "failed"):
+            if used >= REPLICATION_BUDGET:
+                raise ValueError(f"replication budget used ({REPLICATION_BUDGET} checks per case): the held-out data "
+                                 "cannot be queried further. Record unconfirmed periods at confidence <= 0.2.")
+            out["budget_left"] = REPLICATION_BUDGET - used - 1
+            extra = {"result_verdict": out["verdict"]}
+        cid = s.log_call("replication_check", {"period": period}, out, self.author, extra=extra)
+        return {"call_id": cid, **out}
+
     def find_excursions(self, case: str, series: str, baseline_days: float = 300.0, k_sigma: float = 4.0,
                         min_depth: float = 0.05, start: float | str | None = None,
                         end: float | str | None = None) -> dict:
@@ -557,14 +586,18 @@ class Toolbox:
 
     def add_hypothesis(self, case: str, klass: str, statement: str, supports: list[str] | None = None,
                        conflicts: list[str] | None = None, would_falsify: str = "",
-                       confidence: float | None = None, skeptic_override: str = "") -> dict:
+                       confidence: float | None = None, skeptic_override: str = "", period: float | None = None) -> dict:
         """Propose an explanation. klass from list_classes(). List claim ids that support it and that are
         in tension with it, and say what observation would falsify it.
 
         Skeptic gate: while the Skeptic reports a hard failure (status "fail"), an astrophysical class
         with confidence above 0.2 is refused unless skeptic_override explains why the failure does not
         apply. In blind trials (Project Frontier E7), investigators overrode Skeptic failures on planted
-        spacecraft-systematics dips in 4 of 8 runs; the gate would have stopped all 8."""
+        spacecraft-systematics dips in 4 of 8 runs; the gate would have stopped all 8.
+
+        Replication gate: a periodic class (rotation_spots, pulsation) above confidence 0.2 needs period (days) and a
+        passed replication_check at that period (or half/double it). There is no override: the check is the decision.
+        The gate applies only where it can test: cases with TESS data, periods within TESS's 0.2-13 d reach."""
         if klass not in CLASSES:
             raise ValueError(f"klass must be one of {list(CLASSES)}")
         s = self.store(case)
@@ -574,6 +607,9 @@ class Toolbox:
                 raise ValueError("the Skeptic reports hard failures " + "; ".join(fails) + f". An astrophysical "
                                  f"hypothesis above confidence {GATE_CONFIDENCE} needs skeptic_override='<why these do not "
                                  "explain the signal>', or record the artifact class instead.")
+        gate = None
+        if klass in PERIODIC_CLASSES and (confidence is None or confidence > GATE_CONFIDENCE):
+            gate = _replication_gate(s, period)
         c = s.load()
         ids = {cl.id for cl in c.claims}
         bad = [x for x in (supports or []) + (conflicts or []) if x not in ids]
@@ -584,12 +620,16 @@ class Toolbox:
             raise ValueError(f"claims {sorted(both)} listed as both support and conflict; pick one")
         h = Hypothesis(id=c.next_id("H", c.hypotheses), klass=klass, statement=statement, supports=supports or [],
                        conflicts=conflicts or [], would_falsify=would_falsify, confidence=confidence,
-                       author=self.author)
+                       period=float(period) if period is not None else None, author=self.author)
         c.hypotheses.append(h)
         s.save(c)
         params = dict(case=case, id=h.id, klass=klass)
         if skeptic_override.strip():
             params["skeptic_override"] = skeptic_override.strip()
+        if period is not None:
+            params["period"] = float(period)
+        if gate:
+            params["replication"] = gate
         return self._log(s, "add_hypothesis", params, {"hypothesis": h.id})
 
     def update_hypothesis(self, case: str, hypothesis: str, status: str, confidence: float | None = None,
@@ -770,11 +810,82 @@ def evaluate(check: Check, frame: Callable[[str], pd.DataFrame]):
 
 
 OPEN_TOOLS = ["list_cases", "list_classes", "case_overview", "get_lightcurve", "describe_series", "compare_windows",
-              "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "sector_replication", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
+              "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "sector_replication", "replication_check", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
               "skeptic_report", "add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction",
               "open_case", "literature", "prior_art"]
 NON_ASTRO = {"normal", "artifact_instrumental", "artifact_blend"}
 GATE_CONFIDENCE = 0.2
+PERIODIC_CLASSES = {"rotation_spots", "pulsation"}
+REPLICATION_BUDGET = 3
+TESS_RANGE = (0.2, 13.0)
+REP_FAP, REP_TOL = 1e-6, 0.05
+
+
+def _period_matches(p: float, q: float, tol: float = REP_TOL) -> bool:
+    return any(abs(p / (q * m) - 1) < tol for m in (1.0, 0.5, 2.0))
+
+
+def _sector_peaks(df: pd.DataFrame) -> list[tuple[float, float]]:
+    """(peak period, false-alarm probability) per TESS sector with >= 300 usable points, 0.2-13 d."""
+    from astropy.timeseries import LombScargle
+    out = []
+    for _cam, g in df.groupby("camera") if "camera" in df else []:
+        g = g[(g.flag == "") & np.isfinite(g.mag)]
+        if len(g) < 300:
+            continue
+        ls = LombScargle(g.t_mjd.to_numpy(), g.mag.to_numpy())
+        f, pw = ls.autopower(minimum_frequency=1 / TESS_RANGE[1], maximum_frequency=1 / TESS_RANGE[0], samples_per_peak=10)
+        i = int(np.argmax(pw))
+        out.append((float(1 / f[i]), float(ls.false_alarm_probability(pw[i]))))
+    return out
+
+
+def replication_test(store: CaseStore, period: float) -> dict:
+    """The fixed test behind replication_check (pure: no ledger, no budget). Held-out sectors if there are >= 2,
+    otherwise the visible sectors (in-sample)."""
+    if not TESS_RANGE[0] <= period <= TESS_RANGE[1]:
+        return {"verdict": "untestable", "reason": f"period outside TESS's {TESS_RANGE[0]}-{TESS_RANGE[1]} d reach"}
+    held = store.series("tess_holdout") if "tess_holdout" in store.surveys(include_hidden=True) else None
+    peaks = _sector_peaks(held) if held is not None else []
+    data = "held-out sectors (never shown to investigators)"
+    if len(peaks) < 2:
+        if "tess" not in store.surveys():
+            return {"verdict": "untestable", "reason": "no TESS data"}
+        peaks = _sector_peaks(store.series("tess"))
+        data = "visible sectors (in-sample: no held-out data in this case; weaker evidence)"
+        if len(peaks) < 4:
+            return {"verdict": "untestable", "reason": f"only {len(peaks)} usable TESS sectors"}
+    k = sum(fap < REP_FAP and _period_matches(p, period) for p, fap in peaks)
+    passed = k >= max(2, -(-len(peaks) // 2))
+    return {"verdict": "passed" if passed else "failed", "period": period, "data": data, "sectors": len(peaks)}
+
+
+def _replication_gate(store: CaseStore, period: float | None) -> dict:
+    """The gate applies where its fixed test can run: cases with TESS data. Elsewhere (e.g. a Mira with only AAVSO
+    data) it is recorded as not applied, so the class can still be chosen on the evidence there is."""
+    if not ({"tess", "tess_holdout"} & set(store.surveys(include_hidden=True))):
+        return {"gate": "not applied", "reason": "no TESS data to test a period against"}
+    if period is None:
+        raise ValueError("a periodic hypothesis above confidence 0.2 needs period=<days> and a passed "
+                         "replication_check at that period. Unconfirmed periods can be recorded at confidence <= 0.2.")
+    period = float(period)
+    if not TESS_RANGE[0] <= period <= TESS_RANGE[1]:
+        return {"gate": "not applied", "reason": f"period outside TESS's {TESS_RANGE[0]}-{TESS_RANGE[1]} d reach"}
+    for e in reversed(store.ledger()):
+        if e["tool"] == "replication_check" and e.get("result_verdict") == "passed" \
+                and _period_matches(float(e["args"]["period"]), period):
+            return {"gate": "passed", "check": e["id"]}
+    raise ValueError(f"no passed replication_check at period {period} d (or half/double it). Run "
+                     "replication_check(case, period): it tests the period on TESS sectors you have not seen. "
+                     "Unconfirmed periods can be recorded at confidence <= 0.2.")
+
+
+def _held_out_note(store: CaseStore) -> dict | None:
+    if "tess_holdout" not in store.surveys(include_hidden=True):
+        return None
+    n = len({c for c in store.series("tess_holdout").camera.unique()})
+    return {"TESS": f"{n} later sectors held out as confirmation data; test a period with replication_check "
+                    f"(budget {REPLICATION_BUDGET} per case)"}
 
 BLIND_TOOLS = [t for t in OPEN_TOOLS if t not in ("check_prediction", "open_case", "literature", "prior_art")]
 
