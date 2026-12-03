@@ -11,14 +11,6 @@ Oddsky is the open-source observatory I have been building to supply that attent
 agent as the instrument, can look closely at stars no one has examined and leave behind work that others can check.
 The tools make attention cheap, so what matters now is where and how that attention is directed.
 
-## The question
-
-The question Oddsky exists to ask is whether an interested amateur, such as myself, armed with these increasingly
-capable AI tools, can add something true to what is known.
-
-Every case in the casebook is a test of that. If one of them survives the scrutiny of people who know the field, the
-premise holds, and that is very exciting. If none does, great. Back to the drawing board we go.
-
 ## How the attention is directed
 
 Cheap attention is easy to waste. An AI agent is fluent and tireless, and it will produce a convincing explanation
