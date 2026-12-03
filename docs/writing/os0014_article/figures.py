@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.colors
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
@@ -185,8 +186,95 @@ def og():
     plt.close(fig)
 
 
+# ---------------------------------------------------------------- 4. the leading idea, as a sketch
+def sketch(theme):
+    """An illustration, not data: a tilted dusty disk round an unseen companion drifting across the star."""
+    t = THEMES[theme]
+    fig, ax = plt.subplots(figsize=(7.4, 3.5), facecolor=t["bg"])
+    ax.set_facecolor(t["bg"])
+    n = 900
+    x = np.linspace(-5.2, 5.2, n); y = np.linspace(-2.4, 2.4, int(n * 4.8 / 10.4))
+    X, Y = np.meshgrid(x, y)
+    ax.add_patch(plt.Circle((2.9, 0.0), 0.62, color=t["s"][3], lw=0, zorder=1))                 # the star
+    th = np.radians(18)                                                                          # disk tilt on the sky
+    cx = -0.9
+    u = ((X - cx) * np.cos(th) + Y * np.sin(th)) / 3.3
+    v = (-(X - cx) * np.sin(th) + Y * np.cos(th)) / 0.95
+    r = np.hypot(u, v)
+    alpha = np.clip((1.0 - r) / 0.32, 0, 1) ** 1.3                                               # opaque middle, thinning edge
+    rgb = matplotlib.colors.to_rgb("#5b4a3a" if theme == "light" else "#8a7460")
+    img = np.zeros(X.shape + (4,)); img[..., :3] = rgb; img[..., 3] = alpha * 0.97
+    ax.imshow(img, extent=[x[0], x[-1], y[0], y[-1]], origin="lower", zorder=2, interpolation="bilinear")
+    ax.annotate("", (1.75, 1.75), (0.35, 1.75), arrowprops=dict(arrowstyle="->", color=t["ink2"], lw=1.3), zorder=4)
+    ax.text(1.05, 1.95, "drifting across", ha="center", color=t["ink2"], fontsize=10)
+    lab = dict(color=t["ink2"], fontsize=10, zorder=5)
+    ax.annotate("dense middle:\nblocks every colour alike", (cx, -0.05), xytext=(-3.6, -2.05), ha="center",
+                arrowprops=dict(arrowstyle="-", color=t["ink3"], lw=0.8), **lab)
+    ax.annotate("thin, dusty edge:\nreddens the star,\nlets infrared through", (1.95, 0.75), xytext=(3.9, 1.55), ha="center",
+                arrowprops=dict(arrowstyle="-", color=t["ink3"], lw=0.8), **lab)
+    ax.annotate("the star", (2.9, -0.62), xytext=(3.9, -1.75), ha="center", arrowprops=dict(arrowstyle="-", color=t["ink3"], lw=0.8), **lab)
+    ax.text(cx, 0.0, "unseen companion\nin here?", ha="center", va="center", color="#f2efe9", fontsize=9.5, zorder=6)
+    ax.set_xlim(-5.2, 5.2); ax.set_ylim(-2.4, 2.4); ax.set_aspect("equal"); ax.axis("off")
+    save(fig, "sketch", t, theme)
+
+
+# ---------------------------------------------------------------- 5. how long it is, in the two cases, to scale
+def sizes(theme):
+    t = THEMES[theme]
+    fig, ax = plt.subplots(figsize=(7.4, 3.0), facecolor=t["bg"])
+    ax.set_facecolor(t["bg"])
+    star, long, merc = 1.6, 75.0, 57.9                       # million km: the star; 12 km/s for 72 d; Sun to Mercury
+    y1, y2 = 9.0, -9.0
+    ax.text(-2, y1 + 7.2, "If the star is single", color=t["ink"], fontsize=11, fontweight="bold")
+    ax.add_patch(plt.Rectangle((0, y1 - 1.6), long, 3.2, color=t["ink3"], alpha=0.55, lw=0))
+    ax.add_patch(plt.Circle((long + 5.0, y1), star / 2, color=t["s"][3], lw=0))
+    ax.text(long / 2, y1, "at least 75 million km long", ha="center", va="center", color=t["ink"], fontsize=10)
+    ax.text(long + 5.0, y1 + 2.6, "the star", ha="center", color=t["ink2"], fontsize=9.5)
+    ax.plot([0, merc], [y1 - 4.2, y1 - 4.2], color=t["ink3"], lw=1)
+    for xx in (0, merc):
+        ax.plot([xx, xx], [y1 - 4.9, y1 - 3.5], color=t["ink3"], lw=1)
+    ax.text(merc / 2, y1 - 7.2, "for scale: the Sun to Mercury, 58 million km", ha="center", color=t["ink3"], fontsize=9.5)
+    ax.text(-2, y2 + 7.2, "If the star is one of a close pair", color=t["ink"], fontsize=11, fontweight="bold")
+    ax.add_patch(plt.Rectangle((0, y2 - 1.6), 6.0, 3.2, color=t["ink3"], alpha=0.55, lw=0))
+    ax.plot([6.0, 30.0], [y2 + 1.6, y2 + 1.6], color=t["ink3"], lw=1, ls=(0, (4, 4)))
+    ax.plot([6.0, 30.0], [y2 - 1.6, y2 - 1.6], color=t["ink3"], lw=1, ls=(0, (4, 4)))
+    ax.text(33.0, y2, "?   wider than the star, and no more can be said", va="center", color=t["ink"], fontsize=10)
+    ax.set_xlim(-3, long + 9); ax.set_ylim(y2 - 5, y1 + 10); ax.set_aspect("equal"); ax.axis("off")
+    save(fig, "sizes", t, theme)
+
+
+# ---------------------------------------------------------------- 6. where it sits among known dimming events
+def compare(theme):
+    """Depth against duration for well-known dimming events, from the papers named in the comments. Approximate."""
+    t = THEMES[theme]
+    known = [  # name, days, per cent of light left at the deepest, label offset (points), alignment
+        ("a hot Jupiter transit", 0.125, 99.0, (8, -3), "left"),             # textbook: about 1%, about 3 hours
+        ("Tabby's star, deepest dip", 5, 80.0, (8, -3), "left"),                        # Boyajian et al. 2016: dips of up to ~20%
+        ("ε Aurigae", 700, 50.0, (8, -3), "left"),                    # about half the light for about two years
+        ("J1407, 2007", 56, 5.0, (-8, 5), "right"),                                     # Mamajek et al. 2012: >3 mag, 54-56 d
+        ("VVV-WIT-08, 2012", 200, 3.0, (-8, -3), "right"),                                 # Smith et al. 2021: 97%, a few hundred days
+        ("ASASSN-24fw, 2024", 255, 2.25, (-8, -13), "right"),                             # Zakamska et al. 2025: 4.12 mag, about 8.5 months
+        ("Gaia17bpp", 2370, 1.6, (8, -3), "left"),                     # Tzanidakis et al. 2023: ~4.5 mag, 6.5 yr
+    ]
+    fig, ax = plt.subplots(figsize=(7.4, 4.6), facecolor=t["bg"])
+    style(ax, t)
+    for name, d, left, off, ha in known:
+        ax.scatter([d], [left], s=46, color=t["ink3"], ec=t["bg"], lw=0.8, zorder=3)
+        ax.annotate(name, (d, left), xytext=off, textcoords="offset points", ha=ha, color=t["ink2"], fontsize=9.5)
+    ax.scatter([100], [0.33], s=210, marker="*", color=t["s"][4], ec=t["bg"], lw=0.8, zorder=5)
+    ax.annotate("this star, 2017", (100, 0.33), xytext=(-10, -4), textcoords="offset points", ha="right", color=t["ink"], fontsize=10.5, fontweight="bold")
+    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xlim(0.04, 40000); ax.set_ylim(0.15, 180)
+    ax.set_xticks([1 / 24 * 3, 1, 30, 365, 3650]); ax.set_xticklabels(["3 hours", "a day", "a month", "a year", "10 years"])
+    ax.set_yticks([100, 50, 10, 1, 0.3]); ax.set_yticklabels(["100%", "50%", "10%", "1%", "0.3%"])
+    ax.minorticks_off()
+    ax.set_xlabel("How long the dimming lasted", color=t["ink2"])
+    ax.set_ylabel("Light left at the deepest point", color=t["ink2"])
+    save(fig, "compare", t, theme)
+
+
 triptych()
 og()
 for th in THEMES:
-    lightcurve(th); infrared(th)
+    lightcurve(th); infrared(th); sketch(th); sizes(th); compare(th)
 print(sorted(os.listdir(O)))
