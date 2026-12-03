@@ -41,7 +41,8 @@ def main(root: str, run: str) -> None:
     bl = load(root, "blocks")
     if "shuffle_p" not in bl:          # passes made before amendment A3
         bl["shuffle_p"] = np.nan
-    bl["final"] = bl.candidate & ~bl.k_fail & (bl.shuffle_p <= 0.02)
+    bl["final"] = bl.significant if "significant" in bl else bl.candidate & ~bl.k_fail & (bl.shuffle_p <= 0.02)
+    nulls = load(root, "nulls")
     cand = bl[bl.candidate].copy()
     final = bl[bl.final]
     ss = load(root, "sample_stars")
@@ -66,6 +67,8 @@ def main(root: str, run: str) -> None:
                    closed=int(final.closed.sum()), steady=int((~final.variable_baseline).sum()),
                    steady_closed_dark=int((~final.variable_baseline & final.closed & (final.depth_class == "dark")).sum()),
                    note="candidates passing the in-search checks and the shuffle test of amendment A3"),
+        null_significant=({} if nulls.empty else {f"{k}|{t}": int(v) * (400 if k == "sample" else 1) for (k, t), v in
+                                                  nulls[nulls.significant].groupby(["kind", "tier"]).size().items()}),
         null=dict(m=int(rep.null_m.sum()) if "null_m" in rep else None, x=int(rep.null_x.sum()) if "null_x" in rep else None,
                   h_scaled_from_sample=null_h, sample_stars_tested_for_h=int(ss.null_h.notna().sum()) if "null_h" in ss else 0,
                   note="chance events expected in the final list (F3 as restated in A3)"),

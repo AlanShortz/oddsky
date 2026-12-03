@@ -143,6 +143,7 @@ class Region:
         self.blocks, self.lc, self.sample, self.sample_stars, self.sample_scans, self.errors, self.plants = [], [], [], [], [], [], []
         self.trials: list = []
         self.cand_scans: list = []
+        self.nulls: list = []
         self.census: dict = {}
         self.n = dict(rows=0, sources=0, searched=0, with_deep=0, chunks=0, shuffle_expected_m=0.0, shuffle_expected_x=0.0,
                       shuffle_stars=0, hole_prefilter=0, null_m=0, null_x=0)
@@ -249,6 +250,7 @@ class Region:
                                      levels=tuple(b["n_event_visits"] for b in bl))
                 if tab["n_deep"][i] >= 2:
                     null = gd.null_pass(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp)
+                    self.nulls += [dict(source_id=int(sid_u[i]), region=self.name, kind="deep", gmag=float(gmag[i]), **x) for x in null["rows"]]
                     self.n["null_m"] += null["M"]
                     self.n["null_x"] += null["X"]
                     self.n["shuffle_expected_m"] += sh["M"]
@@ -262,6 +264,7 @@ class Region:
                     n_rows=int(count[i]), n_visits=int(tab["n_visits"][i]), n_comp=sc["n_comp"], comp_radius=sc["radius"],
                     n_cell12=n12(i), **b, **checks(i, sc, t[r], f[r], tab["state"][r], bp[r], rp[r], b),
                     shuffle_m=sh["M"], shuffle_x=sh["X"], shuffle_h=sh["H"], shuffle_any=sh["any"], shuffle_p=sh["p"][k]))
+                self.blocks[-1]["significant"] = bool(gd.significant(b, sh["p"][k]) and not self.blocks[-1]["k_fail"])
                 keep_lc |= b["tier"] != "" or b["n_deep"] >= 2
             if keep_lc:
                 self.lc.append(table(i))
@@ -283,7 +286,9 @@ class Region:
                               float(tab["scatter"][i]), float(gmag[i]))
                 if len(ab) >= gd.P.h_min_absent and gmag[i] <= gd.P.h_max_gmag:   # the hole tier's false-alarm sample
                     sh_h = gd.shuffle_rate(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp)["H"]
-                    null_h = gd.null_pass(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp)["H"]
+                    null = gd.null_pass(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp)
+                    null_h = null["H"]
+                    self.nulls += [dict(source_id=int(sid_u[i]), region=self.name, kind="sample", gmag=float(gmag[i]), **x) for x in null["rows"]]
             star_row = dict(
                 source_id=int(sid_u[i]), region=self.name, chunk=ci, searched=bool(s[i]), gmag=float(gmag[i]),
                 bright=float(tab["bright"][i]), scatter=float(tab["scatter"][i]), n_valid=int(tab["n_valid"][i]),
@@ -323,8 +328,10 @@ class Region:
                                                     "variable_baseline")})
                     rec.update(checks(i, sc, t2, f2, one["state"], (bp[r] * k)[keep], (rp[r] * k)[keep], hit))
                     rec["n_event_visits"] = hit["n_event_visits"]
+                    rec["n_deep_outside"] = hit["n_deep_outside"]
                     rec["shuffle_p"] = gd.shuffle_rate(t2, f2, e2, int(sid_u[i]), sc["scans"], zp=self.zp,
                                                        levels=(hit["n_event_visits"],), stop_at_first=True)["p"][0]
+                    rec["significant"] = bool(gd.significant(hit, rec["shuffle_p"]) and not rec["k_fail"])
                 self.trials.append(rec)
 
     def write(self, out: Path, sealed: Path | None, report: dict) -> None:
@@ -346,6 +353,7 @@ class Region:
         put("sample_scans", cat(self.sample_scans))
         put("errors", cat(self.errors))
         put("cand_scans", cat(self.cand_scans))
+        put("nulls", pd.DataFrame(self.nulls))
         if self.trials:
             put("trials", pd.DataFrame(self.trials))
         put("census", pd.DataFrame([dict(gmag_bin=k[0] / 2, visits_bin=k[1], n=n) for k, n in sorted(self.census.items())]))

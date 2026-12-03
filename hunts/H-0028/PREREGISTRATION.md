@@ -405,3 +405,37 @@ run again.
    detection curve, exactly as the injections do, so that F2 compares like with like.
 6. **Order of work.** The slice is run a third time with these rules. If both controls pass and the restated F3 does
    not happen, the whole sky is run once (search, planted events, injections), within the cost in `COST.md`.
+
+**A4, 2026-12-03, about 21:45 UTC, after the third pass over the slice (amended rules of A3), before the whole-sky
+run.** What that pass showed (`work/slice_c_summary.json`, `work/slice_c_efficiency_summary.json`):
+
+- Both controls pass and come out significant by A3's rule, with `shuffle_p` 0: OS-0014 (3 event visits, dark, closed)
+  and Josh's star (4 event visits, depth 0.069 by the floor, dark, open). They are design controls now (A3).
+- Tier H works on injections: the reference event (3% for 100 days) is still rarely caught, but for events of 200
+  days and more the efficiency at G 17-19 rose from under 0.3 to 0.2-0.7.
+- **F3 as restated in A3 happened again.** Null stars gave 49 significant tier M events against 55 real ones. A
+  2% threshold over the 12,000 stars per slice that have two or more deep transits lets through about as many chance
+  arrangements as there are candidates. For tier H the null (800 ± 560, from two sample stars scaled by 400) is too
+  coarse to say anything except that it is not small.
+- **F7 happened by the letter:** the null row (30% of the light remaining) is recovered in 1.1% of trials, 3.0% in the
+  G 19-20 cell, all of it tier H: a star at G 19.5 that loses 70% of its light drops below Gaia's limit and leaves a
+  hole. That is a real detection of a dimming whose depth Gaia cannot measure, and it is why a tier H event's depth is
+  only a limit and why it is "dark" only for stars of G ≤ 18.1 (A3).
+
+Changed, knowing all of that and knowing what it does to both controls:
+
+1. **Significant in Gaia alone** now means all of: a candidate that fails no in-search check; **isolated** (the star
+   has no deep transit outside the event); **at least 4 event visits**; and `shuffle_p` ≤ 0.02. The reason for 4 is
+   arithmetic: m given visits of a star with N visits land side by side in about m!/N^(m−1) of its shuffles: 7% for
+   2 visits, 0.7% for 3, 0.01% for 4 at N = 30. With about a million stars over the whole sky that have two or more
+   deep transits, only the last is small enough. On the slice 35 events meet it (22 M, 13 H); of recovered injections,
+   67% do. **OS-0014 does not** (3 event visits): in Gaia's data alone it is a weak candidate, and what makes it an
+   event is ATLAS, SkyMapper and NEOWISE. Josh's star does (4).
+2. **Everything else that passes the checks is weak** and enters the catalogue only with confirmation outside Gaia.
+3. **F3, final form.** Every null candidate is now stored as a row (`nulls/`), from every star with two or more deep
+   transits and from the sample stars with six or more absences (weight 400). The number of null events that meet
+   rule 1 is the number of chance events expected among the significant ones; it is reported per tier and per depth
+   class from the whole-sky run itself. F3: it is 20% or more of the significant events of that tier. A tier that
+   fails is not thrown away and is not called significant: its events are treated as weak.
+4. The whole-sky run goes ahead on these rules (decision of Alan, 3 December, on the estimate in `COST.md`; the
+   amended task costs about twice the first estimate's compute, still under the cap).
