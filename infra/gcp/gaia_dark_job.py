@@ -13,6 +13,7 @@ hunts/H-0028/PREREGISTRATION.md). Outputs per region under <out>/:
   trials/region=R.parquet       injected events and whether each was recovered (only with --detection-curve or
                                 --inject-model plant)
   sample_scans/region=R.parquet the expected scans of the sample stars, and whether the star has a row in each
+  cand_scans/region=R.parquet   the expected scans of every star with a candidate, and whether it has a row in each
   errors/region=R.parquet       Gaia's flux error against flux, per chunk (the injection's noise model)
   census/region=R.parquet       searched stars per 0.5 mag of bright level and per number of visits
   reports/region=R.json         counts, bytes, seconds, retries
@@ -141,9 +142,10 @@ class Region:
         self.name, self.zp, self.salt, self.curve, self.inject_model, self.draws = name, zp, salt, curve, inject_model, draws
         self.blocks, self.lc, self.sample, self.sample_stars, self.sample_scans, self.errors, self.plants = [], [], [], [], [], [], []
         self.trials: list = []
+        self.cand_scans: list = []
         self.census: dict = {}
         self.n = dict(rows=0, sources=0, searched=0, with_deep=0, chunks=0, shuffle_expected_m=0.0, shuffle_expected_x=0.0,
-                      shuffle_stars=0)
+                      shuffle_stars=0, hole_prefilter=0, null_m=0, null_x=0)
 
     def chunk(self, d: dict) -> None:
         # a row whose G was not measured has no G time: it is still a row (not an absence), timed by BP or RP
@@ -171,8 +173,10 @@ class Region:
                 rows = slice(start[i], start[i] + count[i])
                 rng = np.random.default_rng(int(sid_u[i]) % 2**63)
                 k = gd.trapezoid(t[rows], ev["t_mid"], ev["duration"], ev["residual"])
+                # amendment A3: with a detection curve, planted transits are lost as injected ones are
                 f[rows], e[rows], keep[rows] = gd.dim(t[rows], f[rows], e[rows], ev["t_mid"], ev["duration"], ev["residual"],
-                                                      errors, rng, zp=self.zp)
+                                                      errors, rng, zp=self.zp, limit_mag=None if self.curve else gd.P.plant_limit_mag,
+                                                      pdet=self.curve)
                 for band in ("bp_flux", "rp_flux"):
                     d[band][rows] = d[band][rows] * k
                 self.plants.append(dict(source_id=int(sid_u[i]), region=self.name, **ev, n_rows=int(count[i]),
@@ -187,7 +191,7 @@ class Region:
                 tab = gd.star_table(star, t, f, e, len(sid_u))
 
         row_t = d["row_time"].astype(float)
-        field = gd.Field(sid_u, start, count, t, f, tab, self.zp)
+        field = gd.Field(sid_u, start, count, t, f, tab, self.zp, row_t=row_t)
         gmag = field.gmag
         bad = gd.BadTimes(t, tab["state"])
         bp, rp = d["bp_flux"].astype(float), d["rp_flux"].astype(float)
@@ -200,6 +204,7 @@ class Region:
         vb = np.minimum(tab["n_visits"][s] // 5 * 5, 100)
         for key, n in zip(*np.unique(np.c_[gb, vb], axis=0, return_counts=True), strict=True):
             self.census[(int(key[0]), int(key[1]))] = self.census.get((int(key[0]), int(key[1])), 0) + int(n)
+        key12 = field.sid >> 35
 
         def rows_of(i):
             return slice(start[i], start[i] + count[i])
@@ -208,7 +213,16 @@ class Region:
             r = rows_of(i)
             return pd.DataFrame({**{c: d[c][r] for c in COLS[:12]}, "g_flux": f[r], "g_flux_error": e[r], "row_time": row_t[r], **extra})
 
+        def n12(i):
+            return int(np.searchsorted(key12, key12[i], "right") - np.searchsorted(key12, key12[i], "left"))
+
         def checks(i, sc, tt, ff, state, bpp, rpp, b):
+            if b["tier"] == "H":   # nothing was measured: only the neighbours can be asked
+                ab = gd.absences(sc["scans"], tt)
+                ab = ab[(ab > b["t_quiet_before"]) & (ab < b["t_quiet_after"])]
+                h = field.hole_checks(i, ab, tt[state == gd.QUIET])
+                return dict(k1_share=np.nan, k1="pass", k2_share=np.nan, k2="untestable", k3_xp_ratio=np.nan, k3="untestable",
+                            **h, k_fail=bool("fail" in (h["k4"], h["k10"])))
             inb = (tt >= b["t_first"]) & (tt <= b["t_last"])
             deep = inb & (state == gd.DEEP)
             k1_share, k1 = field.k1(sc, tt[deep])
@@ -216,34 +230,45 @@ class Region:
             k3_ratio, k3 = gd.k3(state, bpp, rpp, inb)
             k4_share, k4, n_nb = field.k4(i, tt[deep], ff[deep])
             return dict(k1_share=k1_share, k1=k1, k2_share=k2_share, k2=k2, k3_xp_ratio=k3_ratio, k3=k3, k4_share=k4_share,
-                        k4=k4, n_cell11=n_nb, k_fail=bool("fail" in (k1, k2, k3, k4)))
+                        k4=k4, n_cell11=n_nb, split_share=np.nan, k10="untestable", k_fail=bool("fail" in (k1, k2, k3, k4)))
 
-        cand = np.flatnonzero(s & (tab["n_deep"] > 0))
-        self.n["with_deep"] += len(cand)
+        holes = field.hole_prefilter()
+        self.n["hole_prefilter"] += int(holes.sum())
+        cand = np.flatnonzero(s & ((tab["n_deep"] > 0) | holes))
+        self.n["with_deep"] += int((s & (tab["n_deep"] > 0)).sum())
         for i in cand:
             r = rows_of(i)
             sc = field.scans(i)
-            bl = gd.blocks(t[r], tab["state"][r], tab["r"][r], tab["visit"][r], sc["scans"], row_t[r], float(tab["scatter"][i]))
+            bl = gd.find(t[r], tab["state"][r], tab["r"][r], tab["visit"][r], sc["scans"], row_t[r], float(tab["scatter"][i]),
+                         float(gmag[i]))
             if not bl:
                 continue
-            sh_m = sh_x = np.nan
-            if tab["n_deep"][i] >= 2 or any(b["n_absent"] for b in bl):
-                sh_m, sh_x = gd.shuffle_rate(t[r], f[r], e[r], int(sid_u[i]), sc["scans"])
-                self.n["shuffle_expected_m"] += sh_m
-                self.n["shuffle_expected_x"] += sh_x
-                self.n["shuffle_stars"] += 1
+            sh = dict(M=np.nan, X=np.nan, H=np.nan, any=np.nan, p=[np.nan] * len(bl))
+            if tab["n_deep"][i] >= 2 or any(b["candidate"] for b in bl):
+                sh = gd.shuffle_rate(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp,
+                                     levels=tuple(b["n_event_visits"] for b in bl))
+                if tab["n_deep"][i] >= 2:
+                    null = gd.null_pass(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp)
+                    self.n["null_m"] += null["M"]
+                    self.n["null_x"] += null["X"]
+                    self.n["shuffle_expected_m"] += sh["M"]
+                    self.n["shuffle_expected_x"] += sh["X"]
+                    self.n["shuffle_stars"] += 1
             keep_lc = False
             for k, b in enumerate(bl):
                 self.blocks.append(dict(
                     source_id=int(sid_u[i]), region=self.name, chunk=ci, block=k, gmag=float(gmag[i]),
                     bright=float(tab["bright"][i]), scatter=float(tab["scatter"][i]), n_valid=int(tab["n_valid"][i]),
                     n_rows=int(count[i]), n_visits=int(tab["n_visits"][i]), n_comp=sc["n_comp"], comp_radius=sc["radius"],
-                    n_cell12=int(np.searchsorted(field.sid >> 35, sid_u[i] >> 35, "right")
-                                 - np.searchsorted(field.sid >> 35, sid_u[i] >> 35, "left")),
-                    **b, **checks(i, sc, t[r], f[r], tab["state"][r], bp[r], rp[r], b), shuffle_m=sh_m, shuffle_x=sh_x))
+                    n_cell12=n12(i), **b, **checks(i, sc, t[r], f[r], tab["state"][r], bp[r], rp[r], b),
+                    shuffle_m=sh["M"], shuffle_x=sh["X"], shuffle_h=sh["H"], shuffle_any=sh["any"], shuffle_p=sh["p"][k]))
                 keep_lc |= b["tier"] != "" or b["n_deep"] >= 2
             if keep_lc:
                 self.lc.append(table(i))
+                if len(sc["scans"]) and any(b["candidate"] for b in bl):
+                    mid = sc["scans"].mean(axis=1)
+                    self.cand_scans.append(pd.DataFrame(dict(source_id=int(sid_u[i]), t0=sc["scans"][:, 0], t1=sc["scans"][:, 1],
+                                                             absent=np.isin(mid, gd.absences(sc["scans"], row_t[r])))))
 
         for i in np.flatnonzero(tab["n_valid"] >= 5):
             if not gd.in_sample(int(sid_u[i])):
@@ -252,15 +277,19 @@ class Region:
             sc = field.scans(i)
             ab = gd.absences(sc["scans"], row_t[r])
             bl0 = []
-            if s[i] and tab["n_deep"][i] > 0:
-                bl0 = gd.blocks(t[r], tab["state"][r], tab["r"][r], tab["visit"][r], sc["scans"], row_t[r], float(tab["scatter"][i]))
-            n12 = int(np.searchsorted(field.sid >> 35, sid_u[i] >> 35, "right") - np.searchsorted(field.sid >> 35, sid_u[i] >> 35, "left"))
+            sh_h = null_h = np.nan
+            if s[i]:
+                bl0 = gd.find(t[r], tab["state"][r], tab["r"][r], tab["visit"][r], sc["scans"], row_t[r],
+                              float(tab["scatter"][i]), float(gmag[i]))
+                if len(ab) >= gd.P.h_min_absent and gmag[i] <= gd.P.h_max_gmag:   # the hole tier's false-alarm sample
+                    sh_h = gd.shuffle_rate(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp)["H"]
+                    null_h = gd.null_pass(t[r], f[r], e[r], int(sid_u[i]), sc["scans"], zp=self.zp)["H"]
             star_row = dict(
                 source_id=int(sid_u[i]), region=self.name, chunk=ci, searched=bool(s[i]), gmag=float(gmag[i]),
                 bright=float(tab["bright"][i]), scatter=float(tab["scatter"][i]), n_valid=int(tab["n_valid"][i]),
                 n_rows=int(count[i]), n_visits=int(tab["n_visits"][i]), n_deep=int(tab["n_deep"][i]), n_comp=sc["n_comp"],
-                comp_radius=sc["radius"], n_expected=int(len(sc["scans"])), n_absent=int(len(ab)), n_cell12=n12,
-                candidate=bool(gd.best(bl0) is not None))
+                comp_radius=sc["radius"], n_expected=int(len(sc["scans"])), n_absent=int(len(ab)), n_cell12=n12(i),
+                hole_prefilter=bool(holes[i]), shuffle_h=sh_h, null_h=null_h, candidate=bool(gd.best(bl0) is not None))
             self.sample_stars.append(star_row)
             if not s[i]:
                 continue
@@ -278,19 +307,24 @@ class Region:
                 else:
                     f2, e2, keep = gd.dim(t[r], f[r], e[r], ev["t_mid"], ev["duration"], ev["residual"], errors, rng,
                                           zp=self.zp, limit_mag=None, pdet=self.curve)
-                t2, f2, e2 = t[r][keep], f2[keep], e2[keep]
+                t2, f2, e2, rt2 = t[r][keep], f2[keep], e2[keep], row_t[r][keep]
                 one = gd.star_table(np.zeros(len(t2), np.int64), t2, f2, e2, 1)
                 bl = []
-                if one["searched"][0] and one["n_deep"][0] > 0:
-                    bl = gd.blocks(t2, one["state"], one["r"], one["visit"], sc["scans"], row_t[r][keep], float(one["scatter"][0]))
+                if one["searched"][0]:
+                    bl = gd.find(t2, one["state"], one["r"], one["visit"], sc["scans"], rt2, float(one["scatter"][0]),
+                                 float(gd.mag(one["bright"][0], self.zp)))
                 hit = gd.best(bl, ev["t_mid"] - ev["duration"] / 2, ev["t_mid"] + ev["duration"] / 2)
                 rec = dict(source_id=int(sid_u[i]), region=self.name, draw=draw, **ev, gmag=star_row["gmag"],
-                           n_visits=star_row["n_visits"], n_cell12=n12, n_comp=sc["n_comp"], scatter=star_row["scatter"],
-                           n_dimmed=int((k < 1).sum()), n_deleted=int((~keep).sum()), searched_after=bool(one["searched"][0]),
-                           pre_existing=star_row["candidate"], recovered=hit is not None)
+                           n_visits=star_row["n_visits"], n_cell12=star_row["n_cell12"], n_comp=sc["n_comp"],
+                           scatter=star_row["scatter"], n_dimmed=int((k < 1).sum()), n_deleted=int((~keep).sum()),
+                           searched_after=bool(one["searched"][0]), pre_existing=star_row["candidate"], recovered=hit is not None)
                 if hit is not None:
-                    rec.update({c: hit[c] for c in ("tier", "closed", "depth", "depth_class", "n_deep", "n_absent", "variable_baseline")})
+                    rec.update({c: hit[c] for c in ("tier", "closed", "depth", "depth_median", "depth_class", "n_deep", "n_absent",
+                                                    "variable_baseline")})
                     rec.update(checks(i, sc, t2, f2, one["state"], (bp[r] * k)[keep], (rp[r] * k)[keep], hit))
+                    rec["n_event_visits"] = hit["n_event_visits"]
+                    rec["shuffle_p"] = gd.shuffle_rate(t2, f2, e2, int(sid_u[i]), sc["scans"], zp=self.zp,
+                                                       levels=(hit["n_event_visits"],), stop_at_first=True)["p"][0]
                 self.trials.append(rec)
 
     def write(self, out: Path, sealed: Path | None, report: dict) -> None:
@@ -311,6 +345,7 @@ class Region:
         put("sample_stars", pd.DataFrame(self.sample_stars))
         put("sample_scans", cat(self.sample_scans))
         put("errors", cat(self.errors))
+        put("cand_scans", cat(self.cand_scans))
         if self.trials:
             put("trials", pd.DataFrame(self.trials))
         put("census", pd.DataFrame([dict(gmag_bin=k[0] / 2, visits_bin=k[1], n=n) for k, n in sorted(self.census.items())]))

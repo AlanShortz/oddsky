@@ -72,7 +72,17 @@ class Params:
     plant_one_in: int = 50_000
     sample_one_in: int = 400
     plant_limit_mag: float = 20.7
-    n_shuffle: int = 20
+    n_shuffle: int = 100
+    shuffle_max: float = 0.02          # amendment A3: at most this share of shuffles as tight as the real event
+    # amendment A3: the hole tier, the significance in K4, the split check
+    h_min_absent: int = 6
+    h_min_visits: int = 3
+    h_min_span: float = 14.0
+    h_max_gmag: float = 19.5
+    h_limit_mag: float = 20.6          # where the detection curve falls to one half
+    k4_nsig: float = 5.0
+    split_in: float = 0.5
+    split_out: float = 0.2
 
 
 P = Params()
@@ -234,7 +244,9 @@ def blocks(t: np.ndarray, state: np.ndarray, r: np.ndarray, visit: np.ndarray, s
         down = s >= DOWN
         td, tdown = tt[deep], tt[down]
         rd = np.sort(rr[down])
-        depth = float(rd[0] if len(rd) == 1 else rd[1] if len(rd) == 2 else np.median(rd))
+        depth_median = float(rd[0] if len(rd) == 1 else rd[1] if len(rd) == 2 else np.median(rd))
+        # amendment A3: the depth is the floor of the event, the median of the fainter half of its down transits
+        depth = float(rd[0] if len(rd) == 1 else rd[1] if len(rd) <= 3 else np.median(rd[:(len(rd) + 1) // 2]))
         ta = ab[(ab > t0) & (ab < t1)]
         both = np.sort(np.r_[td, ta])
         n_deep_visits = len(np.unique(vv[a:b + 1][deep]))
@@ -253,8 +265,9 @@ def blocks(t: np.ndarray, state: np.ndarray, r: np.ndarray, visit: np.ndarray, s
             n_block=int(len(s)), n_down=int(down.sum()), n_deep=int(deep.sum()), n_deep_visits=int(n_deep_visits),
             n_bridged=int(nbr), n_bright=int((rr > p.quiet_hi).sum() - (s == QUIET)[rr > p.quiet_hi].sum()),
             span_deep=float(td[-1] - td[0]), n_absent=int(len(ta)), n_both=int(len(both)),
-            n_both_visits=_n_visits(both, p.visit_gap), span_both=float(both[-1] - both[0]), r_min=float(rd[0]),
-            depth=depth, depth_single=bool(len(rd) == 1), n_quiet_before=int(nqb), n_quiet_after=int(nqa),
+            n_both_visits=_n_visits(both, p.visit_gap), n_event_visits=_n_visits(np.r_[tt[s != QUIET], ta], p.visit_gap),
+            span_both=float(both[-1] - both[0]), r_min=float(rd[0]),
+            depth=depth, depth_median=depth_median, depth_single=bool(len(rd) == 1), n_quiet_before=int(nqb), n_quiet_after=int(nqa),
             n_quiet=int(n_quiet), n_quiet_visits=int(n_quiet_visits), quiet_fraction=float(quiet_fraction),
             quiet_of_all=float(quiet_of_all), n_blocks=int(len(runs)), n_expected=int(n_expected), loss=loss,
             loss_ok=loss_ok, tier=tier, closed=bool(closed), star_ok=bool(star_ok),
@@ -263,8 +276,74 @@ def blocks(t: np.ndarray, state: np.ndarray, r: np.ndarray, visit: np.ndarray, s
     return out
 
 
-def evaluate(t, f, e, scans: np.ndarray | None = None, row_t: np.ndarray | None = None, p: Params = P) -> tuple[dict, list[dict]]:
-    """One star from its transits: (summary, blocks). The same path as the many-star table, so they cannot differ."""
+def holes(t: np.ndarray, state: np.ndarray, visit: np.ndarray, scans: np.ndarray | None, row_t: np.ndarray,
+          bright_mag: float, n_deep_blocks: int = 0, scatter: float = 0.0, p: Params = P, taken: tuple = ()) -> list[dict]:
+    """Tier H (amendment A3): between two consecutive quiet transits of a star that Gaia otherwise detects, expected
+    scans with no row (any measured transit in between is not quiet, by construction). `taken` holds the
+    (t_quiet_before, t_quiet_after) of the star's tier M and X candidates, which are not listed twice. Same keys as
+    `blocks`; the depth is the limit set by the star's brightness."""
+    if scans is None or len(scans) < p.h_min_absent or not bright_mag <= p.h_max_gmag:
+        return []
+    ab = absences(scans, row_t, p)
+    if len(ab) < p.h_min_absent:
+        return []
+    v = np.flatnonzero(state > INVALID)
+    tv, sv, vv = t[v], state[v], visit[v]
+    quiet = sv == QUIET
+    tq = tv[quiet]
+    gap = np.searchsorted(tq, ab)                 # absences with the same index lie between the same two quiet transits
+    found = []
+    for g in np.unique(gap):
+        ta = ab[gap == g]
+        if (0 < g < len(tq) and len(ta) >= p.h_min_absent and _n_visits(ta, p.visit_gap) >= p.h_min_visits
+                and ta[-1] - ta[0] >= p.h_min_span and not any(lo <= tq[g] and hi >= tq[g - 1] for lo, hi in taken)):
+            found.append((int(g), ta))
+    if not found:
+        return []
+    n_quiet, n_quiet_visits = int(quiet.sum()), len(np.unique(vv[quiet]))
+    mid = scans.mean(axis=1)
+    inside = np.zeros(len(mid), bool)
+    ab_in = np.zeros(len(ab), bool)
+    tr_in = np.zeros(len(tv), bool)
+    for g, _ in found:
+        inside |= (mid > tq[g - 1]) & (mid < tq[g])
+        ab_in |= (ab > tq[g - 1]) & (ab < tq[g])
+        tr_in |= (tv > tq[g - 1]) & (tv < tq[g])
+    n_out = int((~inside).sum())
+    loss = float((~ab_in).sum() / n_out) if n_out else np.nan
+    quiet_fraction = n_quiet / max(len(v) - int(tr_in.sum()), 1)
+    rt = np.asarray(row_t, float)
+    r_limit = float(10 ** (-0.4 * (p.h_limit_mag - bright_mag)))
+    out = []
+    for g, ta in found:
+        nqb, nqa = g, len(tq) - g
+        t0, t1 = float(tq[g - 1]), float(tq[g])
+        closed = nqb >= p.side_min_quiet and nqa >= p.side_min_quiet
+        star_ok = (closed and n_quiet >= p.out_min_quiet and n_quiet_visits >= p.out_min_quiet_visits
+                   and quiet_fraction >= p.min_quiet_fraction and n_quiet / len(v) >= p.min_quiet_of_all
+                   and np.isfinite(loss) and loss <= p.x_max_loss and len(found) + n_deep_blocks <= p.max_blocks)
+        mine = (tv > t0) & (tv < t1)
+        nan = float("nan")
+        out.append(dict(
+            t_first=float(ta[0]), t_last=float(ta[-1]), t_first_deep=float(ta[0]), t_last_deep=float(ta[-1]),
+            t_first_down=float(ta[0]), t_last_down=float(ta[-1]), t_quiet_before=t0, t_quiet_after=t1,
+            n_block=int(mine.sum()), n_down=int((sv[mine] >= DOWN).sum()), n_deep=int((sv[mine] == DEEP).sum()),
+            n_deep_visits=0, n_bridged=0, n_bright=0, span_deep=float(ta[-1] - ta[0]),
+            n_absent=int(len(ta)), n_both=int(len(ta)), n_both_visits=_n_visits(ta, p.visit_gap),
+            n_event_visits=_n_visits(np.r_[tv[mine], ta], p.visit_gap), span_both=float(ta[-1] - ta[0]), r_min=nan, depth=r_limit, depth_median=nan, depth_single=False,
+            n_quiet_before=int(nqb), n_quiet_after=int(nqa), n_quiet=n_quiet, n_quiet_visits=int(n_quiet_visits),
+            quiet_fraction=float(quiet_fraction), quiet_of_all=float(n_quiet / len(v)),
+            n_blocks=int(len(found) + n_deep_blocks), n_expected=int(len(scans)), loss=loss,
+            loss_ok=bool(np.isfinite(loss) and loss <= p.x_max_loss), tier="H", closed=bool(closed), star_ok=bool(star_ok),
+            candidate=bool(star_ok), variable_baseline=bool(scatter > p.max_scatter),
+            n_unmeasured=int(((rt > t0) & (rt < t1)).sum() - mine.sum()),
+            depth_class="dark" if r_limit <= p.dark else "deep" if r_limit <= p.deep else "shallow"))
+    return out
+
+
+def evaluate(t, f, e, scans: np.ndarray | None = None, row_t: np.ndarray | None = None, p: Params = P,
+             zp: float = ZP_G) -> tuple[dict, list[dict]]:
+    """One star from its transits: (summary, blocks and holes). The same path as the many-star table."""
     t, f, e = np.asarray(t, float), np.asarray(f, float), np.asarray(e, float)
     order = np.argsort(t, kind="stable")
     t, f, e = t[order], f[order], e[order]
@@ -272,16 +351,26 @@ def evaluate(t, f, e, scans: np.ndarray | None = None, row_t: np.ndarray | None 
     summary = dict(bright=float(tab["bright"][0]), scatter=float(tab["scatter"][0]), n_valid=int(tab["n_valid"][0]),
                    n_visits=int(tab["n_visits"][0]), n_quiet=int(tab["n_quiet"][0]), n_deep=int(tab["n_deep"][0]),
                    searched=bool(tab["searched"][0]))
-    if not summary["searched"] or summary["n_deep"] == 0:
+    if not summary["searched"]:
         return summary, []
-    return summary, blocks(t, tab["state"], tab["r"], tab["visit"], scans, row_t if row_t is not None else t,
-                           summary["scatter"], p)
+    return summary, find(t, tab["state"], tab["r"], tab["visit"], scans, row_t if row_t is not None else t,
+                         summary["scatter"], float(mag(summary["bright"], zp)), p)
+
+
+def find(t, state, r, visit, scans, row_t, scatter: float, bright_mag: float, p: Params = P) -> list[dict]:
+    """Blocks (tiers M, X, S) and holes (tier H) of one star."""
+    bl = blocks(t, state, r, visit, scans, row_t, scatter, p) if (state == DEEP).any() else []
+    for b in bl:
+        b.setdefault("n_unmeasured", 0)
+    taken = tuple((b["t_quiet_before"], b["t_quiet_after"]) for b in bl if b["candidate"])
+    return bl + holes(t, state, visit, scans, row_t, bright_mag, len(bl), scatter, p, taken)
 
 
 def best(bl: list[dict], t0: float = -np.inf, t1: float = np.inf) -> dict | None:
-    """The candidate block an efficiency trial is scored on: one that overlaps [t0, t1]; M before X, then the deepest."""
-    c = [b for b in bl if b["candidate"] and b["t_first"] <= t1 and b["t_last"] >= t0]
-    return min(c, key=lambda b: (b["tier"] != "M", b["depth"])) if c else None
+    """The candidate an efficiency trial is scored on: one that overlaps [t0, t1]; M, then X, then H; then the deepest."""
+    c = [b for b in bl if b["candidate"] and b["t_quiet_before"] <= t1 and b["t_quiet_after"] >= t0
+         and (b["tier"] == "H" or (b["t_first"] <= t1 and b["t_last"] >= t0))]
+    return min(c, key=lambda b: ("MXH".index(b["tier"]), b["depth"])) if c else None
 
 
 # ---------------------------------------------------------------- comparison stars and scans (many stars in memory)
@@ -310,8 +399,9 @@ class Field:
     position is the centre of its level-12 HEALPix cell (51.5 arcsec), read from its source_id; `sid` is ascending."""
 
     def __init__(self, sid: np.ndarray, start: np.ndarray, count: np.ndarray, t: np.ndarray, f: np.ndarray, tab: dict,
-                 zp: float = ZP_G, p: Params = P):
+                 zp: float = ZP_G, p: Params = P, row_t: np.ndarray | None = None):
         self.sid, self.start, self.count, self.t, self.f, self.tab, self.zp, self.p = sid, start, count, t, f, tab, zp, p
+        self.row_t = t if row_t is None else row_t
         self.gmag = mag(tab["bright"], zp)
         h12 = sid >> CELL_SHIFT[12]
         self.face = h12 >> 24
@@ -388,11 +478,72 @@ class Field:
             return 0.0, "pass", 0
         tn, who, rn = self._transits(nb)
         gain = (rn - 1) * self.tab["bright"][who]
+        sig = self.p.k4_nsig * self.tab["scatter"][who] * self.tab["bright"][who]     # amendment A3: a significant gain
         lost = self.tab["bright"][i] - f_deep
         lo = np.searchsorted(tn, t_deep - self.p.row_tol, "left")
         hi = np.searchsorted(tn, t_deep + self.p.row_tol, "right")
-        hit = np.array([bool((gain[x:y] >= self.p.k4_share * z).any()) for x, y, z in zip(lo, hi, lost, strict=True)])
+        hit = np.array([bool(((gain[x:y] >= self.p.k4_share * z) & (gain[x:y] >= sig[x:y])).any())
+                        for x, y, z in zip(lo, hi, lost, strict=True)])
         return float(hit.mean()), "fail" if hit.mean() >= 0.5 else "pass", int(len(nb))
+
+    def hole_checks(self, i: int, t_absent: np.ndarray, t_present: np.ndarray) -> dict:
+        """For a hole (amendment A3). K4h: at the absent scans a neighbour in the level-11 cell is up by at least half
+        the star's bright flux, significantly, in at least half of them. K10 split: some source in that cell (searched
+        or not) has a row in at least `split_in` of the absent scans and in under `split_out` of the star's own scans:
+        the star's transits went to another identifier."""
+        nb = self._cell11(i)
+        nb = nb[nb != i]
+        if len(nb) == 0 or len(t_absent) == 0:
+            return dict(k4_share=0.0, k4="pass", n_cell11=int(len(nb)), split_share=0.0, k10="pass")
+        tn, who, rn = self._transits(nb)
+        gain = (rn - 1) * self.tab["bright"][who]
+        need = np.maximum(self.p.k4_share * self.tab["bright"][i], self.p.k4_nsig * self.tab["scatter"][who] * self.tab["bright"][who])
+        lo = np.searchsorted(tn, t_absent - self.p.scan_gap / 2, "left")
+        hi = np.searchsorted(tn, t_absent + self.p.scan_gap / 2, "right")
+        hit = np.array([bool((gain[x:y] >= need[x:y]).any()) for x, y in zip(lo, hi, strict=True)])
+        ta, tp = np.sort(t_absent), np.sort(t_present)
+        worst = 0.0
+        for j in nb:
+            rt = self.row_t[self.start[j]:self.start[j] + self.count[j]]
+            rt = np.sort(rt[np.isfinite(rt)])
+            if len(rt) == 0:
+                continue
+            def share(times, rt=rt):
+                k = np.searchsorted(rt, times)
+                near = np.minimum(np.abs(rt[np.clip(k, 0, len(rt) - 1)] - times), np.abs(rt[np.clip(k - 1, 0, len(rt) - 1)] - times))
+                return float((near <= self.p.scan_gap / 2).mean()) if len(times) else 0.0
+            s_in = share(ta)
+            if s_in >= self.p.split_in and share(tp) < self.p.split_out:
+                worst = max(worst, s_in)
+        return dict(k4_share=float(hit.mean()), k4="fail" if hit.mean() >= 0.5 else "pass", n_cell11=int(len(nb)),
+                    split_share=worst, k10="fail" if worst > 0 else "pass")
+
+    def hole_prefilter(self, min_run: int = 5) -> np.ndarray:
+        """Stars worth the full hole search: searched, bright enough, and with at least `min_run` consecutive scans of
+        their level-9 cell (scans that saw at least half of the cell's such stars) in which they have no valid transit."""
+        out = np.zeros(len(self.sid), bool)
+        ok = self.tab["searched"] & (self.gmag <= self.p.h_max_gmag)
+        idx = np.flatnonzero(ok)
+        if len(idx) == 0:
+            return out
+        key = self.key9[idx]
+        cut = np.flatnonzero(np.diff(key)) + 1
+        for a, b in zip(np.r_[0, cut], np.r_[cut, len(idx)], strict=True):
+            stars = idx[a:b]
+            if len(stars) < self.p.comp_min:
+                continue
+            tt, who, _ = self._transits(stars)
+            scan = np.cumsum(np.r_[0, np.diff(tt) >= self.p.scan_gap])
+            local = np.searchsorted(stars, who)
+            seen = np.zeros((len(stars), scan[-1] + 1), bool)
+            seen[local, scan] = True
+            seen = seen[:, seen.mean(axis=0) >= 0.5]
+            if seen.shape[1] < min_run:
+                continue
+            c = np.cumsum(~seen, axis=1)
+            run = c - np.maximum.accumulate(np.where(seen, c, 0), axis=1)
+            out[stars[run.max(axis=1) >= min_run]] = True
+        return out
 
 
 class BadTimes:
@@ -532,10 +683,14 @@ class DetectionCurve:
         return np.interp(m, self.m, self.p, left=self.p[0], right=0.0)
 
 
-def shuffle_rate(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Params = P) -> tuple[float, float]:
+def shuffle_rate(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Params = P, zp: float = ZP_G,
+                 levels: tuple = (), stop_at_first: bool = False) -> dict:
     """Shuffle control: whole visits (the star's transits and its expected scans, absences included) are permuted
-    among the visit dates, order inside a visit kept. Returns the shares of n_shuffle permutations that give a tier M
-    and a tier X candidate."""
+    among the visit dates, order inside a visit kept. Returns the shares of n_shuffle permutations that give a
+    candidate of tier M, X, H, and of any tier; and, for each number in `levels` (the n_event_visits of one of the
+    star's real events: its visits with a transit that is not quiet, or an absence), "p": the share that give a
+    candidate with at least that many. A real event is thus compared with arrangements as tight as itself. With
+    `stop_at_first` it returns as soon as every level has been reached more often than shuffle_max allows."""
     rng = np.random.default_rng(int(source_id) % 2**63)
     t, f, e = np.asarray(t, float), np.asarray(f, float), np.asarray(e, float)
     timed = np.isfinite(t)
@@ -547,15 +702,58 @@ def shuffle_rate(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Pa
     slot[order] = np.cumsum(np.r_[0, np.diff(times[order]) > p.visit_gap])
     first = np.full(slot.max() + 1, np.inf)
     np.minimum.at(first, slot, times)
-    hits_m = hits_x = 0
+    hits = dict(M=0, X=0, H=0, any=0)
+    reached = np.zeros(len(levels), int)
     for _ in range(p.n_shuffle):
         shift = first[rng.permutation(len(first))] - first
         t2 = t + shift[slot[:len(t)]]
         sc2 = sc + shift[slot[len(t):], None] if len(sc) else None
-        _, bl = evaluate(t2, f, e, sc2, t2, p)
-        hits_m += any(b["candidate"] and b["tier"] == "M" for b in bl)
-        hits_x += any(b["candidate"] and b["tier"] == "X" for b in bl)
-    return hits_m / p.n_shuffle, hits_x / p.n_shuffle
+        if sc2 is not None:
+            sc2 = sc2[np.argsort(sc2[:, 0], kind="stable")]
+        _, bl = evaluate(t2, f, e, sc2, t2, p, zp)
+        tiers = {b["tier"] for b in bl if b["candidate"]}
+        for k in tiers:
+            hits[k] += 1
+        hits["any"] += bool(tiers)
+        top = max((b["n_event_visits"] for b in bl if b["candidate"]), default=0)
+        reached += np.array([top >= lv for lv in levels], int)
+        if stop_at_first and len(levels) and (reached > p.shuffle_max * p.n_shuffle).all():
+            break
+    return {**{k: v / p.n_shuffle for k, v in hits.items()}, "p": [float(x) / p.n_shuffle for x in reached]}
+
+
+def null_pass(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Params = P, zp: float = ZP_G) -> dict:
+    """One null realisation of a star (amendment A3): its visits permuted once, then judged exactly as a real star is,
+    shuffle test included. Returns how many candidates of each tier survive. Summed over stars this is the number of
+    chance events expected in the final list."""
+    rng = np.random.default_rng([int(source_id) % 2**63, 28])
+    t, f, e = np.asarray(t, float), np.asarray(f, float), np.asarray(e, float)
+    timed = np.isfinite(t)
+    t, f, e = t[timed], f[timed], e[timed]
+    sc = np.empty((0, 2)) if scans is None else np.asarray(scans, float)
+    times = np.r_[t, sc.mean(axis=1)] if len(sc) else t
+    order = np.argsort(times, kind="stable")
+    slot = np.empty(len(times), np.int64)
+    slot[order] = np.cumsum(np.r_[0, np.diff(times[order]) > p.visit_gap])
+    first = np.full(slot.max() + 1, np.inf)
+    np.minimum.at(first, slot, times)
+    shift = first[rng.permutation(len(first))] - first
+    t2 = t + shift[slot[:len(t)]]
+    sc2 = None
+    if len(sc):
+        sc2 = sc + shift[slot[len(t):], None]
+        sc2 = sc2[np.argsort(sc2[:, 0], kind="stable")]
+    o = np.argsort(t2, kind="stable")
+    t2, f2, e2 = t2[o], f[o], e[o]
+    _, bl = evaluate(t2, f2, e2, sc2, t2, p, zp)
+    cand = [b for b in bl if b["candidate"]]
+    out = dict(M=0, X=0, H=0)
+    if cand:
+        pv = shuffle_rate(t2, f2, e2, int(source_id) + 1, sc2, p, zp, levels=tuple(b["n_event_visits"] for b in cand),
+                          stop_at_first=True)["p"]
+        for b, x in zip(cand, pv, strict=True):
+            out[b["tier"]] += int(x <= p.shuffle_max)
+    return out
 
 
 # ---------------------------------------------------------------- where a source is, from its id

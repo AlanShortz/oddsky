@@ -2,7 +2,8 @@
 
     python hunts/H-0028/scripts/05_efficiency.py ~/oddsky-runs/h0028/slice_b slice_b
 
-Recovered = a candidate block overlapping the injected interval; "after checks" also needs no fail in K1 to K4.
+Recovered = a candidate overlapping the injected interval; "after checks" also needs no fail in the in-search checks
+and, from amendment A3 on, a shuffle_p of zero.
 Intervals are 68%, from a bootstrap over stars (a star's draws stay together). Cells with under 200 trials are marked
 empty. Writes work/<run>_efficiency.csv (every cell of every cut), work/<run>_efficiency_summary.json and
 work/<run>_efficiency.png.
@@ -56,7 +57,7 @@ def main(root: str, run: str) -> None:
     tr = pd.concat([pd.read_parquet(p) for p in sorted(glob.glob(f"{root}/trials/*.parquet"))], ignore_index=True)
     for c in ("k_fail", "closed"):
         tr[c] = tr[c].fillna(False).astype(bool)
-    tr["ok"] = tr.recovered & ~tr.k_fail
+    tr["ok"] = tr.recovered & ~tr.k_fail & (tr.shuffle_p <= 0.02 if "shuffle_p" in tr else True)
     tr["ok_closed"] = tr.ok & tr.closed
     tr["ok_dark"] = tr.ok & (tr.depth_class == "dark")
     tr["mag"] = pd.cut(tr.gmag, MAG_EDGES, labels=MAG_NAMES)
@@ -90,7 +91,10 @@ def main(root: str, run: str) -> None:
         null_row=dict(trials=int(len(null)), found=float(null.recovered.mean()),
                       worst_mag_cell=float(null.groupby("mag", observed=True).recovered.mean().max()),
                       f7_failed=bool((null.groupby("mag", observed=True).recovered.agg(["mean", "size"]).query("size >= 200")["mean"] > 0.02).any())),
-        lost_to_checks={k: int((tr.recovered & (tr[k] == "fail")).sum()) for k in ("k1", "k2", "k3", "k4")},
+        lost_to_checks={k: int((tr.recovered & (tr[k] == "fail")).sum()) for k in ("k1", "k2", "k3", "k4", "k10") if k in tr},
+        lost_to_shuffle=int((tr.recovered & ~tr.k_fail & (tr.shuffle_p > 0.02)).sum()) if "shuffle_p" in tr else None,
+        found_by_tier={k: int(v) for k, v in tr[tr.ok].tier.value_counts().items()},
+        reference_by_mag_and_tier={f"{m}|{k}": int(v) for (m, k), v in ref[ref.ok].groupby(["mag", "tier"], observed=True).size().items()},
         recovered=int(tr.recovered.sum()), tiers={k: int(v) for k, v in tr[tr.recovered].tier.value_counts().items()},
         all_transits_deleted_share=float(((tr.n_dimmed > 0) & (tr.n_deleted == tr.n_dimmed)).mean()),
         depth_class_migration={str(i): {str(c): int(migration.loc[i, c]) for c in migration.columns} for i in migration.index},
