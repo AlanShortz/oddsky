@@ -273,8 +273,33 @@ def compare(theme):
     save(fig, "compare", t, theme)
 
 
+# ---------------------------------------------------------------- 7. where the star is, on Gaia's map of the sky
+def gaia_sky():
+    """ESA's Gaia EDR3 all-sky map (ESA/Gaia/DPAC, CC BY-SA 3.0 IGO; Wikimedia Commons file
+    "The colour of the sky from Gaia's Early Data Release 3 ESA22358060.jpg", 3840 px), with the star marked.
+    The map is a Hammer projection in Galactic coordinates centred on l = 0; the projection was checked by placing
+    the Large and Small Magellanic Clouds, which land on their blobs to within a few pixels."""
+    from PIL import Image
+    img = Image.open(H + "images/gaia_edr3_sky_esa.jpg").convert("RGB")
+    W, Ht = img.size
+    l, b = np.radians(358.39948 - 360), np.radians(-12.20109)          # the star, Galactic coordinates (Gaia DR3)
+    d = np.sqrt(1 + np.cos(b) * np.cos(l / 2))
+    x = W / 2 - (2 * np.sqrt(2) * np.cos(b) * np.sin(l / 2) / d) / (2 * np.sqrt(2)) * W / 2
+    y = Ht / 2 - (np.sqrt(2) * np.sin(b) / d) / np.sqrt(2) * Ht / 2
+    fig = plt.figure(figsize=(12, 6.45), facecolor="#000000")
+    ax = fig.add_axes([0, 0.07, 1, 0.93]); ax.imshow(np.asarray(img)); ax.axis("off")
+    gap, ln = 46, 150
+    for dx, dy in ((1, 0), (0, -1)):
+        ax.plot([x + gap * dx, x + (gap + ln) * dx], [y + gap * dy, y + (gap + ln) * dy], color="#ffd34d", lw=3.2)
+    ax.text(x + gap + ln + 22, y, "the star", color="#ffd34d", fontsize=19, va="center")
+    fig.text(0.012, 0.025, "Map: ESA/Gaia/DPAC (Gaia EDR3), CC BY-SA 3.0 IGO. Marks added.", color="#9a9a94", fontsize=10)
+    fig.savefig(O + "gaia-sky.jpg", dpi=150, facecolor="#000000", pil_kwargs={"quality": 88})
+    plt.close(fig)
+
+
 triptych()
 og()
+gaia_sky()
 for th in THEMES:
     lightcurve(th); infrared(th); sketch(th); sizes(th); compare(th)
 print(sorted(os.listdir(O)))
