@@ -144,26 +144,7 @@ def lightcurve(theme):
     save(fig, "light-curve", t, theme)
 
 
-# ---------------------------------------------------------------- 3. how big: to scale
-def scale(theme):
-    t = THEMES[theme]
-    fig, ax = plt.subplots(figsize=(7.4, 1.9), facecolor=t["bg"])
-    ax.set_facecolor(t["bg"])
-    star_d = 1.6          # million km: a 1.15 solar-radius star
-    width = 75.0          # million km: 12 km/s for 72 days, the least a straight-edged occulter can be
-    ax.add_patch(plt.Rectangle((0, -2.2), width, 4.4, color=t["ink3"], alpha=0.55, lw=0))
-    ax.add_patch(plt.Circle((width + 5.5, 0), star_d / 2, color=t["s"][3], lw=0))
-    ax.annotate("", (width, -4.2), (0, -4.2), arrowprops=dict(arrowstyle="<->", color=t["ink2"], lw=1))
-    ax.text(width / 2, -6.6, "what crossed it: at least 75 million km across", ha="center", color=t["ink2"], fontsize=10.5)
-    ax.text(width + 5.5, 3.6, "the star\n1.6 million km", ha="center", color=t["ink2"], fontsize=10.5)
-    ax.annotate("", (width + 4.2, 0), (width + 0.6, 0), arrowprops=dict(arrowstyle="->", color=t["ink"], lw=1.4))
-    ax.text(width / 2, 0, "moving at 12 km per second or faster", ha="center", va="center", color=t["ink"], fontsize=10.5)
-    ax.set_xlim(-1, width + 12); ax.set_ylim(-8.5, 8.5)
-    ax.set_aspect("equal"); ax.axis("off")
-    save(fig, "scale", t, theme)
-
-
-# ---------------------------------------------------------------- 4. the infrared colour since
+# ---------------------------------------------------------------- 3. the infrared colour since
 def infrared(theme):
     t = THEMES[theme]
     v = pd.read_csv(D + "neowise.csv")
@@ -207,5 +188,5 @@ def og():
 triptych()
 og()
 for th in THEMES:
-    lightcurve(th); scale(th); infrared(th)
+    lightcurve(th); infrared(th)
 print(sorted(os.listdir(O)))

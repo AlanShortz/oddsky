@@ -162,3 +162,90 @@ Condition: `docs/papers/rnaas_os0014/ACKNOWLEDGMENTS.md` is not yet tracked in g
 - The 12 km s⁻¹ bound rests on my derivation and the author's re-implementation of the same argument; no third party has checked it.
 - The Jayasinghe reference was confirmed by a web search result and the arXiv listing, not on ADS.
 - I did not open the .docx build. The limits listed under the first report otherwise stand.
+
+## Re-check of v5
+
+**Verdict: FIX THEN SUBMIT (two sentences and one abstract clause).**
+
+re-checked-sha256: 7df00472a637e763e87b78e86dc0f5af02798be4cdcb80a7dc0027f3f4a0f4b5
+
+The retreat from 12 km s⁻¹ as the occulter's speed is right, and I should have raised it in v3. But the fallback that replaced it has the same weakness, and the text says it has none.
+
+### Must change
+
+**A. Geometry: "What holds either way is weaker: … so the occulter moved at ≳ 1 km s⁻¹ and, covering the star for 72 days, is ≳ 0.04 AU long."**
+It does not hold either way. The 1.6 stellar radii is a relative displacement between two single epochs (MJD 57828.37 and 57839.31), and a star in a binary moves by up to its orbit's diameter between two epochs. For the binary the note itself now proposes, 2a₁ = K P/π: with K = 20 km s⁻¹ (half the 43 km s⁻¹ span) that is 1.3 stellar radii at P = 1.9 d and 2.8 at P = 4 d. So the star's own orbit can supply most or all of the 1.6 radii, and the occulter's speed, and with it the 0.04 AU, has no lower limit from this pair. The surrounding epochs do not rescue it: ASAS-SN observes at nearly the same hour every two or three nights, so for periods near 1 or 2 d (where the best sinusoid and the TESS signal sit) successive epochs catch the star at nearly the same orbital phase. A pattern that changes rather than moves (dust forming in place) evades both limits as well. Also, the first limit is V > 15.749, which is 93.97% occulted, not "more than 94%"; claims.py accepts 93.5. Replace the sentence with (5 words shorter):
+
+> The slower change is no firmer: the star went from normal to at least 94% occulted within 10.9 days, a relative displacement of at least 1.6 stellar radii (≳ 1 km s⁻¹), but a binary orbit wider than the star could supply that too.
+
+Keep the next sentence ("Only if the star is single and the occulter rigid …") as it is.
+
+**B. Abstract: "and at least 0.04 AU long."** Follows from A. Replace "The occulter is mostly opaque, with a dusty edge, and at least 0.04 AU long." with:
+
+> The occulter is mostly opaque, with a dusty edge.
+
+If a size is wanted in the abstract, "; if the star is single and the occulter rigid it is at least 0.5 AU long" is true and brings the abstract to 150 words by my count, with no margin.
+
+**C. "so unless those errors are underestimated twofold the star is a close binary."** Insert "probably" (one word; the net of A and C is four words shorter). The arithmetic is right and the reading is the likeliest one, but "is" is more than 13 transits at signal-to-noise 3–6 carry. Details below.
+
+### (a) The radial velocities
+
+Recomputed from `data/gaia_dr4_epoch_rv.csv` with my own code: 14 transits, errors 3.2–12.6 km s⁻¹; without the ingress transit, weighted mean +2.7 km s⁻¹, χ² = 62.3 for 12 degrees of freedom, range 43.5 km s⁻¹. With errors ×1.5, p = 0.006; ×2, p = 0.21. "Twofold" is the right threshold.
+
+For the claim:
+- `radial_velocity_error` is already the corrected one. The DR4 data model says it includes "a correction to mitigate the original known underestimation"; χ² with the raw errors is 88.
+- `rv_validity_flag` is true for all 14, so the filter in `epoch_rv.py` is correct and removes nothing. The flag is the documented way to select valid epoch velocities.
+- The scatter does not come from deblending. Bit 56 of `radial_velocity_status` (and `grvs_invalid_reason` = 4) marks five of the 13 transits as deblended; the four most deviant (+21.8, +12.9, −21.7, −18.5 km s⁻¹; 3.2–4.6σ) are not among them. The six transits with valid G_RVS alone give χ² = 43.7 for 5.
+- `rv_outlier_probability` is 0.01–0.03 for those four. It is 0.54 for the ingress transit, which is rightly left out.
+- `rv_assumed_sb2` is false for all; the double-lined table is empty.
+
+Against it:
+- Three transits carry it. Without the three most deviant, χ² = 15.8 for 9 (p = 0.07).
+- Expected signal-to-noise per transit is 3.1–6.2. The documentation I could reach gives no reliability threshold and no statement that the corrected errors are Gaussian at this level. `vbroad` for the same transits runs from 0 to 108 km s⁻¹ (all flagged invalid), which shows how loosely the line profile is constrained.
+- A single star rotating in 1.9 d has v ≈ 30 km s⁻¹ at the equator. Broad lines at this signal-to-noise are a plausible cause of underestimated errors, and the TESS signal fits that reading as well as a synchronised binary.
+- "Close" is a further step: it follows from K ≈ 20 km s⁻¹ only for a companion no more massive than the star (then P ≲ 0.8 yr).
+
+Not checked: whether DR4's own non-single-star or `rvs_two_body_orbit` tables list the star. If they do, cite that; if they do not, it is mild evidence against.
+
+### (c) The abstract's new sentences
+
+"Gaia radial velocities suggest the star is a close binary" is acceptable with "suggest". "at least 0.04 AU long" fails (B). "BP−RP unchanged" lost its "to about 0.1 mag"; the three values are 0.65, 0.76 and 0.82 against 0.81. Recommended, not required: restore "to 0.1 mag" if B frees the words.
+
+### (d) Words
+
+Abstract 146 (limit 150). Title 13, body 1,014, caption 56, acknowledgments 81, references 173, three headers: 1,340; 1,345 with author and affiliation. The coordinator counts 1,346; the difference of six is the three headers and how "±", "=" and "≳" standing alone are split, and either count passes. After A–C: 1,336 by my count, abstract 140.
+
+### (e) What the cuts touched
+
+- Citations: twelve references, all cited; every citation is listed. "Gaia Collaboration 2023" after Teff is a correct use.
+- The 12 km s⁻¹ statement, as now worded for any fixed pattern, is right: the most light any fixed pattern can newly cover after a shift d is the part of the disk outside its shifted copy, 2d/(πR) for small d on a uniform disk, which gives 13.2 km s⁻¹; limb darkening lowers it to about 12. "1.6 stellar radii" for 94% is also right (1.73 for a uniform disk, less with limb darkening).
+- Caption and figure: unchanged from v3 and consistent with the text, except the poorer v point noted before.
+- Acknowledgments: "with a separate AI referee step" was dropped; nothing requires it.
+- paper-check: 114 recomputed, 7 external, 0 failures. Two checks will need to follow the text: "more than 94% occulted" (tolerance 93.5) and the two "0.04 AU long" phrases.
+
+### Limits of this re-check
+
+- `checks/speed_bound.py` gave no output within two minutes here; I checked the bound analytically, not by rerunning the 4,000 screens. I did not read the outside model's report.
+- DR4 documentation: I read the data-model page for `rvs_epoch_parameters_single` through an automated summary. Section 6.4.8.7, which describes the error correction, was not reachable.
+- I did not fit orbits beyond rerunning `epoch_rv.py` (best sinusoid P = 0.99 d, K = 21 km s⁻¹, which lies on the one-day alias and is not in the text).
+- Limits listed in the earlier sections stand.
+
+## Re-check of v6
+
+**Verdict: SUBMIT.** Nothing in the text must change.
+
+document-sha256: 06d7e28d807ae7c0b3f39f6630e9aa02d5efaf97f7b9b4f0ba319203d5065019
+
+### What I checked
+
+- **Hash**: verified with shasum.
+- **A, B and C of the v5 re-check**: applied as written. Geometry now reads "The slower change is no firmer … but a binary orbit wider than the star could supply that too", followed by the single-and-rigid limits (12 km s⁻¹, 0.5 AU, a ≲ 7 AU). The abstract no longer gives a size. The radial-velocity sentence says "probably". "to about 0.1 mag" is back in the abstract.
+- **Nothing else moved**: I re-read the abstract, Geometry and the radial-velocity sentence and compared the rest against v5; the remaining differences from the committed v3 are the cuts already reviewed in v5.
+- **Words**: abstract 144 (limit 150). Title 13, body 1,010, caption 56, acknowledgments 81, references 173, three headers: 1,336 (limit 1,350); 1,341 with author and affiliation. Whole file 1,499.
+- **paper-check**: 112 recomputed, 7 external, 0 failures on this hash. "at least 94%" is now tested as rounding to 94 (the value is 93.97). The new orbit check (K = 21.5 km s⁻¹, P = 1.9 d, diameter above one stellar radius) agrees with my figure of 1.3 radii at K = 20.
+
+### Limits of this sign-off
+
+- Gaia DR4's non-single-star, orbit and variability tables are still unqueried (archive error 429). The text claims only "not listed in SIMBAD or VSX" and "probably a close binary", which do not depend on them; a listing there would be worth one clause.
+- The condition from the v3 re-check stands: `ACKNOWLEDGMENTS.md` and the receipts must be committed and pushed before submission, since the note says they are in the repository.
+- The limits listed under the v5 re-check stand (DR4 error-correction section not read; `speed_bound.py` not rerun here; outside model's report not read).

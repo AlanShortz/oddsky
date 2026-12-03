@@ -11,7 +11,7 @@ mid-June. ATLAS and NEOWISE record the same event independently. Comparison star
 Gaia DR3 6733428488637673984 (2MASS J18330620−3607130; G = 12.46; about 420 pc; Teff ≈ 6000 K) was occulted in spring
 2017. It was fainter than normal for about 95 to 105 days, more than 3 mag fainter for at least 72 days, and at least
 99.3% blocked at mid-event, nearly grey in g, r, i and v. ATLAS, SkyMapper, NEOWISE, the ASAS-SN Photometry Database and Gaia (DR4, released 2 December 2026) each recorded it; Gaia has the star at G = 18.7, 6.2 mag below normal, with BP−RP unchanged to about 0.1 mag. The ingress took six days and was shallower at 4.6 µm than at 3.4 µm. Afterwards the star's W1−W2
-colour reddened by about 0.15 mag and stayed so to 2024. The occulter moved at 12 km/s or more and is at least 0.5 AU across, if its edge is straight; a dusty disk around an unseen companion is the leading reading. No repeat is seen in 2018 to 2026 or, with one
+colour reddened by about 0.15 mag and stayed so to 2024. The occulter's size depends on whether the star is a close binary (at least 0.5 AU long if it is single); a dusty disk around an unseen companion is the leading reading. No repeat is seen in 2018 to 2026 or, with one
 possible exception in 1924, on a century of Harvard plates. We find no report of the event in SIMBAD, VSX, TNS or the
 Gaia alerts. One data product disagrees: the current ASAS-SN Sky Patrol (v2) shows the star constant through the event.
 
@@ -99,13 +99,21 @@ would be missing, 0.55) was wrong and the outcome given 0.30 happened
 
 ## 4. Analysis
 
-**Size and speed.** ASAS-SN has the blocked fraction at 10% and then 92% six days later, but that is a sampling
-interval. The two Gaia ingress transits are 4.2 hours apart and the blocked fraction rises from 22% to 39% between
-them. No straight edge of monotonic opacity can do that to a star of 1.1 to 1.2 solar radii below about 12 km/s. To
-cover the star for 72 days at that speed the occulter is at least about 0.5 AU across, and a circular orbit has a
-semi-major axis of at most about 7 AU, a period under about 17 years, most of which the plates exclude. A clumpy or
-ragged edge relaxes these limits. (Corrected 2 December 2026: this section used to give 2 km/s and 0.1 AU; case claim
-C39.)
+**Size and speed.** Not pinned down, because the star is probably a close binary.
+
+The two Gaia ingress transits are 4.2 hours apart and the blocked fraction rises from 22% to 39% between them. No fixed
+pattern of opacity, of any shape, can do that to a star of 1.1 to 1.2 solar radii unless star and pattern move past
+each other at 12 km/s or more (`docs/papers/rnaas_os0014/checks/speed_bound.py`; an outside model derived the same
+bound blind, `reviews/outside_check_gpt-6.2.md`). If the star is single and that is the occulter's speed, the occulter
+is at least 0.5 AU long and a circular orbit has a semi-major axis of at most about 7 AU.
+
+But Gaia DR4's 14 epoch radial velocities of the star (errors 3 to 13 km/s) scatter by 43 km/s, with chi-squared 62 for
+12 degrees of freedom about a constant (`checks/epoch_rv.py`). Unless those errors are underestimated twofold the star
+is probably a close binary and moves at 20 km/s or more by itself. Then the 12 km/s says nothing about the occulter,
+and neither does the slower ASAS-SN ingress (a relative displacement of 1.6 stellar radii in 10.9 days, 1 km/s): an
+orbit wider than the star can supply both. All that is then certain is that the opaque part is wider than the star
+and its orbit. A radial-velocity orbit would decide it. (This section said 2 km/s and 0.1 AU until 2 December 2026,
+then 12 km/s and 0.5 AU for a few hours; case claims C39 and C41.)
 
 **What it is made of.** Grey from v to i (SkyMapper) and from BP to RP (Gaia) at 6 mag of extinction means large
 grains or an optically thick screen, not interstellar-type dust. It is not a solid body either: at ingress the star is
@@ -127,7 +135,7 @@ is the puzzle.
 
 ## 5. Conclusion
 
-A Sun-like star was at least 99.3% occulted for about two months in 2017 by something at least 0.5 AU across (if its edge is straight) that is opaque in the optical and leakier in the infrared. Five instruments saw it, Gaia among them; one current data product does not, for reasons unknown. Nobody appears to have reported it.
+A Sun-like star was at least 99.3% occulted for about two months in 2017 by something larger than the star that is opaque in the optical and leakier in the infrared. Five instruments saw it, Gaia among them; one current data product does not, for reasons unknown. Nobody appears to have reported it.
 
 What would settle the open questions, in order of cost:
 

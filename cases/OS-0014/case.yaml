@@ -531,6 +531,24 @@ claims:
   calls: []
   author: claude-fable-5.2
   at: '2026-12-02T22:30:00+00:00'
+- id: C41
+  text: 'Geometry again, qualifying C39 (2026-12-02, later the same day). (1) The 12 km/s bound holds for any
+    fixed pattern of opacity of any shape, not only a straight edge: the dimming between two looks is at
+    most the integral of max(0, I(q) - I(q + d)) over the stellar disc (docs/papers/rnaas_os0014/checks/speed_bound.py,
+    tested against 4,000 random screens; an outside model, GPT-6.2, derived the same bound blind and got
+    13.0 km/s at 1.17 Rsun, reviews/outside_check_gpt-6.2.md). So "a clumpy edge relaxes it" in C39 is wrong.
+    (2) It is a bound on the relative speed of star and pattern. Gaia DR4 epoch radial velocities (14 transits,
+    errors 3-13 km/s; predictions/dr4/epoch_rvs_single_6733428488637673984.csv) span 43 km/s without the
+    in-event transit, chi2 = 62 for 12 dof about a constant; EPOCH_PARAMETERS_RVS_DOUBLE returned no rows.
+    Unless those errors are underestimated twofold the star is a close binary moving at >= 20 km/s by
+    itself, and the 12 km/s need not be the occulter''s. (3) Nothing slower holds either way. Normal at MJD 57828.4 and 94% occulted at 57839.3 is
+    a relative displacement of at least 1.6 stellar radii in 10.9 d (>~ 1 km/s), but a binary orbit wider
+    than the star supplies that too (referee, re-check of v5). The 0.5 AU and a <= 7 AU of C39 apply only
+    if the star is single and the occulter rigid.'
+  tag: computed
+  calls: []
+  author: claude-fable-5.2
+  at: '2026-12-03T01:30:00+00:00'
 hypotheses: []
 predictions:
 - id: P1
