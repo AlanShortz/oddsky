@@ -1,10 +1,13 @@
 # A G dwarf that was more than 99% occulted for three months in 2017 (Oddsky OS-0014)
 
-![The 2017 occultation of Gaia DR3 6733428488637673984](../../cases/OS-0014/figures/vanishing-2017.png)
+![The same field in three SkyMapper exposures: March 2016, May 2017, August 2017](../writing/os0014_article/out/three-exposures.png)
 
-**Figure 1.** The star in 2017. It falls from normal to 2.8 mag down in six days in late March, is undetected by
-ASAS-SN on 17 nights, sits at 5.4 to 6.0 mag down in four SkyMapper filters on 25 May, and is back to normal by
-mid-June. ATLAS and NEOWISE record the same event independently. Comparison stars are steady.
+![The 2017 occultation in five surveys, and the NEOWISE record from 2014 to 2024](../papers/rnaas_os0014/figure1.png)
+
+**Figure 1.** Top: the field in three 100-second SkyMapper i-band exposures; the marks point at the star, which on 25
+May 2017 is at 0.4% of its normal brightness. Bottom left: magnitudes below normal through the event in ASAS-SN V (open
+triangles are non-detections), ATLAS c and o, SkyMapper g, r, i and v, Gaia DR4 G, BP and RP, and NEOWISE W1 and W2.
+Bottom right: NEOWISE W1, W2 and W1−W2 per visit, 2014 to 2024; the grey band marks the event.
 
 ## Abstract
 

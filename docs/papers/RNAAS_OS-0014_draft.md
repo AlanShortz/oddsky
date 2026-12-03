@@ -1,4 +1,6 @@
-# DRAFT v8, not submitted. Research Notes of the AAS
+# Submitted to Research Notes of the AAS on 2 December 2026 (manuscript AAS84426)
+
+*The text below is the note as submitted. [PDF as the journal built it](rnaas_os0014/AAS84426_merged_as_submitted.pdf) · [data behind the figure](rnaas_os0014/dbf_figure1.csv) · [receipts for every number](rnaas_os0014/claims.py) · [referee's report](rnaas_os0014/reviews/referee.md)*
 
 **A three-month, near-total occultation of the G dwarf Gaia DR3 6733428488637673984 in 2017**
 
@@ -79,6 +81,8 @@ transmitted fraction.
 
 **Requested follow-up.** Spectroscopy (lithium, Hα, Na D, a radial-velocity orbit), mid-infrared spectroscopy and the Gaia DR4 epoch
 astrometry would test this. Data and code: https://github.com/AlanShortz/oddsky (case OS-0014).
+
+![Figure 1: the 2017 occultation in five surveys, and the NEOWISE record from 2014 to 2024](rnaas_os0014/figure1.png)
 
 **Figure 1.** (a) The 2017 occultation in magnitudes below normal: ASAS-SN V (open triangles are non-detections),
 ATLAS c and o nightly medians, SkyMapper g, r, i and v, Gaia DR4 G, BP and RP, and NEOWISE W1 and W2 single exposures.

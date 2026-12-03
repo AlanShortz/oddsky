@@ -283,7 +283,7 @@ def build(c):
 
     # --- not results
     for phrase, why in (
-            ("DRAFT v8", "draft label"), ("A three-month, near-total", "title; the duration is checked in the text"),
+            ("on 2 December 2026 (manuscript AAS84426)", "submission date and number"), ("AAS84426_merged_as_submitted.pdf", "file name"), ("dbf_figure1.csv", "file name"), ("![Figure 1: the 2017 occultation in five surveys, and the NEOWISE record from 2014 to 2024](rnaas_os0014/figure1.png)", "the figure itself"), ("A three-month, near-total", "title; the duration is checked in the text"),
             ("6733428488637673984", "identifier"),
             ("18ʰ33ᵐ06.21ˢ", "coordinate"), ("−36°07′13.05″", "coordinate"), ("in 2017", "year of the event"),
             ("occulted in 2017", "year"), ("4.6 µm", "band wavelength"), ("3.4 µm", "band wavelength"),
