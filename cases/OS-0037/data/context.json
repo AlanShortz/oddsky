@@ -230,5 +230,21 @@
     "k_m_2mass": 10.246,
     "pmra": 0.0,
     "pmdec": 0.0
+  },
+  "gaia_dr4_orbits": {
+    "status": "ok",
+    "radius_arcsec": 42.0,
+    "orbits": [
+      {
+        "source_id": 1801411783339764608,
+        "solution_type": "SB1",
+        "period_days": 6.990770044724144,
+        "significance": 7.5466213,
+        "sep_arcsec": 0.01,
+        "phot_g_mean_mag": 9.867615
+      }
+    ],
+    "archive": "ESA Gaia TAP",
+    "target_source_id": 1801411783339764608
   }
 }

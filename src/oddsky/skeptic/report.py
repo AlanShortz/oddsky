@@ -425,9 +425,75 @@ def prior_art(store: CaseStore) -> list[Check]:
                    catalogues=[h["catalogue"] for h in cat_hits], checked_at=pa.get("checked_at"))]
 
 
+ORBIT_TOL = 0.02
+
+
+def _tess_period(store: CaseStore) -> float | None:
+    """The strongest 0.2-13 d Lomb-Scargle period in the visible TESS series (the period an investigator would find)."""
+    if "tess" not in store.surveys():
+        return None
+    df = store.series("tess")
+    df = df[(df.flag == "") & np.isfinite(df.mag)]
+    if len(df) < 300:
+        return None
+    from astropy.timeseries import LombScargle
+    f, pw = LombScargle(df.t_mjd.to_numpy(), df.mag.to_numpy()).autopower(minimum_frequency=1 / 13.0, maximum_frequency=5.0,
+                                                                           samples_per_peak=10)
+    return float(1 / f[int(np.argmax(pw))])
+
+
+def binary_orbits(store: CaseStore) -> list[Check]:
+    """Gaia DR4 binary orbits inside the TESS beam against the TESS period. A period equal to an orbit (or half of it: two
+    eclipses or two ellipsoidal maxima per orbit) on the target means a binary drives the signal; on a neighbour, the
+    signal is probably the neighbour's. In Project Frontier's census, DR4 orbits matched the TESS period for 7 verified
+    stars and for none of 26 failed or unconfirmed candidates (E27)."""
+    orb = store.context().get("gaia_dr4_orbits")
+    if orb is None:
+        return [_check("binary_orbits", "Gaia DR4 binary orbits vs the TESS period", "skip",
+                       "no DR4 orbit lookup in this case (opened before it existed; refetch to add it)")]
+    if orb.get("status") != "ok":
+        return [_check("binary_orbits", "Gaia DR4 binary orbits vs the TESS period", "skip",
+                       "the Gaia archive did not answer the DR4 orbit query; this is not evidence of no binary")]
+    orbits = orb.get("orbits", [])
+    tid = orb.get("target_source_id")
+    P = _tess_period(store)
+    if not orbits:
+        return [_check("binary_orbits", "Gaia DR4 binary orbits vs the TESS period", "pass",
+                       f"no Gaia DR4 two-body orbit within {orb.get('radius_arcsec')}\"", tess_period_days=P)]
+    def rel(o):
+        if P is None:
+            return None
+        for k, name in ((1.0, "P_orb"), (0.5, "P_orb/2")):
+            if abs(P / (o["period_days"] * k) - 1) < ORBIT_TOL:
+                return name
+        return None
+    # the target: its source id, or any orbit within 1" (a few per cent of DR3 ids changed in DR4)
+    on_t = [o for o in orbits if o["source_id"] == tid or o["sep_arcsec"] < 1.0]
+    nbrs = [o for o in orbits if o not in on_t]
+    hit_t = [(o, rel(o)) for o in on_t if rel(o)]
+    hit_n = [(o, rel(o)) for o in nbrs if rel(o)]
+    nums = dict(tess_period_days=None if P is None else round(P, 5),
+                orbits=[{k: o[k] for k in ("source_id", "solution_type", "period_days", "sep_arcsec")} for o in orbits])
+    if hit_n:
+        o, r = hit_n[0]
+        return [_check("binary_orbits", "Gaia DR4 binary orbits vs the TESS period", "fail",
+                       f"the TESS period {P:.4f} d equals {r} of a Gaia DR4 {o['solution_type']} orbit ({o['period_days']:.4f} d) of a "
+                       f"neighbour {o['sep_arcsec']:.1f}\" away (G {o['phot_g_mean_mag']}): the signal is probably the neighbour's", **nums)]
+    if hit_t:
+        o, r = hit_t[0]
+        return [_check("binary_orbits", "Gaia DR4 binary orbits vs the TESS period", "warn",
+                       f"the target is a Gaia DR4 {o['solution_type']} binary (P_orb {o['period_days']:.4f} d) and the TESS period "
+                       f"{P:.4f} d equals {r}: the signal is the binary's (eclipses, ellipsoidal variation or synchronised spots), "
+                       "on this system, not a single spotted star", **nums)]
+    desc = "; ".join(f"{o['solution_type']} {o['period_days']:.3f} d at {o['sep_arcsec']:.1f}\"" for o in orbits[:4])
+    return [_check("binary_orbits", "Gaia DR4 binary orbits vs the TESS period", "pass",
+                   f"DR4 orbits in the TESS beam ({desc}) do not match the TESS period"
+                   + ("" if P is not None else " (no TESS period to compare)"), **nums)]
+
+
 BATTERY: list[Callable[[CaseStore], list[Check]]] = [
     blending, neowise_quality, independent_confirmation, gaia_baseline, chromaticity, onset_coverage, aliases, tess_systematics,
-    astrometry, allwise_photometry, prior_art,
+    astrometry, allwise_photometry, prior_art, binary_orbits,
 ]
 
 
