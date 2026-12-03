@@ -439,3 +439,12 @@ Changed, knowing all of that and knowing what it does to both controls:
    fails is not thrown away and is not called significant: its events are treated as weak.
 4. The whole-sky run goes ahead on these rules (decision of Alan, 3 December, on the estimate in `COST.md`; the
    amended task costs about twice the first estimate's compute, still under the cap).
+
+**A5, 2026-12-03, 19:50 UTC. A correction of clock times, nothing else.** The times written in A2, A3 and A4 ("about
+19:10", "about 20:30", "about 21:45 UTC") were guesses and are wrong. The commit times are the record: the document
+`919edf3` merged 18:08 UTC; A1 committed 18:13 (`b4b2b70`); A2 with the slice results 18:45 (`4080d00`), merged 18:50;
+A3 18:59 and 19:01 (`4d0421c`, `fbdd8bc`), merged 19:07; A4 19:34 (`205da8a`), merged 19:43; the whole-sky job was
+submitted at 19:44. One sequence in A1 also needs stating exactly: the cloud job whose output was used for the first
+slice pass was submitted at 18:12:56, and A1 was committed and pushed about half a minute later, before that job
+had started a task. A2's sentence that A1 was pushed "before the first pass that produced output was submitted" is
+therefore wrong by that half minute; it was pushed before the pass produced anything.
