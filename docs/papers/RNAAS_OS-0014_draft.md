@@ -20,6 +20,12 @@ No repeat is seen from 2018 to 2026, and Harvard plates exclude most periods und
 reddened by 0.15 mag afterwards and stayed so through 2024. I suggest a disk around an unseen companion and
 request spectroscopy.
 
+![Figure 1: the 2017 occultation in five surveys, and the NEOWISE record from 2014 to 2024](rnaas_os0014/figure1.png)
+
+**Figure 1.** (a) The 2017 occultation in magnitudes below normal: ASAS-SN V (open triangles are non-detections),
+ATLAS c and o nightly medians, SkyMapper g, r, i and v, Gaia DR4 G, BP and RP, and NEOWISE W1 and W2 single exposures.
+(b) NEOWISE W1, W2 and W1−W2 per visit, 2014–2024; the grey band marks the event.
+
 ---
 
 I report an occultation, not listed in SIMBAD or VSX, of the field G dwarf Gaia DR3 6733428488637673984
@@ -81,12 +87,6 @@ transmitted fraction.
 
 **Requested follow-up.** Spectroscopy (lithium, Hα, Na D, a radial-velocity orbit), mid-infrared spectroscopy and the Gaia DR4 epoch
 astrometry would test this. Data and code: https://github.com/AlanShortz/oddsky (case OS-0014).
-
-![Figure 1: the 2017 occultation in five surveys, and the NEOWISE record from 2014 to 2024](rnaas_os0014/figure1.png)
-
-**Figure 1.** (a) The 2017 occultation in magnitudes below normal: ASAS-SN V (open triangles are non-detections),
-ATLAS c and o nightly medians, SkyMapper g, r, i and v, Gaia DR4 G, BP and RP, and NEOWISE W1 and W2 single exposures.
-(b) NEOWISE W1, W2 and W1−W2 per visit, 2014–2024; the grey band marks the event.
 
 ## Acknowledgments
 
