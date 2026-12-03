@@ -319,3 +319,20 @@ document-sha256: 1592b045bbb77e86d9cec24128757d1a714f90d4db9051bd2a5902d16b5b9fb
 
 - That the note was submitted, and under that number, I take from `SUBMISSION.md`; I did not see the journal's site or open the merged PDF to compare it with the text.
 - This file is no longer the word-counted manuscript: the header and link line add words that were not submitted. The counts under "Re-check of v8" describe what the journal received.
+
+## Re-check after submission (figure moved after the abstract)
+
+**Verdict: a pure move.** No wording changed; nothing in the text must change.
+
+document-sha256: 4b34df22efe4c3d6828d7ef4e9146db7ec69b1aff239ee7d61153ce3e503275b
+
+### What I checked
+
+- **Hash**: verified with shasum. `origin/main` (fetched) holds the previous page, hash 1592b045…, confirmed.
+- **Diff.** `git diff origin/main` shows one block of six lines (the image line, a blank line, the three caption lines, a blank line) removed from above "## Acknowledgments" and the same six lines added between the abstract and the "---" rule. The removed and added lines are identical, and the two files have the same lines when sorted, so nothing else differs.
+- **paper-check**: 114 recomputed, 7 external, 0 failures on this hash.
+
+### Limits
+
+- The order now differs from the manuscript the journal received, where the caption follows the text. The header's "The text below is the note as submitted" remains true of the wording, not of the layout.
+- Limits listed under the earlier sections stand.
