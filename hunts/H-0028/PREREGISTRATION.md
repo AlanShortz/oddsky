@@ -448,3 +448,24 @@ submitted at 19:44. One sequence in A1 also needs stating exactly: the cloud job
 slice pass was submitted at 18:12:56, and A1 was committed and pushed about half a minute later, before that job
 had started a task. A2's sentence that A1 was pushed "before the first pass that produced output was submitted" is
 therefore wrong by that half minute; it was pushed before the pass produced anything.
+
+**A6, 2026-12-03, 21:50 UTC, with the whole-sky run 21% done (383 regions, the largest and densest first). Decided
+from the null table of those regions, before any event of the run had been checked against a catalogue or an
+outside survey.** Counts are of events A4 calls significant, with the null expectation beside them
+(`scripts/09_select.py`):
+
+| tier | depth class | real | expected by chance | |
+|---|---|---|---|---|
+| M and X | dark (floor ≤ 10%) | 264 | 16 | 6%: F3 does not happen |
+| M and X | deep (10 to 25%) | 578 | 443 | 77%: F3 happens |
+| M and X | shallower | 97 | 30 | 31%: F3 happens |
+| H | any | 587 | about 3,600 (9 null rows, each weighing 400) | F3 happens |
+
+So, as A4 said a failing tier would be: **only dark tier M and X events are significant in Gaia alone (grade G).**
+Deep and shallower events, and every tier H event, are weak (grade W) and need confirmation outside Gaia. The deep
+class fails for a reason that can be named: its null events are stars that hover near a quarter of their bright level
+for many visits, where a few transits crossing the 25% line by noise or slow variation make an "event". A star does
+not get to 10% that way. The final table for the whole sky replaces this one and is reported whichever way it goes;
+if the dark class fails F3 on the whole sky, it is weak too and nothing is significant in Gaia alone.
+The headline rate (section 8) already asks for dark, closed events; it now also asks for grade G or outside
+confirmation.

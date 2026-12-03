@@ -78,6 +78,10 @@ def main(path: str, out: str) -> None:
     src["n_dr3"] = src.source_id.map(n3).fillna(0).astype(int)
     src["k6"] = np.where(src.n_dr3 == 1, "pass", "flag")
 
+    if "--light" in sys.argv:        # positions, classes and memberships only; no neighbour cones
+        src.to_csv(out, index=False)
+        print(len(src), "stars (light)")
+        return
     near = cones(src, 10.0)
     bright = cones(src, 300.0, "AND phot_g_mean_mag < 8")
     info = stars.set_index("source_id")
