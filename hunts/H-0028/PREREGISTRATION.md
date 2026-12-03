@@ -1,0 +1,319 @@
+# H-0028 prediction document: every star that went dark in Gaia DR4
+
+Written 2026-12-03 by claude-fable-5.2 for Alan Shortz, who is responsible for it. It is on `main` before this hunt
+reads any Gaia DR4 light curve. Anything decided later is a dated amendment at the end, saying what was known when it
+was made. Nothing above the amendments is edited after the merge.
+
+**The question.** How often does a star go almost completely dark for weeks to years and then come back? Find every
+such event in Gaia DR4's per-transit photometry (25 July 2014 to 20 January 2020, T = 5.49 yr), measure what the
+search would have missed, and give a rate per star per year.
+
+## 1. What had been looked at when this was written
+
+- **OS-0014's DR4 light curve had been read** (2 December, `cases/OS-0014/predictions/dr4_occultation_grade.md`): 46
+  transits, three of them at 0.33% of normal light on MJD 57867 and 57883, two ingress transits 0.28 and 0.54 mag down.
+  The statistic below was written knowing those numbers. OS-0014 is a **design control**: recovering it shows the code
+  runs, not that the search is sensitive.
+- **Josh's star (Gaia DR4 420785642573832576) has not been read by this project.** What is known comes from the public
+  post of its finder, Josh (x.com/joshuawolk), on 2 December 2026, and from two table lookups made here on 3 December:
+  an M dwarf, G about 17.8, that fell to about 6% for about 135 days from September 2019; no `vari_summary` row; ZTF
+  alerts with no class. The cuts were written knowing "6%", "135 days" and "September 2019", and knowing that DR4 ends
+  in January 2020, so the event may not have its end inside DR4. It is a **semi-blind control**: the numbers are
+  second-hand and its transits have not been seen.
+- **The bulk files**: ESA's two manifest files (`work/layout.json`: 33,470 data files, 7.075 TB, 1,788 sky regions that
+  are HEALPix cells of level 2 to 6), and the Parquet footer of one file (`region=2220`, file 1): column names and
+  types, 3,750,126 rows, and the per-column minimum and maximum of its two row groups. No row was read. One row is one
+  transit of one source; files are ordered by `source_id`. The meaning of the bits in `transit_acq_flags`,
+  `transit_proc_flags`, `phot_ccd_proc_flags` and `xp_ccd_info_flags` was **not known** when this was written.
+- Earlier hunts, all on other data: H-0024 and H-0026 (Gaia DR3: the cross-match usually keeps stars that fade; lost
+  transits of ordinary stars are 4.65% and do not cluster; a shortage of transits does not find dimmed stars), H-0025
+  (NEOWISE, |b| ≥ 10°, W1 < 13.5: could not have held Josh's star).
+- The code (`src/oddsky/sky/gaia_dark.py`, `infra/gcp/gaia_dark_job.py`) was written and run on synthetic light curves
+  only (`tests/test_gaia_dark.py`). A separate agent, given this document and no data, reviewed a first draft before
+  the merge; what it found and what was done about it is in section 12.
+
+## 2. Data and searched stars
+
+Every file under `Gaia/gdr4/Photometry/EpochPhotometry/data/`, each checked against `_MD5SUM.txt` before it is used.
+No cut on Galactic latitude, magnitude, colour or class. Columns read: `source_id`, `transit_id`, `g_obs_time`,
+`g_flux`, `g_flux_error`, `bp_flux`, `rp_flux` and their errors, `g_n_obs` and the two transit flags (kept with the
+stored light curves, not used by any rule). Times are `g_obs_time`, days of BJD(TCB) after 2455197.5; MJD is that
+plus 55197.0. A G magnitude is zero point − 2.5 log10(`g_flux`), with the zero point measured per region from the
+file's own `g_mag` column.
+
+- A **valid transit** has a finite `g_flux` > 0 and a finite `g_flux_error` > 0. A row without one is "observed,
+  unmeasured": it is not an absence and it does not end a block. No flag is used. If one is used later, only bits that
+  ESA documents as window truncation, gate mismatch or a failed image fit may make a transit invalid, the choice is
+  made without looking at any star's fluxes, and it is an amendment made before the 1% slice is searched.
+- A **visit** is a set of a star's valid transits with no gap longer than 1.0 day.
+- **Bright level** B: with U the median flux of the brighter half of the star's valid transits, B is the median of the
+  valid transits with flux ≥ 0.5 U. For a constant star that is its median; it stays put while the star is dark for up
+  to half of its transits. **Scatter** s: 1.4826 × the median absolute deviation (about their own median) of
+  ln(flux/B) over transits with flux ≥ 0.7 B, floor 0.01.
+- With r = flux/B and σ = sqrt(s² + (error/B)²), the transit's uncertainty in units of the bright level, each valid
+  transit is **quiet** if 0.75 ≤ r ≤ 1.33 or |r − 1| ≤ 4σ; **down** if r ≤ 0.50 and not quiet; **deep** if r ≤ 0.25
+  and down; **other** if none of these. (A faint star's noisy low transit is quiet on purpose: it is not evidence.)
+- A **searched star** has at least 20 valid transits in at least 10 visits, of which at least 12 are quiet.
+
+## 3. The event
+
+A **block** is a maximal run of a star's consecutive valid transits, in time order, none of which is quiet, that
+contains at least one deep transit. Transits brighter than normal ("other" with r > 1.33) are members like any
+non-quiet transit. One quiet transit standing alone between two such runs does not end the block (a neighbour's
+transit given to the star would otherwise split a real event); it is counted in `n_bridged`. A block is a
+**candidate event** when all of these hold:
+
+1. it has at least 2 deep transits, in at least 2 visits, and its first and last deep transits are at least 7.0 days
+   apart (tier **M**, measured); or it has at least 1 deep transit and at least 2 down transits and, counting deep
+   transits and **absences** (below) together, at least 4 in at least 3 visits spanning at least 14 days (tier **X**,
+   mixed);
+2. outside the block the star has at least 10 quiet transits in at least 5 visits, and at least 3 quiet transits
+   before the block or at least 3 after it;
+3. of the star's valid transits outside all of its blocks, at least 85% are quiet; and of all its valid transits, at
+   least 60% are quiet (so a star that is normally faint and sometimes bright is not read as normally bright and
+   sometimes dark);
+4. the star has at most 3 blocks. A star with more is a **repeater**: counted, kept, classified by period, and not
+   in the rate.
+
+A candidate is **closed** if it has at least 3 quiet transits before and 3 after; otherwise **open** (it starts before
+the data, or has not come back when they end, or never comes back). Open events are listed and followed in later
+surveys; the rate uses closed events only, and the efficiency is computed with the same rule. A star with s > 0.15
+is searched, labelled **variable baseline**, and kept out of the rate.
+
+**Depth** is the median r of the block's down transits (the larger of the two when there are two), so one bad transit
+cannot set it. **Dark**: depth ≤ 0.10 (2.5 mag). **Deep**: 0.10 < depth ≤ 0.25. The headline rate is for dark events;
+deep events are reported beside them. **Duration** is bounded below by the span of the block's down transits and above
+by the bracketing quiet transits.
+
+A star dark at one visit only (at least 2 deep transits within one visit, closed) is tier **S**. It is counted and
+listed, it is not a candidate event, and it is not in the rate.
+
+**Absences (tier X only).** A star at G = 17.8 that falls to 6% is at Gaia's detection limit, so some of its dark
+transits will be missing, not faint. For a star with a deep transit, and for the sample of section 6: its
+**comparison stars** are the searched stars within 7 level-12 HEALPix cells of it (6 arcmin; a star's position is the
+centre of the level-12 cell in the top bits of its `source_id`, 51.5 arcsec across), with B between 3 mag brighter and
+0.5 mag fainter than the star and brighter than G = 19.5: the 30 nearest on the sky, at least 12. Their valid
+transits, grouped where gaps are under 0.02 day, are the **scans**. A scan **expected** the star if at least 90% of
+the comparison stars have a transit in it (the star sits in the middle of them, so a scan that cuts the group cannot
+count). An expected scan in which the star has no row within 0.005 day is an **absence**. Only absences between the
+last quiet transit before a block and the first after it count toward that block, an absence's visit is found by the
+1.0-day rule, and they count only for a star whose expected scans outside its blocks are at most 8% absent. A star
+with fewer than 12 comparison stars has no absences and can only be tier M.
+
+**A run made only of absences is not searched for.** H-0024 tested that signature on 77.8 million stars and one of 147
+judged stars had dimmed (OS-0014 itself); it is an artifact list. The cost is stated now: a star too faint for any of
+its dark transits to be detected cannot be found here, and the efficiency map will show where that begins.
+
+## 4. How the known failure modes are met
+
+Applied to every candidate, each with its outcome recorded as pass, fail or **untestable**; untestable is never a pass
+or a fail, and nothing is removed silently.
+
+| check | rule | on failure |
+|---|---|---|
+| K1 common mode | at the block's deep transits the median r of the comparison stars is < 0.8 in at least half | artifact: the scan, not the star |
+| K2 bad time | in 0.02-day bins with at least 200 valid transits in the chunk being read (about one file), share = deep transits other than the candidate's / valid transits; fails if at least half of the candidate's deep transits are in bins whose share exceeds max(20 × the chunk's pooled share, 0.5%) | artifact |
+| K3 G only | at deep transits with BP and RP measured, median (BP + RP flux)/(their bright level) ≥ 0.7 | artifact of the G window or of a close pair, unless a neighbour within 3.5″ explains the BP/RP light; then flagged |
+| K4 transit moved | another source in the same level-11 cell (the star's level-12 cell and its three siblings) is brighter than its own B, at the same scan, by at least half the flux the candidate lost, in at least half of the deep transits | artifact: the transit went to a neighbour |
+| K5 neighbour's transit | a DR4 source within 2″ has a bright level within 30% of the candidate's flux at its deep transits, and lacks its own transit in at least half of those scans (if it has its own, flagged only) | artifact: a neighbour's transit was given to the star |
+| K6 split or merge | the DR3 neighbourhood table gives the DR4 source more than one DR3 source, or a different one; or the DR4 duplicate flag is set | flagged; artifact if K5 or K7 also fails |
+| K7 scan angle | for some deep transit, fewer than 2 of the star's quiet transits lie within 15° (mod 180°) of its scan position angle, taken from DR4 epoch astrometry (or the scanning law if that table lacks it) | artifact: the star was never seen normal at that angle (close pairs, galaxies, spikes) |
+| K8 bright neighbour | a source at least 5 mag brighter within 10″, or G < 8 within 30″, G < 6 within 90″, G < 3 within 300″ | flagged; artifact if K7 also fails |
+| K9 crowding and kind | sources per level-12 cell; DR4 crowding tables for BP/RP; DR4 galaxy and quasar candidate tables | recorded, no verdict |
+
+K1 to K4 run inside the search from the epoch photometry itself. K5 to K9 need positions and other DR4 tables and run
+on candidates. Then every survivor gets `oddsky skeptic`. Eclipsing binaries are not removed inside the search: a
+period fold on the five or so non-quiet transits of a short event aligns by chance (it would remove OS-0014), so they
+are identified at classification from dense outside photometry and DR4's own tables, and until then they count toward
+the list and toward F6.
+
+## 5. Controls
+
+A control **passes** if it is a candidate (section 3) and no check K1 to K8 marks it an artifact.
+
+1. **OS-0014** must pass as a tier M dark candidate. Design control.
+2. **Josh's star** must pass (M or X, dark or deep). Semi-blind control. The search is not given either id; both stars
+   are simply inside the 1% slice. Failure F1 applies to it only if the scans expected from its comparison stars put
+   at least 2 visits, at least 7 days apart, between 1 September 2019 and 20 January 2020; if Gaia did not look, it is
+   recorded as untestable by cadence, with the scan list.
+3. **Planted events (blind).** In the 1% slice, synthetic events are written into the rows of real stars before the
+   search sees them. A searched star is planted if the first 8 hex digits of sha256(salt + source_id) are below
+   2³²/50,000. Its event comes from the following digits: midpoint uniform in the DR4 window, duration log-uniform in
+   10 to 1,000 days, residual flux log-uniform in 0.001 to 0.20, trapezoid in flux with ingress and egress 10% of the
+   duration each, BP and RP scaled by the same factor. A dimmed transit keeps the flux error Gaia gives stars of its
+   new brightness in that chunk, gains the matching noise, and is deleted if fainter than G = 20.7. The salt is 64
+   random hex characters, kept out of the repository; **its sha256 is
+   `305894e8b53e95cc2249bca18410e660cb806a00496da375b4e073ca0913fd6f`**. Neither control is a planted star (checked by
+   a script that prints only yes or no). Vetting and the critic work without the salt. It is revealed at gate (b);
+   "recovered" for a plant means a candidate not failed by K1 to K4; the recovered fraction is compared with injections
+   made with the same loss rule (deleted beyond G = 20.7), so the comparison tests the bookkeeping and the blindness of
+   the people and agents downstream, not the loss model. Every planted star is removed before any catalogue is made.
+   The whole-sky run gets a new salt.
+4. **Named controls**, written here before any is looked up in DR4. `scripts/01_controls.py` builds the list from
+   public catalogues and commits it before the slice is searched: (a) every Gaia Science Alert published before 20
+   January 2020 whose alert magnitude is at least 1.5 mag fainter than its historic magnitude; (b) from memory:
+   Gaia17bpp, TYC 2505-672-1, KH 15D, RW Aur, AA Tau, V409 Tau, ASASSN-V J213939.3-702817.4, ASASSN-V J060000.76-310027.83,
+   EPIC 204376071, V1400 Cen, PDS 110, KIC 8462852, VVV-WIT-08, ASASSN-21qj; R CrB stars V854 Cen, RY Sgr, S Aps,
+   U Aqr, Z UMi, ES Aql, SV Sge, UW Cen, V CrA, WX CrA; and the cataclysmic variables AM Her, MV Lyr, KR Aur, TT Ari,
+   V794 Aql, BZ Cam, DW UMa, LX Ser, VY Scl. A control is **testable** only if a light curve from outside Gaia shows
+   it at 25% of normal or less for at least 7 days inside the DR4 window and it is a searched star.
+   **Expected:** most of list (b) is not testable (too bright for Gaia, shallower than 1.5 mag, or outside the
+   window), and the Gaia alerts are the part with numbers. If fewer than ten are testable, the write-up says the named
+   controls test little.
+5. **Shuffle control (false alarms).** For every star with at least 2 deep transits, or a deep transit and an absence
+   in its block, whole visits (the star's transits and its expected scans, absences included) are permuted among the
+   visit dates 20 times, order inside a visit kept (seed from the source id), and the same rule is run. The expected
+   numbers of chance tier M and tier X candidates are the sums of the passing fractions. This measures chance
+   neighbouring of unrelated faint visits. It does not measure artifacts that are correlated in time or with the
+   season's scan angle; K1 to K8 and the outside surveys are for those.
+
+## 6. Completeness
+
+One source in 400 (first 8 hex digits of sha256("H-0028 sample" + source_id) below 2³²/400) is a **sample** source.
+
+**Detection curve.** For every sample source with at least 5 valid transits, searched or not, the share of its
+expected scans in which it has a row, binned in 0.25 mag of its bright level: p(G). It is zero fainter than the last
+bin with at least 1,000 expected scans in the slice. Measured on the first pass over the slice and frozen in
+`work/detection_curve.json` before the first injection. Known bias, stated: a source needs 5 transits to be in it, so
+p is too high near the limit. One check on it: the share of Josh's star's expected scans that are absent while it is
+dark is compared with p at its dark magnitude over p at its normal magnitude, and reported whatever it is.
+
+**Injection.** Into the real light curve of each searched sample star, inside the cloud task so that the checks see
+the real neighbours: several independent draws per star, each one event from residual flux {0.30, 0.20, 0.08, 0.03,
+0.003} × duration {10, 20, 50, 100, 200, 400, 800} days, trapezoid as above, midpoint uniform from half a duration
+before the first DR4 day to half a duration after the last, so events cut by the edges are included. BP and RP are
+scaled by the same factor. A dimmed transit takes the flux error of its new brightness in that chunk and the matching
+noise, and survives with probability p(G′)/p(G). The same code decides recovery, tier, depth and whether the event
+is closed, and K1 to K4 are run on every recovered injection. Residual 0.30 is the null row.
+
+**Reported as a map, never one number**: recovered fraction before and after K1 to K4, with 68% intervals from a
+bootstrap over stars, by residual flux and duration, in cells of bright level (G < 13, 13-15, 15-17, 17-18, 18-19,
+19-20, > 20), number of visits (terciles), |b| (< 5°, 5-15°, > 15°) and sources per level-12 cell (terciles); a sky
+map at HEALPix level 3 (768 cells) for the reference event (residual 0.03, 100 days); and the matrix of injected
+against measured depth class. A cell with under 200 trials is marked empty, and stars in empty cells are dropped from
+both sides of the rate with the dropped share reported. The share of sample stars whose real neighbours would trip K5
+or K8 at the injected depth is reported as a further loss; K7 cannot be injected and is reported from the candidates.
+
+What injection cannot test: whether Gaia's cross-match keeps a real star that fades, and whether a faded star is
+detected like a constant star of that brightness. H-0024 and H-0026 say the first usually holds and the two real
+controls test both, twice. That limit goes in every statement of the efficiency.
+
+## 7. Confirmation outside Gaia
+
+For every candidate that passes K1 to K8, and for an equal number of **control stars** (sample stars with no event,
+each paired with a candidate by nearest bright level in the same region and given that candidate's dates), through
+the same script: ZTF (g, r; 2018 on), ATLAS forced photometry (c, o; mid-2015 on), NEOWISE (2014-2024), SkyMapper
+DR4, ASAS-SN (never to refute: H-0025 A1), and Pan-STARRS1 for the level before 2014.
+
+The window is from 2 days before the first deep transit to 2 days after the last. Per survey and band, baseline and
+scatter come from points more than 30 days outside the bracketing quiet transits. A point is **faint** if at least
+max(0.75 mag, 5 scatter) below baseline, or a 5σ limit at least 0.75 mag below it; **normal** if within
+max(0.3 mag, 3 scatter).
+
+- **confirmed**: in one survey, at least 3 window points on at least 2 nights, at least 80% faint.
+- **refuted**: at least 5 window points on at least 3 nights, at least 80% normal, in a survey where the Gaia sources
+  inside its beam (ZTF 2″, ATLAS 5″, NEOWISE 6″), other than the star, add up to under 30% of the star's bright flux.
+- **untested**: anything else. A failed query is `unavailable`, never a negative.
+
+Grades: **A** passes the checks and is confirmed; **B** passes the checks and is untested (Gaia alone); **C** fails a
+check but is confirmed (kept, flagged, looked at by hand with the reason written down); **rejected** otherwise.
+Events between mid-2017 and January 2020, which DR3 did not cover and ZTF and ATLAS did, are vetted first.
+
+**Critic.** A separate agent, given the data and not the investigator's opinion, tries to kill every grade A and B
+candidate before a person sees it. A second critic samples the workers' output to check that they applied this
+document. Every kill is logged with its reason in `work/kills.jsonl`, including kills later overturned.
+
+## 8. Classes, the count and the rate
+
+Each grade A or B event is binned from catalogues and the data: eclipsing binary (a period that folds the event; Gaia,
+VSX or our own fold of dense photometry), R CrB or DY Per star, cataclysmic variable in a low state, young star (above
+the main sequence with infrared excess or in a known association), long-period variable, active galaxy or other
+extragalactic source, other catalogued type, and **unexplained**. The strongest wording allowed is "apparently
+unreported", with the list of what was searched. For every event the catalogue also says which systems had it and
+which missed it: Gaia DR4's variability tables and classifier, Gaia Science Alerts, ZTF alerts and brokers, VSX,
+SIMBAD, TNS.
+
+**Headline rate**, fixed now: closed, dark (depth ≤ 0.10) events whose duration lower bound is at least 14 days and
+upper bound at most 800 days, on stars that are not variable-baseline, one event per star, binned by the geometric
+mean of the two duration bounds. Rate = n / Σ ε(D) (T + D) over searched stars, where ε is the injection efficiency
+of the star's cell after K1 to K4, D runs over the injected durations with equal weight per logarithmic step, and
+T + D is the span over which midpoints were injected. 90% Poisson intervals (`oddsky.analysis.ratelimit`), and the
+90% upper limit where n = 0. Given per class and for the unexplained, three ways: grade A only, which is a lower
+bound because ε does not include the chance that an outside survey could have seen the event (the share of injected
+events with at least 3 outside epochs on 2 nights in their window is reported beside it); grades A + B, the ceiling;
+and deep events (0.10 < depth ≤ 0.25) beside dark ones. If candidates with B fainter than G = 20 are more than half
+of the slice list, they are a separate stratum outside the headline. Denominators by kind of star (colour and
+absolute magnitude from `gaia_source`) come from the sample.
+
+## 9. Forecasts, so that they can be wrong
+
+- Both controls pass on the first run of the 1% slice: probability 0.45. OS-0014 alone: 0.85. Josh's star alone: 0.5
+  (the risks: Gaia had too few scans in those 135 days; its dark transits are absences; a neighbour in the plane trips
+  a check by coincidence; the reviewer of section 12 put it lower).
+- Whole-sky candidates before K5 to K8 and vetting: 3,000 to 100,000 (80% interval), most of them eclipsing binaries
+  caught at two neighbouring visits, long-period variables that pass the quiet rules, young stars and crowding
+  artifacts.
+- Grade A unexplained events on main-sequence stars, whole sky: 5 to 200 (80% interval).
+- The efficiency for the reference event at G < 17 and |b| > 15° is between 0.5 and 0.9; below 0.2 for 20-day events.
+
+## 10. What counts as failure
+
+- F1. A control does not pass in the 1% slice (for Josh's star, subject to the cadence condition of section 5). The
+  whole-sky run is not launched; the miss is written up first, then any change is an amendment that says it was made
+  after a miss.
+- F2. The planted events are recovered less often than the matching injections predict (binomial p < 0.01).
+- F3. The shuffle control expects at least 20% as many tier M candidates as the search returns; the same for tier X.
+- F4. Control stars are confirmed outside Gaia at 20% or more of the candidates' rate.
+- F5. Fewer than half of the testable named controls in cells with efficiency 0.8 or more are recovered.
+- F6. More than 20,000 candidates survive K1 to K8 over the whole sky. The cuts as written are then not a usable
+  search; tightening them is an amendment and is reported as that failure.
+- F7. The null row (residual 0.30) is recovered as an event in more than 2% of trials in any magnitude cell.
+- A null is a result: if no unexplained event survives, the rate is an upper limit and is published as prominently.
+
+## 11. Gates, cost and conduct
+
+The search runs on Google Cloud (`oddsky-sky-br3c3`), one task per region, files streamed, checked and deleted. The
+1% slice is `work/slice_regions.txt`: the two regions that hold the controls and 19 regions in the order of
+sha256("H-0028 slice|" + region), 355 files, 75.3 GB. Nothing beyond the slice is launched until Alan has seen the
+measured cost and the whole-sky estimate. Requests to ESA's bucket are paced and resumable, and back off on HTTP 429.
+
+Stop and report: (a) this document merged; (b) both controls recovered on the slice, planted events unsealed, cost
+estimate; (c) the whole-sky list after the critic; (d) the rate and the paper draft.
+
+Nothing goes outward (posts, emails, submissions, contact with Josh or with any astronomer) without Alan's approval of
+the exact text. In outward text this document is called a prediction. Josh is credited by name wherever his star
+appears. Every number in the write-up links to the query and code that made it, and a result that goes against us is
+given the same place as one that goes for us.
+
+## 12. Review before the merge
+
+A first draft of sections 2 to 10 was given to a separate agent acting as a hostile referee, with no data. It raised
+15 points; no light curve had been read when they were answered. Changed because of it:
+
+- K2 was unusable as drafted (it compared with a median that is zero); it now has a pooled share, a floor and a
+  minimum bin, and leaves the candidate's own transit out.
+- The bright level could sit on an outburst state; B was redefined and the 60% rule added.
+- "Quiet" used the error relative to the faint flux, so a well-measured dark transit of a faint star was quiet; it now
+  uses the error relative to the bright level. (Found by our own synthetic test at the same time.)
+- Tier X needs 2 down transits, counts only absences inside the block's bracket, and allows 8% ordinary loss, not 15%.
+- Comparison stars are the nearest on the sky, not the nearest in magnitude within a large cell, and a scan needs 90%
+  of them: with a 0.7° field of view a quarter-degree cell is cut by half the scans that touch it.
+- The shuffle permutes visits, not single transits (the two fields of view see one eclipse as a pair), and covers
+  tier X.
+- Depth is the median of the down transits, not the second faintest (which drifts low as a block grows).
+- Injection scales BP and RP, runs K1 to K4, uses one grid point per draw with bootstrap intervals, and the map is
+  given before and after the checks. The detection curve uses all sources, not only searched ones.
+- The rate's exposure is T + D, the headline bin is fixed, grade A alone is called a lower bound, one event per star.
+- Controls pass only if no check fails; "untestable" is its own outcome; K5 needs the neighbour to lack its own
+  transit; K7 no longer needs a catalogued neighbour; K8 reaches further for very bright stars.
+- A lone quiet transit does not split a block; F7 and the faint-star tripwire were added; forecasts were lowered.
+
+Not adopted, with the reason: a period fold inside the search to remove eclipsing binaries (section 4: it removes
+real few-transit events by chance alignment); requiring comparison stars on each side of the star (the star is the
+centre of its nearest neighbours by construction); recording the predicted scans of both controls from the scanning
+law before the merge (the condition in section 5 uses the comparison stars' scans instead, which need no second
+tool). The reviewer's estimate that Josh's star may be untestable by cadence stands as a risk in section 9.
+
+## Amendments
+
+None yet.
