@@ -18,16 +18,16 @@ RA, DEC = 278.275875, -36.120292
 R_SUN_KM, AU_KM, GM_SUN = 6.957e5, 1.495979e8, 1.32712e11
 
 
-def fastest_fade(u=0.6, n=4001):
-    """Brightness of the star per unit of distance across it, in strips parallel to a straight edge, sorted brightest
-    first and summed: element k is the largest share of the light an advancing edge can cover in (k+1) steps of
-    2/n stellar radii. Linear limb darkening u."""
-    x = np.linspace(-1, 1, n)
+def most_dimming(u, k, n=1201, half=2.4):
+    """The most that ANY fixed pattern of opacity (0 <= T <= 1, any shape) can dim a limb-darkened disc when it moves
+    k pixels: integral of max(0, I(q) - I(q + d)). Derivation and a test against 4,000 random screens are in
+    checks/speed_bound.py. Returns the bound and the pixel size in stellar radii."""
+    x = np.linspace(-half, half, n)
     X, Y = np.meshgrid(x, x)
     r2 = X ** 2 + Y ** 2
     img = np.where(r2 < 1, 1 - u * (1 - np.sqrt(np.clip(1 - r2, 0, 1))), 0.0)
-    strip = img.sum(0) / img.sum()
-    return np.cumsum(np.sort(strip)[::-1]), 2.0 / (n - 1)
+    img /= img.sum()
+    return np.clip(img - np.roll(img, -k, axis=1), 0, None).sum(), x[1] - x[0]
 
 
 def build(c):
@@ -85,7 +85,7 @@ def build(c):
     worst = []
     for _, g in comp.groupby("star"):
         worst.append((g[g.mjd.between(57831, 57934)].mag - g[g.mjd < 57829].mag.median()).abs().max())
-    c.every("eight comparison stars stay within 0.15 mag", [len(worst) == 8, max(worst) < 0.15, max(worst) > 0.14])
+    c.every("Eight comparison stars stay within 0.15 mag", [len(worst) == 8, max(worst) < 0.15, max(worst) > 0.14])
 
     # --- NEOWISE single exposures at ingress
     for band, phrase in (("W1", "W1 fell from 1.13 to 3.65 mag"), ("W2", "W2 from 0.41 to 2.03 mag")):
@@ -109,8 +109,6 @@ def build(c):
     sep = np.hypot((field.ra_img - RA) * np.cos(np.radians(DEC)), field.decl_img - DEC) * 3600
     nb = sep[(sep > 2) & (sep < 5)]
     c.every("a neighbour 4.2″ away", [len(nb) >= 3, 4.15 <= nb.min() < 4.25, nb.max() < 4.4])
-    c.external("to about 0.01 mag", "referee report, finding 5: unflagged field stars brighter than 16 mag differ from "
-               "their catalogue magnitudes by medians of 0.001–0.013 mag in the five frames (data/skymapper_field_20170525.csv)")
 
     # --- ATLAS
     atl = c.table("data/atlas.csv")
@@ -163,14 +161,14 @@ def build(c):
     c.every("at MJD 57867.10, 57883.28 and 57883.36", [list(deep.mjd.round(2)) == [57867.10, 57883.28, 57883.36]])
     frac = 100 * 10 ** (-0.4 * (deep.g_mag - bg))
     c.span("0.33–0.34% of normal flux", frac)
-    c.number("A residual of 0.33%", frac.min())
+    c.number("The residual of 0.33%", frac.min())
     c.number("steady over 16 days", deep.mjd.max() - deep.mjd.min())
     c.span("G = 18.66 to 18.68", deep.g_mag)
     c.every("6.2 mag below normal", (deep.g_mag - bg).round(1) == 6.2)
     col = deep.bp_mag - deep.rp_mag
     c.every("BP−RP is 0.65, 0.76 and 0.82", [list(col.round(2)) == [0.65, 0.76, 0.82]])
     c.number("against 0.81 normally", (base.bp_mag - base.rp_mag).median())
-    for phrase in ("grey to about 0.1 mag from BP to RP", "BP−RP unchanged to about 0.1 mag"):
+    for phrase in ("grey to about 0.1 mag", "BP−RP unchanged to about 0.1 mag"):
         c.every(phrase, [abs(col.mean() - (base.bp_mag - base.rp_mag).median()) < 0.1,
                          abs(((deep.bp_mag - base.bp_mag.median()) - (deep.rp_mag - base.rp_mag.median())).mean()) < 0.15])
     i2 = ing.iloc[1]
@@ -195,22 +193,43 @@ def build(c):
     c.number("4.2 hr apart", dt / 3600)
     c.number("rose from 22%", 100 * f_occ[0])
     c.number("to 39%", 100 * f_occ[1])
-    c.number("10% occulted on MJD 57831.3", blocked(p31.mag))
-    c.number("on MJD 57831.3 and 92%", p31.t_mjd)
-    c.number("92% on 57837.4, but", blocked(p37.mag))
-    c.number("on 57837.4, but", p37.t_mjd)
     speeds = []
-    for u in (0.0, 0.6):
-        cum, step = fastest_fade(u)
-        dx = (np.searchsorted(cum, f_occ[1] - f_occ[0]) + 1) * step          # stellar radii the edge must advance
-        speeds += [dx * r * R_SUN_KM / dt for r in (1.1, 1.2)]
+    for u in (0.0, 0.7):                                                      # no limb darkening, and more than a G dwarf has in G
+        k = next(k for k in range(1, 600) if most_dimming(u, k)[0] >= f_occ[1] - f_occ[0])
+        speeds += [k * most_dimming(u, 1)[1] * r * R_SUN_KM / dt for r in (1.1, 1.2)]
     v = min(speeds)
-    c.every("at least about 12 km s⁻¹", [12.0 <= v < 12.5, max(speeds) < 15])
-    c.every("at least about 0.5 AU across", [0.48 < v * 72 * 86400 / AU_KM < 0.56])
-    c.every("a ≲ 7 AU", [6.0 < GM_SUN * 1.1 / v ** 2 / AU_KM < 7.0])
+    c.every("relative to each other at 12 km s⁻¹ or", [12.0 <= v < 12.5, max(speeds) < 15])
     a_au = GM_SUN * 1.1 / v ** 2 / AU_KM
-    c.every("a period under about 17 yr", [15.5 < np.sqrt(a_au ** 3 / 1.1) < 17])
-    c.every("at least about 0.5 AU across if that edge is straight", [0.48 < v * 72 * 86400 / AU_KM < 0.56])
+    c.every("do the limits become 12 km s⁻¹, 0.5 AU and", [12.0 <= v < 12.5, 0.48 < v * 72 * 86400 / AU_KM < 0.56])
+    c.every("a ≲ 7 AU", [6.0 < a_au < 7.0])
+    # what holds whether or not the star is a binary: normal on the last pre-event epoch, more than 94% occulted on the first limit
+    first = lim.sort_values("t_mjd").iloc[0]
+    span_d = first.t_mjd - pre.t_mjd.max()
+    c.every("at least 94% occulted", [round(blocked(first.mag)) == 94])
+    c.number("within 10.9 days", span_d)
+    slow = []
+    for u in (0.0, 0.7):
+        k = next(k for k in range(1, 1100) if most_dimming(u, k)[0] >= 0.92)
+        slow.append(k * most_dimming(u, 1)[1])
+    c.every("at least 1.6 stellar radii", [1.55 < min(slow) < 1.7])
+    v_slow = min(slow) * 1.1 * R_SUN_KM / (span_d * 86400)
+    c.every("(≳ 1 km s⁻¹)", [1.0 < v_slow < 1.6])
+    orbit_diam = 2 * (43 / 2) * 1.9 * 86400 / (2 * np.pi) / (1.15 * R_SUN_KM)      # K = half the RV range, P = 1.9 d, in stellar radii
+    c.every("a binary orbit wider than the star could supply that", [orbit_diam > 1.0])
+    rv = c.table("data/gaia_dr4_epoch_rv.csv", dtype={"source_id": "int64", "transit_id": "int64"})
+    rv = rv[rv.rv_validity_flag].assign(mjd=lambda d: d.obs_time_rv + T_DR4)
+    c.number("has 14 epoch radial", len(rv))
+    c.span("errors of 3–13 km s⁻¹", rv.radial_velocity_error)
+    out = rv[~rv.mjd.between(57831, 57933)]
+    c.every("Leaving out the one taken during ingress", [len(rv) - len(out) == 1])
+    c.number("they span 43 km s⁻¹", out.radial_velocity.max() - out.radial_velocity.min())
+    wgt = 1 / out.radial_velocity_error ** 2
+    mean = (wgt * out.radial_velocity).sum() / wgt.sum()
+    chi2 = (((out.radial_velocity - mean) / out.radial_velocity_error) ** 2).sum()
+    c.number("χ² = 62 about a constant", chi2)
+    c.number("12 degrees of freedom", len(out) - 1)
+    c.every("unless those errors are underestimated twofold", [chi2 / 4 < 21.03, chi2 / 2.25 > 21.03])   # 21.03: 95% point of chi2 with 12 dof
+    c.every("A star in a close binary moves that fast by itself", [(out.radial_velocity.max() - out.radial_velocity.min()) / 2 > v])
     c.ignore("1.1–1.2 R☉", "assumed stellar radius for a G0 dwarf")
     c.ignore("~1.1 M☉", "assumed stellar mass for a G0 dwarf")
 
@@ -231,9 +250,6 @@ def build(c):
     c.number("this star brightened by 0.19 mag", w2[w2.t_mjd < PRE].mag.median() - w2[w2.t_mjd > 58100].mag.median())
     c.external("W1−W3 = −0.18 ± 0.16", f"{CASE} claim C6 (AllWISE catalog)")
     c.external("0.02–0.03 mag fainter in W2", "hunts/H-0002/README.md: quiet photospheres drift 0.02-0.03 mag fainter by 2024")
-    row = c.table("data/gaia_dr3_full_row.csv", index_col=0, dtype=str).iloc[:, 0]      # one "column,value" line per field
-    c.number("robust amplitude 51 km s⁻¹", float(row["rv_amplitude_robust"]))
-    c.every("from seven transits, four of them deblended", [float(row["rv_nb_transits"]) == 7, float(row["rv_nb_deblended_transits"]) == 4])
 
     # --- the plates
     pl = c.table("data/dasch_dr7_lightcurve.csv", index_col=False)
@@ -256,18 +272,18 @@ def build(c):
     c.number("miss the star 23% of the time", 100 * axd.magcal_local.isna().mean())
     c.external("exclude 97.6% of periods between 1 and 30 yr", f"{CASE} claim C17 (scripts/os0014_dasch.py period scan); reproduced by the referee (97.59%)")
     c.external("62% of those from 30 to 130 yr", "referee report, finding 4, from the same scan: 38% of periods from 30 to 130 yr remain allowed")
-    c.external("Periods near 93 and 46.5 yr", "scripts/os0014_dasch.py period scan")
+    c.external("an allowed period near 93 yr", "scripts/os0014_dasch.py period scan")
     c.every("exclude most periods under 30 yr", [con["min_allowed_period_yr"] > 12])
 
     # --- not results
     for phrase, why in (
-            ("DRAFT v3", "draft label"), ("A three-month, near-total", "title; the duration is checked in the text"),
-            ("6733428488637673984", "identifier"), ("J18330620−3607130", "identifier"),
+            ("DRAFT v6", "draft label"), ("A three-month, near-total", "title; the duration is checked in the text"),
+            ("6733428488637673984", "identifier"),
             ("18ʰ33ᵐ06.21ˢ", "coordinate"), ("−36°07′13.05″", "coordinate"), ("in 2017", "year of the event"),
             ("occulted in 2017", "year"), ("4.6 µm", "band wavelength"), ("3.4 µm", "band wavelength"),
             ("from 2018 to 2026", "years of ATLAS coverage"), ("|b| ≥ 10°", "search cut"), ("(3σ)", "confidence level"),
             ("NEOWISE from 2014 to 2017", "years"), ("by 2024", "year"), ("Phased on 2017", "year"),
-            ("The 2017 occultation", "year"), ("2014–2024", "years"), ("OS-0014", "case number"), ("Figure 1", "figure number"),
+            ("The 2017 occultation", "year"), ("2014–2024", "years"), ("(case OS-0014)", "case number"), ("Figure 1", "figure number"),
             ("over one day", "the span is checked as dates"), ("Gaia Collaboration 2016, 2026", "citation"),
             ("Gaia Collaboration 2023", "citation"), ("DASCH DR7", "release"), ("Gaia DR4", "release"), ("Gaia DR3", "release"),
             ("SkyMapper DR4", "release"), ("ASASSN-21qj", "name"), ("Sky Patrol V2.0", "product version"),
