@@ -1,7 +1,6 @@
 # H-0028 cloud cost
 
-Project `oddsky-sky-br3c3`, region us-west1. **Nothing beyond the 1% slice has been launched. The whole-sky run waits
-for Alan's go-ahead on the estimate below.**
+Project `oddsky-sky-br3c3`, region us-west1. **The whole-sky run was approved by Alan on 3 December 2026 on the estimate below (revised at the end).**
 
 All dollar figures are computed from job durations and list prices from memory (n2d-standard-4 spot at about $0.06 an
 hour, standard storage $0.02 per GB-month, egress $0.12 per GB). The billing export was not read.
@@ -40,8 +39,16 @@ HTTP 429 to more than 1% of requests.
 CDN at about 27 MB/s each (the whole 7 TB once). The slice showed no throttling at 8. Proposed: start at 16, go to 32
 after the first hour if there is no HTTP 429. No copy of the 7 TB is kept (storing it would cost about $140 a month).
 
+## Revised after the amended task (slice pass 3, 2026-12-03)
+
+The amended rules (amendments A3 and A4: 100 shuffles per star with deep transits, a null realisation, the hole
+tier) took 8,517 task-seconds on the slice against 4,455: 2.37 task-hours per 1%. Whole sky: 222 task-hours = 111
+VM-hours, **$7 to $14 of compute, $12 to $25 in all**, 7 to 9 hours at 32 regions at once. Alan approved the run on
+3 December; the cap of $60 and the stop rules stand.
+
 ## Running total
 
 | date | job | cost |
 |---|---|---|
 | 2026-12-03 | the three slice jobs above | under $0.50 |
+| 2026-12-03 | `oddsky-h0028-slice-c`, third pass: run time 1,357 s, 2.37 task-hours | about $0.10 |

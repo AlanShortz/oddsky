@@ -73,6 +73,7 @@ class Params:
     sample_one_in: int = 400
     plant_limit_mag: float = 20.7
     n_shuffle: int = 100
+    min_event_visits: int = 4          # amendment A4
     shuffle_max: float = 0.02          # amendment A3: at most this share of shuffles as tight as the real event
     # amendment A3: the hole tier, the significance in K4, the split check
     h_min_absent: int = 6
@@ -363,7 +364,19 @@ def find(t, state, r, visit, scans, row_t, scatter: float, bright_mag: float, p:
     for b in bl:
         b.setdefault("n_unmeasured", 0)
     taken = tuple((b["t_quiet_before"], b["t_quiet_after"]) for b in bl if b["candidate"])
-    return bl + holes(t, state, visit, scans, row_t, bright_mag, len(bl), scatter, p, taken)
+    out = bl + holes(t, state, visit, scans, row_t, bright_mag, len(bl), scatter, p, taken)
+    n_deep = int((state == DEEP).sum())
+    for b in out:        # amendment A4: deep transits of the star that are not part of this event
+        b["n_deep_outside"] = n_deep - b["n_deep"]
+        b["significant"] = False
+    return out
+
+
+def significant(b: dict, shuffle_p: float, p: Params = P) -> bool:
+    """Amendment A4: significant in Gaia alone. An isolated event (no deep transit of the star outside it) of at least
+    min_event_visits visits that beats its shuffles."""
+    return bool(b["candidate"] and b["n_deep_outside"] == 0 and b["n_event_visits"] >= p.min_event_visits
+                and shuffle_p <= p.shuffle_max)
 
 
 def best(bl: list[dict], t0: float = -np.inf, t1: float = np.inf) -> dict | None:
@@ -724,8 +737,8 @@ def shuffle_rate(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Pa
 
 def null_pass(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Params = P, zp: float = ZP_G) -> dict:
     """One null realisation of a star (amendment A3): its visits permuted once, then judged exactly as a real star is,
-    shuffle test included. Returns how many candidates of each tier survive. Summed over stars this is the number of
-    chance events expected in the final list."""
+    shuffle test included. Returns how many candidates of each tier come out significant, and every null candidate as a
+    row. Summed over stars this is the number of chance events expected in the list."""
     rng = np.random.default_rng([int(source_id) % 2**63, 28])
     t, f, e = np.asarray(t, float), np.asarray(f, float), np.asarray(e, float)
     timed = np.isfinite(t)
@@ -747,12 +760,13 @@ def null_pass(t, f, e, source_id: int, scans: np.ndarray | None = None, p: Param
     t2, f2, e2 = t2[o], f[o], e[o]
     _, bl = evaluate(t2, f2, e2, sc2, t2, p, zp)
     cand = [b for b in bl if b["candidate"]]
-    out = dict(M=0, X=0, H=0)
+    out = dict(M=0, X=0, H=0, rows=[])
     if cand:
         pv = shuffle_rate(t2, f2, e2, int(source_id) + 1, sc2, p, zp, levels=tuple(b["n_event_visits"] for b in cand),
                           stop_at_first=True)["p"]
         for b, x in zip(cand, pv, strict=True):
-            out[b["tier"]] += int(x <= p.shuffle_max)
+            out[b["tier"]] += int(significant(b, x, p))
+            out["rows"].append({**b, "shuffle_p": x, "significant": significant(b, x, p)})
     return out
 
 

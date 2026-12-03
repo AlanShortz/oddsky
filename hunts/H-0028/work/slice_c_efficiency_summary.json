@@ -1,0 +1,99 @@
+{
+ "run": "slice_c",
+ "trials": 220420,
+ "stars": 44084,
+ "reference_event": {
+  "residual": 0.03,
+  "duration": 100,
+  "trials": 6430,
+  "found": 0.07667185069984447,
+  "found_after_checks": 0.04447900466562986,
+  "by_mag": {
+   "<13": {
+    "trials": 26,
+    "found_after_checks": 0.38461538461538464
+   },
+   "13-15": {
+    "trials": 108,
+    "found_after_checks": 0.24074074074074073
+   },
+   "15-17": {
+    "trials": 465,
+    "found_after_checks": 0.27956989247311825
+   },
+   "17-18": {
+    "trials": 532,
+    "found_after_checks": 0.07706766917293233
+   },
+   "18-19": {
+    "trials": 1008,
+    "found_after_checks": 0.051587301587301584
+   },
+   "19-20": {
+    "trials": 1897,
+    "found_after_checks": 0.014232999472851872
+   },
+   ">20": {
+    "trials": 2394,
+    "found_after_checks": 0.0
+   }
+  },
+  "bright_high_latitude": {
+   "trials": 158,
+   "found_after_checks": 0.3291139240506329
+  }
+ },
+ "null_row": {
+  "trials": 44295,
+  "found": 0.01074613387515521,
+  "worst_mag_cell": 0.03001228124040528,
+  "f7_failed": true
+ },
+ "lost_to_checks": {
+  "k1": 0,
+  "k2": 0,
+  "k3": 107,
+  "k4": 2550,
+  "k10": 1459
+ },
+ "lost_to_shuffle": 2325,
+ "found_by_tier": {
+  "M": 12866,
+  "H": 4319,
+  "X": 1808
+ },
+ "reference_by_mag_and_tier": {
+  "<13|M": 10,
+  "13-15|M": 26,
+  "15-17|M": 126,
+  "15-17|X": 4,
+  "17-18|H": 7,
+  "17-18|M": 28,
+  "17-18|X": 6,
+  "18-19|H": 37,
+  "18-19|M": 5,
+  "18-19|X": 10,
+  "19-20|H": 26,
+  "19-20|X": 1
+ },
+ "recovered": 25064,
+ "tiers": {
+  "M": 16845,
+  "H": 6005,
+  "X": 2214
+ },
+ "all_transits_deleted_share": 0.2853370837492061,
+ "depth_class_migration": {
+  "injected dark": {
+   "dark": 8931,
+   "deep": 3756,
+   "shallow": 2588
+  },
+  "injected deep": {
+   "dark": 2,
+   "deep": 8855,
+   "shallow": 456
+  }
+ },
+ "min_trials_per_cell": 200
+}

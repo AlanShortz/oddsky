@@ -299,4 +299,7 @@ def test_two_unrelated_faint_visits_do_not_beat_their_shuffles_but_an_event_with
     f[np.isin(v, [13])] *= 0.6                       # with an ingress visit and an egress visit it is an event
     f[np.isin(v, [16])] *= 0.5
     b = gd.evaluate(t, f, e)[1][0]
-    assert b["n_event_visits"] == 4 and gd.shuffle_rate(t, f, e, 3, levels=(4,))["p"][0] <= gd.P.shuffle_max
+    p4 = gd.shuffle_rate(t, f, e, 3, levels=(4,))["p"][0]
+    assert b["n_event_visits"] == 4 and p4 <= gd.P.shuffle_max and gd.significant(b, p4)
+    f[np.isin(v, [25])] *= 0.05                      # a deep visit elsewhere: the star is not isolated
+    assert not any(gd.significant(x, 0.0) for x in gd.evaluate(t, f, e)[1])

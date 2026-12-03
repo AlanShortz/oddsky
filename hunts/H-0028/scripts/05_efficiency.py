@@ -58,6 +58,9 @@ def main(root: str, run: str) -> None:
     for c in ("k_fail", "closed"):
         tr[c] = tr[c].fillna(False).astype(bool)
     tr["ok"] = tr.recovered & ~tr.k_fail & (tr.shuffle_p <= 0.02 if "shuffle_p" in tr else True)
+    if "significant" in tr:      # amendment A4
+        tr["ok"] = tr.significant.fillna(False).astype(bool)
+        tr["found_weak"] = tr.recovered & ~tr.k_fail
     tr["ok_closed"] = tr.ok & tr.closed
     tr["ok_dark"] = tr.ok & (tr.depth_class == "dark")
     tr["mag"] = pd.cut(tr.gmag, MAG_EDGES, labels=MAG_NAMES)
