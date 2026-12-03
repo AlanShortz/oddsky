@@ -502,6 +502,35 @@ claims:
   - K68
   author: claude-fable-5.2
   at: '2026-12-02T15:26:43+00:00'
+- id: C39
+  text: 'Geometry, correcting C21 and C28 (referee of the Research Note, 2026-12-02; docs/papers/rnaas_os0014/reviews/referee.md).
+    The two Gaia DR4 ingress transits are 4.2 hr apart and the occulted fraction in G rises from 22% to 39%
+    between them (BP agrees). No straight edge of monotonic opacity can dim a 1.1-1.2 Rsun limb-darkened
+    star that fast below about 12 km/s, so the sharp-edge figure of about 2 km/s from the ASAS-SN points
+    six days apart was a sampling interval, not an ingress time. With 72 days covered, the occulter is at
+    least about 0.5 AU across, and a circular orbit round a 1.1 Msun star has a <= 7 AU (period under about
+    17 yr, most of which the plates exclude). A clumpy or ragged edge relaxes these limits. Recomputed in
+    docs/papers/rnaas_os0014/claims.py.'
+  tag: computed
+  calls: []
+  author: claude-fable-5.2
+  at: '2026-12-02T22:30:00+00:00'
+- id: C40
+  text: 'Corrections from the same review. (1) The ASAS-SN light curve in this case is from the ASAS-SN
+    Photometry Database (asas-sn.osu.edu/photometry), not the first Sky Patrol. Sky Patrol V2.0 reads V
+    = 12.53 before the event too, 0.17 mag brighter than the database, so it may not be photometry of
+    this star alone. (2) Plate ax 488 (C26): eleven of the twelve comparison stars are detected, not all;
+    the ax series misses this star on 14 of its 60 plates with limit >= 14.3 (23%), nearly always with
+    the star detected within 50 days, so the 1924 miss is weak evidence. The 12.9-yr lower limit on a
+    period (C17) falls to 7 yr if only unflagged plate detections count. (3) The SkyMapper g, r and i
+    points of 2017-05-25 carry blend flags from a neighbour 4.2 arcsec away. (4) All five Gaia DR4
+    transits in the event carry bit 7 of phot_ccd_proc_flags: rejected as outliers when the mean
+    photometry was accumulated, which the DR4 data model says does not affect the epoch values. (5)
+    The stacked ASAS-SN limit (C23) is 4.03 to 4.08 mag depending on the error used: quote > 4.0.'
+  tag: computed
+  calls: []
+  author: claude-fable-5.2
+  at: '2026-12-02T22:30:00+00:00'
 hypotheses: []
 predictions:
 - id: P1
