@@ -449,7 +449,7 @@ slice pass was submitted at 18:12:56, and A1 was committed and pushed about half
 had started a task. A2's sentence that A1 was pushed "before the first pass that produced output was submitted" is
 therefore wrong by that half minute; it was pushed before the pass produced anything.
 
-**A6, 2026-12-03, 21:50 UTC, with the whole-sky run 21% done (383 regions, the largest and densest first). Decided
+**A6, 2026-12-03, 21:40 UTC (the commit time; first written as 21:50), with the whole-sky run 21% done (383 regions, the largest and densest first). Decided
 from the null table of those regions, before any event of the run had been checked against a catalogue or an
 outside survey.** Counts are of events A4 calls significant, with the null expectation beside them
 (`scripts/09_select.py`):
