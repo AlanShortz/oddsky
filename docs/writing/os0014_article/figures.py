@@ -181,7 +181,7 @@ def og():
         ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values():
             sp.set_color("#34353a")
-    fig.text(0.035, 0.88, "A star went dark for three months in 2017", color="#f2f2ee", fontsize=30, fontweight="bold", va="center")
+    fig.text(0.035, 0.88, "A star nearly vanished for two months in 2017", color="#f2f2ee", fontsize=28, fontweight="bold", va="center")
     fig.savefig(O + "og.png", dpi=100, facecolor="#0b0b0c")
     plt.close(fig)
 
