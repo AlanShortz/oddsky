@@ -430,6 +430,44 @@ class Toolbox:
         return self._log(s, "periodogram", dict(case=case, series=series, min_period=min_period,
                                                  max_period=max_period, start=start, end=end), out)
 
+    def sector_replication(self, case: str, series: str = "TESS", min_period: float = 0.2,
+                           max_period: float = 13.0, fap: float = 1e-6, tolerance: float = 0.05) -> dict:
+        """Does a periodic signal reproduce in independent sectors? Sectors (cameras) are ordered in time;
+        odd ones are the discovery half, even ones the confirmation half. A period found in >= 2 discovery
+        sectors (Lomb-Scargle peak, false-alarm probability < fap, within tolerance of P, P/2 or 2P) is
+        reproduced if >= 2 confirmation sectors show it too. Independent sectors are fresh data: in
+        Project Frontier (E7, E10) this separated real rotators from in-sample flukes."""
+        from astropy.timeseries import LombScargle
+        s = self.store(case)
+        df = self._frame(s, series)
+        secs = []
+        for cam, g in df.groupby("camera") if "camera" in df else []:
+            g = g[np.isfinite(g.mag)]
+            if len(g) < 300:
+                continue
+            t, y = g.t_mjd.to_numpy(), g.mag.to_numpy()
+            ls = LombScargle(t, y)
+            f, pw = ls.autopower(minimum_frequency=1 / max_period, maximum_frequency=1 / min_period, samples_per_peak=10)
+            i = int(np.argmax(pw))
+            secs.append({"sector": str(cam), "t_mid": float(np.median(t)), "period": float(1 / f[i]),
+                         "fap": float(ls.false_alarm_probability(pw[i]))})
+        secs.sort(key=lambda x: x["t_mid"])
+
+        def match(p, q):
+            return any(abs(p / (q * m) - 1) < tolerance for m in (1.0, 0.5, 2.0))
+        disc, conf = secs[0::2], secs[1::2]
+        sig = [x for x in disc if x["fap"] < fap]
+        best = max(sig, key=lambda x: sum(match(o["period"], x["period"]) for o in sig), default=None)
+        n_disc = sum(match(o["period"], best["period"]) for o in sig) if best else 0
+        n_conf = sum(x["fap"] < fap and match(x["period"], best["period"]) for x in conf) if best else 0
+        verdict = ("too few sectors" if len(secs) < 4 else "no candidate" if n_disc < 2
+                   else "reproduced" if n_conf >= 2 else "not reproduced")
+        out = {"verdict": verdict, "period": best["period"] if best and n_disc >= 2 else None,
+               "discovery_sectors_agreeing": n_disc, "confirmation_sectors_agreeing": n_conf,
+               "sectors": [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in x.items()} for x in secs]}
+        return self._log(s, "sector_replication", dict(case=case, series=series, min_period=min_period,
+                                                       max_period=max_period, fap=fap, tolerance=tolerance), out)
+
     def find_excursions(self, case: str, series: str, baseline_days: float = 300.0, k_sigma: float = 4.0,
                         min_depth: float = 0.05, start: float | str | None = None,
                         end: float | str | None = None) -> dict:
@@ -519,12 +557,23 @@ class Toolbox:
 
     def add_hypothesis(self, case: str, klass: str, statement: str, supports: list[str] | None = None,
                        conflicts: list[str] | None = None, would_falsify: str = "",
-                       confidence: float | None = None) -> dict:
+                       confidence: float | None = None, skeptic_override: str = "") -> dict:
         """Propose an explanation. klass from list_classes(). List claim ids that support it and that are
-        in tension with it, and say what observation would falsify it."""
+        in tension with it, and say what observation would falsify it.
+
+        Skeptic gate: while the Skeptic reports a hard failure (status "fail"), an astrophysical class
+        with confidence above 0.2 is refused unless skeptic_override explains why the failure does not
+        apply. In blind trials (Project Frontier E7), investigators overrode Skeptic failures on planted
+        spacecraft-systematics dips in 4 of 8 runs; the gate would have stopped all 8."""
         if klass not in CLASSES:
             raise ValueError(f"klass must be one of {list(CLASSES)}")
         s = self.store(case)
+        if klass not in NON_ASTRO and (confidence is None or confidence > GATE_CONFIDENCE):
+            fails = [f"{ch.get('id')}: {ch.get('title')}" for ch in _skeptic.run(s).get("checks", []) if ch.get("status") == "fail"]
+            if fails and not skeptic_override.strip():
+                raise ValueError("the Skeptic reports hard failures " + "; ".join(fails) + f". An astrophysical "
+                                 f"hypothesis above confidence {GATE_CONFIDENCE} needs skeptic_override='<why these do not "
+                                 "explain the signal>', or record the artifact class instead.")
         c = s.load()
         ids = {cl.id for cl in c.claims}
         bad = [x for x in (supports or []) + (conflicts or []) if x not in ids]
@@ -538,7 +587,10 @@ class Toolbox:
                        author=self.author)
         c.hypotheses.append(h)
         s.save(c)
-        return self._log(s, "add_hypothesis", dict(case=case, id=h.id, klass=klass), {"hypothesis": h.id})
+        params = dict(case=case, id=h.id, klass=klass)
+        if skeptic_override.strip():
+            params["skeptic_override"] = skeptic_override.strip()
+        return self._log(s, "add_hypothesis", params, {"hypothesis": h.id})
 
     def update_hypothesis(self, case: str, hypothesis: str, status: str, confidence: float | None = None,
                           reason: str = "") -> dict:
@@ -718,9 +770,12 @@ def evaluate(check: Check, frame: Callable[[str], pd.DataFrame]):
 
 
 OPEN_TOOLS = ["list_cases", "list_classes", "case_overview", "get_lightcurve", "describe_series", "compare_windows",
-              "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
+              "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "sector_replication", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
               "skeptic_report", "add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction",
               "open_case", "literature", "prior_art"]
+NON_ASTRO = {"normal", "artifact_instrumental", "artifact_blend"}
+GATE_CONFIDENCE = 0.2
+
 BLIND_TOOLS = [t for t in OPEN_TOOLS if t not in ("check_prediction", "open_case", "literature", "prior_art")]
 
 
