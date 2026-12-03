@@ -49,7 +49,7 @@ except ImportError:
 BASE = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/"
 AGENT = "oddsky-h0028/1 (research; https://oddsky.ai)"
 COLS = ["source_id", "transit_id", "g_obs_time", "g_flux", "g_flux_error", "bp_flux", "bp_flux_error", "rp_flux",
-        "rp_flux_error", "g_n_obs", "transit_acq_flags", "transit_proc_flags"]
+        "rp_flux_error", "g_n_obs", "transit_acq_flags", "transit_proc_flags", "bp_obs_time", "rp_obs_time"]
 MAX_TAIL = 6_000_000      # rows carried to the next file so that no sky cell is cut (finer cells if the tail is longer)
 STATS = {"http_429": 0, "http_retries": 0, "md5_failures": 0, "bytes": 0, "s_download": 0.0}
 
@@ -146,7 +146,10 @@ class Region:
                       shuffle_stars=0)
 
     def chunk(self, d: dict) -> None:
-        order = np.lexsort((d["g_obs_time"], d["source_id"]))
+        # a row whose G was not measured has no G time: it is still a row (not an absence), timed by BP or RP
+        g_time = d["g_obs_time"].astype(float)
+        d["row_time"] = np.where(np.isfinite(g_time), g_time, np.where(np.isfinite(d["bp_obs_time"]), d["bp_obs_time"], d["rp_obs_time"]))
+        order = np.lexsort((d["row_time"], d["source_id"]))
         d = {c: v[order] for c, v in d.items()}
         sid_u, start, count = np.unique(d["source_id"], return_index=True, return_counts=True)
         star = np.repeat(np.arange(len(sid_u)), count)
@@ -183,6 +186,7 @@ class Region:
                 f, e, t = d["g_flux"].astype(float), d["g_flux_error"].astype(float), d["g_obs_time"].astype(float)
                 tab = gd.star_table(star, t, f, e, len(sid_u))
 
+        row_t = d["row_time"].astype(float)
         field = gd.Field(sid_u, start, count, t, f, tab, self.zp)
         gmag = field.gmag
         bad = gd.BadTimes(t, tab["state"])
@@ -202,7 +206,7 @@ class Region:
 
         def table(i, **extra):
             r = rows_of(i)
-            return pd.DataFrame({**{c: d[c][r] for c in COLS}, "g_flux": f[r], "g_flux_error": e[r], **extra})
+            return pd.DataFrame({**{c: d[c][r] for c in COLS[:12]}, "g_flux": f[r], "g_flux_error": e[r], "row_time": row_t[r], **extra})
 
         def checks(i, sc, tt, ff, state, bpp, rpp, b):
             inb = (tt >= b["t_first"]) & (tt <= b["t_last"])
@@ -219,7 +223,7 @@ class Region:
         for i in cand:
             r = rows_of(i)
             sc = field.scans(i)
-            bl = gd.blocks(t[r], tab["state"][r], tab["r"][r], tab["visit"][r], sc["scans"], t[r], float(tab["scatter"][i]))
+            bl = gd.blocks(t[r], tab["state"][r], tab["r"][r], tab["visit"][r], sc["scans"], row_t[r], float(tab["scatter"][i]))
             if not bl:
                 continue
             sh_m = sh_x = np.nan
@@ -246,10 +250,10 @@ class Region:
                 continue
             r = rows_of(i)
             sc = field.scans(i)
-            ab = gd.absences(sc["scans"], t[r])
+            ab = gd.absences(sc["scans"], row_t[r])
             bl0 = []
             if s[i] and tab["n_deep"][i] > 0:
-                bl0 = gd.blocks(t[r], tab["state"][r], tab["r"][r], tab["visit"][r], sc["scans"], t[r], float(tab["scatter"][i]))
+                bl0 = gd.blocks(t[r], tab["state"][r], tab["r"][r], tab["visit"][r], sc["scans"], row_t[r], float(tab["scatter"][i]))
             n12 = int(np.searchsorted(field.sid >> 35, sid_u[i] >> 35, "right") - np.searchsorted(field.sid >> 35, sid_u[i] >> 35, "left"))
             star_row = dict(
                 source_id=int(sid_u[i]), region=self.name, chunk=ci, searched=bool(s[i]), gmag=float(gmag[i]),
@@ -278,7 +282,7 @@ class Region:
                 one = gd.star_table(np.zeros(len(t2), np.int64), t2, f2, e2, 1)
                 bl = []
                 if one["searched"][0] and one["n_deep"][0] > 0:
-                    bl = gd.blocks(t2, one["state"], one["r"], one["visit"], sc["scans"], t2, float(one["scatter"][0]))
+                    bl = gd.blocks(t2, one["state"], one["r"], one["visit"], sc["scans"], row_t[r][keep], float(one["scatter"][0]))
                 hit = gd.best(bl, ev["t_mid"] - ev["duration"] / 2, ev["t_mid"] + ev["duration"] / 2)
                 rec = dict(source_id=int(sid_u[i]), region=self.name, draw=draw, **ev, gmag=star_row["gmag"],
                            n_visits=star_row["n_visits"], n_cell12=n12, n_comp=sc["n_comp"], scatter=star_row["scatter"],

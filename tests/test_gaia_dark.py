@@ -205,7 +205,11 @@ def test_cloud_task_chunk_finds_a_dark_star_and_hides_its_plants(tmp_path):
          "bp_flux": (0.4 * flux).ravel().astype(np.float32), "bp_flux_error": np.full(n * len(t), 100, np.float32),
          "rp_flux": (0.6 * flux).ravel().astype(np.float32), "rp_flux_error": np.full(n * len(t), 100, np.float32),
          "g_n_obs": np.full(n * len(t), 9), "transit_acq_flags": np.zeros(n * len(t), int),
-         "transit_proc_flags": np.zeros(n * len(t), int)}
+         "transit_proc_flags": np.zeros(n * len(t), int), "bp_obs_time": np.tile(t, n), "rp_obs_time": np.tile(t, n)}
+    d["g_obs_time"] = d["g_obs_time"].copy()
+    unmeasured = np.flatnonzero(d["source_id"] == sid[9])[3]          # a row with no G: still a row, not an absence
+    d["g_obs_time"][unmeasured] = np.nan
+    d["g_flux"][unmeasured] = np.nan
     salt = next(s for s in (f"s{k}" for k in range(100000))
                 if sum(gd.plant_event(s, int(x)) is not None for x in sid) >= 1)
     reg = job.Region("TEST", gd.ZP_G, salt)
@@ -219,4 +223,21 @@ def test_cloud_task_chunk_finds_a_dark_star_and_hides_its_plants(tmp_path):
     plants = pd.read_parquet(tmp_path / "sealed/plants/region=TEST.parquet")
     assert len(plants) >= 1 and not (tmp_path / "out/plants").exists()
     assert "salt" not in (tmp_path / "out/reports/region=TEST.json").read_text()
+    assert gd.shuffle_rate(np.r_[t, np.nan], np.r_[flux[5], np.nan], np.full(len(t) + 1, 200.0), 1, np.c_[t, t])[0] >= 0
     assert reg.n["searched"] == n and len(pd.read_parquet(tmp_path / "out/lightcurves/region=TEST.parquet")) >= len(t) - 5
+
+
+def test_position_from_source_id():
+    # OS-0014 is Gaia DR4 6733428488637673984; its position is in its case file
+    ra, dec = gd.cell_radec([6733428488637673984, 420785642573832576])
+    from pathlib import Path
+
+    import yaml
+    case = yaml.safe_load((Path(__file__).parents[1] / "cases/OS-0014/case.yaml").read_text())
+    pos = case.get("target", case)
+    ra0, dec0 = float(pos.get("ra", pos.get("ra_deg"))), float(pos.get("dec", pos.get("dec_deg")))
+    assert abs(dec[0] - dec0) < 0.02 and abs((ra[0] - ra0) * np.cos(np.radians(dec0))) < 0.02
+    from astropy import units as u
+    from astropy.coordinates import SkyCoord
+    g = SkyCoord(ra[1] * u.deg, dec[1] * u.deg).galactic
+    assert abs(g.l.deg - 117.2) < 0.2 and abs(g.b.deg + 6.1) < 0.2     # as its finder gave it

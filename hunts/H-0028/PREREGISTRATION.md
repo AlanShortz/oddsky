@@ -316,4 +316,20 @@ tool). The reviewer's estimate that Josh's star may be untestable by cadence sta
 
 ## Amendments
 
-None yet.
+**A1, 2026-12-03, about 18:15 UTC, after the merge (commit `919edf3`, merged as `be2c3c5`) and before the slice was
+searched.** What had been seen: one file (`region=2220`, file 1) run on a laptop as a test of the code: 48,073
+searched stars, 84 blocks, no candidate; the flux ratios of three of its stars with tier M blocks that failed the
+quiet rules were printed (all three flip between two levels, the pattern of a pair resolved at some scan angles); the
+detection share by magnitude of its 138 sample sources. And the first three minutes of a cloud run that was then
+cancelled: row counts per file and a warning. Neither control's region had produced any output.
+
+- *A code fix, no rule changed.* A row whose G flux was not measured has no `g_obs_time` either, so the code could
+  not see that the row existed and would have counted it as an absence, against section 2. Such rows are now timed by
+  `bp_obs_time`, else `rp_obs_time`. The shuffle control ignores rows with no time.
+- *Order of the two passes over the slice.* The first pass plants the blind events and makes the injections that use
+  the plants' loss rule (for F2). The detection curve is measured from it. A second pass, with no planted events,
+  makes the injections of section 6 with that curve; its candidate list is the clean one.
+- *The zero point.* Region 2220's `g_mag` and `g_flux` give 25.624, not DR3's 25.687. Magnitudes use each region's own.
+- *Named controls.* `work/controls_gsa.csv`: 82 Gaia Science Alerts published before 20 January 2020 with a historic
+  magnitude and an alert at least 1.5 mag fainter (of 10,973 published by then, 3,610 with a historic magnitude).
+  `work/controls_memory.csv`: the 33 names of section 5.4(b).
