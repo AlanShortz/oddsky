@@ -333,3 +333,20 @@ cancelled: row counts per file and a warning. Neither control's region had produ
 - *Named controls.* `work/controls_gsa.csv`: 82 Gaia Science Alerts published before 20 January 2020 with a historic
   magnitude and an alert at least 1.5 mag fainter (of 10,973 published by then, 3,610 with a historic magnitude).
   `work/controls_memory.csv`: the 33 names of section 5.4(b).
+
+**A2, 2026-12-03, about 19:10 UTC, after both passes over the slice. A record of results, and no rule changed.**
+Amendment A1 was pushed to GitHub (commit `b4b2b70`) before the first pass that produced output was submitted, and
+reached `main` with this one. What the slice showed against sections 9 and 10 (`README.md` has the numbers):
+
+- F1 did not happen: both controls pass. F2 did not happen. F7 did not happen.
+- **F3 happened.** The shuffle control expects 495 chance tier M candidates and the search returned 523. As written,
+  tier M on the slice is mostly stars with several unrelated faint visits, two of which happen to be neighbours. The
+  cuts of section 3 are therefore not yet a usable search, and the whole-sky run is not launched on them.
+- Two changes are **proposed and not adopted**; adopting either is an amendment made after a failure and will say so:
+  (1) a candidate must come from a star none of whose shuffles gives a candidate (22 of the 236 blocks that pass
+  K1 to K4 on the slice, both controls among them; it has to be applied to the injections too, and with more than 20
+  shuffles); (2) K4 should ask that the neighbour's gain be significant against the neighbour's own scatter: as
+  written it fails 281 of 524 candidates and removed 4,509 of 19,059 recovered injections, nearly all in crowded
+  cells where some brighter neighbour is always up by more than a faint star has lost.
+- The forecast of section 9 that both controls would pass on the first run (0.45) came true. The forecast of 3,000 to
+  100,000 whole-sky candidates before K5 to K8 is consistent with the slice (524 in 1.06% of the bytes: about 49,000).

@@ -1,0 +1,182 @@
+{
+ "run": "slice_b",
+ "regions": 21,
+ "files": 355,
+ "bytes": 75259536848,
+ "rows": 1288640301,
+ "sources": 29012177,
+ "searched": 17701916,
+ "stars_with_deep": 28587,
+ "blocks": 36360,
+ "stars_with_blocks": 28587,
+ "tiers_all_blocks": {
+  "none": 32349,
+  "M": 3316,
+  "S": 687,
+  "X": 8
+ },
+ "candidates": 524,
+ "candidate_stars": 465,
+ "candidates_by_tier": {
+  "M": 523,
+  "X": 1
+ },
+ "candidates_by_depth": {
+  "deep": 436,
+  "shallow": 57,
+  "dark": 31
+ },
+ "candidates_closed": 305,
+ "candidates_variable_baseline": 111,
+ "checks": {
+  "k1": {
+   "pass": 515,
+   "untestable": 9
+  },
+  "k2": {
+   "pass": 524
+  },
+  "k3": {
+   "untestable": 463,
+   "pass": 46,
+   "fail": 15
+  },
+  "k4": {
+   "fail": 281,
+   "pass": 243
+  }
+ },
+ "candidates_passing_k1_k4": 236,
+ "passing_by_tier": {
+  "M": 235,
+  "X": 1
+ },
+ "passing_fainter_than_g20": 3,
+ "shuffle": {
+  "stars": 12104,
+  "expected_m": 495.25,
+  "expected_x": 0.6000000000000001,
+  "note": "expected chance candidates, to compare with candidates_by_tier (failure F3 at 20%)"
+ },
+ "repeaters": 868,
+ "tier_s_blocks": 687,
+ "seconds": {
+  "total": 3980.9325547218323,
+  "process": 3039.6085257530212,
+  "download": 2746.3028943538666,
+  "longest_task": 404.9113368988037
+ },
+ "http": {
+  "retries": 9,
+  "status_429": 0,
+  "md5_failures": 7
+ },
+ "zero_point": {
+  "min": 25.62371519851107,
+  "max": 25.623715201684927
+ },
+ "planting": false,
+ "code": [
+  "h0028a"
+ ],
+ "controls": {
+  "OS-0014": {
+   "source_id": "6733428488637673984",
+   "blocks": 1,
+   "rows": [
+    {
+     "source_id": 6733428488637673984,
+     "region": "B22320",
+     "gmag": 12.4460846848,
+     "tier": "M",
+     "closed": true,
+     "depth": 0.0032262814,
+     "depth_class": "dark",
+     "variable_baseline": false,
+     "t_first_deep": 2670.1017678697,
+     "t_last_deep": 2686.3585257795,
+     "t_first_down": 2670.1017678697,
+     "t_last_down": 2686.3585257795,
+     "t_quiet_before": 2635.8677113066,
+     "t_quiet_after": 2858.7773946064,
+     "n_block": 4,
+     "n_down": 3,
+     "n_deep": 3,
+     "n_deep_visits": 2,
+     "n_absent": 1,
+     "span_deep": 16.2567579098,
+     "n_bridged": 0,
+     "n_valid": 46,
+     "n_visits": 28,
+     "n_quiet": 42,
+     "quiet_fraction": 1.0,
+     "quiet_of_all": 0.9130434783,
+     "scatter": 0.0286069283,
+     "n_blocks": 1,
+     "n_comp": 17,
+     "comp_radius": 5.8309518948,
+     "n_cell12": 68,
+     "loss": 0.0625,
+     "k1": "pass",
+     "k2": "pass",
+     "k3": "pass",
+     "k4": "pass",
+     "k3_xp_ratio": 0.0029615307,
+     "k_fail": false,
+     "shuffle_m": 0.0,
+     "shuffle_x": 0.0
+    }
+   ],
+   "passes": true
+  },
+  "Josh's star": {
+   "source_id": "420785642573832576",
+   "blocks": 1,
+   "rows": [
+    {
+     "source_id": 420785642573832576,
+     "region": "02322",
+     "gmag": 17.8178026683,
+     "tier": "M",
+     "closed": false,
+     "depth": 0.1321026113,
+     "depth_class": "deep",
+     "variable_baseline": false,
+     "t_first_deep": 3563.5001313947,
+     "t_last_deep": 3580.3383223846,
+     "t_first_down": 3563.5001313947,
+     "t_last_down": 3580.3383223846,
+     "t_quiet_before": 3518.6731454368,
+     "t_quiet_after": null,
+     "n_block": 11,
+     "n_down": 8,
+     "n_deep": 8,
+     "n_deep_visits": 2,
+     "n_absent": 1,
+     "span_deep": 16.8381909899,
+     "n_bridged": 0,
+     "n_valid": 130,
+     "n_visits": 57,
+     "n_quiet": 119,
+     "quiet_fraction": 1.0,
+     "quiet_of_all": 0.9153846154,
+     "scatter": 0.0150256574,
+     "n_blocks": 1,
+     "n_comp": 30,
+     "comp_radius": 1.4142135624,
+     "n_cell12": 16,
+     "loss": 0.0215053763,
+     "k1": "pass",
+     "k2": "pass",
+     "k3": "pass",
+     "k4": "pass",
+     "k3_xp_ratio": 0.1217532979,
+     "k_fail": false,
+     "shuffle_m": 0.0,
+     "shuffle_x": 0.0
+    }
+   ],
+   "passes": true
+  }
+ }
+}
