@@ -142,7 +142,7 @@ explained by any catalogue.**
 
 OS-0014 may be the first result here of a genuinely new event. No professional astronomer has reviewed it yet, and a
 spectrum is the next test. The story in plain words:
-[A star went dark for three months in 2017](https://alanshortz.com/writing/a-star-went-dark-for-three-months/).
+[A Sun-sized star nearly vanished for two months in 2017. I don't know why.](https://alanshortz.com/writing/a-star-went-dark-for-three-months/).
 The pipeline also caught our own false positive before the internet did. Feynman would have liked that part best.
 
 ## Strange Stars Trial 001
