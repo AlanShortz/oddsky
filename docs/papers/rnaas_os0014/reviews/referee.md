@@ -249,3 +249,54 @@ document-sha256: 06d7e28d807ae7c0b3f39f6630e9aa02d5efaf97f7b9b4f0ba319203d506501
 - Gaia DR4's non-single-star, orbit and variability tables are still unqueried (archive error 429). The text claims only "not listed in SIMBAD or VSX" and "probably a close binary", which do not depend on them; a listing there would be worth one clause.
 - The condition from the v3 re-check stands: `ACKNOWLEDGMENTS.md` and the receipts must be committed and pushed before submission, since the note says they are in the repository.
 - The limits listed under the v5 re-check stand (DR4 error-correction section not read; `speed_bound.py` not rerun here; outside model's report not read).
+
+## Re-check of v7
+
+**Verdict: FIX THEN SUBMIT (three words).**
+
+re-checked-sha256: 216a3674a694f20397c604beb749a714e019b6a7a25934c9ac82105cc87a8173
+
+### Must change
+
+**"with a short-timescale amplitude of 6.23 mag and no period or orbit."**
+"No period" is contradicted by the table the same clause cites. `vari_short_timescale` gives this star `frequency` = 40.056 d⁻¹ (a 36-minute period) beside the 6.23 mag amplitude (`data/gaia_dr4_vari_short_timescale.csv`). The value is surely spurious, from 46 transits with one event, but the catalogue lists it and a reader who opens the row will see it. What the tables support is that no eclipsing-binary, rotation or orbit table has the star. claims.py tests the phrase against the `in_vari_*` membership flags, so it passes while the frequency is there. Replace "and no period or orbit" with (one word shorter):
+
+> and no orbital solution
+
+### Checked and correct
+
+- **Hash**: verified with shasum.
+- **"DR4 flags the star as a variable, class eclipsing binary (probability 0.96 …)"**: `classifier_best_class_name` ECL, probability 0.9556; `prob_ea_eb` 0.807. The `gaia_source` row has phot_variable_flag VARIABLE and best class ECL. Fairly worded: it reports the label and does not adopt it.
+- **"from 43 transits that omit the three deep ones"**: `vari_summary` has num_selected_g_fov = 43 of the 46, faintest 13.008, which is the second ingress transit; the three at G = 18.66–18.68 are the ones missing. `in_vari_classifier_result` is true, so the classifier worked from that series. The sentence matters and is right: the label rests on the two ingress points, not on the event.
+- **"short-timescale amplitude of 6.23 mag"**: 6.2298, from all 46 transits.
+- **No orbit**: `in_vari_eclipsing_binary`, `in_vari_rotation_modulation` and `in_vari_compact_companion` are false. The empty non-single-star and orbit tables are as recorded in `TABLES_2026-12-02.md`; no file can show an absent row, so that part rests on the record.
+- **Abstract, "Gaia DR4 flags the star as an eclipsing variable, and its radial velocities suggest a close binary."** Accurate. `vari_rad_vel_statistics` (range 55.6 km s⁻¹ over 14, scatter 2.08 times the errors) agrees with the note's own numbers.
+- **"not listed in SIMBAD or VSX"**: still true and still fair. It is a statement about those two catalogues, and the DR4 label, published today, is disclosed four paragraphs later.
+- **Shortened Geometry sentence** ("The slower ASAS-SN ingress … is no firmer: a binary orbit wider than the star supplies that too."): same content as v6.
+- **Cuts**: "(an upper limit)" without its reason, the Sky Patrol sentence without "constant to 0.01 mag", and the abstract without the distance are all still true. The dropped sentence "The edge of the occulter reddens; its body does not." leaves the two facts it summarised in place.
+- **Words**: abstract 147 (limit 150). Title 13, body 1,009, caption 56, acknowledgments 81, references 173, three headers: 1,335 (limit 1,350). After the fix: 1,334.
+- **paper-check**: 114 recomputed, 7 external, 0 failures. The new classifier and transit-count checks test what the sentences say. The "no period or orbit" check does not (above).
+
+### Limits of this re-check
+
+- I read the stored rows, not the archive. The `vari_*` rows came from the Potsdam mirror according to the record.
+- Limits listed under the v5 and v6 re-checks stand.
+
+## Re-check of v8
+
+**Verdict: SUBMIT.** Nothing in the text must change.
+
+document-sha256: d9020bfc1e95b5fc0a2c8723bb00af51d6cf7bee1966e41cb051d6be1b148ce1
+
+### What I checked
+
+- **Hash**: verified with shasum.
+- **Scope of the change.** HEAD holds v6 (hash 06d7e28d…, confirmed). `git diff HEAD` shows the v7 changes reviewed above and nothing else, with the last clause of the Gaia DR4 paragraph now reading "and no orbital solution". The v7 text itself was never committed, so I compared against v6 plus my v7 notes, not against a stored v7.
+- **The fix**: "no orbital solution" is what the tables support (no row in the eclipsing-binary, rotation, non-single-star or orbit tables) and no longer denies the short-timescale frequency.
+- **Words**: abstract 147 (limit 150); everything else 1,334 (limit 1,350).
+- **paper-check**: 114 recomputed, 7 external, 0 failures on this hash.
+
+### Limits of this sign-off
+
+- The empty Gaia DR4 orbit tables rest on the record in `cases/OS-0014/predictions/dr4/TABLES_2026-12-02.md`; I read stored rows, not the archive.
+- Limits listed under the v5, v6 and v7 re-checks stand, including the author's condition that the acknowledgment texts and receipts be pushed before submission.

@@ -105,8 +105,8 @@ explained by any catalogue.**
   know why the two ASAS-SN products disagree. Gaia DR4 (2 December 2026) has the star at 0.33% of its normal light at
   three transits, with its colour unchanged; our sealed forecast had favoured Gaia missing it, and was wrong
   ([grade](cases/OS-0014/predictions/dr4_occultation_grade.md)). Afterwards a warm infrared glow
-  appeared, and it was still there in 2024. As far as SIMBAD, VSX, the alert streams and the literature show, nobody has
-  reported it. In [OS-0013](cases/OS-0013), a K dwarf grew ~1000 K dust between two visits in 2018.
+  appeared, and it was still there in 2024. SIMBAD, VSX, the alert streams and the literature have nothing on it; Gaia DR4's own
+  classifier flags the star as an eclipsing variable, with no orbital solution. In [OS-0013](cases/OS-0013), a K dwarf grew ~1000 K dust between two visits in 2018.
 - **Hunt H-0004, stars that go dark** ([hunts/H-0004](hunts/H-0004)): the 2,356 WISE-selected R CrB candidates of Tisserand+2020,
   re-examined in 2018-2026 ZTF and ATLAS data for their first recorded decline. The classifier was calibrated on real R CrB stars
   first (14 of 14 that declined, 0 of 12 that never do). In the north every star that fades like an R CrB star and is bright enough

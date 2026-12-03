@@ -41,7 +41,7 @@ def build(c):
     v2 = c.table("data/asassn_skypatrol_v2.csv")
 
     # --- the star (Gaia DR3 source row, as stored in the case)
-    for phrase in ("(G = 12.46, d ≈ 420 pc)", "G = 12.46, BP−RP"):
+    for phrase in ("(G = 12.46)", "G = 12.46, BP−RP"):
         c.number(phrase, src.G)
     c.number("BP−RP = 0.80", src.bp_rp)
     c.number("ϖ = 2.35 mas", src.parallax_mas)
@@ -125,7 +125,6 @@ def build(c):
     c.every("at most 0.3–0.7% of normal flux", [0.3 <= nightly.min() < 0.4, 0.6 < nightly.max() <= 0.7])
     for phrase in ("c and o from MJD 57856 to 57911", "occulted from MJD 57856 to 57911"):
         c.every(phrase, [round(deepn.t_mjd.min()) == 57856, round(deepn.t_mjd.max()) == 57911])
-    c.external("neighbours within 6″ carry 0.5%", f"{CASE} claim C27 (Gaia neighbours within 6.1″: 0.54% of the G flux)")
     eg = pct[(pct.band == "ATLAS_o") & pct.t_mjd.between(57922, 57927)].groupby("night").agg(t=("t_mjd", "mean"), pct=("pct", "median"))
     c.number("22% of normal on MJD 57922.5", eg.pct.iloc[0])
     c.number("on MJD 57922.5", eg.t.iloc[0])
@@ -178,11 +177,19 @@ def build(c):
     after = g[g.mjd > 57950]
     c.number("by 0.037 mag in Gaia G", bg - after.g_mag.median())
 
+    cls = c.table("data/gaia_dr4_vari_classifier_result.csv").iloc[0]
+    vs = c.table("data/gaia_dr4_vari_summary.csv").iloc[0]
+    st = c.table("data/gaia_dr4_vari_short_timescale.csv").iloc[0]
+    c.every("class eclipsing binary (probability 0.96", [cls.classifier_best_class_name == "ECL", round(cls.classifier_best_class_prob, 2) == 0.96])
+    c.every("from 43 transits that omit the three deep ones", [vs.num_selected_g_fov == 43, vs.max_mag_g_fov < 13.1, len(deep) == 3, len(g) - vs.num_selected_g_fov == 3])
+    c.number("short-timescale amplitude of 6.23 mag", st.amplitude_estimate)
+    c.every("no orbital solution", [not vs.in_vari_eclipsing_binary, not vs.in_vari_rotation_modulation, not vs.in_vari_compact_companion])
+    c.external("flags the star as an", "cases/OS-0014/predictions/dr4/TABLES_2026-12-02.md: gaia_source.phot_variable_flag = VARIABLE; the orbit tables return no row")
+
     # --- ASAS-SN Sky Patrol V2.0
     vv = v2[v2.band == "V"]
     w = vv[vv.t_mjd.between(57839, 57912)]
     c.number("returns V = 12.53", w.mag.median())
-    c.every("constant to 0.01 mag", [w.mag.std() < 0.015, (w.mag - w.mag.median()).abs().max() < 0.03, len(w) >= 17])
     c.number("0.17 mag brighter than the database before the event", v0 - vv[vv.t_mjd < 57829].mag.median())
     c.ignore("The four other data sets", "ATLAS, SkyMapper, NEOWISE and Gaia DR4, each checked above")
 
@@ -205,17 +212,16 @@ def build(c):
     # what holds whether or not the star is a binary: normal on the last pre-event epoch, more than 94% occulted on the first limit
     first = lim.sort_values("t_mjd").iloc[0]
     span_d = first.t_mjd - pre.t_mjd.max()
-    c.every("at least 94% occulted", [round(blocked(first.mag)) == 94])
-    c.number("within 10.9 days", span_d)
+    c.number("in 10.9 days", span_d)
     slow = []
     for u in (0.0, 0.7):
         k = next(k for k in range(1, 1100) if most_dimming(u, k)[0] >= 0.92)
         slow.append(k * most_dimming(u, 1)[1])
     c.every("at least 1.6 stellar radii", [1.55 < min(slow) < 1.7])
     v_slow = min(slow) * 1.1 * R_SUN_KM / (span_d * 86400)
-    c.every("(≳ 1 km s⁻¹)", [1.0 < v_slow < 1.6])
+    c.every("≳ 1 km s⁻¹) is no firmer", [1.0 < v_slow < 1.6])
     orbit_diam = 2 * (43 / 2) * 1.9 * 86400 / (2 * np.pi) / (1.15 * R_SUN_KM)      # K = half the RV range, P = 1.9 d, in stellar radii
-    c.every("a binary orbit wider than the star could supply that", [orbit_diam > 1.0])
+    c.every("a binary orbit wider\nthan the star supplies that too", [orbit_diam > 1.0])
     rv = c.table("data/gaia_dr4_epoch_rv.csv", dtype={"source_id": "int64", "transit_id": "int64"})
     rv = rv[rv.rv_validity_flag].assign(mjd=lambda d: d.obs_time_rv + T_DR4)
     c.number("has 14 epoch radial", len(rv))
@@ -277,7 +283,7 @@ def build(c):
 
     # --- not results
     for phrase, why in (
-            ("DRAFT v6", "draft label"), ("A three-month, near-total", "title; the duration is checked in the text"),
+            ("DRAFT v8", "draft label"), ("A three-month, near-total", "title; the duration is checked in the text"),
             ("6733428488637673984", "identifier"),
             ("18ʰ33ᵐ06.21ˢ", "coordinate"), ("−36°07′13.05″", "coordinate"), ("in 2017", "year of the event"),
             ("occulted in 2017", "year"), ("4.6 µm", "band wavelength"), ("3.4 µm", "band wavelength"),
