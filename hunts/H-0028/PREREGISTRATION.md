@@ -350,3 +350,50 @@ reached `main` with this one. What the slice showed against sections 9 and 10 (`
   cells where some brighter neighbour is always up by more than a faint star has lost.
 - The forecast of section 9 that both controls would pass on the first run (0.45) came true. The forecast of 3,000 to
   100,000 whole-sky candidates before K5 to K8 is consistent with the slice (524 in 1.06% of the bytes: about 49,000).
+
+**A3, 2026-12-03, about 20:30 UTC. Changes made after failure F3, with Alan's go-ahead on the four decisions put to
+him at gate (b). Everything in A2 and in the README's slice results was known when these were written, and so were
+the transits of both controls. From here on both controls are design controls: they show the code runs.** The new
+rules were also tried on one file (`region=2220`, file 1, which holds neither control) before this was written, and
+one of them was changed because of what that file showed (the second item under 2). On `main` before the slice is
+run again.
+
+1. **A candidate must beat its own shuffles.** For each event, the star's visits are permuted 100 times (section 5.5)
+   and the share that give a candidate, of any tier, with at least as many faint visits as the real event (deep
+   transits and absences together, `n_both_visits`) is its `shuffle_p`. A candidate needs `shuffle_p` = 0. The
+   comparison is with arrangements as tight as the real one because a real event with five faint visits, shuffled,
+   nearly always leaves some pair of them side by side; counting any pair would throw out the long events. The same
+   test is run on every recovered injection, so the efficiency pays for it.
+   *F3 restated.* For every star with at least 2 deep transits, and for the sample stars with at least 6 absences
+   (scaled by 400), the visits are permuted once more and that null star is judged exactly as a real one, shuffle
+   test included. The sum of what survives is the number of chance events expected in the final list. F3: that number
+   is 20% or more of the candidates passing all in-search checks, per tier.
+2. **Tier H, the faint-star channel.** The slice showed that a dark event on a star fainter than G of about 17 leaves
+   no measured transit, so the search as registered covers under a fifth of the stars. Added: between two consecutive
+   quiet transits of a searched star with bright level G ≤ 19.5, at least 6 absences (section 3) in at least 3 visits
+   spanning at least 14 days. Any measured transit in between is not quiet by construction (a partial ingress is
+   allowed; in the first version tried, which asked for no measured transit at all in the gap, injected events with an
+   ingress transit were all lost). The event must be closed (3 quiet transits each side), the star must meet rules 2
+   to 4 of section 3 counting holes as blocks, and its expected scans outside its holes must be at most 8% absent.
+   Its depth is an upper limit: the flux at G = 20.6, where the detection curve is one half, over the bright level;
+   "dark" if that limit is 0.10 or less (G ≤ 18.1). A stretch already listed as tier M or X is not listed again.
+   Checks: K4h, a neighbour in the level-11 cell is up by at least half the star's bright flux, and by 5 of its own
+   scatters, at half or more of the absent scans; **K10 split**, some source in that cell, searched or not, has a row
+   in at least half of the absent scans and in under 20% of the star's quiet scans (the star's transits went to
+   another identifier). K1 is met by construction; K2 and K3 are untestable.
+   **A tier H event enters the catalogue only if a survey outside Gaia confirms it** (section 7). Without that it is
+   listed as unconfirmed and is in no rate. H-0024's warning stands: lists of missing transits are mostly artifacts.
+   For speed the full test is run on stars with a deep transit, on the sample, and on stars with at least 5
+   consecutive scans of their level-9 cell (scans that saw half of the cell's stars) without a valid transit.
+3. **K4 needs a significant gain.** The neighbour must be up by at least half the lost flux and by at least 5 of its
+   own scatters. As written it removed 24% of recovered injections, in crowded cells, because a much brighter
+   neighbour's ordinary noise exceeds what a faint star can lose.
+4. **Depth is the floor of the event:** the median of the fainter half of the block's down transits (the second
+   faintest when there are 2 or 3). The median of all of them is kept as `depth_median`. By the old rule a star that
+   takes weeks to go down and come back is "deep" although it spends weeks at 6% (Josh's star: 13% by the median,
+   about 7% by the floor). Decided knowing which way it moves that star.
+5. **Planted events in the whole-sky run** use a new salt, whose sha256 is
+   `35f6d2ca2681d48bf74ef9f7bc77f7650d383be88dd5aa15ed5218322574fe05`, and lose their dimmed transits by the
+   detection curve, exactly as the injections do, so that F2 compares like with like.
+6. **Order of work.** The slice is run a third time with these rules. If both controls pass and the restated F3 does
+   not happen, the whole sky is run once (search, planted events, injections), within the cost in `COST.md`.

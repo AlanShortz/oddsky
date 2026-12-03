@@ -181,7 +181,7 @@ def test_plants_and_dimming():
     assert gd.best(bl) is not None and gd.best(bl)["depth_class"] == "dark"
     _, _, keep = gd.dim(t, f, e, 2600.0, 300.0, 0.05, model, rng, limit_mag=17.0)
     assert not keep[mid].any() and keep[~(np.abs(t - 2600) < 150)].all()
-    assert gd.shuffle_rate(t, f1, e1, 42)[0] <= 1.0
+    assert gd.shuffle_rate(t, f1, e1, 42, levels=(gd.best(bl)["n_both_visits"],), stop_at_first=True)["p"][0] <= 0.01
     ev = gd.trial_event(42, 0)
     assert ev["residual"] in gd.GRID_RESIDUAL and ev["duration"] in gd.GRID_DURATION
     assert gd.DetectionCurve([15, 20, 21], [0.95, 0.9, 0.2])(np.array([10, 20.5, 22])).tolist() == [0.95, 0.55, 0.0]
@@ -223,7 +223,7 @@ def test_cloud_task_chunk_finds_a_dark_star_and_hides_its_plants(tmp_path):
     plants = pd.read_parquet(tmp_path / "sealed/plants/region=TEST.parquet")
     assert len(plants) >= 1 and not (tmp_path / "out/plants").exists()
     assert "salt" not in (tmp_path / "out/reports/region=TEST.json").read_text()
-    assert gd.shuffle_rate(np.r_[t, np.nan], np.r_[flux[5], np.nan], np.full(len(t) + 1, 200.0), 1, np.c_[t, t])[0] >= 0
+    assert gd.shuffle_rate(np.r_[t, np.nan], np.r_[flux[5], np.nan], np.full(len(t) + 1, 200.0), 1, np.c_[t, t], levels=(4,))["p"] == [0.0]
     assert reg.n["searched"] == n and len(pd.read_parquet(tmp_path / "out/lightcurves/region=TEST.parquet")) >= len(t) - 5
 
 
@@ -241,3 +241,48 @@ def test_position_from_source_id():
     from astropy.coordinates import SkyCoord
     g = SkyCoord(ra[1] * u.deg, dec[1] * u.deg).galactic
     assert abs(g.l.deg - 117.2) < 0.2 and abs(g.b.deg + 6.1) < 0.2     # as its finder gave it
+
+
+def test_hole_tier_h_and_the_floor_depth():
+    rng = np.random.default_rng(13)
+    t, f, e = star(rng, n_visits=45)
+    scans = np.c_[t, t]
+    gone = (t > 2400) & (t < 2700)
+    assert gone.sum() >= 8
+    summary, bl = gd.evaluate(t[~gone], f[~gone], e[~gone], scans=scans, zp=gd.ZP_G)
+    assert len(bl) == 1 and bl[0]["tier"] == "H" and bl[0]["candidate"] and bl[0]["closed"] and bl[0]["n_absent"] == gone.sum()
+    assert gd.best(bl, 2500, 2600) is bl[0] and gd.best(bl, 3000, 3100) is None
+    sh = gd.shuffle_rate(t[~gone], f[~gone], e[~gone], 7, scans, levels=(bl[0]["n_both_visits"], 3))
+    assert sh["p"][0] == 0 and sh["p"][1] >= sh["H"] > 0      # as tight as the real one: never; some hole of 3 visits: sometimes
+    assert gd.null_pass(t[~gone], f[~gone], e[~gone], 7, scans)["H"] == 0      # its visits shuffled once: no event survives
+    faint = gd.evaluate(t[~gone], f[~gone] * 1e-3, e[~gone] * 1e-3, scans=scans)[1]       # G about 23: not eligible
+    assert faint == []
+    lossy = np.ones(len(t), bool)
+    lossy[::6] = False                                                                    # a star Gaia often misses
+    assert not any(b["candidate"] for b in gd.evaluate(t[~gone & lossy], f[~gone & lossy], e[~gone & lossy], scans=scans)[1])
+    # the floor: eight down transits from 23% to 6% are "dark" by their fainter half (Josh's star), "deep" by the median
+    t, f, e = star(rng, n_visits=45)
+    idx = np.flatnonzero(t > 2800)[:8]
+    f[idx] = 1e4 * np.array([0.226, 0.210, 0.157, 0.135, 0.064, 0.063, 0.074, 0.129])
+    b = gd.evaluate(t, f, e)[1][0]
+    assert b["depth_class"] == "dark" and 0.06 < b["depth"] < 0.08 and 0.12 < b["depth_median"] < 0.15
+
+
+def test_hole_checks_catch_a_split_source():
+    rng = np.random.default_rng(14)
+    t = scanning(rng, n_visits=40)
+    n = 20
+    sid = (5 << gd.CELL_SHIFT[10]) + np.arange(n) * 7
+    gone = (t > 2400) & (t < 2700)
+    keep = np.ones((n, len(t)), bool)
+    keep[0, gone] = False            # star 0 has a hole
+    keep[1, ~gone] = False           # source 1 exists only during it: the same star under another identifier
+    star_i = np.repeat(np.arange(n), len(t))[keep.ravel()]
+    tt = np.tile(t, n)[keep.ravel()]
+    ff = (1e4 * (1 + 0.01 * rng.standard_normal((n, len(t))))).ravel()[keep.ravel()]
+    tab = gd.star_table(star_i, tt, ff, np.full(len(tt), 100.0), n)
+    count = np.bincount(star_i, minlength=n)
+    field = gd.Field(sid, np.r_[0, np.cumsum(count)[:-1]], count, tt, ff, tab)
+    assert field.hole_prefilter()[0] and not field.hole_prefilter()[5]
+    h = field.hole_checks(0, t[gone], t[~gone])
+    assert h["k10"] == "fail" and h["k4"] == "pass"
