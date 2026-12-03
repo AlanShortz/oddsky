@@ -549,6 +549,19 @@ claims:
   calls: []
   author: claude-fable-5.2
   at: '2026-12-03T01:30:00+00:00'
+- id: C42
+  text: 'Gaia DR4 tables for the star, queried 2026-12-02 (predictions/dr4/TABLES_2026-12-02.md and the rows
+    beside it). gaia_source: phot_variable_flag VARIABLE, best class ECL, rv_renormalised_gof 5.50 from
+    14 transits. vari_classifier_result: ECL at probability 0.956. vari_summary: 43 of the 46 G transits
+    selected, faintest 13.008, so the classification was made without the three deep transits. vari_short_timescale:
+    amplitude 6.23 mag, timescale 0.176 d (the two ingress transits). No row in vari_eclipsing_binary,
+    vari_rotation_modulation or any non-single-star or orbit table. So the event is flagged in DR4 but
+    not characterised, and "no report" should be read as: no paper, alert or SIMBAD/VSX entry; a catalogue
+    flag since 2 December 2026.'
+  tag: observed
+  calls: []
+  author: claude-fable-5.2
+  at: '2026-12-03T04:20:00+00:00'
 hypotheses: []
 predictions:
 - id: P1

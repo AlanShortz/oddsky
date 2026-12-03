@@ -13,7 +13,7 @@ Gaia DR3 6733428488637673984 (2MASS J18330620−3607130; G = 12.46; about 420 pc
 99.3% blocked at mid-event, nearly grey in g, r, i and v. ATLAS, SkyMapper, NEOWISE, the ASAS-SN Photometry Database and Gaia (DR4, released 2 December 2026) each recorded it; Gaia has the star at G = 18.7, 6.2 mag below normal, with BP−RP unchanged to about 0.1 mag. The ingress took six days and was shallower at 4.6 µm than at 3.4 µm. Afterwards the star's W1−W2
 colour reddened by about 0.15 mag and stayed so to 2024. The occulter's size depends on whether the star is a close binary (at least 0.5 AU long if it is single); a dusty disk around an unseen companion is the leading reading. No repeat is seen in 2018 to 2026 or, with one
 possible exception in 1924, on a century of Harvard plates. We find no report of the event in SIMBAD, VSX, TNS or the
-Gaia alerts. One data product disagrees: the current ASAS-SN Sky Patrol (v2) shows the star constant through the event.
+Gaia alerts; Gaia DR4's variability tables flag the star as an eclipsing variable (probability 0.96, from a light curve without the three deep transits; amplitude 6.2 mag in the short-timescale table; no orbital solution). One data product disagrees: the current ASAS-SN Sky Patrol (v2) shows the star constant through the event.
 
 ## 1. Introduction
 

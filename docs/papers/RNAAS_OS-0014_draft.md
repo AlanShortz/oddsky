@@ -1,4 +1,4 @@
-# DRAFT v6, not submitted. Research Notes of the AAS
+# DRAFT v8, not submitted. Research Notes of the AAS
 
 **A three-month, near-total occultation of the G dwarf Gaia DR3 6733428488637673984 in 2017**
 
@@ -8,11 +8,12 @@ Alan Shortz¹
 
 ## Abstract
 
-The G dwarf Gaia DR3 6733428488637673984 (G = 12.46, d ≈ 420 pc) was occulted in 2017. It was
+The G dwarf Gaia DR3 6733428488637673984 (G = 12.46) was occulted in 2017. It was
 fainter than normal for about 100 days and at least 99.3% blocked for about two months. ASAS-SN, ATLAS, SkyMapper,
 NEOWISE and Gaia DR4 recorded the event. Gaia has the star at G = 18.66 to 18.68, 6.2 mag below
 normal, with BP−RP unchanged to about 0.1 mag; at ingress the star is reddened, and it fades less at 4.6 µm than at
-3.4 µm. The occulter is mostly opaque, with a dusty edge. Gaia radial velocities suggest the star is a close binary.
+3.4 µm. The occulter is mostly opaque, with a dusty edge. Gaia DR4 flags the star as an
+eclipsing variable, and its radial velocities suggest a close binary.
 No repeat is seen from 2018 to 2026, and Harvard plates exclude most periods under 30 yr. The star's W1−W2 colour
 reddened by 0.15 mag afterwards and stayed so through 2024. I suggest a disk around an unseen companion and
 request spectroscopy.
@@ -34,7 +35,7 @@ ingress: over one day (MJD 57839.9–57840.9), W1 fell from 1.13 to 3.65 mag and
 below normal, so the occulter is more transparent at 4.6 µm. SkyMapper DR4 (Onken et al. 2024) measured the
 star at its catalogued position on MJD 57898.6 at g = 18.58, r = 18.30, i = 18.31 and v = 19.65 ± 0.04, which is
 5.8–6.0 mag below normal and nearly grey; g, r and i carry blend flags from a neighbour 4.2″ away. ATLAS forced photometry (Tonry et al. 2018) gives at most
-0.3–0.7% of normal flux in c and o from MJD 57856 to 57911 (an upper limit: neighbours within 6″ carry 0.5%) and resolves the egress (22% of normal on MJD 57922.5, 80% on 57926.5). The star was fainter than
+0.3–0.7% of normal flux in c and o from MJD 57856 to 57911 (an upper limit) and resolves the egress (22% of normal on MJD 57922.5, 80% on 57926.5). The star was fainter than
 normal for about 95–105 days, more than 3 mag fainter for at least 72 days, and at least 99.3% occulted from
 MJD 57856 to 57911. ATLAS shows no repeat between 2018 and 2026 outside its yearly gaps of 93–152 days. 
 
@@ -42,19 +43,18 @@ MJD 57856 to 57911. ATLAS shows no repeat between 2018 and 2026 outside its year
 them in the event. Against a baseline of G = 12.470, the star is 0.28 and 0.54 mag down at MJD 57832.87 and 57833.04,
 and at G = 18.657, 18.685 and 18.674 (0.33–0.34% of normal flux) at MJD 57867.10, 57883.28 and 57883.36. In the deep
 phase BP−RP is 0.65, 0.76 and 0.82 against 0.81 normally: grey to about 0.1 mag. At
-ingress the star is 0.74 mag down in BP and 0.34 in RP (BP−RP = 1.21). The edge of the occulter reddens; its body does
-not.
+ingress the star is 0.74 mag down in BP and 0.34 in RP (BP−RP = 1.21). DR4 flags
+the star as a variable, class eclipsing binary (probability 0.96, from 43 transits that omit the three deep ones),
+with a short-timescale amplitude of 6.23 mag and no orbital solution.
 
-**A discrepant product.** ASAS-SN Sky Patrol V2.0 (Hart et al. 2023) returns V = 12.53,
-constant to 0.01 mag, where the Photometry Database has non-detections. It is 0.17 mag brighter than the database
+**A discrepant product.** ASAS-SN Sky Patrol V2.0 (Hart et al. 2023) returns V = 12.53 where the Photometry Database has non-detections. It is 0.17 mag brighter than the database
 before the event too, so it may not be photometry of this star alone. The four other data sets agree with the database.
 
 **Geometry.** Between the two Gaia ingress transits, 4.2 hr apart, the occulted fraction in G rose from 22% to 39%. No fixed pattern of opacity, whatever
 its shape, can do that to a 1.1–1.2 R☉ star unless star and pattern move relative to each other at 12 km s⁻¹ or
 more. A star in a close binary moves that fast by itself, so this need not be the occulter's speed. The
-slower change is no firmer: the star went from normal to at least 94% occulted within 10.9 days, a relative
-displacement of at least 1.6 stellar radii (≳ 1 km s⁻¹), but a binary orbit wider than the star could supply that
-too. Only if the star is single and the occulter rigid do the limits become 12 km s⁻¹, 0.5 AU and, for
+slower ASAS-SN ingress (at least 1.6 stellar radii in 10.9 days, ≳ 1 km s⁻¹) is no firmer: a binary orbit wider
+than the star supplies that too. Only if the star is single and the occulter rigid do the limits become 12 km s⁻¹, 0.5 AU and, for
 a circular orbit around a ~1.1 M☉ star, a ≲ 7 AU. 
 
 **Before and after.** The star is photospheric in AllWISE (W1−W3 = −0.18 ± 0.16) and in NEOWISE from
