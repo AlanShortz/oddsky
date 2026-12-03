@@ -28,7 +28,7 @@ body, refs = src.split("## References")
 blocks = [" ".join(b.split()) for b in re.split(r"\n\s*\n", body) if b.strip()]
 title_done = False
 for b in blocks:
-    if b == "---":
+    if b == "---" or b.startswith("![") or b.startswith("*The text below"):
         continue
     if not title_done and b.startswith("**") and b.endswith("**"):
         para(b.strip("*"), bold=True, align=WD_ALIGN_PARAGRAPH.CENTER)

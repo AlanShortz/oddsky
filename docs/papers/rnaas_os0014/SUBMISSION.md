@@ -12,7 +12,11 @@
 - `dbf_figure1.csv` as uploaded labels the ASAS-SN series "Photometry Database" (it said "first Sky Patrol" until the
   day of submission); the server's copy was downloaded and matches the file here.
 
-- Text: `../RNAAS_OS-0014_draft.md` at sha256 `d9020bfc1e95b5fc0a2c8723bb00af51d6cf7bee1966e41cb051d6be1b148ce1` (its first
+- Text as submitted: `../RNAAS_OS-0014_draft.md` at commit `03c7090`, sha256 `d9020bfc1e95b5fc0a2c8723bb00af51d6cf7bee1966e41cb051d6be1b148ce1`.
+  On 3 December the file gained a header saying it was submitted and an embedded copy of Figure 1, so that the page
+  shows the light curve on GitHub; the abstract, body, caption, acknowledgments and references are unchanged (now
+  sha256 `1592b045bbb77e86d9cec24128757d1a714f90d4db9051bd2a5902d16b5b9fb6`, referee's "Re-check after submission").
+- Text at submission: `../RNAAS_OS-0014_draft.md` at sha256 `d9020bfc1e95b5fc0a2c8723bb00af51d6cf7bee1966e41cb051d6be1b148ce1` (its first
   line reads "DRAFT v8, not submitted"; the line is part of the hashed text the referee signed, so leave it as it is).
 - Checks: `uv run oddsky paper-check docs/papers/rnaas_os0014/claims.py --final` (114 statements recomputed, 7 external,
   0 failures) and the referee's SUBMIT verdict bound to that hash (`reviews/referee.md`, "Re-check of v8").

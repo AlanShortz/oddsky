@@ -300,3 +300,22 @@ document-sha256: d9020bfc1e95b5fc0a2c8723bb00af51d6cf7bee1966e41cb051d6be1b148ce
 
 - The empty Gaia DR4 orbit tables rest on the record in `cases/OS-0014/predictions/dr4/TABLES_2026-12-02.md`; I read stored rows, not the archive.
 - Limits listed under the v5, v6 and v7 re-checks stand, including the author's condition that the acknowledgment texts and receipts be pushed before submission.
+
+## Re-check after submission (figure embedded)
+
+**Verdict: the file is the submitted v8 text with a new header and an embedded figure.** Nothing in the text must change.
+
+document-sha256: 1592b045bbb77e86d9cec24128757d1a714f90d4db9051bd2a5902d16b5b9fb6
+
+### What I checked
+
+- **Hash**: verified with shasum. `origin/main` (fetched) holds the v8 text, hash d9020bfc…, confirmed.
+- **Diff.** `git diff origin/main` shows two hunks and no others: the first line "# DRAFT v8, not submitted. Research Notes of the AAS" replaced by the submitted header plus one italic line of links, and one image line above the Figure 1 caption. The title, author, abstract, body, caption, acknowledgments and references are byte-identical to v8.
+- **Header against `SUBMISSION.md`**: "2 December 2026" and "AAS84426" match the record (submitted 2026-12-02, manuscript AAS84426). "The text below is the note as submitted" is true by the diff.
+- **Links**: the four targets of the italic line and `figure1.png` exist in the checkout.
+- **paper-check**: 114 recomputed, 7 external, 0 failures on this hash.
+
+### Limits
+
+- That the note was submitted, and under that number, I take from `SUBMISSION.md`; I did not see the journal's site or open the merged PDF to compare it with the text.
+- This file is no longer the word-counted manuscript: the header and link line add words that were not submitted. The counts under "Re-check of v8" describe what the journal received.
