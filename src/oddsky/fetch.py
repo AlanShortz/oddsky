@@ -89,6 +89,12 @@ def fetch(store: CaseStore, surveys: tuple[str, ...] | list[str] = SURVEYS) -> d
             ctx["gaia_variability"] = gaia.variability(int(tgt.source_id))
             nb = gaia.neighbors(cone, int(tgt.source_id))
             ctx["neighbors"] = nb.round(4).to_dict(orient="records")
+            # Gaia DR4 binary orbits inside the TESS beam: the Skeptic's binary_orbits check compares them with the TESS
+            # period. A failed query is stored as "unavailable" and a later successful one replaces it.
+            orb = gaia.dr4_orbits(float(tgt.ra), float(tgt.dec))
+            orb["target_source_id"] = int(tgt.source_id)
+            if orb["status"] == "ok" or (ctx.get("gaia_dr4_orbits") or {}).get("status") != "ok":
+                ctx["gaia_dr4_orbits"] = orb
         report["gaia"] = {"status": p.status, "rows": p.rows_kept}
 
     if "allwise" in surveys:

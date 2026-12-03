@@ -186,5 +186,29 @@
         "relative": "delta-mag vs sector median"
       }
     }
+  },
+  "gaia_dr4_orbits": {
+    "status": "ok",
+    "radius_arcsec": 42.0,
+    "orbits": [
+      {
+        "source_id": 1441063855405214080,
+        "solution_type": "Orbital",
+        "period_days": 24.061716457401605,
+        "significance": 13.521228,
+        "sep_arcsec": 0.03,
+        "phot_g_mean_mag": 10.556653
+      },
+      {
+        "source_id": 1441063855405214080,
+        "solution_type": "SB1",
+        "period_days": 24.069223881270243,
+        "significance": 43.572506,
+        "sep_arcsec": 0.03,
+        "phot_g_mean_mag": 10.556653
+      }
+    ],
+    "archive": "ESA Gaia TAP",
+    "target_source_id": 1441063855405214080
   }
 }
