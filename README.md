@@ -137,6 +137,11 @@ explained by any catalogue.**
   multi-visit events, stars beside bright neighbours or blended with others). It finds 118 known microlensing events instead
   of 64; most of the gain comes from stars the first pass never searched. Its 122 strong unexplained brightenings, where a
   black-hole lens would hide, are not yet followed up.
+- **Every star that went dark** ([hunt H-0028](hunts/H-0028)), started 3 December 2026: a search of every Gaia DR4
+  light curve (7 TB, the Galactic plane included, down to Gaia's limit) for stars that go almost completely dark for
+  weeks to years, with the completeness measured by injection. The second known example was found by Josh
+  (x.com/joshuawolk) the day DR4 came out, in a part of the sky our earlier search had excluded. The
+  [prediction document](hunts/H-0028/PREREGISTRATION.md) is written; no light curve has been read yet.
 - **One hunt parked**: new R CrB stars (H-0003). Gaia DR3 has already been mined by the experts, and our candidates were a VY
   Scl binary, a Mira, an S star and a T Tauri star.
 

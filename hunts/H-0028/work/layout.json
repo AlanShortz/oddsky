@@ -1,0 +1,36 @@
+{
+ "source": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/",
+ "manifests": {
+  "_data_file_sizes.txt": {
+   "bytes": 2661706,
+   "sha256": "9697a731c08230438002fe866668db235da8f2f8f1111e976c485f2b59552bcb"
+  },
+  "_MD5SUM.txt": {
+   "bytes": 3466000,
+   "sha256": "7936c9bc6539b0c59c296fb204118fa5b2602d534b09a2eda7a513bbd37def4a"
+  }
+ },
+ "data_files": 33470,
+ "md5_lines": 33470,
+ "bytes": 7074788557699,
+ "regions": 1788,
+ "regions_by_healpix_level": {
+  "2": 60,
+  "3": 368,
+  "4": 463,
+  "5": 645,
+  "6": 252
+ },
+ "sky_fraction_covered_by_regions": 1.0,
+ "control_regions": {
+  "OS-0014": "B22320",
+  "Josh's star": "02322"
+ },
+ "slice": {
+  "fraction_target": 0.01,
+  "regions": 21,
+  "files": 355,
+  "bytes": 75259536848,
+  "fraction_of_bytes": 0.010637708284030663
+ }
+}
