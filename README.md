@@ -97,12 +97,14 @@ explained by any catalogue.**
   irregular young-star dipper in Per OB2.
 - **The whole infrared sky, then a star that vanished** ([hunt H-0002](hunts/H-0002)). We read all 146.6 billion NEOWISE
   detections (2014-2024) for 164.7 million stars (Galactic latitude ≥ 10°) on Google Cloud in under two hours, for a few dollars. The question was
-  which Sun-like stars suddenly grew hot dust, as ASASSN-21qj did. The pipeline recovered ASASSN-21qj blind at 46σ. After
+  which Sun-like stars suddenly grew hot dust, as ASASSN-21qj did. The pipeline recovered ASASSN-21qj at 46σ (its patch of sky, in the Galactic plane, was added as a test). After
   the artifact checks and an independent review, two of the 314 flags survive. In **[OS-0014](cases/OS-0014)**, a G dwarf 420 pc away
   **vanished for ~95 days in 2017**, more than 99% of its light blocked at the deepest, nearly grey across four optical filters.
   ATLAS, SkyMapper and NEOWISE saw it independently, as did the older ASAS-SN Sky Patrol data (17 non-detections), and
   comparison stars stayed steady. The current Sky Patrol (v2) shows the star constant through the event; we don't yet
-  know why the two ASAS-SN products disagree. Afterwards a warm infrared glow
+  know why the two ASAS-SN products disagree. Gaia DR4 (2 December 2026) has the star at 0.33% of its normal light at
+  three transits, with its colour unchanged; our sealed forecast had favoured Gaia missing it, and was wrong
+  ([grade](cases/OS-0014/predictions/dr4_occultation_grade.md)). Afterwards a warm infrared glow
   appeared, and it was still there in 2024. As far as SIMBAD, VSX, the alert streams and the literature show, nobody has
   reported it. In [OS-0013](cases/OS-0013), a K dwarf grew ~1000 K dust between two visits in 2018.
 - **Hunt H-0004, stars that go dark** ([hunts/H-0004](hunts/H-0004)): the 2,356 WISE-selected R CrB candidates of Tisserand+2020,
@@ -139,7 +141,8 @@ explained by any catalogue.**
   Scl binary, a Mira, an S star and a T Tauri star.
 
 OS-0014 may be the first result here of a genuinely new event. No professional astronomer has reviewed it yet, and a
-spectrum and Gaia DR4 are the next tests.
+spectrum is the next test. The story in plain words:
+[A star went dark for three months in 2017](https://alanshortz.com/writing/a-star-went-dark-for-three-months/).
 The pipeline also caught our own false positive before the internet did. Feynman would have liked that part best.
 
 ## Strange Stars Trial 001
