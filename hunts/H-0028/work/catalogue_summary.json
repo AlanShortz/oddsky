@@ -1,42 +1,44 @@
 {
- "events": 42,
- "stars": 42,
+ "events": 49,
+ "stars": 49,
  "by_class": {
-  "cataclysmic variable": 16,
-  "R CrB or DY Per": 11,
-  "young star": 6,
-  "unexplained": 4,
-  "long-period variable": 3,
+  "cataclysmic variable": 17,
+  "R CrB or DY Per": 13,
+  "young star": 8,
+  "unexplained": 5,
+  "long-period variable": 4,
   "main-sequence dipper, published (Tzanidakis et al. 2025)": 1,
   "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)": 1
  },
  "by_grade": {
-  "A (K7 not evaluated)": 42
+  "A (K7 not evaluated)": 48,
+  "C": 1
  },
  "by_search_grade": {
-  "G": 28,
+  "G": 35,
   "W": 14
  },
  "confirmed_by": {
-  "ZTF": 21,
-  "ATLAS": 21
+  "ATLAS": 28,
+  "ZTF": 21
  },
  "confirmed_how": {
-  "faint detections": 39,
+  "faint detections": 46,
   "ZTF non-detections only": 3
  },
- "closed": 19,
- "open": 23,
+ "closed": 22,
+ "open": 27,
  "after_dr3_window": 30,
- "no_record_anywhere": 4,
+ "no_record_anywhere": 5,
  "gaia_non_variable": 0,
- "gaia_no_class": 20,
+ "gaia_no_class": 21,
  "critic": {
   "reviewed": 17,
-  "not_reviewed": 25,
+  "not_reviewed": 32,
   "killed_after_confirmation": 0
  },
  "unexplained": [
+  "4158857793840748032",
   "1833311158287283584",
   "6111807250404250112",
   "4056131758348838144",
@@ -48,23 +50,23 @@
   "confirmed": 0
  },
  "grade_g_not_pairs": {
-  "untested": 45,
-  "confirmed": 28,
-  "refuted": 4
+  "untested": 36,
+  "confirmed": 35,
+  "refuted": 6
  },
- "gaia_only_untested": 45,
+ "gaia_only_untested": 36,
  "gaia_only_untested_by_class": {
-  "R CrB or DY Per": 15,
-  "long-period variable": 9,
-  "cataclysmic variable": 8,
-  "young star": 6,
-  "unexplained": 4,
-  "other catalogued": 2,
+  "R CrB or DY Per": 13,
+  "long-period variable": 8,
+  "cataclysmic variable": 7,
+  "young star": 4,
+  "unexplained": 2,
+  "other catalogued": 1,
   "extragalactic": 1
  },
  "grade_g_outside": {
-  "untested": 63,
-  "confirmed": 28,
-  "refuted": 4
+  "untested": 54,
+  "confirmed": 35,
+  "refuted": 6
  }
 }
