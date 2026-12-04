@@ -470,7 +470,7 @@ if the dark class fails F3 on the whole sky, it is weak too and nothing is signi
 The headline rate (section 8) already asks for dark, closed events; it now also asks for grade G or outside
 confirmation.
 
-**A7, 2026-12-04, about 02:40 UTC (the commit time is the record), whole-sky run 80% done, the planted-event key still
+**A7, 2026-12-04, 01:55 UTC (the commit time), whole-sky run 79% done, the planted-event key still
 sealed. A suspicion written down before it is checked, and the order of the remaining work.**
 
 The first vetting batch (the 383 regions finished first; `scripts/09_select.py`, `07_gaia_context.py`, `08_ztf.py`,
