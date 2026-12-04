@@ -43,8 +43,9 @@ def load(pattern: str, columns=None) -> pd.DataFrame:
 
 
 def cell(df: pd.DataFrame) -> pd.Series:
-    return (pd.cut(df.residual, RES_EDGES, labels=False).astype(str) + "|" + pd.cut(df.duration, DUR_EDGES, labels=False).astype(str)
-            + "|" + pd.cut(df.gmag, MAG_EDGES, labels=False).astype(str))
+    def idx(col, edges):
+        return pd.cut(df[col], edges, labels=False).fillna(-1).astype(int).astype(str)
+    return idx("residual", RES_EDGES) + "|" + idx("duration", DUR_EDGES) + "|" + idx("gmag", MAG_EDGES)
 
 
 def main(run: str, sealed: str, salt_file: str, vet: str | None = None) -> None:

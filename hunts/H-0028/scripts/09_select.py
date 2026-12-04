@@ -41,6 +41,8 @@ def main(root: str, run: str, planted: str | None = None) -> None:
         n_planted = int(bl.source_id.isin(ids).sum())
         bl = bl[~bl.source_id.isin(ids)]
     nulls = load(root, "nulls")
+    if planted:
+        nulls = nulls[~nulls.source_id.isin(ids)]
     bl["grade"] = "W"
     bl.loc[bl.significant & bl.tier.isin(["M", "X"]) & (bl.depth_class == "dark"), "grade"] = "G"
     ra, dec = gd.cell_radec(bl.source_id.to_numpy())

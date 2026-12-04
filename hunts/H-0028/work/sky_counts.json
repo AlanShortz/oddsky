@@ -1,0 +1,85 @@
+{
+ "run": "sky",
+ "regions": 1788,
+ "planted_candidates_removed": 3614,
+ "candidates_passing_checks": 37232,
+ "by_grade": {
+  "W": 37050,
+  "G": 182
+ },
+ "by_tier": {
+  "M": 30313,
+  "H": 6740,
+  "X": 179
+ },
+ "significant_cells": [
+  {
+   "tier": "H",
+   "depth_class": "dark",
+   "significant": 297,
+   "null_expected": 2800.0,
+   "null_rows": 7,
+   "ratio": 9.428,
+   "f3_failed": true
+  },
+  {
+   "tier": "H",
+   "depth_class": "deep",
+   "significant": 568,
+   "null_expected": 6400.0,
+   "null_rows": 16,
+   "ratio": 11.268,
+   "f3_failed": true
+  },
+  {
+   "tier": "H",
+   "depth_class": "shallow",
+   "significant": 493,
+   "null_expected": 6800.0,
+   "null_rows": 17,
+   "ratio": 13.793,
+   "f3_failed": true
+  },
+  {
+   "tier": "M",
+   "depth_class": "dark",
+   "significant": 182,
+   "null_expected": 88.0,
+   "null_rows": 88,
+   "ratio": 0.484,
+   "f3_failed": true
+  },
+  {
+   "tier": "M",
+   "depth_class": "deep",
+   "significant": 1643,
+   "null_expected": 1814.0,
+   "null_rows": 1814,
+   "ratio": 1.104,
+   "f3_failed": true
+  },
+  {
+   "tier": "M",
+   "depth_class": "shallow",
+   "significant": 233,
+   "null_expected": 127.0,
+   "null_rows": 127,
+   "ratio": 0.545,
+   "f3_failed": true
+  }
+ ],
+ "grade_G": {
+  "events": 182,
+  "stars": 182,
+  "closed": 66,
+  "steady": 133
+ },
+ "weak_dark": {
+  "events": 4058,
+  "by_tier": {
+   "M": 2465,
+   "H": 1592,
+   "X": 1
+  }
+ }
+}

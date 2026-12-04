@@ -35,20 +35,30 @@ def batches(vet: Path, kind: str) -> pd.DataFrame:
         ctx = Path(stem + "_gaia.csv")
         if ctx.exists():
             d = d.merge(pd.read_csv(ctx).drop(columns=["ra", "dec"]), on="source_id", how="left")
-        for survey in ("ztf", "atlas"):
-            f = Path(f"{stem}_{survey}.csv")
-            if f.exists() and f.stat().st_size > 10:
-                s = pd.read_csv(f)
-                s = s.rename(columns={c: f"{survey}_{c}" for c in s.columns if c not in KEY})
-                d = d.merge(s, on=KEY, how="left")
+        f = Path(f"{stem}_ztf.csv")
+        if f.exists() and f.stat().st_size > 10:
+            s = pd.read_csv(f)
+            d = d.merge(s.rename(columns={c: f"ztf_{c}" for c in s.columns if c not in KEY}), on=KEY, how="left")
         parts.append(d)
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
+def atlas(vet: Path) -> pd.DataFrame:
+    """Every ATLAS verdict in the directory (the requests were made in their own batches); a decided one wins."""
+    parts = [pd.read_csv(f) for f in sorted(glob.glob(str(vet / "*_atlas.csv"))) if Path(f).stat().st_size > 10]
+    a = pd.concat(parts, ignore_index=True)
+    a = a[a.verdict != "unavailable"].drop_duplicates(KEY)
+    return a.rename(columns={c: f"atlas_{c}" for c in a.columns if c not in KEY})
 
 
 def main(vet_dir: str, planted: str | None = None) -> None:
     vet = Path(vet_dir)
     ev = pd.concat([batches(vet, "G"), batches(vet, "W")], ignore_index=True)
     ev = ev.drop_duplicates(KEY)
+    ev["t_first_deep"] = ev.t_first_deep.round(6)
+    at = atlas(vet)
+    at["t_first_deep"] = at.t_first_deep.round(6)
+    ev = ev.merge(at, on=KEY, how="left")
     if planted:
         ids = {int(x) for x in Path(planted).read_text().split()}
         ev = ev[~ev.source_id.isin(ids)]

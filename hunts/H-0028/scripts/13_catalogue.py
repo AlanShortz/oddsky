@@ -1,0 +1,163 @@
+"""H-0028 step 13: the catalogue. Every event that a survey outside Gaia confirms, with what Gaia's own tables,
+SIMBAD and VSX say about its star, a class, and which systems had recorded it.
+
+    python hunts/H-0028/scripts/13_catalogue.py VET_DIR
+
+Reads VET_DIR/events_outside.csv (11_outside.py, planted stars already removed). For confirmed events that lack the
+neighbour checks (weak events got positions only) it runs the cones of 07_gaia_context.py; for every confirmed event
+it asks `oddsky.librarian.prior_art` (SIMBAD, NED, VSX and other catalogues, ADS) once and keeps the answer in
+VET_DIR/prior_art/<source_id>.json.
+
+Class, from catalogues only, first match wins:
+  R CrB or DY Per        Gaia class RCB, or SIMBAD RC*, or VSX type RCB / DYPer
+  cataclysmic variable   Gaia class CV, SIMBAD CV* / No* / AM* / DN*, VSX UG / NL / AM / N / VY / ZAND / IBWD / DQ
+  young star             Gaia vari_yso or class YSO, SIMBAD Y*O / TT* / Or* / Ae* / HH, VSX INS / UXOR / TTS / EXOR / FUOR / YSO / CTTS / WTTS
+  long-period variable   Gaia vari_long_period_variable or class LPV, SIMBAD Mi* / LP* / AB* / C* / S*, VSX M / SR / L / LPV
+  eclipsing binary       Gaia vari_eclipsing_binary or class ECL, SIMBAD EB*, VSX E / EA / EB / EW
+  extragalactic          Gaia QSO or galaxy candidate, SIMBAD AGN / QSO / G / Sy* / BLL, a NED redshift, Milliquas
+  other catalogued       any other SIMBAD type than "*" or any VSX entry
+  blue and faint, like a cataclysmic variable (not catalogued)
+                         no catalogue class, BP-RP < 0.9 and absolute G between 3 and 11 (parallax / error > 5): a
+                         description from Gaia's colour and parallax, not an identification
+  unexplained            none of the above; also a star catalogued as R CrB or long-period variable whose parallax
+                         makes it a dwarf (absolute G > 3 and BP-RP < 2), which neither class can be
+A type that its own catalogue marks uncertain (VSX "RCB:", SIMBAD "CV?") does not classify.
+Grade: A = confirmed and no candidate-level check flagged (K5 neighbour at the dark brightness, K8 bright neighbour
+with K5); C = confirmed with K5 flagged. K7 (scan angle) is not evaluated: it needs epoch astrometry, which ESA's
+DataLink did not serve on the day.
+
+Writes work/catalogue.csv and work/catalogue_summary.json.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HUNT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HUNT.parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).parent))
+from oddsky import librarian  # noqa: E402
+
+RULES = [
+    ("R CrB or DY Per", {"RCB"}, r"^RC", r"\b(RCB|DYPER)"),
+    ("cataclysmic variable", {"CV"}, r"^(CV|No|AM|DN|DQ)\*?", r"\b(UG\w*|NL|AM|N[ABCLR]?|VY|ZAND|IBWD|DQ|CV)\b"),
+    ("young star", {"YSO"}, r"^(Y\*O|TT|Or|Ae|HH|pMS)", r"\b(INS?\w*|UXOR|TTS|CTTS?|WTTS?|EXOR|FUOR|YSO|INT|IT)\b"),
+    ("long-period variable", {"LPV", "L", "M", "SR"}, r"^(Mi|LP|AB|C\*|S\*|OH|sr)", r"\b(M|SR\w*|L\w?|LPV|LB)\b"),
+    ("eclipsing binary", {"ECL", "EA", "EB", "EW"}, r"^(EB|El|SB)", r"\b(E|EA|EB|EW|ELL)\b"),
+    ("extragalactic", {"AGN", "QSO", "GALAXY", "BLAZAR", "SN"}, r"^(AGN|QSO|G$|Sy|BLL|Bla|SN|GiG|rG)", r"\b(AGN|QSO|BLLAC|SN)\b"),
+]
+
+
+def classify(r: pd.Series) -> str:
+    gaia, simbad, vsx = str(r.get("vari_class") or ""), str(r.get("simbad_otype") or ""), str(r.get("vsx_type") or "").upper()
+    if vsx.endswith(":") or "?" in simbad:      # a type its own catalogue marks as uncertain does not classify
+        vsx, simbad = ("" if vsx.endswith(":") else vsx), ("" if "?" in simbad else simbad)
+    dwarf = pd.notna(r.get("abs_g")) and r.abs_g > 3 and pd.notna(r.get("bp_rp")) and r.bp_rp < 2
+    member = {"young star": bool(r.get("in_vari_yso")), "long-period variable": bool(r.get("in_vari_lpv")),
+              "eclipsing binary": bool(r.get("in_vari_eb")),
+              # Gaia's quasar and galaxy candidate tables are full of blue variable stars: they count only for a source
+              # with no significant parallax (abs_g is filled only where parallax / error > 5)
+              "extragalactic": ((bool(r.get("in_qso_candidates")) or bool(r.get("in_galaxy_candidates")) or bool(r.get("in_vari_agn")))
+                                and pd.isna(r.get("abs_g"))) or pd.notna(r.get("ned_z")) or bool(r.get("milliquas"))}
+    for name, gaia_set, simbad_re, vsx_re in RULES:
+        if gaia in gaia_set or re.search(simbad_re, simbad) or re.search(vsx_re, vsx) or member.get(name):
+            if dwarf and name in ("R CrB or DY Per", "long-period variable"):
+                return "unexplained (catalogued as a giant variable, but a dwarf by its parallax)"
+            return name
+    if simbad not in ("", "*", "nan", "None") or vsx not in ("", "NAN", "NONE"):
+        return "other catalogued"
+    if pd.notna(r.get("bp_rp")) and r.bp_rp < 0.9 and pd.notna(r.get("abs_g")) and 3 <= r.abs_g <= 11:
+        return "blue and faint, like a cataclysmic variable (not catalogued)"      # from the data, not from a catalogue
+    return "unexplained"
+
+
+def prior(vet: Path, r) -> dict:
+    cache = vet / "prior_art"
+    cache.mkdir(exist_ok=True)
+    f = cache / f"{r.source_id}.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    try:
+        pa = librarian.prior_art(float(r.ra), float(r.dec), radius_arcsec=5.0, topics=["dimming", "transient", "binary"])
+    except Exception as err:  # noqa: BLE001  an unavailable library is recorded, never read as "nothing known"
+        pa = {"error": f"{type(err).__name__}: {str(err)[:200]}", "complete": False}
+    if "error" not in pa:          # a failed lookup is asked again next time
+        f.write_text(json.dumps(pa, default=str))
+    return pa
+
+
+def main(vet_dir: str) -> None:
+    vet = Path(vet_dir)
+    ev = pd.read_csv(vet / "events_outside.csv", low_memory=False)
+    c = ev[ev.outside.isin(["confirmed", "conflict"])].copy()
+    need = c[c.k5.isna()] if "k5" in c else c
+    if len(need):          # the neighbour cones for confirmed events that only had positions
+        spec = importlib.util.spec_from_file_location("ctx", Path(__file__).parent / "07_gaia_context.py")
+        ctx = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ctx)
+        tmp_in, tmp_out = vet / "conf_in.csv", vet / "conf_gaia.csv"
+        done = pd.read_csv(tmp_out) if tmp_out.exists() else pd.DataFrame(columns=["source_id"])
+        todo = need[~need.source_id.isin(done.source_id)]
+        if len(todo):
+            todo[["source_id", "bright", "depth", "gmag"]].to_csv(tmp_in, index=False)
+            sys.argv = [sys.argv[0]]
+            ctx.main(str(tmp_in), str(vet / "conf_new.csv"))
+            done = pd.concat([done, pd.read_csv(vet / "conf_new.csv")], ignore_index=True)
+            done.to_csv(tmp_out, index=False)
+        fill = done.set_index("source_id")
+        for col in ("k5", "k6", "k8", "n_within_2", "n_within_10", "nearest_sep", "nearest_g", "flux_within_2", "flux_within_5", "n_dr3", "abs_g"):
+            c[col] = c[col].where(c[col].notna(), c.source_id.map(fill[col])) if col in c else c.source_id.map(fill[col])
+    rows = []
+    for r in c.itertuples():
+        pa = prior(vet, r)
+        hits = pa.get("catalogue_hits") or []
+        vsx = next((h for h in hits if h.get("catalogue") == "vsx"), None)
+        sim, ned = pa.get("simbad") or {}, pa.get("ned") or {}
+        rows.append(dict(source_id=r.source_id, simbad_id=sim.get("main_id"), simbad_otype=sim.get("otype"),
+                         simbad_refs=sim.get("n_refs"), vsx_name=(vsx or {}).get("object"), vsx_type=(vsx or {}).get("class"),
+                         ned_z=ned.get("z"), milliquas=any(h.get("catalogue") == "milliquas" for h in hits),
+                         n_papers=pa.get("n_papers"), n_topical=pa.get("n_topical"), prior_art=pa.get("verdict"),
+                         prior_art_complete=bool(pa.get("complete"))))
+    c = c.merge(pd.DataFrame(rows).drop_duplicates("source_id"), on="source_id", how="left")
+    c["class"] = c.apply(classify, axis=1)
+    c["grade_final"] = np.where(c.outside == "conflict", "conflict", np.where(c.k5 == "flag", "C", "A"))
+    c["designation"] = "Gaia DR4 " + c.source_id.astype(str)
+    c["duration_min_d"] = c.t_last_down - c.t_first_down
+    c["duration_max_d"] = c.t_quiet_after - c.t_quiet_before
+    c["in_dr3_window"] = c.mjd_first < 57902
+    c["recorded_by"] = c.apply(lambda r: "; ".join(x for x in (
+        f"Gaia DR4 class {r.vari_class}" if pd.notna(r.vari_class) else "", f"Gaia alert {r.alert}" if pd.notna(r.alert) else "",
+        f"VSX {r.vsx_name} ({r.vsx_type})" if pd.notna(r.vsx_name) else "",
+        f"SIMBAD {r.simbad_id} ({r.simbad_otype})" if pd.notna(r.simbad_otype) and r.simbad_otype != "*" else "") if x), axis=1)
+    keep = ["designation", "source_id", "ra", "dec", "l", "b", "gmag", "bp_rp", "abs_g", "parallax", "class", "grade_final", "grade",
+            "tier", "closed", "depth", "depth_median", "mjd_first", "mjd_last", "duration_min_d", "duration_max_d", "n_deep",
+            "n_event_visits", "n_absent", "n_deep_outside", "shuffle_p", "variable_baseline", "confirmed_by", "ztf_n_faint",
+            "ztf_n_missing", "ztf_deepest", "atlas_n_faint", "atlas_bracket_run", "phot_variable_flag", "vari_class", "alert",
+            "simbad_id", "simbad_otype", "simbad_refs", "vsx_name", "vsx_type", "n_papers", "n_topical", "prior_art",
+            "prior_art_complete", "recorded_by", "k5", "k6", "k8", "n_within_2", "nearest_sep", "nearest_g", "in_dr3_window", "region"]
+    cat = c[[k for k in keep if k in c]].sort_values(["class", "gmag"])
+    cat.to_csv(HUNT / "work" / "catalogue.csv", index=False, float_format="%.6g")
+    summary = dict(events=int(len(cat)), stars=int(cat.source_id.nunique()),
+                   by_class={k: int(v) for k, v in cat["class"].value_counts().items()},
+                   by_grade={k: int(v) for k, v in cat.grade_final.value_counts().items()},
+                   by_search_grade={k: int(v) for k, v in cat.grade.value_counts().items()},
+                   confirmed_by={k: int(v) for k, v in cat.confirmed_by.value_counts().items()},
+                   closed=int(cat.closed.sum()), open=int((~cat.closed).sum()),
+                   after_dr3_window=int((~cat.in_dr3_window).sum()),
+                   no_record_anywhere=int((cat.recorded_by == "").sum()),
+                   gaia_non_variable=int((cat.phot_variable_flag != "VARIABLE").sum()),
+                   gaia_no_class=int(cat.vari_class.isna().sum()),
+                   unexplained=[str(s) for s in cat[cat["class"] == "unexplained"].source_id])
+    (HUNT / "work" / "catalogue_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    print(json.dumps(summary, indent=1))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

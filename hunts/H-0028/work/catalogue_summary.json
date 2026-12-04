@@ -1,0 +1,35 @@
+{
+ "events": 36,
+ "stars": 36,
+ "by_class": {
+  "cataclysmic variable": 12,
+  "long-period variable": 8,
+  "R CrB or DY Per": 7,
+  "young star": 4,
+  "unexplained": 2,
+  "blue and faint, like a cataclysmic variable (not catalogued)": 1,
+  "eclipsing binary": 1,
+  "other catalogued": 1
+ },
+ "by_grade": {
+  "A": 36
+ },
+ "by_search_grade": {
+  "W": 18,
+  "G": 18
+ },
+ "confirmed_by": {
+  "ZTF": 29,
+  "ATLAS": 7
+ },
+ "closed": 17,
+ "open": 19,
+ "after_dr3_window": 29,
+ "no_record_anywhere": 2,
+ "gaia_non_variable": 1,
+ "gaia_no_class": 15,
+ "unexplained": [
+  "1870766846523805952",
+  "420785642573832576"
+ ]
+}
