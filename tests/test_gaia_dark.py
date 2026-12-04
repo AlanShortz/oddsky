@@ -303,3 +303,18 @@ def test_two_unrelated_faint_visits_do_not_beat_their_shuffles_but_an_event_with
     assert b["n_event_visits"] == 4 and p4 <= gd.P.shuffle_max and gd.significant(b, p4)
     f[np.isin(v, [25])] *= 0.05                      # a deep visit elsewhere: the star is not isolated
     assert not any(gd.significant(x, 0.0) for x in gd.evaluate(t, f, e)[1])
+
+
+def test_dark_events_tool_reads_the_published_catalogue():
+    from oddsky.tools import OPEN_TOOLS
+    from oddsky.tools import Toolbox as Tools
+
+    assert "dark_events" in OPEN_TOOLS
+    t = Tools(mode="open")
+    out = t.dark_events(limit=500)
+    assert out["hunt"] == "H-0028" and out["events_in_catalogue"] == out["matched"] == len(out["events"]) > 10
+    assert out["caveats"] and all(isinstance(e["source_id"], str) for e in out["events"])
+    josh = t.dark_events(ra=2.6298, dec=56.2951, radius_deg=0.01)
+    assert josh["matched"] == 1 and josh["events"][0]["source_id"] == "420785642573832576" and "Josh" in josh["events"][0]["credit"]
+    assert t.dark_events(kind="cataclysmic")["matched"] >= 5
+    assert all("unexplained" in e["class"] or "not catalogued" in e["class"] for e in t.dark_events(unexplained_only=True)["events"])

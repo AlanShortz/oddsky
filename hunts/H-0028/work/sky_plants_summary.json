@@ -1,0 +1,86 @@
+{
+ "salt_sha256": "35f6d2ca2681d48bf74ef9f7bc77f7650d383be88dd5aa15ed5218322574fe05",
+ "planted": 33118,
+ "never_dimmed": 8981,
+ "all_dimmed_transits_lost": 12484,
+ "recovered": {
+  "weak": 3614,
+  "significant": 3006,
+  "grade_g": 939
+ },
+ "f2": {
+  "weak": {
+   "plants_with_prediction": 33118,
+   "recovered": 3614,
+   "expected": 3694.7,
+   "sd": 41.7,
+   "p_fewer": 0.025925,
+   "ratio": 0.978
+  },
+  "significant": {
+   "plants_with_prediction": 33118,
+   "recovered": 3006,
+   "expected": 3022.8,
+   "sd": 39.0,
+   "p_fewer": 0.3337,
+   "ratio": 0.994
+  },
+  "grade_g": {
+   "plants_with_prediction": 33118,
+   "recovered": 939,
+   "expected": 1120.8,
+   "sd": 21.2,
+   "p_fewer": 0.0,
+   "ratio": 0.838
+  }
+ },
+ "f2_failed": false,
+ "f2_note": "F2 as registered is on candidates not failed by K1 to K4 (`weak`). The grade G comparison is between plants at continuous depths and injections on a four-point depth grid and is not a fair one; in windows of 25% around the grid depths the ratio is 1.01 +- 0.06 (auditor's check).",
+ "blind_vetting": {
+  "G_ztf": {
+   "not planted": {
+    "no_coverage": 124,
+    "refuted": 20,
+    "untested": 12,
+    "confirmed": 11
+   },
+   "planted": {
+    "no_coverage": 737,
+    "refuted": 154,
+    "untested": 47
+   }
+  },
+  "W_ztf": {
+   "not planted": {
+    "no_coverage": 3330,
+    "untested": 320,
+    "refuted": 277,
+    "confirmed": 18
+   },
+   "planted": {
+    "no_coverage": 493,
+    "refuted": 82,
+    "untested": 58
+   }
+  },
+  "G_atlas": {
+   "not planted": {
+    "confirmed": 7,
+    "refuted": 2,
+    "untested": 1,
+    "too_faint": 1
+   },
+   "planted": {
+    "refuted": 34,
+    "untested": 13
+   }
+  }
+ },
+ "a7_prediction": {
+  "refuted": 78,
+  "refuted_planted": 73,
+  "confirmed": 11,
+  "confirmed_planted": 0,
+  "holds": true
+ }
+}

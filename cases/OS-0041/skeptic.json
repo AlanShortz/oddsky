@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-04T09:17:08+00:00",
+  "oddsky_version": "0.3.1",
+  "summary": "0 fail, 8 warn, 4 pass, 2 skipped",
+  "counts": {
+    "fail": 0,
+    "warn": 8,
+    "pass": 4,
+    "skip": 2
+  },
+  "checks": [
+    {
+      "id": "blend_neowise",
+      "title": "Neighbours inside the NEOWISE beam (6.1\")",
+      "status": "warn",
+      "finding": "1 Gaia source(s) within 6.1\"; brightest contributes 13.2% of the target's G flux at 2.1\"",
+      "numbers": {
+        "radius_arcsec": 6.1,
+        "n_inside": 1,
+        "total_flux_ratio_G": 0.1316,
+        "brightest_flux_ratio": 0.1316,
+        "brightest_sep": 2.1226
+      }
+    },
+    {
+      "id": "blend_ztf",
+      "title": "Neighbours inside the ZTF beam (2.0\")",
+      "status": "pass",
+      "finding": "no Gaia source within 2.0\"",
+      "numbers": {
+        "radius_arcsec": 2.0
+      }
+    },
+    {
+      "id": "blend_atlas",
+      "title": "Neighbours inside the ATLAS beam (8.0\")",
+      "status": "warn",
+      "finding": "2 Gaia source(s) within 8.0\"; brightest contributes 13.2% of the target's G flux at 2.1\"",
+      "numbers": {
+        "radius_arcsec": 8.0,
+        "n_inside": 2,
+        "total_flux_ratio_G": 0.146,
+        "brightest_flux_ratio": 0.1316,
+        "brightest_sep": 2.1226
+      }
+    },
+    {
+      "id": "wise_saturation",
+      "title": "WISE saturation",
+      "status": "pass",
+      "finding": "all visits fainter than the W1/W2 saturation limits",
+      "numbers": {
+        "saturated_visits": 0
+      }
+    },
+    {
+      "id": "wise_cuts",
+      "title": "NEOWISE single-exposure quality cuts",
+      "status": "warn",
+      "finding": "341 exposures; cuts removed up to 240 (70%) per band; 6 visits kept with fewer than 3 exposures",
+      "numbers": {
+        "exposures": 341,
+        "removed_per_band": {
+          "W1": 240,
+          "W2": 28
+        },
+        "thin_visits": 6
+      }
+    },
+    {
+      "id": "confirmation",
+      "title": "Independent optical confirmation",
+      "status": "pass",
+      "finding": "optical data from 2 independent source(s): ATLAS (503), ZTF (132)",
+      "numbers": {
+        "n_sources": 2,
+        "top_sources": {
+          "ATLAS": 503,
+          "ZTF": 132
+        }
+      }
+    },
+    {
+      "id": "onset_atlas_ATLAS_c",
+      "title": "Was the start seen? (ATLAS ATLAS_c)",
+      "status": "warn",
+      "finding": "the 0.42-mag dip peaking at MJD 58019 begins at the edge of the data or right after a gap; its true start and shape are unobserved",
+      "numbers": {
+        "event": {
+          "direction": "fainter",
+          "start_mjd": 57983.428950500005,
+          "end_mjd": 58019.3530535,
+          "duration_days": 35.92410299999756,
+          "peak_mjd": 58019.3530535,
+          "depth_mag": 0.4241974206087633,
+          "n_bins": 4,
+          "ingress_days": 35.92410299999756,
+          "egress_days": 0.0,
+          "baseline_mag": 16.45874207086908,
+          "asymmetry": -1.0,
+          "cameras_involved": 4,
+          "starts_after_gap": true,
+          "ends_before_gap": true
+        }
+      }
+    },
+    {
+      "id": "onset_atlas_ATLAS_o",
+      "title": "Was the start seen? (ATLAS ATLAS_o)",
+      "status": "warn",
+      "finding": "the 2.02-mag dip peaking at MJD 57906 begins at the edge of the data or right after a gap; its true start and shape are unobserved",
+      "numbers": {
+        "event": {
+          "direction": "fainter",
+          "start_mjd": 57885.624421,
+          "end_mjd": 57960.459401,
+          "duration_days": 74.83497999999963,
+          "peak_mjd": 57905.500048999995,
+          "depth_mag": 2.01682395978769,
+          "n_bins": 14,
+          "ingress_days": 19.87562799999432,
+          "egress_days": 54.95935200000531,
+          "baseline_mag": 16.42165621844963,
+          "asymmetry": 0.4688145035919187,
+          "cameras_involved": 15,
+          "starts_after_gap": true,
+          "ends_before_gap": false
+        }
+      }
+    },
+    {
+      "id": "alias_atlas_ATLAS_o",
+      "title": "Periodicity vs survey rhythms (ATLAS ATLAS_o)",
+      "status": "warn",
+      "finding": "strongest period 1.00 d coincides with: matches spectral-window peak at 1.00 d; sidereal day; solar day; best period above 2 d: 2.0 d (matches spectral-window peak at 2.00 d; matches spectral-window peak at 2.01 d)",
+      "numbers": {
+        "top_period_days": 0.9984112852868886,
+        "power": 0.6797470304133968
+      }
+    },
+    {
+      "id": "alias_gaia_epoch_G",
+      "title": "Periodicity vs survey rhythms (GAIA_EPOCH G)",
+      "status": "warn",
+      "finding": "strongest period 2.18 d coincides with: matches spectral-window peak at 2.23 d",
+      "numbers": {
+        "top_period_days": 2.1829814593082078,
+        "power": 0.17420050072881244
+      }
+    },
+    {
+      "id": "alias_ztf_ZTF_i",
+      "title": "Periodicity vs survey rhythms (ZTF ZTF_i)",
+      "status": "warn",
+      "finding": "strongest period 0.51 d coincides with: matches spectral-window peak at 0.50 d",
+      "numbers": {
+        "top_period_days": 0.5053577186235796,
+        "power": 0.10588164741078704
+      }
+    },
+    {
+      "id": "ruwe",
+      "title": "Gaia astrometric wobble (RUWE)",
+      "status": "pass",
+      "finding": "RUWE = 1.36 (single-star-like astrometry)",
+      "numbers": {
+        "ruwe": 1.3585176
+      }
+    },
+    {
+      "id": "allwise_fit",
+      "title": "AllWISE profile-fit photometry",
+      "status": "skip",
+      "finding": "no AllWISE catalogue row in the context",
+      "numbers": {}
+    },
+    {
+      "id": "prior_art",
+      "title": "Prior art (the Librarian)",
+      "status": "skip",
+      "finding": "the literature has not been checked for this position: run `oddsky fetch <case> --surveys librarian` before anything here is called new",
+      "numbers": {}
+    }
+  ]
+}

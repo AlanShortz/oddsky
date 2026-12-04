@@ -14,9 +14,23 @@ import httpx
 TAP = "https://gaia.aip.de/tap/async"
 
 
-def query(adql: str, timeout: float = 600.0) -> str:
-    with httpx.Client(timeout=120, follow_redirects=True, headers={"User-Agent": "oddsky-research"}) as c:
+def query(adql: str, timeout: float = 600.0, attempts: int = 6) -> str:
+    """Run one job; a dropped connection or a timeout while waiting is retried from the start."""
+    last: Exception | None = None
+    for k in range(attempts):
+        try:
+            return _once(adql, timeout)
+        except (httpx.TransportError, TimeoutError) as err:
+            last = err
+            time.sleep(20 * (k + 1))
+    raise RuntimeError(f"no answer after {attempts} attempts: {last}")
+
+
+def _once(adql: str, timeout: float) -> str:
+    with httpx.Client(timeout=180, follow_redirects=True, headers={"User-Agent": "oddsky-research"}) as c:
         r = c.post(TAP, data={"QUERY": adql, "LANG": "ADQL", "PHASE": "RUN", "RESPONSEFORMAT": "csv"})
+        if r.status_code >= 500:      # the mirror's own fault: try again
+            raise httpx.TransportError(f"HTTP {r.status_code}")
         if r.status_code >= 400:
             raise RuntimeError(f"HTTP {r.status_code}: {r.text[:600]}")
         job = str(r.url)

@@ -1,0 +1,442 @@
+{
+  "gaia": {
+    "G": 15.955119,
+    "bp_rp": 1.0806522,
+    "parallax_mas": 0.3820406121405784,
+    "parallax_over_error": 7.891037,
+    "ruwe": 1.3585176,
+    "teff_gspphot": 8147.83,
+    "non_single_star": 0,
+    "phot_variable_flag": "NOT_AVAILABLE",
+    "ra": 300.7043208059983,
+    "dec": 23.485054920255877,
+    "pmra": -4.002047267130879,
+    "pmdec": -4.88005576287164,
+    "distance_pc": 2617.522766485446,
+    "abs_G": 3.865666661300036,
+    "sep_from_target_coords_arcsec": 1.071594074166038
+  },
+  "gaia_variability": {},
+  "neighbors": [
+    {
+      "source_id": 1833311158307509888,
+      "sep_arcsec": 2.1226,
+      "phot_g_mean_mag": 18.157,
+      "bp_rp": 1.6717,
+      "dG": 2.2019,
+      "flux_ratio_G": 0.1316,
+      "parallax": 0.3236,
+      "ruwe": 1.1389
+    },
+    {
+      "source_id": 1833311158290205952,
+      "sep_arcsec": 7.8914,
+      "phot_g_mean_mag": 20.5558,
+      "bp_rp": 1.8032,
+      "dG": 4.6007,
+      "flux_ratio_G": 0.0144,
+      "parallax": -1.6593,
+      "ruwe": 1.0251
+    },
+    {
+      "source_id": 1833311158308336128,
+      "sep_arcsec": 10.9904,
+      "phot_g_mean_mag": 20.7026,
+      "bp_rp": 1.6667,
+      "dG": 4.7475,
+      "flux_ratio_G": 0.0126,
+      "parallax": NaN,
+      "ruwe": NaN
+    },
+    {
+      "source_id": 1833311158290204672,
+      "sep_arcsec": 11.3053,
+      "phot_g_mean_mag": 20.4686,
+      "bp_rp": 1.7944,
+      "dG": 4.5134,
+      "flux_ratio_G": 0.0157,
+      "parallax": 1.1019,
+      "ruwe": 1.0274
+    },
+    {
+      "source_id": 1833311158307509632,
+      "sep_arcsec": 12.2136,
+      "phot_g_mean_mag": 19.4489,
+      "bp_rp": 1.8918,
+      "dG": 3.4938,
+      "flux_ratio_G": 0.04,
+      "parallax": 0.2392,
+      "ruwe": 1.0119
+    },
+    {
+      "source_id": 1833311153992230144,
+      "sep_arcsec": 12.2293,
+      "phot_g_mean_mag": 18.8782,
+      "bp_rp": 2.259,
+      "dG": 2.9231,
+      "flux_ratio_G": 0.0677,
+      "parallax": 1.1529,
+      "ruwe": 1.0601
+    },
+    {
+      "source_id": 1833311227010928640,
+      "sep_arcsec": 13.0577,
+      "phot_g_mean_mag": 20.8439,
+      "bp_rp": 2.4978,
+      "dG": 4.8888,
+      "flux_ratio_G": 0.0111,
+      "parallax": 0.4011,
+      "ruwe": 1.0535
+    },
+    {
+      "source_id": 1833311158287275904,
+      "sep_arcsec": 14.112,
+      "phot_g_mean_mag": 20.0924,
+      "bp_rp": 1.7076,
+      "dG": 4.1373,
+      "flux_ratio_G": 0.0221,
+      "parallax": 0.6705,
+      "ruwe": 0.9553
+    },
+    {
+      "source_id": 1833311158291095424,
+      "sep_arcsec": 15.7309,
+      "phot_g_mean_mag": 20.6461,
+      "bp_rp": 1.3503,
+      "dG": 4.691,
+      "flux_ratio_G": 0.0133,
+      "parallax": 0.7959,
+      "ruwe": 1.0822
+    },
+    {
+      "source_id": 1833311153992216192,
+      "sep_arcsec": 17.4269,
+      "phot_g_mean_mag": 18.2412,
+      "bp_rp": 1.7199,
+      "dG": 2.286,
+      "flux_ratio_G": 0.1218,
+      "parallax": 0.3794,
+      "ruwe": 0.9553
+    },
+    {
+      "source_id": 1833311158291090944,
+      "sep_arcsec": 17.6608,
+      "phot_g_mean_mag": 20.5612,
+      "bp_rp": 1.9682,
+      "dG": 4.6061,
+      "flux_ratio_G": 0.0144,
+      "parallax": -0.7732,
+      "ruwe": 1.0022
+    },
+    {
+      "source_id": 1833311153992222336,
+      "sep_arcsec": 18.3772,
+      "phot_g_mean_mag": 19.0377,
+      "bp_rp": 1.6687,
+      "dG": 3.0826,
+      "flux_ratio_G": 0.0585,
+      "parallax": -0.0541,
+      "ruwe": 0.9902
+    },
+    {
+      "source_id": 1833311158288481280,
+      "sep_arcsec": 18.5002,
+      "phot_g_mean_mag": 19.9025,
+      "bp_rp": 1.7857,
+      "dG": 3.9474,
+      "flux_ratio_G": 0.0264,
+      "parallax": 0.1233,
+      "ruwe": 1.1167
+    },
+    {
+      "source_id": 1833311158307503232,
+      "sep_arcsec": 18.8883,
+      "phot_g_mean_mag": 15.5276,
+      "bp_rp": 1.9095,
+      "dG": -0.4275,
+      "flux_ratio_G": 1.4826,
+      "parallax": 0.5391,
+      "ruwe": 0.9918
+    },
+    {
+      "source_id": 1833311158307505280,
+      "sep_arcsec": 19.0667,
+      "phot_g_mean_mag": 18.328,
+      "bp_rp": 2.0746,
+      "dG": 2.3729,
+      "flux_ratio_G": 0.1124,
+      "parallax": 0.1238,
+      "ruwe": 0.9615
+    },
+    {
+      "source_id": 1833311158287259904,
+      "sep_arcsec": 19.5744,
+      "phot_g_mean_mag": 19.7844,
+      "bp_rp": 1.6502,
+      "dG": 3.8293,
+      "flux_ratio_G": 0.0294,
+      "parallax": 0.617,
+      "ruwe": 1.0548
+    },
+    {
+      "source_id": 1833311222711709440,
+      "sep_arcsec": 19.5786,
+      "phot_g_mean_mag": 19.1914,
+      "bp_rp": 2.1582,
+      "dG": 3.2363,
+      "flux_ratio_G": 0.0508,
+      "parallax": 0.0319,
+      "ruwe": 1.014
+    },
+    {
+      "source_id": 1833311227010571136,
+      "sep_arcsec": 19.6386,
+      "phot_g_mean_mag": 20.6307,
+      "bp_rp": 1.6244,
+      "dG": 4.6756,
+      "flux_ratio_G": 0.0135,
+      "parallax": 1.4186,
+      "ruwe": 1.0436
+    },
+    {
+      "source_id": 1833311257071991680,
+      "sep_arcsec": 20.6631,
+      "phot_g_mean_mag": 19.8979,
+      "bp_rp": 1.917,
+      "dG": 3.9428,
+      "flux_ratio_G": 0.0265,
+      "parallax": -0.1679,
+      "ruwe": 0.9868
+    },
+    {
+      "source_id": 1833311158292446848,
+      "sep_arcsec": 20.8193,
+      "phot_g_mean_mag": 21.1167,
+      "bp_rp": 1.4052,
+      "dG": 5.1616,
+      "flux_ratio_G": 0.0086,
+      "parallax": NaN,
+      "ruwe": NaN
+    },
+    {
+      "source_id": 1833311227010572032,
+      "sep_arcsec": 21.0807,
+      "phot_g_mean_mag": 20.8688,
+      "bp_rp": 1.4239,
+      "dG": 4.9137,
+      "flux_ratio_G": 0.0108,
+      "parallax": 1.5815,
+      "ruwe": 1.0009
+    },
+    {
+      "source_id": 1833311154005454464,
+      "sep_arcsec": 21.3396,
+      "phot_g_mean_mag": 19.3949,
+      "bp_rp": 1.8411,
+      "dG": 3.4398,
+      "flux_ratio_G": 0.0421,
+      "parallax": 0.1078,
+      "ruwe": 1.0217
+    },
+    {
+      "source_id": 1833311261370664448,
+      "sep_arcsec": 21.759,
+      "phot_g_mean_mag": 20.7155,
+      "bp_rp": 1.4892,
+      "dG": 4.7603,
+      "flux_ratio_G": 0.0125,
+      "parallax": -0.1199,
+      "ruwe": 1.0646
+    },
+    {
+      "source_id": 1833311153992212992,
+      "sep_arcsec": 21.8151,
+      "phot_g_mean_mag": 17.4966,
+      "bp_rp": 1.5943,
+      "dG": 1.5414,
+      "flux_ratio_G": 0.2418,
+      "parallax": 0.3084,
+      "ruwe": 0.9798
+    },
+    {
+      "source_id": 1833311227033305216,
+      "sep_arcsec": 22.3262,
+      "phot_g_mean_mag": 20.1651,
+      "bp_rp": 1.9265,
+      "dG": 4.21,
+      "flux_ratio_G": 0.0207,
+      "parallax": -0.7919,
+      "ruwe": 0.9939
+    },
+    {
+      "source_id": 1833311158287264384,
+      "sep_arcsec": 23.1982,
+      "phot_g_mean_mag": 19.9616,
+      "bp_rp": 1.8401,
+      "dG": 4.0065,
+      "flux_ratio_G": 0.025,
+      "parallax": 0.3393,
+      "ruwe": 1.0231
+    },
+    {
+      "source_id": 1833311222711716096,
+      "sep_arcsec": 23.7556,
+      "phot_g_mean_mag": 18.2048,
+      "bp_rp": 1.7498,
+      "dG": 2.2497,
+      "flux_ratio_G": 0.1259,
+      "parallax": 0.4878,
+      "ruwe": 0.9719
+    },
+    {
+      "source_id": 1833311227010930304,
+      "sep_arcsec": 23.8366,
+      "phot_g_mean_mag": 20.8488,
+      "bp_rp": 1.4563,
+      "dG": 4.8937,
+      "flux_ratio_G": 0.011,
+      "parallax": -14.411,
+      "ruwe": 1.0045
+    },
+    {
+      "source_id": 1833311325790934272,
+      "sep_arcsec": 24.3713,
+      "phot_g_mean_mag": 18.0107,
+      "bp_rp": 1.7442,
+      "dG": 2.0556,
+      "flux_ratio_G": 0.1506,
+      "parallax": 0.3214,
+      "ruwe": 1.0386
+    },
+    {
+      "source_id": 1833311153992224896,
+      "sep_arcsec": 24.7518,
+      "phot_g_mean_mag": 18.0119,
+      "bp_rp": 1.7592,
+      "dG": 2.0567,
+      "flux_ratio_G": 0.1504,
+      "parallax": 0.6393,
+      "ruwe": 1.0763
+    },
+    {
+      "source_id": 1833311158291093248,
+      "sep_arcsec": 25.0526,
+      "phot_g_mean_mag": 20.8075,
+      "bp_rp": 1.7139,
+      "dG": 4.8523,
+      "flux_ratio_G": 0.0115,
+      "parallax": 2.0941,
+      "ruwe": 1.1623
+    },
+    {
+      "source_id": 1833311158291448448,
+      "sep_arcsec": 25.3865,
+      "phot_g_mean_mag": 21.0367,
+      "bp_rp": 1.1195,
+      "dG": 5.0816,
+      "flux_ratio_G": 0.0093,
+      "parallax": NaN,
+      "ruwe": NaN
+    },
+    {
+      "source_id": 1833311158291094528,
+      "sep_arcsec": 25.5173,
+      "phot_g_mean_mag": 20.4404,
+      "bp_rp": 1.579,
+      "dG": 4.4853,
+      "flux_ratio_G": 0.0161,
+      "parallax": -0.4071,
+      "ruwe": 0.979
+    },
+    {
+      "source_id": 1833311158288482304,
+      "sep_arcsec": 26.0,
+      "phot_g_mean_mag": 20.1585,
+      "bp_rp": 1.8628,
+      "dG": 4.2034,
+      "flux_ratio_G": 0.0208,
+      "parallax": -0.0847,
+      "ruwe": 0.9582
+    },
+    {
+      "source_id": 1833311261370663296,
+      "sep_arcsec": 26.0372,
+      "phot_g_mean_mag": 21.0676,
+      "bp_rp": 1.437,
+      "dG": 5.1125,
+      "flux_ratio_G": 0.009,
+      "parallax": NaN,
+      "ruwe": NaN
+    },
+    {
+      "source_id": 1833311227006785536,
+      "sep_arcsec": 26.3294,
+      "phot_g_mean_mag": 18.8936,
+      "bp_rp": 1.5638,
+      "dG": 2.9385,
+      "flux_ratio_G": 0.0668,
+      "parallax": -0.1418,
+      "ruwe": 1.0415
+    },
+    {
+      "source_id": 1833311158291452928,
+      "sep_arcsec": 27.2648,
+      "phot_g_mean_mag": 20.9661,
+      "bp_rp": 1.4578,
+      "dG": 5.011,
+      "flux_ratio_G": 0.0099,
+      "parallax": NaN,
+      "ruwe": NaN
+    },
+    {
+      "source_id": 1833311227026993408,
+      "sep_arcsec": 27.5293,
+      "phot_g_mean_mag": 17.3788,
+      "bp_rp": 1.5632,
+      "dG": 1.4237,
+      "flux_ratio_G": 0.2695,
+      "parallax": 0.4937,
+      "ruwe": 1.0103
+    },
+    {
+      "source_id": 1833311158287250176,
+      "sep_arcsec": 27.803,
+      "phot_g_mean_mag": 19.5381,
+      "bp_rp": 1.892,
+      "dG": 3.583,
+      "flux_ratio_G": 0.0369,
+      "parallax": 0.1695,
+      "ruwe": 0.9736
+    },
+    {
+      "source_id": 1833311158290204544,
+      "sep_arcsec": 29.0149,
+      "phot_g_mean_mag": 20.7716,
+      "bp_rp": 1.3101,
+      "dG": 4.8165,
+      "flux_ratio_G": 0.0118,
+      "parallax": 0.6637,
+      "ruwe": 0.9976
+    },
+    {
+      "source_id": 1833311158313908480,
+      "sep_arcsec": 29.3925,
+      "phot_g_mean_mag": 19.908,
+      "bp_rp": 2.1222,
+      "dG": 3.9529,
+      "flux_ratio_G": 0.0262,
+      "parallax": 1.7972,
+      "ruwe": 1.59
+    },
+    {
+      "source_id": 1833311158291097216,
+      "sep_arcsec": 29.8513,
+      "phot_g_mean_mag": 20.7196,
+      "bp_rp": 1.296,
+      "dG": 4.7645,
+      "flux_ratio_G": 0.0124,
+      "parallax": 0.3335,
+      "ruwe": 1.0954
+    }
+  ]
+}

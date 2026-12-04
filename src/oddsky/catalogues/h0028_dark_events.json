@@ -1,0 +1,52 @@
+{
+ "what": "Stars that fell to 10% of their normal light or less in Gaia DR4 epoch photometry (25 July 2014 to 20 January 2020) and that ZTF or ATLAS also recorded as dark. Hunt H-0028 of Oddsky; Alan Shortz is responsible; the analysis was done by an AI agent (Claude) under his direction. Not reviewed by a professional astronomer.",
+ "searched": "All 33,470 bulk files: 121,844,977,911 transits of 2,751,275,248 sources; 1,646,115,190 searched stars.",
+ "by_class": {
+  "cataclysmic variable": 16,
+  "R CrB or DY Per": 10,
+  "young star": 4,
+  "unexplained": 2,
+  "main-sequence dipper, published (Tzanidakis et al. 2025)": 1,
+  "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)": 1
+ },
+ "open_events": 16,
+ "closed_events": 18,
+ "caveats": [
+  "This is not a complete list. An event is here only if ZTF (from March 2018, declination above -31 degrees) or ATLAS (from mid-2015; asked about a subset) could confirm it. Most events before 2018 and most southern events could not be tested and are not listed.",
+  "Gaia alone is not enough: after the blind planted events were removed, chance alignments explain about half of the events that look significant in Gaia's data alone, so no event is listed on Gaia's evidence only.",
+  "The search rarely finds an event shorter than about 100 days, and almost never one on a star fainter than G = 19. For an event at 3% of normal light lasting 100 days, the share that comes back as a candidate (before any outside survey is asked) is 0.49 at G 15-17, 0.11 at G 17-18 and 0.04 at G 18-19 (hunts/H-0028/RESULTS.md, section 4).",
+  "Durations are spans of Gaia's faint transits and understate long low states; some stars repeat and are listed once.",
+  "Classes come from Gaia DR4's own tables, SIMBAD and VSX, by fixed rules; 'unexplained' means no catalogue has a class for the star, not that the event is exotic.",
+  "The strongest wording these data allow for any star is 'apparently unreported', with the catalogues searched named."
+ ],
+ "blind_controls": "33,118 synthetic events were hidden in the data before the search; 3,614 were recovered as candidates. By the registered verdicts ZTF and ATLAS confirmed none of the 270 they judged; a looser ATLAS test passed one and was tightened.",
+ "critics": "Two critic agents reviewed every event in the list (57 reviews, 9 kills, 6 reclassifications); the `critic` column says what happened to each.",
+ "rate": {
+  "sample": "(depth <= 0.10), closed, tier M or X event that passes the in-search checks, on a star without a variable baseline, whose first deep transit is after MJD 58194 (ZTF's start), at declination above -31 degrees, and that ZTF confirmed.",
+  "bright_stars_G_under_17": {
+   "all classes": {
+    "n": 1,
+    "exposure_star_years": 19527035.909178883,
+    "rate_per_star_year": 5.121104937027026e-08,
+    "lo90": 2.6267834312446567e-09,
+    "hi90": 2.4293828005717317e-07
+   },
+   "unexplained": {
+    "n": 0,
+    "exposure_star_years": 19527035.909178883,
+    "rate_per_star_year": 0.0,
+    "lo90": 0.0,
+    "hi90": 1.1791779887656642e-07
+   },
+   "cataclysmic variable": {
+    "n": 1,
+    "exposure_star_years": 19527035.909178883,
+    "rate_per_star_year": 5.121104937027026e-08,
+    "lo90": 2.6267834312446567e-09,
+    "hi90": 2.4293828005717317e-07
+   }
+  },
+  "stars": 156236400
+ },
+ "method": "https://github.com/AlanShortz/oddsky/tree/main/hunts/H-0028"
+}

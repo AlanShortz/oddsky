@@ -439,3 +439,165 @@ Changed, knowing all of that and knowing what it does to both controls:
    fails is not thrown away and is not called significant: its events are treated as weak.
 4. The whole-sky run goes ahead on these rules (decision of Alan, 3 December, on the estimate in `COST.md`; the
    amended task costs about twice the first estimate's compute, still under the cap).
+
+**A5, 2026-12-03, 19:50 UTC. A correction of clock times, nothing else.** The times written in A2, A3 and A4 ("about
+19:10", "about 20:30", "about 21:45 UTC") were guesses and are wrong. The commit times are the record: the document
+`919edf3` merged 18:08 UTC; A1 committed 18:13 (`b4b2b70`); A2 with the slice results 18:45 (`4080d00`), merged 18:50;
+A3 18:59 and 19:01 (`4d0421c`, `fbdd8bc`), merged 19:07; A4 19:34 (`205da8a`), merged 19:43; the whole-sky job was
+submitted at 19:44. One sequence in A1 also needs stating exactly: the cloud job whose output was used for the first
+slice pass was submitted at 18:12:56, and A1 was committed and pushed about half a minute later, before that job
+had started a task. A2's sentence that A1 was pushed "before the first pass that produced output was submitted" is
+therefore wrong by that half minute; it was pushed before the pass produced anything.
+
+**A6, 2026-12-03, 21:40 UTC (the commit time; first written as 21:50), with the whole-sky run 21% done (383 regions, the largest and densest first). Decided
+from the null table of those regions, before any event of the run had been checked against a catalogue or an
+outside survey.** Counts are of events A4 calls significant, with the null expectation beside them
+(`scripts/09_select.py`):
+
+| tier | depth class | real | expected by chance | |
+|---|---|---|---|---|
+| M and X | dark (floor ≤ 10%) | 264 | 16 | 6%: F3 does not happen |
+| M and X | deep (10 to 25%) | 578 | 443 | 77%: F3 happens |
+| M and X | shallower | 97 | 30 | 31%: F3 happens |
+| H | any | 587 | about 3,600 (9 null rows, each weighing 400) | F3 happens |
+
+So, as A4 said a failing tier would be: **only dark tier M and X events are significant in Gaia alone (grade G).**
+Deep and shallower events, and every tier H event, are weak (grade W) and need confirmation outside Gaia. The deep
+class fails for a reason that can be named: its null events are stars that hover near a quarter of their bright level
+for many visits, where a few transits crossing the 25% line by noise or slow variation make an "event". A star does
+not get to 10% that way. The final table for the whole sky replaces this one and is reported whichever way it goes;
+if the dark class fails F3 on the whole sky, it is weak too and nothing is significant in Gaia alone.
+The headline rate (section 8) already asks for dark, closed events; it now also asks for grade G or outside
+confirmation.
+
+**A7, 2026-12-04, 01:55 UTC (the commit time), whole-sky run 79% done, the planted-event key still
+sealed. A suspicion written down before it is checked, and the order of the remaining work.**
+
+The first vetting batch (the 383 regions finished first; `scripts/09_select.py`, `07_gaia_context.py`, `08_ztf.py`,
+`08b_atlas.py`) gave 260 grade G events. Of the 89 that ZTF or ATLAS could decide, **11 are confirmed and 78 are
+refuted**: the star is at its normal brightness in hundreds of ZTF and ATLAS images while Gaia has it at a few per
+cent. I spent about an hour treating the 78 as an unknown fault of Gaia DR4 (asking Gaia's crowding table, its
+all-source tables and ESA's DataLink) before seeing what they have in common: a dark level constant to a per cent,
+exactly grey (BP + RP down by the same factor as G), a two-transit ingress or egress at an intermediate level, a star
+that Gaia's own catalogue calls NON_VARIABLE (52 of 78; all 11 confirmed ones are VARIABLE) with a mean magnitude that
+never moved, and fewer rows than the catalogue's mean used. That is what the planted events of this run look like.
+
+**Prediction, sealed by this commit: at least 80% of the 78 refuted events are planted stars, and none of the 11
+confirmed ones is.** If it holds, the outside surveys rejected the plants without being told, which is the test the
+plants were for, and there is no Gaia fault to report. If it fails, the refuted events are a real problem in DR4's
+epoch photometry and are written up as that.
+
+Order of work from here, so that the vetting stays blind where it is cheap to keep it blind: (1) the whole-sky list
+is written; (2) ZTF is asked about every grade G event and every dark weak event, still without the key; (3) the key
+is opened, the planted stars are scored against the injections (F2) and removed; (4) ATLAS, which answers one star in
+about two minutes, is asked only about what is left. The ATLAS verdicts already collected (58, blind) are kept.
+
+**A8, 2026-12-04, 06:55 UTC, immediately before the planted-event key of the whole-sky run is opened.** The run
+finished at 03:46 UTC: all 33,470 files, 121,844,977,911 transits of 2,751,275,248 sources, 1,646,115,190 searched
+stars. Blind list (`scripts/09_select.py`): 1,121 grade G events and 4,693 dark weak events; null table as in A6,
+final: dark tier M and X 1,121 real against 90 expected by chance (8%, F3 does not happen); deep 2,395 against 1,818;
+tier H dark 602 against about 2,800. ZTF was asked about every one that has a `gaia_source` row (5,683), blind, and
+ATLAS about 58 grade G events, blind. Verdicts before the key (`scripts/11_outside.py`): **37 confirmed, 547 refuted,
+5,099 untested**. sha256 of the concatenated verdict files (`b*_ztf.csv`, `b1_G_atlas.csv`, in shell glob order):
+`3725e15a9b96dfbf49907fc13ac1c706a92cf7506368730e8842bd8f4ffe9d2c`. Twelve grade G events have no `gaia_source`
+row (the source is only in Gaia's all-source tables) and were not vetted; they are listed as such.
+
+**A9, 2026-12-04, after the key was opened (06:55 UTC), after an independent audit and after the critic. A record of
+what happened, of what A6 and A8 got wrong, and of every rule changed with results in hand.** The audit
+(`work/audit_report.md`, 21 findings) and the critic's log (`work/kills.jsonl`, 25 events) were written by separate
+agents; neither was shown the other's work or the investigator's opinion of any event.
+
+*The planted events.* The salt matches the hash in A3. 33,118 stars were planted. Recovered as candidates that pass
+K1 to K4: 3,614, against 3,694.7 expected from injections in the same cells (ratio 0.978, p = 0.026): **F2 does not
+happen**, and it is close to the line. As "significant": 3,006 against 3,022.8. As grade G: 939 against 1,120.8; that
+comparison sets plants at continuous depths against injections on a four-point depth grid and is not a fair one
+(in windows of 25% around the grid depths the auditor finds 1.01 ± 0.06).
+
+*The blind vetting.* By the registered verdicts ZTF and ATLAS confirmed **none** of the planted events they judged
+(ZTF: 236 refuted, 105 with too little data; ATLAS: 34 refuted, 13 with too little data). The prediction sealed in A7
+held: 73 of the 78 refuted events were plants, none of the 11 confirmed ones was. There is no Gaia fault to report.
+The ATLAS bracket test, which A8's count of 37 included, did pass one planted star (a run of 5 faint points);
+A8's "37 confirmed" was 36 real events and that plant.
+
+*A6 and A8 were wrong about F3.* Their tables (264 against 16; 1,121 against 90) counted the planted events as real:
+939 of the 1,121 were plants. Without them the rule as coded gives 182 dark tier M and X events against 88 expected
+by chance. **F3 happened for the rule as coded.**
+
+*A fault in the code, found by the audit.* Section 3 says absences count only for a star whose expected scans outside
+its blocks are at most 8% absent. The code counted the absences inside an event's bracket toward its event visits
+for any star. The stored columns cannot separate the two kinds of visit, so the correction is the strict one: an
+event on a star that fails the 8% rule is significant only if it has no absence at all. Applied to the real events
+and to the null events alike (`scripts/09_select.py`), whole sky, plants removed:
+
+| tier M and X | real | expected by chance | |
+|---|---|---|---|
+| dark (floor ≤ 10%) | 98 | 7 | 7%: F3 does not happen |
+| deep (10 to 25%) | 320 | 34 | 11%: F3 does not happen |
+| shallower | 113 | 4 | 4%: F3 does not happen |
+
+So with the rule as written in section 3, grade G stands: 98 dark events are significant in Gaia alone. This was
+decided after the key was opened and after seeing which events the outside surveys confirmed, and it moves the
+result in our favour; what speaks for it is that it restores the registered text, that it was found by someone
+else, and the outside test: of the corrected grade G events ZTF and ATLAS could judge, 17 are confirmed and 4
+refuted; of those the correction removed, 1 and 3. For the efficiency the same correction uses each sample star's
+share of absent scans before injection, because the trial rows do not store the event's own.
+
+*Tier H found nothing.* Its null expectation is many times its count in every depth class, ZTF refuted 85 of its
+dark events and confirmed one, and the critic killed that one (the star is missed by ZTF on 63% of ordinary nights).
+The channel added in A3 for faint stars does not work as built. H-0024's warning held.
+
+*Failures of section 10, whole sky.* F1: no. F2: no. F3: as above. F4 was not run as written (control stars through
+the same script); the planted events take its place: none confirmed. F5: of the 14 Gaia alerts that faded by 2.5 mag
+or more, 11 have a deep transit in the star's light curve, 9 are candidates, 8 are dark candidates and 3 are in the
+catalogue (`work/named_controls.json`); "testable" as section 5.4 defines it was not evaluated, and the 33 names
+from memory were not resolved. **F6 happened:** 37,232 candidates pass K1 to K4 over the whole sky (K5 to K8 were run
+only on dark ones); the cuts of section 3 alone are not a usable search, which is why an event needs significance
+or an outside survey. **F7 happened:** the null row is recovered in 1.0% of trials and in 2.8% at G 19 to 20, all of
+it tier H. K7 (scan angle) was never evaluated: it needs epoch astrometry, and ESA's DataLink answered HTTP 500 on
+the day. Grades therefore read "A (K7 not evaluated)". `oddsky skeptic` runs on events that become cases.
+
+*Rules changed with results in hand.*
+- ZTF's public light curves (SNAD mirror) carry no upper limits, so a night on which the star's neighbours were
+  measured and the star was not stands in for "a limit 0.75 mag below baseline". The critic showed that this
+  confirmed stars ZTF often misses anyway. Now such a night counts only for a star detected on at least 80% of at
+  least 30 such nights away from the event. Seven events lost their confirmation, the critic's three kills among
+  them; three keep a confirmation by non-detections only and are marked so.
+- The ATLAS bracket test confirms only with a run of at least 10 faint points (longest among planted stars: 5;
+  shortest among the real events it confirms: 15).
+- ATLAS was asked, after the key, about the grade G events ZTF could not judge, and about weak events of the kind
+  OS-0014 is: tier M or X, isolated, at least 3 event visits, steady baseline, G ≤ 17, after mid-2015, declination
+  above −50°. Weak events outside that rule and outside ZTF's reach are not vetted.
+- The class rules of `scripts/13_catalogue.py` (order of precedence, the parallax guard on Gaia's quasar and galaxy
+  candidates, a dwarf cannot be an R CrB star or a long-period variable) were written with the confirmed list in
+  hand, and three classes were then changed by the critic.
+- The rate (`scripts/14_rate.py`) is not the estimator of section 8. It is given two ways, both stated there: from
+  events ZTF judged, with ZTF's chance of judging measured on the planted events; and from grade G events, scaled
+  by the share the outside surveys confirm among those they could judge.
+
+*Corrections of fact.* A8's "twelve grade G events have no `gaia_source` row" should read 16, and 115 dark weak
+events have none either. A6's 264 and A7's 260 differ by four such events. Amendments A7 and A8 were pushed to the
+branch on GitHub at their commit times and reached `main` only with this one; the sealed directories are ordinary
+paths, so the blindness rests on the order of the commits and on the verdict files hashed in A8.
+
+**A10, 2026-12-04, after ATLAS answered about the grade G events and after the critic's second round (32 events;
+`work/kills.jsonl` now holds 57). Rules changed with results in hand, each with the evidence that prompted it.**
+
+- *Close pairs.* A grade G event on a star with a neighbour of at least half its flux within 5 arcsec is not accepted
+  on Gaia's evidence. Of the 18 such events none was confirmed outside, and ATLAS saw the blended light steady in all
+  five it measured. They are counted, and left out of the list of events significant in Gaia alone.
+- *Open at the start.* An event with fewer than 3 quiet transits before it is not a dark event here. The critic found
+  a nova (V435 CMa) and an FU Ori outburst (Gaia17bpi) in the catalogue: stars that brightened for good, whose earlier
+  faint state the search read as an event that began before the data. Seven confirmed events left the catalogue by
+  this rule; some of them may be real dimmings that began before July 2014, and they are listed in
+  `work/catalogue_summary.json`.
+- *ATLAS has a quality floor.* A star whose ATLAS fits are bad throughout (median chi/N above 100) has no ATLAS
+  verdict, and a flux more than 5 errors below zero is not a faint point. Two confirmations had rested on such data.
+- *Absolute magnitudes* use the star's bright level, not Gaia's mean magnitude, which a long dark phase drags faint
+  (by up to 1.6 mag).
+- *Kills.* Six of the 32 events were killed (the nova, the FU Ori star, two catalogued Miras at the bottom of their
+  cycles, one event made of two bad transits beside a bright neighbour, one void ATLAS confirmation) and three
+  reclassified. Miras are treated unevenly between the two rounds: the first critic let periodic Mira minima stand as
+  real dimmings of a known kind, the second killed them as not being events. The log says which.
+- *What the critics found and this hunt did not fix:* a noisy star's transit at 13% of normal can count as quiet
+  (section 2), which closes or cuts short some events; the recorded durations are spans of Gaia's faint transits and
+  understate long low states; several catalogue stars repeat and are listed as one event.

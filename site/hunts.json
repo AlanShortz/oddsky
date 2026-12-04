@@ -2,6 +2,31 @@
   "_comment": "Editorial summaries of each hunt for the website. The README in hunts/<ID>/ is the source of truth; these numbers are copied from its funnel table. A hunt whose directory is missing is skipped, so an entry can land before its hunt merges.",
   "hunts": [
     {
+     "id": "H-0028",
+     "title": "Every star that went dark",
+     "question": "Gaia DR4 published every transit of 2.75 billion sources, and ESA says nobody will look at most of them. How often does a star go almost completely dark for weeks to years and come back? Read all of it, hide thousands of fake events in it first, accept only what a second telescope also saw, and measure what the search would have missed.",
+     "date": "2026-12-04",
+     "state": "whole sky searched; catalogue, efficiency and a first rate published; audited and attacked by separate agents; not reviewed by an astronomer",
+     "scale": "121.8 billion Gaia transits · 1.65 billion searched stars · 33,118 planted events · 8.2 million injections",
+     "funnel": [],
+     "verdict": "All 33,470 files of Gaia DR4's epoch photometry were read: 1.65 billion searched stars. 34 dark events are confirmed by a second survey: 16 cataclysmic variables in low states, 10 R CrB and DY Per stars, 4 young stars, a published main-sequence dipper found without being told of it, and 3 that no catalogue explains. One of those, a distant A-type star that lost 97% of its light for months in 2017, appears to be unreported (OS-0041); another is the M dwarf Josh (x.com/joshuawolk) found on release day, recovered blind. ZTF and ATLAS judged 270 of the 33,118 planted fake events and confirmed none. What failed is published beside it: Gaia alone is not enough (939 of the first 1,121 'significant' events were our own plants, and chance explained half the rest until an audit found a rule the code had not followed), the channel built for faint stars found nothing, and the search is nearly blind below 100 days. For stars brighter than G = 17, months-long dark events happen at about 7 in 100 million stars a year, almost all on known kinds of variable.",
+     "cases": [
+      "OS-0041",
+      "OS-0038",
+      "OS-0039",
+      "OS-0040",
+      "OS-0014"
+     ],
+     "figure": "work/sky_efficiency.png",
+     "files": [
+      "work/catalogue.csv",
+      "work/gaia_only_untested.csv",
+      "work/sky_efficiency.csv",
+      "work/rate.json",
+      "RESULTS.md"
+     ]
+    },
+    {
       "id": "H-0016",
       "title": "The WISE gap",
       "question": "Nothing watched the mid-infrared sky between February 2011 and December 2013. Which stars and galaxies changed for good across that gap, and were quiet afterwards? The AllWISE 2010 catalogue and the NEOWISE 2014-2024 baseline sit side by side for 49 million quiet stars; asking costs one query.",

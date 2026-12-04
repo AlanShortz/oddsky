@@ -777,6 +777,39 @@ class Toolbox:
         return self._log(s, "prior_art", dict(case=case, ra=ra, dec=dec, radius_arcsec=radius_arcsec, topics=topics,
                                               max_papers=max_papers, epoch=epoch), out)
 
+    def dark_events(self, kind: str | None = None, ra: float | None = None, dec: float | None = None,
+                    radius_deg: float = 1.0, unexplained_only: bool = False, limit: int = 50) -> dict:
+        """The catalogue of hunt H-0028: stars that went almost completely dark (10% of their normal light or less) in
+        Gaia DR4's per-transit photometry (2014-07 to 2020-01) and that a survey outside Gaia (ZTF or ATLAS) also saw
+        dark. Every row is one event: Gaia DR4 source id, position, G, colour, depth (fraction of normal light), first
+        and last dark date (MJD), duration bounds in days, whether it had ended when DR4 stops (closed), its class
+        from catalogues (R CrB, cataclysmic variable in a low state, young star, long-period variable, eclipsing
+        binary, ... or unexplained), who confirmed it, and which systems had recorded the star. Filter by kind (a
+        substring of the class, e.g. "cataclysmic"), by cone (ra, dec, radius_deg), or unexplained_only. The reply
+        also carries the search's limits: read `caveats` before using a count. Not a case tool: needs no case.
+        Open mode only."""
+        self._open_only()
+        import json
+        from importlib import resources
+
+        base = resources.files("oddsky") / "catalogues"
+        df = pd.read_csv(base / "h0028_dark_events.csv")
+        meta = json.loads((base / "h0028_dark_events.json").read_text())
+        total = len(df)
+        if kind:
+            df = df[df["class"].str.contains(kind, case=False, regex=False)]
+        if unexplained_only:
+            df = df[df["class"].str.contains("unexplained|not catalogued")]
+        if ra is not None and dec is not None:
+            sep = np.degrees(np.arccos(np.clip(
+                np.sin(np.radians(dec)) * np.sin(np.radians(df.dec)) + np.cos(np.radians(dec)) * np.cos(np.radians(df.dec))
+                * np.cos(np.radians(df.ra - ra)), -1, 1)))
+            df = df.assign(sep_deg=sep.round(4))[sep <= radius_deg].sort_values("sep_deg")
+        rows = json.loads(df.head(int(limit)).to_json(orient="records", double_precision=6))
+        for r in rows:
+            r["source_id"] = str(r["source_id"])      # 19 digits: a JSON number would be rounded
+        return {"hunt": "H-0028", "events_in_catalogue": total, "matched": int(len(df)), "returned": len(rows), "events": rows, **meta}
+
     def _open_only(self):
         if self.mode != "open":
             raise PermissionError("not available in blind mode")
@@ -812,7 +845,7 @@ def evaluate(check: Check, frame: Callable[[str], pd.DataFrame]):
 OPEN_TOOLS = ["list_cases", "list_classes", "case_overview", "get_lightcurve", "describe_series", "compare_windows",
               "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "sector_replication", "replication_check", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
               "skeptic_report", "add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction",
-              "open_case", "literature", "prior_art"]
+              "open_case", "literature", "prior_art", "dark_events"]
 NON_ASTRO = {"normal", "artifact_instrumental", "artifact_blend"}
 GATE_CONFIDENCE = 0.2
 PERIODIC_CLASSES = {"rotation_spots", "pulsation"}
@@ -887,7 +920,7 @@ def _held_out_note(store: CaseStore) -> dict | None:
     return {"TESS": f"{n} later sectors held out as confirmation data; test a period with replication_check "
                     f"(budget {REPLICATION_BUDGET} per case)"}
 
-BLIND_TOOLS = [t for t in OPEN_TOOLS if t not in ("check_prediction", "open_case", "literature", "prior_art")]
+BLIND_TOOLS = [t for t in OPEN_TOOLS if t not in ("check_prediction", "open_case", "literature", "prior_art", "dark_events")]
 
 
 def available(mode: str) -> list[str]:

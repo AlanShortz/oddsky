@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-04T07:44:13+00:00",
+  "oddsky_version": "0.3.1",
+  "summary": "0 fail, 5 warn, 5 pass, 2 skipped",
+  "counts": {
+    "fail": 0,
+    "warn": 5,
+    "pass": 5,
+    "skip": 2
+  },
+  "checks": [
+    {
+      "id": "blend_neowise",
+      "title": "Neighbours inside the NEOWISE beam (6.1\")",
+      "status": "warn",
+      "finding": "3 Gaia source(s) within 6.1\"; brightest contributes 22.5% of the target's G flux at 3.6\"",
+      "numbers": {
+        "radius_arcsec": 6.1,
+        "n_inside": 3,
+        "total_flux_ratio_G": 0.2822,
+        "brightest_flux_ratio": 0.2247,
+        "brightest_sep": 3.5811
+      }
+    },
+    {
+      "id": "blend_ztf",
+      "title": "Neighbours inside the ZTF beam (2.0\")",
+      "status": "pass",
+      "finding": "no Gaia source within 2.0\"",
+      "numbers": {
+        "radius_arcsec": 2.0
+      }
+    },
+    {
+      "id": "wise_saturation",
+      "title": "WISE saturation",
+      "status": "pass",
+      "finding": "all visits fainter than the W1/W2 saturation limits",
+      "numbers": {
+        "saturated_visits": 0
+      }
+    },
+    {
+      "id": "wise_cuts",
+      "title": "NEOWISE single-exposure quality cuts",
+      "status": "warn",
+      "finding": "76 exposures; cuts removed up to 61 (80%) per band; 17 visits kept with fewer than 3 exposures",
+      "numbers": {
+        "exposures": 76,
+        "removed_per_band": {
+          "W1": 24,
+          "W2": 61
+        },
+        "thin_visits": 17
+      }
+    },
+    {
+      "id": "confirmation",
+      "title": "Independent optical confirmation",
+      "status": "warn",
+      "finding": "optical data from 1 independent source(s): ZTF (2237). One instrument or observer is a single point of failure; seek a second.",
+      "numbers": {
+        "n_sources": 1,
+        "top_sources": {
+          "ZTF": 2237
+        }
+      }
+    },
+    {
+      "id": "onset_ztf_ZTF_g",
+      "title": "Was the start seen? (ZTF ZTF_g)",
+      "status": "pass",
+      "finding": "the 3 deepest dip(s) (> 0.1 mag vs a 600-day baseline) all have an observed ingress",
+      "numbers": {
+        "n_events": 3
+      }
+    },
+    {
+      "id": "onset_ztf_ZTF_r",
+      "title": "Was the start seen? (ZTF ZTF_r)",
+      "status": "warn",
+      "finding": "the 2.65-mag dip peaking at MJD 58582 begins at the edge of the data or right after a gap; its true start and shape are unobserved",
+      "numbers": {
+        "event": {
+          "direction": "fainter",
+          "start_mjd": 58575.4609606,
+          "end_mjd": 58585.4409144,
+          "duration_days": 9.979953800000658,
+          "peak_mjd": 58582.4771065,
+          "depth_mag": 2.6475237999999983,
+          "n_bins": 5,
+          "ingress_days": 7.016145900000993,
+          "egress_days": 2.963807899999665,
+          "baseline_mag": 17.025348700000002,
+          "asymmetry": -0.40604777148377785,
+          "cameras_involved": 5,
+          "starts_after_gap": true,
+          "ends_before_gap": false
+        }
+      }
+    },
+    {
+      "id": "alias_gaia_epoch_G",
+      "title": "Periodicity vs survey rhythms (GAIA_EPOCH G)",
+      "status": "pass",
+      "finding": "strongest period 3.96 d is not a known survey/Earth rhythm (not yet evidence it is real)",
+      "numbers": {
+        "top_period_days": 3.9644216239395513,
+        "power": 0.41085862525175915
+      }
+    },
+    {
+      "id": "alias_ztf_ZTF_r",
+      "title": "Periodicity vs survey rhythms (ZTF ZTF_r)",
+      "status": "warn",
+      "finding": "strongest period 1.00 d coincides with: matches spectral-window peak at 1.00 d; sidereal day; solar day; best period above 2 d: 425.6 d (matches spectral-window peak at 437.25 d)",
+      "numbers": {
+        "top_period_days": 0.9976801765031494,
+        "power": 0.2761117025366148
+      }
+    },
+    {
+      "id": "ruwe",
+      "title": "Gaia astrometric wobble (RUWE)",
+      "status": "pass",
+      "finding": "RUWE = 1.19 (single-star-like astrometry)",
+      "numbers": {
+        "ruwe": 1.190867
+      }
+    },
+    {
+      "id": "allwise_fit",
+      "title": "AllWISE profile-fit photometry",
+      "status": "skip",
+      "finding": "no AllWISE catalogue row in the context",
+      "numbers": {}
+    },
+    {
+      "id": "prior_art",
+      "title": "Prior art (the Librarian)",
+      "status": "skip",
+      "finding": "the literature has not been checked for this position: run `oddsky fetch <case> --surveys librarian` before anything here is called new",
+      "numbers": {}
+    }
+  ]
+}

@@ -612,6 +612,17 @@ def build(out: Path = DIST) -> None:
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
                 hunt["figure_url"] = f"/data/hunt-figures/{dst.name}"
+    for hunt in hunts:  # a hunt's data files (hunts.json "files", relative to hunts/<ID>/) are published as they are
+        urls = []
+        for rel in hunt.get("files", []):
+            src = ROOT / "hunts" / hunt["id"] / rel
+            if src.exists():
+                dst = out / "data" / "hunt-files" / hunt["id"] / src.name
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+                urls.append(f"/data/hunt-files/{hunt['id']}/{src.name}")
+        if urls:
+            hunt["file_urls"] = urls
     write(out / "data" / "hunts.json", json.dumps({"hunts": hunts, "wrong": wrong}, ensure_ascii=False, indent=1))
     write(out / "data" / "docket.json", json.dumps({"built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                                     "items": docket}, ensure_ascii=False, indent=1))
