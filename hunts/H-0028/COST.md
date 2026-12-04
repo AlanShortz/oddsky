@@ -52,3 +52,7 @@ VM-hours, **$7 to $14 of compute, $12 to $25 in all**, 7 to 9 hours at 32 region
 |---|---|---|
 | 2026-12-03 | the three slice jobs above | under $0.50 |
 | 2026-12-03 | `oddsky-h0028-slice-c`, third pass: run time 1,357 s, 2.37 task-hours | about $0.10 |
+| 2026-12-03 19:44 to 2026-12-04 03:46 UTC | `oddsky-h0028-sky`: 1,788 regions, 33,470 files, 7.075 TB, 121,844,977,911 transits of 2,751,275,248 sources; 1,646,115,190 searched stars | run time 28,928 s (8 h 02 min); sum of task times 235.0 task-hours = 117.5 VM-hours at 2 tasks per VM, at most 16 VMs for 8 hours = 129 VM-hours: **$7 to $9** at $0.06 to $0.07 per spot VM-hour |
+| | ESA's bucket during that run: 32 connections | 0 HTTP 429 in 33,470 downloads; 74 retries, 24 of them a failed size or MD5 check that passed on the second fetch |
+| | outputs in the bucket (`runs/h0028/sky`) | 37.9 GB: $0.76 a month; the small tables (3.1 GB) were copied to this Mac: about $0.40 |
+| **total for the hunt so far** | | **about $9 to $11, against a cap of $60** |
