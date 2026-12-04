@@ -22,11 +22,13 @@ from tap import query  # noqa: E402
 def main() -> None:
     gsa = pd.read_csv(HUNT / "work" / "controls_gsa.csv")
     names = ",".join(f"'{n}'" for n in gsa.Name)
-    ids = pd.read_csv(io.StringIO(query(f"SELECT name, source_id FROM gaiadr4.science_alerts WHERE name IN ({names})")))
+    # ids are read as text: a 19-digit id does not survive a float, which is what a merge with a missing row makes of it
+    ids = pd.read_csv(io.StringIO(query(f"SELECT name, source_id FROM gaiadr4.science_alerts WHERE name IN ({names})")),
+                      dtype={"source_id": str})
     out = gsa.merge(ids.rename(columns={"name": "Name"}), on="Name", how="left")
-    out["source_id"] = out.source_id.astype("Int64")
+    out["source_id"] = out.source_id.fillna("")
     out.to_csv(HUNT / "work" / "controls_gsa_ids.csv", index=False)
-    print(len(out), "alerts;", int(out.source_id.notna().sum()), "with a DR4 source id")
+    print(len(out), "alerts;", int((out.source_id != "").sum()), "with a DR4 source id")
 
 
 if __name__ == "__main__":
