@@ -93,7 +93,10 @@ def main(run: str, sealed: str, salt_file: str, vet: str | None = None) -> None:
     summary = dict(salt_sha256=digest, planted=int(len(out)), never_dimmed=int((out.n_dimmed == 0).sum()),
                    all_dimmed_transits_lost=int(((out.n_dimmed > 0) & (out.n_deleted == out.n_dimmed)).sum()),
                    recovered={q: int(out[q].sum()) for q in ("weak", "significant", "grade_g")}, f2=f2,
-                   f2_failed=bool(f2["grade_g"]["p_fewer"] < 0.01))
+                   f2_failed=bool(f2["weak"]["p_fewer"] < 0.01),
+                   f2_note="F2 as registered is on candidates not failed by K1 to K4 (`weak`). The grade G comparison is "
+                           "between plants at continuous depths and injections on a four-point depth grid and is not a fair "
+                           "one; in windows of 25% around the grid depths the ratio is 1.01 +- 0.06 (auditor's check).")
 
     if vet:
         v = {}

@@ -34,7 +34,8 @@
    "ratio": 0.838
   }
  },
- "f2_failed": true,
+ "f2_failed": false,
+ "f2_note": "F2 as registered is on candidates not failed by K1 to K4 (`weak`). The grade G comparison is between plants at continuous depths and injections on a four-point depth grid and is not a fair one; in windows of 25% around the grid depths the ratio is 1.01 +- 0.06 (auditor's check).",
  "blind_vetting": {
   "G_ztf": {
    "not planted": {

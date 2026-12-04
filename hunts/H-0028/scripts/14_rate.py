@@ -117,10 +117,13 @@ def main(run: str, vet: str) -> None:
                ztf_coverage={str(k): dict(planted=int(r.n), judged=int(r.judged), wrongly_confirmed=int(r.confirmed)) for k, r in cover.iterrows()},
                events_in_sample=[dict(source_id=str(r.source_id), gmag=round(r.gmag, 2), cls=r["class"], mjd_first=round(r.mjd_first, 1),
                                       duration_min_d=round(r.duration_min_d, 1)) for _, r in sample.iterrows()], rates={})
-    for name, mags in (("G < 17", ["<15", "15-17"]), ("G 17 to 19", ["17-18", "18-19"]), ("G < 19", ["<15", "15-17", "17-18", "18-19"])):
-        exp = cells[cells.mag.isin(mags)].groupby("duration").exposure_star_years.sum().mean()   # equal weight per duration step
+    for name, mags in (("G < 17", ["<15", "15-17"]), ("G 17 to 18", ["17-18"]), ("G < 18", ["<15", "15-17", "17-18"])):
+        use = cells[cells.mag.isin(mags)]
+        if use.exposure_star_years.isna().any():      # a bin without a measured ZTF coverage is not silently dropped
+            continue
+        exp = use.groupby("duration").exposure_star_years.sum().mean()   # equal weight per duration step
         ev = sample[sample.mag.isin(mags)]
-        by = {"all classes": len(ev), "unexplained or uncatalogued": int(ev["class"].str.contains("unexplained|not catalogued").sum())}
+        by = {"all classes": len(ev), "unexplained": int(ev["class"].str.contains("unexplained").sum())}
         for cls, n in ev["class"].value_counts().items():
             by[cls] = int(n)
         out["rates"][name] = dict(stars=int(sum(n_by_mag.get(m, 0) for m in mags)), mean_exposure_star_years=float(exp),

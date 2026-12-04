@@ -4,8 +4,8 @@
  "planted_candidates_removed": 3614,
  "candidates_passing_checks": 37232,
  "by_grade": {
-  "W": 37050,
-  "G": 182
+  "W": 37134,
+  "G": 98
  },
  "by_tier": {
   "M": 30313,
@@ -43,41 +43,41 @@
   {
    "tier": "M",
    "depth_class": "dark",
-   "significant": 182,
-   "null_expected": 88.0,
-   "null_rows": 88,
-   "ratio": 0.484,
-   "f3_failed": true
+   "significant": 98,
+   "null_expected": 7.0,
+   "null_rows": 7,
+   "ratio": 0.071,
+   "f3_failed": false
   },
   {
    "tier": "M",
    "depth_class": "deep",
-   "significant": 1643,
-   "null_expected": 1814.0,
-   "null_rows": 1814,
-   "ratio": 1.104,
-   "f3_failed": true
+   "significant": 320,
+   "null_expected": 34.0,
+   "null_rows": 34,
+   "ratio": 0.106,
+   "f3_failed": false
   },
   {
    "tier": "M",
    "depth_class": "shallow",
-   "significant": 233,
-   "null_expected": 127.0,
-   "null_rows": 127,
-   "ratio": 0.545,
-   "f3_failed": true
+   "significant": 113,
+   "null_expected": 4.0,
+   "null_rows": 4,
+   "ratio": 0.035,
+   "f3_failed": false
   }
  ],
  "grade_G": {
-  "events": 182,
-  "stars": 182,
-  "closed": 66,
-  "steady": 133
+  "events": 98,
+  "stars": 98,
+  "closed": 42,
+  "steady": 64
  },
  "weak_dark": {
-  "events": 4058,
+  "events": 4142,
   "by_tier": {
-   "M": 2465,
+   "M": 2549,
    "H": 1592,
    "X": 1
   }

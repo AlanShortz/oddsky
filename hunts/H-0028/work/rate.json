@@ -42,13 +42,6 @@
    "cls": "cataclysmic variable",
    "mjd_first": 58416.6,
    "duration_min_d": 424.1
-  },
-  {
-   "source_id": "1869182106677024640",
-   "gmag": 17.84,
-   "cls": "cataclysmic variable",
-   "mjd_first": 58201.9,
-   "duration_min_d": 377.3
   }
  ],
  "rates": {
@@ -62,7 +55,7 @@
     "lo90": 2.6267834312446567e-09,
     "hi90": 2.4293828005717317e-07
    },
-   "unexplained or uncatalogued": {
+   "unexplained": {
     "n": 0,
     "exposure_star_years": 19527035.909178883,
     "rate_per_star_year": 0.0,
@@ -77,42 +70,35 @@
     "hi90": 2.4293828005717317e-07
    }
   },
-  "G 17 to 19": {
-   "stars": 414125600,
+  "G 17 to 18": {
+   "stars": 145411600,
    "mean_exposure_star_years": 8232342.7257917505,
    "all classes": {
-    "n": 1,
-    "exposure_star_years": 8232342.7257917505,
-    "rate_per_star_year": 1.2147210500202107e-07,
-    "lo90": 6.230704441744117e-09,
-    "hi90": 5.762472088933024e-07
-   },
-   "unexplained or uncatalogued": {
     "n": 0,
     "exposure_star_years": 8232342.7257917505,
     "rate_per_star_year": 0.0,
     "lo90": 0.0,
     "hi90": 2.7969985819226124e-07
    },
-   "cataclysmic variable": {
-    "n": 1,
+   "unexplained": {
+    "n": 0,
     "exposure_star_years": 8232342.7257917505,
-    "rate_per_star_year": 1.2147210500202107e-07,
-    "lo90": 6.230704441744117e-09,
-    "hi90": 5.762472088933024e-07
+    "rate_per_star_year": 0.0,
+    "lo90": 0.0,
+    "hi90": 2.7969985819226124e-07
    }
   },
-  "G < 19": {
-   "stars": 570362000,
+  "G < 18": {
+   "stars": 301648000,
    "mean_exposure_star_years": 27759378.634970628,
    "all classes": {
-    "n": 2,
+    "n": 1,
     "exposure_star_years": 27759378.634970628,
-    "rate_per_star_year": 7.204772218786072e-08,
-    "lo90": 1.2801493699537844e-08,
-    "hi90": 2.267987949103692e-07
+    "rate_per_star_year": 3.602386109393036e-08,
+    "lo90": 1.847782512067198e-09,
+    "hi90": 1.7089231645892698e-07
    },
-   "unexplained or uncatalogued": {
+   "unexplained": {
     "n": 0,
     "exposure_star_years": 27759378.634970628,
     "rate_per_star_year": 0.0,
@@ -120,11 +106,11 @@
     "hi90": 8.294800554697223e-08
    },
    "cataclysmic variable": {
-    "n": 2,
+    "n": 1,
     "exposure_star_years": 27759378.634970628,
-    "rate_per_star_year": 7.204772218786072e-08,
-    "lo90": 1.2801493699537844e-08,
-    "hi90": 2.267987949103692e-07
+    "rate_per_star_year": 3.602386109393036e-08,
+    "lo90": 1.847782512067198e-09,
+    "hi90": 1.7089231645892698e-07
    }
   }
  }

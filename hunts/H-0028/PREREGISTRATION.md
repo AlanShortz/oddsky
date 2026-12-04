@@ -501,3 +501,80 @@ ATLAS about 58 grade G events, blind. Verdicts before the key (`scripts/11_outsi
 5,099 untested**. sha256 of the concatenated verdict files (`b*_ztf.csv`, `b1_G_atlas.csv`, in shell glob order):
 `3725e15a9b96dfbf49907fc13ac1c706a92cf7506368730e8842bd8f4ffe9d2c`. Twelve grade G events have no `gaia_source`
 row (the source is only in Gaia's all-source tables) and were not vetted; they are listed as such.
+
+**A9, 2026-12-04, after the key was opened (06:55 UTC), after an independent audit and after the critic. A record of
+what happened, of what A6 and A8 got wrong, and of every rule changed with results in hand.** The audit
+(`work/audit_report.md`, 21 findings) and the critic's log (`work/kills.jsonl`, 25 events) were written by separate
+agents; neither was shown the other's work or the investigator's opinion of any event.
+
+*The planted events.* The salt matches the hash in A3. 33,118 stars were planted. Recovered as candidates that pass
+K1 to K4: 3,614, against 3,694.7 expected from injections in the same cells (ratio 0.978, p = 0.026): **F2 does not
+happen**, and it is close to the line. As "significant": 3,006 against 3,022.8. As grade G: 939 against 1,120.8; that
+comparison sets plants at continuous depths against injections on a four-point depth grid and is not a fair one
+(in windows of 25% around the grid depths the auditor finds 1.01 ± 0.06).
+
+*The blind vetting.* By the registered verdicts ZTF and ATLAS confirmed **none** of the planted events they judged
+(ZTF: 236 refuted, 105 with too little data; ATLAS: 34 refuted, 13 with too little data). The prediction sealed in A7
+held: 73 of the 78 refuted events were plants, none of the 11 confirmed ones was. There is no Gaia fault to report.
+The ATLAS bracket test, which A8's count of 37 included, did pass one planted star (a run of 5 faint points);
+A8's "37 confirmed" was 36 real events and that plant.
+
+*A6 and A8 were wrong about F3.* Their tables (264 against 16; 1,121 against 90) counted the planted events as real:
+939 of the 1,121 were plants. Without them the rule as coded gives 182 dark tier M and X events against 88 expected
+by chance. **F3 happened for the rule as coded.**
+
+*A fault in the code, found by the audit.* Section 3 says absences count only for a star whose expected scans outside
+its blocks are at most 8% absent. The code counted the absences inside an event's bracket toward its event visits
+for any star. The stored columns cannot separate the two kinds of visit, so the correction is the strict one: an
+event on a star that fails the 8% rule is significant only if it has no absence at all. Applied to the real events
+and to the null events alike (`scripts/09_select.py`), whole sky, plants removed:
+
+| tier M and X | real | expected by chance | |
+|---|---|---|---|
+| dark (floor ≤ 10%) | 98 | 7 | 7%: F3 does not happen |
+| deep (10 to 25%) | 320 | 34 | 11%: F3 does not happen |
+| shallower | 113 | 4 | 4%: F3 does not happen |
+
+So with the rule as written in section 3, grade G stands: 98 dark events are significant in Gaia alone. This was
+decided after the key was opened and after seeing which events the outside surveys confirmed, and it moves the
+result in our favour; what speaks for it is that it restores the registered text, that it was found by someone
+else, and the outside test: of the corrected grade G events ZTF and ATLAS could judge, 17 are confirmed and 4
+refuted; of those the correction removed, 1 and 3. For the efficiency the same correction uses each sample star's
+share of absent scans before injection, because the trial rows do not store the event's own.
+
+*Tier H found nothing.* Its null expectation is many times its count in every depth class, ZTF refuted 85 of its
+dark events and confirmed one, and the critic killed that one (the star is missed by ZTF on 63% of ordinary nights).
+The channel added in A3 for faint stars does not work as built. H-0024's warning held.
+
+*Failures of section 10, whole sky.* F1: no. F2: no. F3: as above. F4 was not run as written (control stars through
+the same script); the planted events take its place: none confirmed. F5: of the 14 Gaia alerts that faded by 2.5 mag
+or more, 11 have a deep transit in the star's light curve, 9 are candidates, 8 are dark candidates and 3 are in the
+catalogue (`work/named_controls.json`); "testable" as section 5.4 defines it was not evaluated, and the 33 names
+from memory were not resolved. **F6 happened:** 37,232 candidates pass K1 to K4 over the whole sky (K5 to K8 were run
+only on dark ones); the cuts of section 3 alone are not a usable search, which is why an event needs significance
+or an outside survey. **F7 happened:** the null row is recovered in 1.0% of trials and in 2.8% at G 19 to 20, all of
+it tier H. K7 (scan angle) was never evaluated: it needs epoch astrometry, and ESA's DataLink answered HTTP 500 on
+the day. Grades therefore read "A (K7 not evaluated)". `oddsky skeptic` runs on events that become cases.
+
+*Rules changed with results in hand.*
+- ZTF's public light curves (SNAD mirror) carry no upper limits, so a night on which the star's neighbours were
+  measured and the star was not stands in for "a limit 0.75 mag below baseline". The critic showed that this
+  confirmed stars ZTF often misses anyway. Now such a night counts only for a star detected on at least 80% of at
+  least 30 such nights away from the event. Seven events lost their confirmation, the critic's three kills among
+  them; three keep a confirmation by non-detections only and are marked so.
+- The ATLAS bracket test confirms only with a run of at least 10 faint points (longest among planted stars: 5;
+  shortest among the real events it confirms: 15).
+- ATLAS was asked, after the key, about the grade G events ZTF could not judge, and about weak events of the kind
+  OS-0014 is: tier M or X, isolated, at least 3 event visits, steady baseline, G ≤ 17, after mid-2015, declination
+  above −50°. Weak events outside that rule and outside ZTF's reach are not vetted.
+- The class rules of `scripts/13_catalogue.py` (order of precedence, the parallax guard on Gaia's quasar and galaxy
+  candidates, a dwarf cannot be an R CrB star or a long-period variable) were written with the confirmed list in
+  hand, and three classes were then changed by the critic.
+- The rate (`scripts/14_rate.py`) is not the estimator of section 8. It is given two ways, both stated there: from
+  events ZTF judged, with ZTF's chance of judging measured on the planted events; and from grade G events, scaled
+  by the share the outside surveys confirm among those they could judge.
+
+*Corrections of fact.* A8's "twelve grade G events have no `gaia_source` row" should read 16, and 115 dark weak
+events have none either. A6's 264 and A7's 260 differ by four such events. Amendments A7 and A8 were pushed to the
+branch on GitHub at their commit times and reached `main` only with this one; the sealed directories are ordinary
+paths, so the blindness rests on the order of the commits and on the verdict files hashed in A8.

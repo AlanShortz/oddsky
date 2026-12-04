@@ -2,8 +2,9 @@
 
     python hunts/H-0028/scripts/05_efficiency.py ~/oddsky-runs/h0028/slice_b slice_b
 
-Recovered = a candidate overlapping the injected interval; "after checks" also needs no fail in the in-search checks
-and, from amendment A3 on, a shuffle_p of zero.
+Columns: `found` = a candidate overlapping the injected interval; `found_weak` = that, and no fail in the in-search
+checks (what a weak event needs before outside confirmation); `found_weak_dark` = that, measured dark, tier M or X;
+`found_after_checks` = significant in Gaia alone by amendments A4 and A9 (isolated, 4 event visits, shuffle_p <= 0.02).
 Intervals are 68%, from a bootstrap over stars (a star's draws stay together). Cells with under 200 trials are marked
 empty. Writes work/<run>_efficiency.csv (every cell of every cut), work/<run>_efficiency_summary.json and
 work/<run>_efficiency.png.
@@ -39,6 +40,7 @@ def table(tr: pd.DataFrame, by: list[str], rng: np.random.Generator) -> pd.DataF
     tr = tr.dropna(subset=by)        # a star whose bright level or cell could not be binned is in no cell
     g = tr.groupby(by, observed=True)
     out = g.agg(trials=("recovered", "size"), stars=("source_id", "nunique"), found=("recovered", "mean"),
+                found_weak=("found_weak", "mean"), found_weak_dark=("weak_dark", "mean"),
                 found_after_checks=("ok", "mean"), closed=("ok_closed", "mean"), dark=("ok_dark", "mean")).reset_index()
     ids = tr.source_id.to_numpy()
     uniq, inv = np.unique(ids, return_inverse=True)
@@ -59,9 +61,16 @@ def main(root: str, run: str) -> None:
     for c in ("k_fail", "closed"):
         tr[c] = tr[c].fillna(False).astype(bool)
     tr["ok"] = tr.recovered & ~tr.k_fail & (tr.shuffle_p <= 0.02 if "shuffle_p" in tr else True)
-    if "significant" in tr:      # amendment A4
+    tr["found_weak"] = tr.recovered & ~tr.k_fail
+    if "significant" in tr:      # amendments A4 and A9
         tr["ok"] = tr.significant.fillna(False).astype(bool)
-        tr["found_weak"] = tr.recovered & ~tr.k_fail
+        # A9: a star that fails the 8% loss rule may not lean on absences. The trial rows do not store the event's
+        # own loss; the star's share of absent scans before injection (sample_stars) stands in for it.
+        ss = pd.concat([pd.read_parquet(p, columns=["source_id", "n_expected", "n_absent"]) for p in sorted(glob.glob(f"{root}/sample_stars/*.parquet"))],
+                       ignore_index=True).drop_duplicates("source_id").set_index("source_id")
+        lossy = (ss.n_absent / ss.n_expected.clip(lower=1)) > 0.08
+        tr["ok"] &= ~(tr.source_id.map(lossy).fillna(False).astype(bool) & (tr.n_absent.fillna(0) > 0))
+    tr["weak_dark"] = tr.found_weak & (tr.depth_class == "dark") & tr.tier.isin(["M", "X"])
     tr["ok_closed"] = tr.ok & tr.closed
     tr["ok_dark"] = tr.ok & (tr.depth_class == "dark")
     tr["mag"] = pd.cut(tr.gmag, MAG_EDGES, labels=MAG_NAMES)
@@ -87,7 +96,8 @@ def main(root: str, run: str) -> None:
     summary = dict(
         run=run, trials=int(len(tr)), stars=int(tr.source_id.nunique()),
         reference_event=dict(residual=0.03, duration=100, trials=int(len(ref)), found=float(ref.recovered.mean()),
-                             found_after_checks=float(ref.ok.mean()),
+                             found_after_checks=float(ref.ok.mean()), found_weak=float(ref.found_weak.mean()),
+                             weak_by_mag={k: round(float(v.found_weak.mean()), 4) for k, v in ref.groupby("mag", observed=True)},
                              by_mag={k: dict(trials=int(len(v)), found_after_checks=float(v.ok.mean()))
                                      for k, v in ref.groupby("mag", observed=True)},
                              bright_high_latitude=(lambda x: dict(trials=int(len(x)), found_after_checks=float(x.ok.mean()) if len(x) else None))(

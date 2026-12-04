@@ -14,7 +14,9 @@ the last. Baseline and scatter: the star's points more than 30 days outside the 
   missing a night in the window on which the star has no point although at least 3 neighbours of similar brightness
           (within 1 mag of its baseline, same filter and field, at least 20 points) exist and at least two thirds of
           them were measured. The mirror has no upper limits, so this stands in for "a limit at least 0.75 mag below
-          baseline", and only for stars with a ZTF baseline of 19.5 or brighter, a magnitude above the survey's limit.
+          baseline", and only for stars with a ZTF baseline of 19.5 or brighter, a magnitude above the survey's limit,
+          that ZTF detects on at least 80% of at least 30 such nights away from the event (amendment A9: without
+          that, a star ZTF often misses was "confirmed" by nights on which it was simply missed again).
 
   confirmed  faint + missing at least 3, on at least 2 nights, and at least 80% of the window's points and missing nights
   refuted    at least 5 window points on at least 3 nights, at least 80% normal (the blend condition of section 7 is
@@ -73,19 +75,28 @@ def grade(lc: pd.DataFrame, t_first: float, t_last: float, t_qb: float, t_qa: fl
         faint = win.mag - b0 >= max(0.75, 5 * sc)
         normal = np.abs(win.mag - b0) <= max(0.3, 3 * sc)
         missing = []
+        rate, n_good = np.nan, 0
         if b0 <= 19.5:
             nb = lc[(lc.sep > 3) & (lc.band == band) & (lc.field == field)]
             keep = [o for o, x in nb.groupby("oid") if len(x) >= 20 and abs(x.mag.median() - b0) <= 1.0]
-            nb = nb[nb.oid.isin(keep) & (nb.mjd >= lo) & (nb.mjd <= hi)]
+            nb = nb[nb.oid.isin(keep)]
             if len(keep) >= 3:
-                have = set(np.floor(win.mjd + 0.5).astype(int))
-                for night, x in nb.groupby(np.floor(nb.mjd + 0.5).astype(int)):
-                    if night not in have and x.oid.nunique() >= (2 / 3) * len(keep):
-                        missing.append(int(night))
+                per_night = nb.groupby(np.floor(nb.mjd + 0.5).astype(int)).oid.nunique()
+                good = set(per_night[per_night >= (2 / 3) * len(keep)].index)      # nights the neighbours were measured
+                star_nights = set(np.floor(s.mjd + 0.5).astype(int))
+                outside = {n for n in good if n < qb - 30 or n > qa + 30}
+                n_good = len(outside)
+                rate = len(outside & star_nights) / n_good if n_good else np.nan
+                # amendment A9 (after the critic): a missing night is evidence only for a star that ZTF normally
+                # detects: on at least 80% of at least 30 such nights away from the event
+                if n_good >= 30 and rate >= 0.8:
+                    have = set(np.floor(win.mjd + 0.5).astype(int))
+                    missing = sorted(int(n) for n in good if lo <= n <= hi and n not in have)
         nights = set(np.floor(win.mjd[faint] + 0.5).astype(int)) | set(missing)
         n_all = len(win) + len(missing)
         res = dict(n_window=int(len(win)), n_faint=int(faint.sum()), n_normal=int(normal.sum()), n_missing=len(missing),
                    n_nights=len(nights), baseline=b0, band=f"{band}:{field}", n_baseline=int(len(base)),
+                   detect_rate=float(rate) if np.isfinite(rate) else np.nan, n_good_nights=int(n_good),
                    deepest=float((win.mag - b0).max()) if len(win) else np.nan)
         n_f = res["n_faint"] + res["n_missing"]
         if n_f >= 3 and len(nights) >= 2 and n_f >= 0.8 * n_all:

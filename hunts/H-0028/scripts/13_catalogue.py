@@ -16,12 +16,10 @@ Class, from catalogues only, first match wins:
   eclipsing binary       Gaia vari_eclipsing_binary or class ECL, SIMBAD EB*, VSX E / EA / EB / EW
   extragalactic          Gaia QSO or galaxy candidate, SIMBAD AGN / QSO / G / Sy* / BLL, a NED redshift, Milliquas
   other catalogued       any other SIMBAD type than "*" or any VSX entry
-  blue and faint, like a cataclysmic variable (not catalogued)
-                         no catalogue class, BP-RP < 0.9 and absolute G between 3 and 11 (parallax / error > 5): a
-                         description from Gaia's colour and parallax, not an identification
   unexplained            none of the above; also a star catalogued as R CrB or long-period variable whose parallax
                          makes it a dwarf (absolute G > 3 and BP-RP < 2), which neither class can be
-A type that its own catalogue marks uncertain (VSX "RCB:", SIMBAD "CV?") does not classify.
+A type that its own catalogue marks uncertain (VSX "RCB:", SIMBAD "CV?") classifies like any other and sets
+`class_uncertain`. These rules were written with the first 36 confirmed events in hand (amendment A9).
 Grade: A = confirmed and no candidate-level check flagged (K5 neighbour at the dark brightness, K8 bright neighbour
 with K5); C = confirmed with K5 flagged. K7 (scan angle) is not evaluated: it needs epoch astrometry, which ESA's
 DataLink did not serve on the day.
@@ -55,10 +53,16 @@ RULES = [
 ]
 
 
+# Classes the critic changed (work/kills.jsonl has its reasons), in this catalogue's words.
+RECLASS = {
+    2082534881979041280: "main-sequence dipper, published (Tzanidakis et al. 2025)",
+    4510405299420128128: "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)",
+    5392305812066120960: "cataclysmic variable",
+}
+
+
 def classify(r: pd.Series) -> str:
     gaia, simbad, vsx = str(r.get("vari_class") or ""), str(r.get("simbad_otype") or ""), str(r.get("vsx_type") or "").upper()
-    if vsx.endswith(":") or "?" in simbad:      # a type its own catalogue marks as uncertain does not classify
-        vsx, simbad = ("" if vsx.endswith(":") else vsx), ("" if "?" in simbad else simbad)
     dwarf = pd.notna(r.get("abs_g")) and r.abs_g > 3 and pd.notna(r.get("bp_rp")) and r.bp_rp < 2
     member = {"young star": bool(r.get("in_vari_yso")), "long-period variable": bool(r.get("in_vari_lpv")),
               "eclipsing binary": bool(r.get("in_vari_eb")),
@@ -73,8 +77,6 @@ def classify(r: pd.Series) -> str:
             return name
     if simbad not in ("", "*", "nan", "None") or vsx not in ("", "NAN", "NONE"):
         return "other catalogued"
-    if pd.notna(r.get("bp_rp")) and r.bp_rp < 0.9 and pd.notna(r.get("abs_g")) and 3 <= r.abs_g <= 11:
-        return "blue and faint, like a cataclysmic variable (not catalogued)"      # from the data, not from a catalogue
     return "unexplained"
 
 
@@ -114,6 +116,14 @@ def main(vet_dir: str) -> None:
         fill = done.set_index("source_id")
         for col in ("k5", "k6", "k8", "n_within_2", "n_within_10", "nearest_sep", "nearest_g", "flux_within_2", "flux_within_5", "n_dr3", "abs_g"):
             c[col] = c[col].where(c[col].notna(), c.source_id.map(fill[col])) if col in c else c.source_id.map(fill[col])
+    c = library(vet, c)
+    c["class"] = c.apply(classify, axis=1)
+    c["class_uncertain"] = c.vsx_type.fillna("").str.contains(":", regex=False) | c.simbad_otype.fillna("").str.contains("?", regex=False)
+    finish(vet, ev, c)
+
+
+def library(vet: Path, c: pd.DataFrame) -> pd.DataFrame:
+    """SIMBAD, VSX, NED and the paper counts for every row (one cached lookup per star)."""
     rows = []
     for r in c.itertuples():
         pa = prior(vet, r)
@@ -125,9 +135,30 @@ def main(vet_dir: str) -> None:
                          ned_z=ned.get("z"), milliquas=any(h.get("catalogue") == "milliquas" for h in hits),
                          n_papers=pa.get("n_papers"), n_topical=pa.get("n_topical"), prior_art=pa.get("verdict"),
                          prior_art_complete=bool(pa.get("complete"))))
-    c = c.merge(pd.DataFrame(rows).drop_duplicates("source_id"), on="source_id", how="left")
-    c["class"] = c.apply(classify, axis=1)
-    c["grade_final"] = np.where(c.outside == "conflict", "conflict", np.where(c.k5 == "flag", "C", "A"))
+    return c.merge(pd.DataFrame(rows).drop_duplicates("source_id"), on="source_id", how="left")
+
+
+def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
+    # K7 (scan angle) was never evaluated, and "untestable is never a pass": the grade says so
+    c["grade_final"] = np.where(c.outside == "conflict", "conflict", np.where(c.k5 == "flag", "C", "A (K7 not evaluated)"))
+    # the critic's log: a kill removes the event from the catalogue (and is listed); a reclassification replaces the class
+    c["critic"] = ""
+    killed = []
+    log = HUNT / "work" / "kills.jsonl"
+    if log.exists():
+        for line in log.read_text().splitlines():
+            k = json.loads(line)
+            m = c.source_id == int(k["source_id"])
+            if not m.any():
+                continue
+            if k["verdict"] == "kill":
+                killed.append(dict(source_id=k["source_id"], reason=k["reason"]))
+                c = c[~m]
+            elif k["verdict"] == "survives_reclassify":
+                c.loc[m, "class"] = RECLASS.get(int(k["source_id"]), c.loc[m, "class"].iloc[0])
+                c.loc[m, "critic"] = "survived; class changed by the critic: " + (k.get("suggested_class") or "")
+            else:
+                c.loc[m, "critic"] = "survived"
     c["designation"] = "Gaia DR4 " + c.source_id.astype(str)
     c["duration_min_d"] = c.t_last_down - c.t_first_down
     c["duration_max_d"] = c.t_quiet_after - c.t_quiet_before
@@ -138,10 +169,10 @@ def main(vet_dir: str) -> None:
         f"SIMBAD {r.simbad_id} ({r.simbad_otype})" if pd.notna(r.simbad_otype) and r.simbad_otype != "*" else "") if x), axis=1)
     keep = ["designation", "source_id", "ra", "dec", "l", "b", "gmag", "bp_rp", "abs_g", "parallax", "class", "grade_final", "grade",
             "tier", "closed", "depth", "depth_median", "mjd_first", "mjd_last", "duration_min_d", "duration_max_d", "n_deep",
-            "n_event_visits", "n_absent", "n_deep_outside", "shuffle_p", "variable_baseline", "confirmed_by", "ztf_n_faint",
+            "n_event_visits", "n_absent", "n_deep_outside", "shuffle_p", "variable_baseline", "confirmed_by", "confirmed_how", "class_uncertain", "ztf_n_faint",
             "ztf_n_missing", "ztf_deepest", "atlas_n_faint", "atlas_bracket_run", "phot_variable_flag", "vari_class", "alert",
             "simbad_id", "simbad_otype", "simbad_refs", "vsx_name", "vsx_type", "n_papers", "n_topical", "prior_art",
-            "prior_art_complete", "recorded_by", "k5", "k6", "k8", "n_within_2", "nearest_sep", "nearest_g", "in_dr3_window", "region"]
+            "prior_art_complete", "recorded_by", "critic", "k5", "k6", "k8", "n_within_2", "nearest_sep", "nearest_g", "in_dr3_window", "region"]
     cat = c[[k for k in keep if k in c]].sort_values(["class", "gmag"])
     cat.to_csv(HUNT / "work" / "catalogue.csv", index=False, float_format="%.6g")
     summary = dict(events=int(len(cat)), stars=int(cat.source_id.nunique()),
@@ -149,12 +180,33 @@ def main(vet_dir: str) -> None:
                    by_grade={k: int(v) for k, v in cat.grade_final.value_counts().items()},
                    by_search_grade={k: int(v) for k, v in cat.grade.value_counts().items()},
                    confirmed_by={k: int(v) for k, v in cat.confirmed_by.value_counts().items()},
+                   confirmed_how={k: int(v) for k, v in cat.confirmed_how.value_counts().items()},
                    closed=int(cat.closed.sum()), open=int((~cat.closed).sum()),
                    after_dr3_window=int((~cat.in_dr3_window).sum()),
                    no_record_anywhere=int((cat.recorded_by == "").sum()),
                    gaia_non_variable=int((cat.phot_variable_flag != "VARIABLE").sum()),
                    gaia_no_class=int(cat.vari_class.isna().sum()),
-                   unexplained=[str(s) for s in cat[cat["class"] == "unexplained"].source_id])
+                   critic=dict(reviewed=int((cat.critic != "").sum()), not_reviewed=int((cat.critic == "").sum()),
+                               killed_after_confirmation=len(killed)),
+                   unexplained=[str(s) for s in cat[cat["class"].str.contains("unexplained")].source_id])
+    pd.DataFrame(killed, columns=["source_id", "reason"]).to_csv(HUNT / "work" / "killed.csv", index=False)
+    # significant in Gaia alone (grade G) and not judged by any outside survey: listed, not in the catalogue
+    b = ev[(ev.grade == "G") & (ev.outside == "untested")].copy()
+    if "abs_g" not in b or b.abs_g.isna().all():
+        b["abs_g"] = np.where(b.parallax / b.parallax_error > 5, b.phot_g_mean_mag + 5 * np.log10(b.parallax.clip(lower=1e-3) / 100), np.nan)
+    b = library(vet, b)
+    b["class"] = b.apply(classify, axis=1)
+    b["designation"] = "Gaia DR4 " + b.source_id.astype(str)
+    b["duration_min_d"], b["duration_max_d"] = b.t_last_down - b.t_first_down, b.t_quiet_after - b.t_quiet_before
+    bcols = ["designation", "source_id", "ra", "dec", "l", "b", "gmag", "bp_rp", "abs_g", "class", "simbad_id", "simbad_otype", "vsx_name",
+             "vsx_type", "tier", "closed", "depth", "mjd_first",
+             "mjd_last", "duration_min_d", "duration_max_d", "n_deep", "n_event_visits", "variable_baseline", "phot_variable_flag",
+             "vari_class", "alert", "in_vari_lpv", "in_vari_yso", "in_vari_eb", "ztf_verdict", "atlas_verdict", "k5", "k6", "k8"]
+    b[[k for k in bcols if k in b]].sort_values("gmag").to_csv(HUNT / "work" / "gaia_only_untested.csv", index=False, float_format="%.6g")
+    summary["gaia_only_untested"] = int(len(b))
+    summary["gaia_only_untested_by_class"] = {k: int(v) for k, v in b["class"].value_counts().items()}
+    summary["grade_g_outside"] = {k: int(v) for k, v in ev[ev.grade == "G"].outside.value_counts().items()}
+    (HUNT / "work" / "catalogue_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     (HUNT / "work" / "catalogue_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
 

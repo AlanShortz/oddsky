@@ -1,35 +1,49 @@
 {
- "events": 36,
- "stars": 36,
+ "events": 28,
+ "stars": 28,
  "by_class": {
   "cataclysmic variable": 12,
-  "long-period variable": 8,
-  "R CrB or DY Per": 7,
+  "R CrB or DY Per": 6,
   "young star": 4,
-  "unexplained": 2,
-  "blue and faint, like a cataclysmic variable (not catalogued)": 1,
-  "eclipsing binary": 1,
-  "other catalogued": 1
+  "long-period variable": 3,
+  "main-sequence dipper, published (Tzanidakis et al. 2025)": 1,
+  "unexplained": 1,
+  "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)": 1
  },
  "by_grade": {
-  "A": 36
+  "A (K7 not evaluated)": 28
  },
  "by_search_grade": {
-  "W": 18,
-  "G": 18
+  "G": 17,
+  "W": 11
  },
  "confirmed_by": {
-  "ZTF": 29,
+  "ZTF": 21,
   "ATLAS": 7
  },
- "closed": 17,
- "open": 19,
- "after_dr3_window": 29,
- "no_record_anywhere": 2,
- "gaia_non_variable": 1,
- "gaia_no_class": 15,
+ "confirmed_how": {
+  "faint detections": 25,
+  "ZTF non-detections only": 3
+ },
+ "closed": 11,
+ "open": 17,
+ "after_dr3_window": 21,
+ "no_record_anywhere": 1,
+ "gaia_non_variable": 0,
+ "gaia_no_class": 13,
+ "critic": {
+  "reviewed": 17,
+  "not_reviewed": 11,
+  "killed_after_confirmation": 0
+ },
  "unexplained": [
-  "1870766846523805952",
-  "420785642573832576"
- ]
+  "420785642573832576",
+  "4510405299420128128"
+ ],
+ "gaia_only_untested": 74,
+ "grade_g_outside": {
+  "untested": 74,
+  "confirmed": 17,
+  "refuted": 4
+ }
 }
