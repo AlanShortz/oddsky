@@ -1,0 +1,36 @@
+id: OS-0039
+title: A faint blue star in Hercules that drops by 3.5 mag for months, catalogued as an RR Lyrae star
+  it cannot be
+hook: 'Hunt H-0028: Gaia DR4 has it at 3% of normal from August 2019 with no return before the data end;
+  ZTF follows the fade down. Its parallax makes it a dwarf of absolute G about 7, bluer than the main
+  sequence: it looks like a cataclysmic variable with deep low states that no catalogue lists as one.'
+status: observation
+target:
+  name: Gaia DR4 4510405299420128128
+  ra: 281.713
+  dec: 15.1401
+  aliases: []
+  gaia_source_id: 4510405299420128128
+summary: ''
+claims: []
+hypotheses: []
+predictions:
+- id: P1
+  statement: 'At least one ZTF r night in 2027 (MJD 61406 to 61770) is fainter than 17.95, i.e. 1.0 mag
+    below the median of 16.95: the star has a new low state. Basis: low states in each of 2019-2022 and
+    none from mid-2023 to October 2025.'
+  check:
+    series: ZTF:ZTF_r
+    start: 61406.0
+    end: 61770.0
+    statistic: faintest
+    op: '>'
+    value: 17.95
+  probability: 0.4
+  resolve_by: '2028-06-01'
+  author: claude-fable-5.2
+  registered_at: '2026-12-04T07:46:14+00:00'
+literature: []
+hunt: H-0028
+featured: false
+created_at: '2026-12-04T07:42:35+00:00'

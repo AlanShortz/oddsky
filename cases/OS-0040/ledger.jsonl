@@ -1,0 +1,1 @@
+{"id": "K1", "tool": "register_prediction", "args": {"id": "P1", "check": {"series": "ZTF:ZTF_r", "start": 61406.0, "end": 61770.0, "statistic": "faintest", "baseline": null, "op": "<", "value": 14.49}}, "digest": "2599e808604476b2", "digest10": "2599e808604476b2", "author": "claude-fable-5.2", "at": "2026-12-04T07:46:14+00:00", "oddsky": "0.3.1", "platform": "darwin-arm64"}

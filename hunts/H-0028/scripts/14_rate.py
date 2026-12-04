@@ -128,6 +128,47 @@ def main(run: str, vet: str) -> None:
             by[cls] = int(n)
         out["rates"][name] = dict(stars=int(sum(n_by_mag.get(m, 0) for m in mags)), mean_exposure_star_years=float(exp),
                                   **{k: rate(n, exp) for k, n in by.items()})
+    # ---- second estimate: events significant in Gaia alone (grade G), whole sky, whole 5.5 years
+    ss = pd.concat([pd.read_parquet(p, columns=["source_id", "n_expected", "n_absent"]) for p in sorted(glob.glob(f"{run}/sample_stars/*.parquet"))
+                    if os.path.getsize(p) > 1500], ignore_index=True).drop_duplicates("source_id").set_index("source_id")
+    lossy = (ss.n_absent / ss.n_expected.clip(lower=1)) > 0.08
+    tr2 = pd.concat([pd.read_parquet(p, columns=cols + ["significant", "n_absent"]) for p in sorted(glob.glob(f"{run}/trials/*.parquet"))
+                     if os.path.getsize(p) > 1500], ignore_index=True)
+    tr2 = tr2[tr2.residual.isin(DARK_RES) & tr2.duration.isin(DURATIONS)].copy()
+    for c in ("closed", "variable_baseline", "significant"):
+        tr2[c] = tr2[c].fillna(False).astype(bool)
+    tr2["hit"] = (tr2.significant & ~(tr2.source_id.map(lossy).fillna(False).astype(bool) & (tr2.n_absent.fillna(0) > 0)) & tr2.closed
+                  & (tr2.depth_class == "dark") & tr2.tier.isin(["M", "X"]) & ~tr2.variable_baseline)
+    tr2["mag"] = pd.cut(tr2.gmag, MAG_EDGES, labels=MAG_NAMES)
+    ev = pd.read_csv(Path(vet) / "events_outside.csv", low_memory=False)
+    g = ev[(ev.grade == "G") & (ev.flux_within_5.fillna(0) < 0.5)]
+    n_conf, n_ref = int((g.outside == "confirmed").sum()), int((g.outside == "refuted").sum())
+    purity = n_conf / (n_conf + n_ref)
+    untested = pd.read_csv(HUNT / "work" / "gaia_only_untested.csv")
+    pool = pd.concat([cat[cat.grade == "G"].assign(weight=1.0), untested.assign(weight=purity)], ignore_index=True)
+    pool = pool[pool.closed & ~pool.variable_baseline & (pool.depth <= 0.10)]
+    pool["mag"] = pd.cut(pool.gmag, MAG_EDGES, labels=MAG_NAMES)
+    out["gaia_significant"] = dict(
+        what="Closed dark events significant in Gaia alone (amendments A4, A9, A10), whole sky, July 2014 to January 2020. "
+             "Confirmed events count 1; events no outside survey could judge count as the share confirmed among those judged.",
+        judged_outside=dict(confirmed=n_conf, refuted=n_ref, purity=round(purity, 3)), rates={})
+    for name, mags in (("G < 17", ["<15", "15-17"]), ("G 17 to 19", ["17-18", "18-19"])):
+        e = tr2[tr2.mag.isin(mags)].groupby("duration").hit.mean()
+        n_stars = sum(n_by_mag.get(m, 0) for m in mags)
+        exp = float(np.mean([n_stars * e[d] * (T_DAYS + d) / 365.25 for d in DURATIONS]))
+        evs = pool[pool.mag.isin(mags)]
+        res = dict(stars=int(n_stars), efficiency_by_duration={str(int(d)): round(float(e[d]), 4) for d in DURATIONS},
+                   mean_exposure_star_years=exp, events_confirmed=int((evs.weight == 1).sum()), events_untested=int((evs.weight < 1).sum()))
+        groups = {"all classes": evs, "unexplained": evs[evs["class"].str.contains("unexplained")]}
+        for cls in sorted(evs["class"].unique()):
+            groups.setdefault(cls, evs[evs["class"] == cls])
+        for k, x in groups.items():
+            n_raw, n_eff = len(x), float(x.weight.sum())
+            lo, hi = poisson(n_raw)
+            scale = n_eff / n_raw if n_raw else purity
+            res[k] = dict(n_events=n_raw, n_weighted=round(n_eff, 2), rate_per_star_year=n_eff / exp,
+                          lo90=lo * scale / exp, hi90=hi * scale / exp)
+        out["gaia_significant"]["rates"][name] = res
     (HUNT / "work" / "rate.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
     print(cells.round(5).to_string(index=False))

@@ -1,0 +1,37 @@
+id: OS-0038
+title: 'An M dwarf in Cassiopeia fell to 6% of its light in autumn 2019: found by Josh, recovered blind
+  by H-0028'
+hook: Found on 2 December 2026 by Josh (x.com/joshuawolk) in Gaia DR4, the day the data came out. Gaia
+  has the star at 14-23% on MJD 58760, 6-13% on MJD 58777 and back to 75% by the last DR4 transit; ZTF
+  saw it 3 mag down. No catalogue has a class for it. Oddsky's whole-sky search (H-0028) recovered it
+  without being given its position.
+status: observation
+target:
+  name: Gaia DR4 420785642573832576
+  ra: 2.6298
+  dec: 56.2951
+  aliases: []
+  gaia_source_id: 420785642573832576
+summary: ''
+claims: []
+hypotheses: []
+predictions:
+- id: P1
+  statement: 'No ZTF r night in 2027 (MJD 61406 to 61770) is fainter than 19.30, i.e. 1.0 mag below the
+    star''s median of 18.30: the autumn 2019 dimming does not recur that year. Basis: one episode (MJD
+    58760-58830) in 7.5 years of ZTF.'
+  check:
+    series: ZTF:ZTF_r
+    start: 61406.0
+    end: 61770.0
+    statistic: faintest
+    op: <
+    value: 19.3
+  probability: 0.85
+  resolve_by: '2028-06-01'
+  author: claude-fable-5.2
+  registered_at: '2026-12-04T07:46:14+00:00'
+literature: []
+hunt: H-0028
+featured: false
+created_at: '2026-12-04T07:33:38+00:00'

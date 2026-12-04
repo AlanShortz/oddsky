@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-12-04T07:45:45+00:00",
+  "oddsky_version": "0.3.1",
+  "summary": "0 fail, 5 warn, 5 pass, 2 skipped",
+  "counts": {
+    "fail": 0,
+    "warn": 5,
+    "pass": 5,
+    "skip": 2
+  },
+  "checks": [
+    {
+      "id": "blend_neowise",
+      "title": "Neighbours inside the NEOWISE beam (6.1\")",
+      "status": "pass",
+      "finding": "no Gaia source within 6.1\"",
+      "numbers": {
+        "radius_arcsec": 6.1
+      }
+    },
+    {
+      "id": "blend_ztf",
+      "title": "Neighbours inside the ZTF beam (2.0\")",
+      "status": "pass",
+      "finding": "no Gaia source within 2.0\"",
+      "numbers": {
+        "radius_arcsec": 2.0
+      }
+    },
+    {
+      "id": "wise_saturation",
+      "title": "WISE saturation",
+      "status": "pass",
+      "finding": "all visits fainter than the W1/W2 saturation limits",
+      "numbers": {
+        "saturated_visits": 0
+      }
+    },
+    {
+      "id": "wise_cuts",
+      "title": "NEOWISE single-exposure quality cuts",
+      "status": "warn",
+      "finding": "571 exposures; cuts removed up to 308 (54%) per band; 0 visits kept with fewer than 3 exposures",
+      "numbers": {
+        "exposures": 571,
+        "removed_per_band": {
+          "W1": 308,
+          "W2": 286
+        },
+        "thin_visits": 0
+      }
+    },
+    {
+      "id": "confirmation",
+      "title": "Independent optical confirmation",
+      "status": "warn",
+      "finding": "optical data from 1 independent source(s): ZTF (1604). One instrument or observer is a single point of failure; seek a second.",
+      "numbers": {
+        "n_sources": 1,
+        "top_sources": {
+          "ZTF": 1604
+        }
+      }
+    },
+    {
+      "id": "onset_ztf_ZTF_g",
+      "title": "Was the start seen? (ZTF ZTF_g)",
+      "status": "warn",
+      "finding": "the 4.82-mag dip peaking at MJD 58207 begins at the edge of the data or right after a gap; its true start and shape are unobserved",
+      "numbers": {
+        "event": {
+          "direction": "fainter",
+          "start_mjd": 58207.4939815,
+          "end_mjd": 58305.4472338,
+          "duration_days": 97.95325229999435,
+          "peak_mjd": 58207.4939815,
+          "depth_mag": 4.816016200000002,
+          "n_bins": 21,
+          "ingress_days": 0.0,
+          "egress_days": 97.95325229999435,
+          "baseline_mag": 14.30478,
+          "asymmetry": 1.0,
+          "cameras_involved": 22,
+          "starts_after_gap": true,
+          "ends_before_gap": false
+        }
+      }
+    },
+    {
+      "id": "onset_ztf_ZTF_r",
+      "title": "Was the start seen? (ZTF ZTF_r)",
+      "status": "warn",
+      "finding": "the 4.21-mag dip peaking at MJD 58252 begins at the edge of the data or right after a gap; its true start and shape are unobserved",
+      "numbers": {
+        "event": {
+          "direction": "fainter",
+          "start_mjd": 58244.472037,
+          "end_mjd": 58305.4166088,
+          "duration_days": 60.94457179999881,
+          "peak_mjd": 58252.4888079,
+          "depth_mag": 4.214736,
+          "n_bins": 20,
+          "ingress_days": 8.016770900001575,
+          "egress_days": 52.92780089999724,
+          "baseline_mag": 13.5308847,
+          "asymmetry": 0.7369159988092088,
+          "cameras_involved": 23,
+          "starts_after_gap": true,
+          "ends_before_gap": false
+        }
+      }
+    },
+    {
+      "id": "alias_gaia_epoch_G",
+      "title": "Periodicity vs survey rhythms (GAIA_EPOCH G)",
+      "status": "pass",
+      "finding": "strongest period 727.59 d is not a known survey/Earth rhythm (not yet evidence it is real)",
+      "numbers": {
+        "top_period_days": 727.5919520832035,
+        "power": 0.06365475426874884
+      }
+    },
+    {
+      "id": "alias_ztf_ZTF_r",
+      "title": "Periodicity vs survey rhythms (ZTF ZTF_r)",
+      "status": "warn",
+      "finding": "strongest period 1.00 d coincides with: matches spectral-window peak at 1.00 d; sidereal day; solar day; best period above 2 d: 342.6 d",
+      "numbers": {
+        "top_period_days": 0.9970724102515207,
+        "power": 0.13311582924800427
+      }
+    },
+    {
+      "id": "ruwe",
+      "title": "Gaia astrometric wobble (RUWE)",
+      "status": "pass",
+      "finding": "RUWE = 1.03 (single-star-like astrometry)",
+      "numbers": {
+        "ruwe": 1.0271572
+      }
+    },
+    {
+      "id": "allwise_fit",
+      "title": "AllWISE profile-fit photometry",
+      "status": "skip",
+      "finding": "no AllWISE catalogue row in the context",
+      "numbers": {}
+    },
+    {
+      "id": "prior_art",
+      "title": "Prior art (the Librarian)",
+      "status": "skip",
+      "finding": "the literature has not been checked for this position: run `oddsky fetch <case> --surveys librarian` before anything here is called new",
+      "numbers": {}
+    }
+  ]
+}

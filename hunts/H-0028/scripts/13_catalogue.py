@@ -191,7 +191,15 @@ def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
                    unexplained=[str(s) for s in cat[cat["class"].str.contains("unexplained")].source_id])
     pd.DataFrame(killed, columns=["source_id", "reason"]).to_csv(HUNT / "work" / "killed.csv", index=False)
     # significant in Gaia alone (grade G) and not judged by any outside survey: listed, not in the catalogue
-    b = ev[(ev.grade == "G") & (ev.outside == "untested")].copy()
+    # amendment A10: a grade G event on a star with a neighbour of at least half its flux within 5 arcsec is not
+    # accepted on Gaia's evidence: none of the 18 such events was confirmed outside, and ATLAS saw the blended light
+    # steady in all 5 it measured. They are counted and left out of the list.
+    pair = ev.flux_within_5.fillna(0) >= 0.5
+    g = ev[ev.grade == "G"]
+    summary["grade_g_close_pairs"] = dict(n=int((pair & (ev.grade == "G")).sum()),
+                                          confirmed=int(((g.outside == "confirmed") & pair[g.index]).sum()))
+    summary["grade_g_not_pairs"] = {k: int(v) for k, v in g[~pair[g.index]].outside.value_counts().items()}
+    b = ev[(ev.grade == "G") & (ev.outside == "untested") & ~pair].copy()
     if "abs_g" not in b or b.abs_g.isna().all():
         b["abs_g"] = np.where(b.parallax / b.parallax_error > 5, b.phot_g_mean_mag + 5 * np.log10(b.parallax.clip(lower=1e-3) / 100), np.nan)
     b = library(vet, b)
