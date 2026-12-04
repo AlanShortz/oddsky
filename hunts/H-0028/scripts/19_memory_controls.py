@@ -3,7 +3,8 @@
     python hunts/H-0028/scripts/19_memory_controls.py RUN_DIR MANIFEST_DIR OUT_DIR
 
 For each name, in order:
-1. SIMBAD position; the Gaia DR4 source is the brightest `gaia_source` row within 3 arcsec (Potsdam mirror).
+1. Position from AAVSO's VSX (every name is a variable star; SIMBAD's service at CDS failed on the day), else SIMBAD;
+   the Gaia DR4 source is the brightest `gaia_source` row within 3 arcsec (Potsdam mirror).
 2. Its Gaia DR4 epoch photometry, read from ESA's bulk files without downloading them: the file and row group that hold
    the source are found from the Parquet footers' source_id statistics (HTTP range requests), and only that row group's
    columns are read. Searched star: section 2's rule, through `oddsky.sky.gaia_dark.evaluate`.
@@ -192,9 +193,18 @@ def main(run: str, mdir: str, out_dir: str) -> None:
     rows = []
     for r in names.itertuples():
         rec = dict(name=r.name, kind=r.kind)
-        info, _ = simbad.resolve(r.name)
+        info = None
+        v = aavso.vsx_object(r.name)
+        if v and v.get("RA2000"):
+            info = dict(main_id=f"VSX {v['Name']}", ra=float(v["RA2000"]), dec=float(v["Declination2000"]))
+            rec["vsx_type"] = v.get("VariabilityType")
+        else:
+            try:
+                info, _ = simbad.resolve(r.name)
+            except Exception:  # noqa: BLE001
+                info = None
         if not info:
-            rows.append({**rec, "status": "not resolved in SIMBAD"})
+            rows.append({**rec, "status": "not resolved in VSX or SIMBAD"})
             continue
         rec.update(simbad_id=info["main_id"], ra=info["ra"], dec=info["dec"])
         g = pd.read_csv(io.StringIO(query(
