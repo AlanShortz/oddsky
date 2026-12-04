@@ -607,3 +607,22 @@ before its queue outlasted the job: 21 refuted, 20 with unusable data (median ch
 ATLAS, 10 with too few points in the window, and one seen by the bracket test with a run of 21 faint points: OS-0014
 itself, which thereby enters the catalogue through this hunt's own rules. Its class there is taken from its case
 file, not from Gaia's classifier (ECL), and the critics did not review it in this hunt. 21 events were not answered.
+
+**A12, 2026-12-04, about 23:45 UTC, before any of the work below has produced a result. How the three items left
+open in A9 to A11 are closed.**
+
+1. *K7, scan angle.* ESA's DataLink, which serves epoch astrometry, still fails (no reply at all tonight). The scan
+   position angle of a transit is taken instead from Gaia DR4's commanded scanning law (bulk files,
+   `Auxiliary/CommandedScanLaw`, 0.98 GB): the transit's time and field of view are in its transit_id, and the law gives
+   each field of view's scan angle every few seconds (`scripts/18_scanlaw.py`). The rule is section 4's, unchanged:
+   fail if, for some deep transit, fewer than 2 of the star's quiet transits lie within 15 degrees (mod 180) of its
+   scan angle. It is run on every event of the catalogue and of the Gaia-only list, and, as its control, on the 18
+   close pairs (none confirmed outside) and the 6 grade G events the outside surveys refuted. Expected: K7 fails more
+   often on those than on confirmed events; if it does not, it is reported as a check that separates nothing. A
+   confirmed event that fails K7 is flagged, not removed: a second survey saw it.
+2. *ATLAS for the 21 unanswered events of the OS-0014 kind* is asked again with the same rules (A9 to A11).
+3. *The 33 named controls of section 5.4(b)* are resolved and scored by `scripts/19_memory_controls.py`, whose
+   docstring fixes, before it is run, what "testable" means for an outside light curve (AAVSO V and visual, ZTF g and
+   r: a run of nights each 1.5 mag below the series' bright level spanning at least 7 days inside the DR4 window) and
+   what "recovered" means (a candidate of tier M or X passing the in-search checks whose bracket overlaps that run).
+   F5 is then evaluated as written in section 10.
