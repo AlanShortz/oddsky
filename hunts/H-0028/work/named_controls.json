@@ -4,13 +4,13 @@
  "with_block": 63,
  "candidate": 32,
  "dark_candidate": 11,
- "in_catalogue": 4,
+ "in_catalogue": 5,
  "alerts_fading_2p5_mag_or_more": {
   "n": 14,
   "with_block": 11,
   "candidate": 9,
   "dark_candidate": 8,
-  "in_catalogue": 3
+  "in_catalogue": 4
  },
  "names_from_memory": "33 names (work/controls_memory.csv) were not resolved to DR4 sources and are not scored"
 }

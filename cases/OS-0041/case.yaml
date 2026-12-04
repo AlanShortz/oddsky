@@ -1,0 +1,39 @@
+id: OS-0041
+title: 'An A-type star in Vulpecula lost 97% of its light for four to seven months in 2017 and came back:
+  apparently unreported'
+hook: 'Hunt H-0028: steady to a few per cent in 85 Gaia DR4 transits, missing from Gaia''s scans from
+  February 2017, at 2.7% of normal on 1 July 2017, then a slow climb (56%, 65%) to normal by March 2018.
+  ATLAS saw the same in both of its filters. No infrared excess; nothing in SIMBAD, VSX, the Gaia alerts
+  or ADS. The critic''s reading: one passage of something large and dusty in front of a distant A or F
+  star.'
+status: observation
+target:
+  name: Gaia DR4 1833311158287283584
+  ra: 300.704
+  dec: 23.4851
+  aliases: []
+  gaia_source_id: 1833311158287283584
+summary: ''
+claims: []
+hypotheses: []
+predictions:
+- id: P1
+  statement: 'No ATLAS o-band night in 2027 (MJD 61406 to 61770) is fainter than 16.99, i.e. 1.0 mag below
+    the star''s median of 15.99: the 2017 occultation does not recur that year. Basis: one event in the
+    5.5 years of Gaia DR4 and none in ZTF''s i-band data of 2019-2020; if the occulter orbits the star,
+    its period is unknown.'
+  check:
+    series: ATLAS:ATLAS_o
+    start: 61406.0
+    end: 61770.0
+    statistic: faintest
+    op: <
+    value: 16.990000000000002
+  probability: 0.9
+  resolve_by: '2028-06-01'
+  author: claude-fable-5.2
+  registered_at: '2026-12-04T09:17:25+00:00'
+literature: []
+hunt: H-0028
+featured: false
+created_at: '2026-12-04T09:15:23+00:00'

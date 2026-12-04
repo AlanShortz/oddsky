@@ -578,3 +578,26 @@ the day. Grades therefore read "A (K7 not evaluated)". `oddsky skeptic` runs on 
 events have none either. A6's 264 and A7's 260 differ by four such events. Amendments A7 and A8 were pushed to the
 branch on GitHub at their commit times and reached `main` only with this one; the sealed directories are ordinary
 paths, so the blindness rests on the order of the commits and on the verdict files hashed in A8.
+
+**A10, 2026-12-04, after ATLAS answered about the grade G events and after the critic's second round (32 events;
+`work/kills.jsonl` now holds 57). Rules changed with results in hand, each with the evidence that prompted it.**
+
+- *Close pairs.* A grade G event on a star with a neighbour of at least half its flux within 5 arcsec is not accepted
+  on Gaia's evidence. Of the 18 such events none was confirmed outside, and ATLAS saw the blended light steady in all
+  five it measured. They are counted, and left out of the list of events significant in Gaia alone.
+- *Open at the start.* An event with fewer than 3 quiet transits before it is not a dark event here. The critic found
+  a nova (V435 CMa) and an FU Ori outburst (Gaia17bpi) in the catalogue: stars that brightened for good, whose earlier
+  faint state the search read as an event that began before the data. Seven confirmed events left the catalogue by
+  this rule; some of them may be real dimmings that began before July 2014, and they are listed in
+  `work/catalogue_summary.json`.
+- *ATLAS has a quality floor.* A star whose ATLAS fits are bad throughout (median chi/N above 100) has no ATLAS
+  verdict, and a flux more than 5 errors below zero is not a faint point. Two confirmations had rested on such data.
+- *Absolute magnitudes* use the star's bright level, not Gaia's mean magnitude, which a long dark phase drags faint
+  (by up to 1.6 mag).
+- *Kills.* Six of the 32 events were killed (the nova, the FU Ori star, two catalogued Miras at the bottom of their
+  cycles, one event made of two bad transits beside a bright neighbour, one void ATLAS confirmation) and three
+  reclassified. Miras are treated unevenly between the two rounds: the first critic let periodic Mira minima stand as
+  real dimmings of a known kind, the second killed them as not being events. The log says which.
+- *What the critics found and this hunt did not fix:* a noisy star's transit at 13% of normal can count as quiet
+  (section 2), which closes or cuts short some events; the recorded durations are spans of Gaia's faint transits and
+  understate long low states; several catalogue stars repeat and are listed as one event.

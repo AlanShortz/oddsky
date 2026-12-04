@@ -55,10 +55,16 @@ RULES = [
 
 # Classes the critic changed (work/kills.jsonl has its reasons), in this catalogue's words.
 RECLASS = {
+    4158857793840748032: "young star",
+    6111807250404250112: "cataclysmic variable",
+    4062270988769495552: "R CrB or DY Per",
     2082534881979041280: "main-sequence dipper, published (Tzanidakis et al. 2025)",
     4510405299420128128: "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)",
     5392305812066120960: "cataclysmic variable",
 }
+
+
+summary_extra: dict = {}
 
 
 def classify(r: pd.Series) -> str:
@@ -98,6 +104,7 @@ def prior(vet: Path, r) -> dict:
 def main(vet_dir: str) -> None:
     vet = Path(vet_dir)
     ev = pd.read_csv(vet / "events_outside.csv", low_memory=False)
+    summary_extra.clear()
     c = ev[ev.outside.isin(["confirmed", "conflict"])].copy()
     need = c[c.k5.isna()] if "k5" in c else c
     if len(need):          # the neighbour cones for confirmed events that only had positions
@@ -116,6 +123,12 @@ def main(vet_dir: str) -> None:
         fill = done.set_index("source_id")
         for col in ("k5", "k6", "k8", "n_within_2", "n_within_10", "nearest_sep", "nearest_g", "flux_within_2", "flux_within_5", "n_dr3", "abs_g"):
             c[col] = c[col].where(c[col].notna(), c.source_id.map(fill[col])) if col in c else c.source_id.map(fill[col])
+    # the absolute magnitude from the star's bright level, not from Gaia's mean, which a long dark phase drags faint
+    c["abs_g"] = np.where(c.parallax / c.parallax_error > 5, c.gmag + 5 * np.log10(c.parallax.clip(lower=1e-3) / 100), np.nan)
+    # amendment A10: an event with no quiet stretch before it may be a star that brightened for good (a nova and an
+    # FU Ori outburst entered that way). Without at least 3 quiet transits before it, it is not a dark event here.
+    summary_extra["open_at_start_removed"] = [str(x) for x in c[c.n_quiet_before < 3].source_id]
+    c = c[c.n_quiet_before >= 3].copy()
     c = library(vet, c)
     c["class"] = c.apply(classify, axis=1)
     c["class_uncertain"] = c.vsx_type.fillna("").str.contains(":", regex=False) | c.simbad_otype.fillna("").str.contains("?", regex=False)
@@ -199,9 +212,8 @@ def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
     summary["grade_g_close_pairs"] = dict(n=int((pair & (ev.grade == "G")).sum()),
                                           confirmed=int(((g.outside == "confirmed") & pair[g.index]).sum()))
     summary["grade_g_not_pairs"] = {k: int(v) for k, v in g[~pair[g.index]].outside.value_counts().items()}
-    b = ev[(ev.grade == "G") & (ev.outside == "untested") & ~pair].copy()
-    if "abs_g" not in b or b.abs_g.isna().all():
-        b["abs_g"] = np.where(b.parallax / b.parallax_error > 5, b.phot_g_mean_mag + 5 * np.log10(b.parallax.clip(lower=1e-3) / 100), np.nan)
+    b = ev[(ev.grade == "G") & (ev.outside == "untested") & ~pair & (ev.n_quiet_before >= 3)].copy()
+    b["abs_g"] = np.where(b.parallax / b.parallax_error > 5, b.gmag + 5 * np.log10(b.parallax.clip(lower=1e-3) / 100), np.nan)
     b = library(vet, b)
     b["class"] = b.apply(classify, axis=1)
     b["designation"] = "Gaia DR4 " + b.source_id.astype(str)
@@ -211,6 +223,7 @@ def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
              "mjd_last", "duration_min_d", "duration_max_d", "n_deep", "n_event_visits", "variable_baseline", "phot_variable_flag",
              "vari_class", "alert", "in_vari_lpv", "in_vari_yso", "in_vari_eb", "ztf_verdict", "atlas_verdict", "k5", "k6", "k8"]
     b[[k for k in bcols if k in b]].sort_values("gmag").to_csv(HUNT / "work" / "gaia_only_untested.csv", index=False, float_format="%.6g")
+    summary.update(summary_extra)
     summary["gaia_only_untested"] = int(len(b))
     summary["gaia_only_untested_by_class"] = {k: int(v) for k, v in b["class"].value_counts().items()}
     summary["grade_g_outside"] = {k: int(v) for k, v in ev[ev.grade == "G"].outside.value_counts().items()}

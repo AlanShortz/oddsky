@@ -48,6 +48,12 @@ def grade(raw: pd.DataFrame, t_first: float, t_last: float, t_qb: float, t_qa: f
     out = dict(verdict="untested", n_window=0, n_faint=0, n_normal=0, n_nights=0, band="", baseline_ujy=np.nan, deepest_ratio=np.nan)
     # a bright star's fit is never good in ATLAS (OS-0014: median chi/N 67), so the cut is relative to the star's own
     raw = raw[np.isfinite(raw.ujy) & (raw.dujy > 0) & (raw.mag5sig > 17)]
+    # amendment A10 (after the second critic): a star whose fits are bad everywhere has no ATLAS verdict at all
+    # (median chi/N above 100; OS-0014, a real event on a G = 12.4 star, has 67), and a flux more than 5 errors below
+    # zero is a bad subtraction, not a faint star
+    if len(raw) and float(raw.chi_n.median()) > 100:
+        return {**out, "verdict": "bad_data"}
+    raw = raw[raw.ujy > -5 * raw.dujy]
     raw = raw[raw.chi_n < max(10.0, 3 * float(raw.chi_n.median()) if len(raw) else 10.0)]
     lo, hi = t_first - 2, t_last + 2
     qb = t_qb if np.isfinite(t_qb) else lo

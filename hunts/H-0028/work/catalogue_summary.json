@@ -1,47 +1,42 @@
 {
- "events": 49,
- "stars": 49,
+ "events": 34,
+ "stars": 34,
  "by_class": {
-  "cataclysmic variable": 17,
-  "R CrB or DY Per": 13,
-  "young star": 8,
-  "unexplained": 5,
-  "long-period variable": 4,
+  "cataclysmic variable": 16,
+  "R CrB or DY Per": 10,
+  "young star": 4,
+  "unexplained": 2,
   "main-sequence dipper, published (Tzanidakis et al. 2025)": 1,
   "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)": 1
  },
  "by_grade": {
-  "A (K7 not evaluated)": 48,
-  "C": 1
+  "A (K7 not evaluated)": 34
  },
  "by_search_grade": {
-  "G": 35,
-  "W": 14
+  "G": 23,
+  "W": 11
  },
  "confirmed_by": {
-  "ATLAS": 28,
-  "ZTF": 21
+  "ZTF": 20,
+  "ATLAS": 14
  },
  "confirmed_how": {
-  "faint detections": 46,
+  "faint detections": 31,
   "ZTF non-detections only": 3
  },
- "closed": 22,
- "open": 27,
- "after_dr3_window": 30,
- "no_record_anywhere": 5,
+ "closed": 18,
+ "open": 16,
+ "after_dr3_window": 27,
+ "no_record_anywhere": 3,
  "gaia_non_variable": 0,
- "gaia_no_class": 21,
+ "gaia_no_class": 16,
  "critic": {
-  "reviewed": 17,
-  "not_reviewed": 32,
-  "killed_after_confirmation": 0
+  "reviewed": 34,
+  "not_reviewed": 0,
+  "killed_after_confirmation": 2
  },
  "unexplained": [
-  "4158857793840748032",
   "1833311158287283584",
-  "6111807250404250112",
-  "4056131758348838144",
   "420785642573832576",
   "4510405299420128128"
  ],
@@ -50,23 +45,32 @@
   "confirmed": 0
  },
  "grade_g_not_pairs": {
-  "untested": 36,
-  "confirmed": 35,
+  "untested": 40,
+  "confirmed": 31,
   "refuted": 6
  },
- "gaia_only_untested": 36,
+ "open_at_start_removed": [
+  "4323325938600482176",
+  "4066064436979308160",
+  "22272502102194432",
+  "2928433466932925568",
+  "4060466484073766272",
+  "4158857793840748032",
+  "2008339218850625024"
+ ],
+ "gaia_only_untested": 25,
  "gaia_only_untested_by_class": {
-  "R CrB or DY Per": 13,
-  "long-period variable": 8,
-  "cataclysmic variable": 7,
-  "young star": 4,
-  "unexplained": 2,
+  "R CrB or DY Per": 8,
+  "long-period variable": 7,
+  "cataclysmic variable": 4,
+  "young star": 3,
+  "unexplained": 1,
   "other catalogued": 1,
   "extragalactic": 1
  },
  "grade_g_outside": {
-  "untested": 54,
-  "confirmed": 35,
+  "untested": 58,
+  "confirmed": 31,
   "refuted": 6
  }
 }
