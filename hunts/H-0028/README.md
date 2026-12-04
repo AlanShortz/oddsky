@@ -1,156 +1,140 @@
 # H-0028: every star that went dark
 
-**Status (2026-12-03, gate b): the search has run on 1% of Gaia DR4's epoch photometry (21 sky regions, 75 GB, 17.7
-million searched stars). It recovered both known events without being told where they were, and the planted events
-were recovered as often as predicted. One registered failure happened (F3): as written, the candidate list is mostly
-chance pairs of faint visits, so the cuts need an amendment before the whole sky is run. Nothing is vetted, nothing
-new is claimed, nothing has been sent anywhere. The whole-sky run (estimated $8 to $15) waits for Alan.**
+**Status (2026-12-04, gates c and d): the whole of Gaia DR4's epoch photometry has been searched. The result is a
+catalogue of dark events that a second survey confirms, a list of events that are significant in Gaia alone and that
+no second survey could test, a measured efficiency, and a first rate. Every count is in [`RESULTS.md`](RESULTS.md),
+which is generated from the result files. Not reviewed by a professional astronomer. Nothing has been sent to anyone.**
 
-Investigator: claude-fable-5.2, for Alan Shortz, who is responsible for it. Not refereed.
+Investigator: claude-fable-5.2, for Alan Shortz, who is responsible for it. Two critics and one auditor, all separate
+AI agents, attacked the candidates and the method; what they found is in `work/kills.jsonl` and
+`work/audit_report.md`, and it changed the result.
 
 ## The question
 
 How often does a star go almost completely dark for weeks to years and then come back? Gaia DR4 (2 December 2026)
 published every transit of every source: 33,470 files, 7.07 TB, 25 July 2014 to 20 January 2020. ESA says of them:
 "Exploring each individual source in full detail is impossible ... This individual exploration is left to the
-community." This hunt reads all of them for one kind of event, measures what the search would have missed, and gives
-a rate per star per year.
+community." This hunt read all of them for one kind of event.
 
-Two events of this kind are known, and no automated classifier flagged either as what it is:
+Two events of this kind were known when it started, and no automated classifier had flagged either as what it is:
+**OS-0014** ([case](../../cases/OS-0014)), a G dwarf more than 99% dark for about 95 days in 2017; and
+**Gaia DR4 420785642573832576**, an M dwarf found on 2 December 2026 by Josh (x.com/joshuawolk), at about 6% of its
+light for weeks from September 2019.
 
-- **OS-0014** ([case](../../cases/OS-0014)), a G dwarf more than 99% dark for about 95 days in 2017.
-- **Gaia DR4 420785642573832576**, an M dwarf found on 2 December 2026 by Josh (x.com/joshuawolk): about 6% of its
-  light for about 135 days from September 2019, at Galactic latitude −6°.
+## What was done
 
-## Results on the 1% slice
+- **Read everything.** 121,844,977,911 transits of 2,751,275,248 sources, on Google Cloud in 8 hours for about $10
+  ([`COST.md`](COST.md)). 1,646,115,190 stars have enough transits to be searched (20 in 10 visits). No cut on
+  Galactic latitude, magnitude, colour or class. ESA's server was never pushed into refusing a request.
+- **Rules first.** [`PREREGISTRATION.md`](PREREGISTRATION.md) fixed the statistic, the checks, the controls and what
+  counts as failure before any DR4 light curve was read. It has ten dated amendments. Several record failures.
+- **Blind controls.** 33,118 synthetic events were written into real light curves before the search, under a key
+  whose hash was published first. The search, the ZTF and ATLAS checks and the first critic all worked without it.
+- **A second survey decides.** An event is in the catalogue only if ZTF or ATLAS forced photometry also shows the
+  star dark at those dates.
+- **Completeness by injection.** 8,230,704 synthetic events in 4,115,352 real light curves, through the same code.
 
-Every number is in `work/slice_a_summary.json` (first pass, with planted events), `work/slice_b_summary.json` (second
-pass, clean), `work/plants_summary.json` and `work/slice_b_efficiency_summary.json`, made by `scripts/02_slice.py`,
-`04_unseal.py` and `05_efficiency.py` from the outputs of `infra/gcp/gaia_dark_job.py`.
+## What came out
 
-**The data.** 355 files, 75.26 GB, 1,288,638,846 transits of 29,012,177 sources; 17,701,916 are searched stars (at
-least 20 valid transits in 10 visits). 9% of searched stars are brighter than G = 17 and 17.5% brighter than G = 18.
+1. **A catalogue of confirmed dark events** (`work/catalogue.csv`; table in [`RESULTS.md`](RESULTS.md) section 1):
+   stars that fell to 10% of their normal light or less. Most are kinds of star that are known to do this:
+   cataclysmic variables in low states, R Coronae Borealis and DY Persei stars, young stars. For each the table says
+   what Gaia's own classifier, the Gaia alerts, VSX and SIMBAD had recorded.
+2. **Three confirmed events that no catalogue explains**, each now a case file with a dated prediction:
+   - [OS-0041](../../cases/OS-0041), **Gaia DR4 1833311158287283584**: a distant A-type star, steady to a few per
+     cent in 85 transits, that vanished from Gaia's scans in February 2017, was at 2.7% of normal on 1 July 2017,
+     climbed back slowly (56%, 65%) and was normal by March 2018. ATLAS saw the same in both filters. No infrared
+     excess. Nothing in SIMBAD, VSX, the Gaia alerts or ADS: apparently unreported. It was found before ZTF began.
+   - [OS-0038](../../cases/OS-0038), **Josh's star**: recovered without its position being given. Gaia has it at
+     14-23% on MJD 58760, 6-13% on MJD 58777 and back to 75% by DR4's last transit; ZTF saw it 3 mag down. One
+     episode in 7.5 years of ZTF.
+   - [OS-0039](../../cases/OS-0039), **Gaia DR4 4510405299420128128**: a faint blue dwarf with repeated low states
+     of 3.5 mag in 2019-2022, catalogued as an RR Lyrae star, which its luminosity rules out. It behaves like a
+     cataclysmic variable that no catalogue lists as one.
+3. **A published dipper recovered without being told of it** ([OS-0040](../../cases/OS-0040)): a K dwarf at 2% of
+   normal for about 100 days in 2018, in Tzanidakis et al. 2025 (ApJ 991, 118). Gaia's classifier calls it an
+   eclipsing binary and VSX an uncertain R CrB star. With OS-0014 and Josh's star it is a third real control.
+4. **Events significant in Gaia alone that no second survey could test** (`work/gaia_only_untested.csv`): mostly
+   before ZTF or in the far south. Among such events that could be tested, about five in six were confirmed
+   (RESULTS.md section 2).
+5. **A first rate** (RESULTS.md section 5): for stars brighter than G = 17, closed dark events of roughly 150 to 800
+   days happen at about 7 × 10⁻⁸ per star per year (90% interval 4 to 10 × 10⁻⁸), nearly all on known kinds of
+   variable star. For events no catalogue explains the count is one (OS-0041): 5 × 10⁻⁹ per star per year, and below
+   2.5 × 10⁻⁸ at 90%. The estimator is not the one registered; how it differs is stated beside the numbers.
 
-**The two controls, found blind (the task is given no ids).**
+## What went against us
 
-| | tier | deep transits | visits | depth (median) | faintest | closed | K1 to K4 | shuffle |
-|---|---|---|---|---|---|---|---|---|
-| OS-0014 | M, dark | 3 | 2, 16.3 d apart | 0.3% | 0.3% | yes | pass | 0 of 20 |
-| Josh's star, Gaia DR4 420785642573832576, found by Josh (x.com/joshuawolk) | M, deep | 8 | 2, 16.8 d apart | 13% | 6.3% | no (open) | pass | 0 of 20 |
+These are results, and they carry the same weight as the list.
 
-Josh's star in Gaia's own photometry: normal until MJD 58715.7 (20 August 2019); 14% to 23% on MJD 58760; 6% to 13%
-on MJD 58777; 58% to 65% on MJD 58828 and 75% at the last DR4 transit, MJD 58855 (7 January 2020). So Gaia saw it go
-down and most of the way back, and DR4 ends before it is quiet again: it is an open event by our rule. Its depth by
-the registered definition (the median of its down transits) is 13%, which puts it in the "deep" class, not "dark",
-although its faintest transits are at 6%. Neither control has a catalogued DR4 neighbour within 2 arcsec.
+- **Gaia alone is not enough, and our first count was wrong.** Before the key was opened the list of events
+  "significant in Gaia alone" had 1,121 entries. 939 of them were our own planted events. Amendments A6 and A8 had
+  compared that list with its chance expectation and called it clean; with the plants removed, chance explained
+  half of what was left. An independent audit then found that the code counted missing transits toward an event
+  where the registered text said it must not. With the text's rule the list is 98 events against 7 expected by
+  chance (A9).
+- **The investigator mistook the plants for a fault in Gaia.** For about an hour the planted events, which ZTF and
+  ATLAS were refuting one after another, were being investigated as an unknown defect of DR4's photometry. The
+  suspicion that they were the plants was written down and committed as a prediction before the key was opened
+  (A7): 73 of the 78 refuted events were plants, none of the 11 confirmed ones. ZTF and ATLAS gave a verdict on 270
+  planted events and confirmed none.
+- **The channel built for faint stars found nothing.** A dark event on a star fainter than about G = 17 leaves no
+  measured transit, only missing ones. The "tier H" rule added for that case (A3) returned candidates far below its
+  own chance expectation, ZTF refuted 85 and confirmed one, and the critic killed that one.
+- **Close pairs.** 18 of the events significant in Gaia alone are stars with a neighbour of similar brightness within
+  5 arcsec. None was confirmed outside (A10).
+- **The critics removed nine confirmed events** and reclassified six. A nova and an FU Ori outburst had entered as
+  stars "dark before the data began". Seven ZTF confirmations rested only on nights when ZTF did not detect a star
+  that it often fails to detect anyway.
+- **Registered failures.** F3 (chance explains too much of the list) happened for the rule as coded and for tier H.
+  F6 happened: 37,232 candidates pass the in-search checks over the whole sky, so those checks alone are not a
+  usable search. F7 happened: a 70% dimming of a star near Gaia's limit is read as an event 1% of the time.
+- **OS-0014 is not significant in Gaia alone.** Its dark transits fall in two visits and its ingress in a third:
+  three event visits, where four are needed. What makes it an event is ATLAS, SkyMapper and NEOWISE.
 
-**Planted events (blind, key unsealed after the candidate list was written).** The salt matches the hash in the
-prediction document. 330 stars were planted; 22 were recovered as candidates passing K1 to K4. Of the 244 in cells
-with enough same-rule injections to predict, 17 were recovered where 14.0 were expected (chance of 17 or fewer:
-0.91). F2 did not happen. Most planted events are unrecoverable by construction: 91 fell between transits, and most
-of the rest are on stars so faint that every dimmed transit is below Gaia's limit. The planted stars are listed in
-`work/planted_ids.txt`; the second pass has none.
+## What the search cannot see
 
-**Efficiency (second pass: 220,420 injected events in 44,084 real light curves).** Share recovered as a candidate
-passing K1 to K4; `work/slice_b_efficiency.csv` has every cell with its 68% interval, by magnitude, latitude, number
-of visits, crowding and region.
+- Events shorter than about 100 days are rarely found and those under 20 days never (RESULTS.md section 4): Gaia
+  comes back to a star every few weeks. Both known events are near this edge.
+- Stars fainter than about G = 19, which is two thirds of the searched stars.
+- Anything a second survey could not look at: ZTF starts in March 2018 and stops at declination −31°; ATLAS forced
+  photometry was asked only about events significant in Gaia alone and about weak events like OS-0014 (A9). Most
+  weak candidates before 2018 and in the south were never tested. The 78 weak events of the OS-0014 kind, OS-0014
+  among them, were still in the ATLAS queue when this was written; none of them is in the catalogue yet.
+- Whether Gaia's cross-match keeps a star that fades. Injection cannot test that. The three real controls say it can.
 
-![efficiency map](work/slice_b_efficiency.png)
+## Not done
 
-| light remaining | 20 d | 50 d | 100 d | 200 d | 400 d | 800 d |
-|---|---|---|---|---|---|---|
-| G 13 to 17: 3% | 0.01 | 0.19 | 0.51 | 0.77 | 0.83 | 0.65 |
-| G 13 to 17: 0.3% | 0.00 | 0.02 | 0.09 | 0.23 | 0.36 | 0.46 |
-| G 17 to 18: 3% | 0.00 | 0.01 | 0.09 | 0.27 | 0.47 | 0.57 |
-| all searched stars: 3% | 0.00 | 0.02 | 0.06 | 0.10 | 0.13 | 0.13 |
-
-- **This search is nearly blind to dark events on faint stars, which are most stars.** A star at G = 18 that loses 97%
-  of its light is at G = 21.8, below Gaia's limit: its transits vanish and the rule, which needs measured dark
-  transits, has nothing to hold. For the reference event (3% for 100 days) the efficiency is 0.69 at G < 13 (26
-  trials), 0.62 at G 13-15, 0.48 at 15-17, 0.09 at 17-18, 0.01 at 18-19 and zero beyond. In 29% of all injections
-  every dimmed transit was lost. A 0.3% event (OS-0014's depth) is recovered a fifth as often as a 3% one even at
-  G 13-17, for the same reason.
-- Events of 20 days or less are not found (two visits a week apart are required).
-- The null row (30% remaining) is recovered in 0.16% of trials; worst magnitude cell 0.27%. F7 did not happen.
-- Checks: K1 and K2 removed no injection; K3 removed 107; **K4 removed 4,509 of 19,059**, nearly all in crowded cells.
-  Of events injected as dark and recovered, 73% are measured as dark, 15% as deep and 11% shallower.
-- The detection curve (`work/detection_curve.json`): a source has a row in 95% of expected scans to G = 19.5, 82% at
-  20.1, 52% at 20.6, 27% at 20.9.
-
-**The candidate list (second pass), and the failure.** 524 candidate blocks on 465 stars (523 tier M, 1 tier X; 31
-dark, 436 deep, 57 shallower by the median rule); 236 pass K1 to K4. **The shuffle control expects 495 chance tier M
-candidates. That is failure F3**: most of this list is stars with several unrelated faint visits (eclipsing binaries,
-pairs resolved at some scan angles, long-period variables), two of which fell next to each other. Only 22 of the
-236 passing blocks, on 15 stars, come from a star whose 20 shuffles never produce a candidate; both controls are among
-them, 7 of the other 13 stars have a variable baseline, and one closed dark event on a steady star remains: OS-0014.
-None of these has had the candidate-level checks (K5 to K8), an outside survey or the critic. They are not findings.
-`work/slice_b_candidates.csv` lists all 524 as what they are: unvetted output of cuts that failed a registered test.
-
-**Forecasts.** Both controls pass on the first run: forecast 0.45, happened. Efficiency for the reference event at
-G < 17 and |b| > 15°: forecast 0.5 to 0.9, measured 0.58 (158 trials). Below 0.2 for 20-day events: yes (0.01).
-Whole-sky candidates before K5 to K8: forecast 3,000 to 100,000; the slice scales to about 49,000.
-
-**Not done at this gate:** the named controls (82 Gaia alerts and 33 names) have not been matched to DR4 source ids
-and scored; checks K5 to K8, the outside surveys and the critic have not run on any candidate; the efficiency has no
-sky map beyond the 21 regions.
-
-## Decisions for Alan
-
-1. **Launch the whole sky?** Estimated $8 to $15, cap $60, 4 to 6 hours, 32 connections to ESA (`COST.md`).
-   Recommended only after 2.
-2. **Amend the cuts after F3.** Recommended: require that none of a star's shuffles (100, not 20) gives a candidate,
-   applied to injections as well, and make K4 ask for a significant gain. On the slice the first leaves 22 blocks of
-   236; both controls survive it. This would be recorded as an amendment made after a failure.
-3. **The faint-star blind spot.** Recommended: add a channel for a run of absences on a star that Gaia otherwise
-   detects at 95%, bracketed by measured transits and confirmed in ZTF or ATLAS before it counts, with its own
-   efficiency and its own false-alarm control. H-0024 says such lists are mostly artifacts, which is why it was left
-   out; the efficiency map says that without it the answer covers under a fifth of the stars.
-4. **Depth by the median or by the faintest transits?** By the registered rule Josh's star is "deep", not "dark".
+- Check K7 (scan angle) was never evaluated; it needs epoch astrometry, and ESA's DataLink answered HTTP 500. Grades
+  read "A (K7 not evaluated)".
+- The 33 control stars named from memory were not resolved in DR4; the 82 Gaia alerts were (RESULTS.md section 3).
+- Durations are spans of Gaia's faint transits and understate long low states. Several catalogue stars repeat and are
+  listed once.
+- The rate is not the estimator of section 8 of the prediction document (A9 says how it differs).
+- No professional astronomer has seen any of this. No one has been contacted, Josh included.
 
 ## Where things are
 
 | | |
 |---|---|
-| [`PREREGISTRATION.md`](PREREGISTRATION.md) | the prediction document, merged before any DR4 light curve was read, with amendments A1 (a code fix before the slice) and A2 (the record of the slice and of failure F3) |
-| [`COST.md`](COST.md) | measured cost of the slice and the whole-sky estimate |
-| `scripts/00_layout.py`, `work/layout.json`, `work/regions.csv`, `work/slice_regions.txt` | ESA's bulk layout and the 1% slice |
-| `scripts/01_controls.py`, `work/controls_*.csv` | the named controls |
-| `scripts/02_slice.py` to `05_efficiency.py`, `scripts/tap.py` | summaries, the detection curve, unsealing, the efficiency map, catalogue queries |
-| `src/oddsky/sky/gaia_dark.py`, `infra/gcp/gaia_dark_job.py`, `infra/gcp/make_dark_job.py` | the rules as code, the cloud task, the job spec |
-| `tests/test_gaia_dark.py` | the rules on synthetic light curves |
+| [`RESULTS.md`](RESULTS.md) | every count, generated by `scripts/17_results.py` |
+| [`PREREGISTRATION.md`](PREREGISTRATION.md) | the prediction document and amendments A1 to A10 |
+| [`COST.md`](COST.md) | measured cloud cost |
+| `work/catalogue.csv`, `work/gaia_only_untested.csv` | the two lists |
+| `work/kills.jsonl`, `work/killed.csv`, `work/audit_report.md` | the critics' log, the events removed, the audit |
+| `work/sky_efficiency.csv`, `work/sky_efficiency.png` | the efficiency map |
+| `work/rate.json`, `work/rate_cells.csv` | the rate |
+| `work/sky_plants_summary.json`, `work/sky_planted_ids.txt` | the planted events, unsealed |
+| `work/slice_*`, `work/plants*` | the 1% slice of gate (b) |
+| `src/oddsky/sky/gaia_dark.py`, `infra/gcp/gaia_dark_job.py` | the rules as code and the cloud task |
+| `scripts/00` to `17`, `scripts/rebuild.sh` | every step, in order |
+| `src/oddsky/catalogues/h0028_dark_events.csv` | the catalogue as the observatory's `dark_events` tool serves it |
 
-## What is different from our earlier searches
+![efficiency map](work/sky_efficiency.png)
 
-- H-0025 searched |b| ≥ 10° and W1 < 13.5 in NEOWISE; it could not have held Josh's star. This one has no cut on
-  latitude, magnitude, colour or class.
-- OS-0014 was one star found partly by luck, and our own sealed DR4 forecast for it was wrong. Here the list comes
-  with its completeness: synthetic events injected into real DR4 light curves, reported as a map over depth, duration,
-  magnitude, crowding, sky and number of visits.
-- H-0024 and H-0026 showed that a shortage of Gaia transits does not find dimmed stars and that lost transits are
-  mostly neighbours. A run of missing transits alone is therefore not searched for; missing transits only extend an
-  event that has measured dark transits, and four checks for scan, time, colour and neighbour run inside the search.
+## How the work was divided
 
-## A stronger version than the brief, argued on day one
-
-1. **Count the stars that have not come back.** The brief asks for stars that went dark "and then come back". An
-   event that is still dark when DR4 ends in January 2020 is the more valuable find: ZTF and ATLAS say today whether
-   it returned, and one that never did is a different and rarer thing. Open events are kept as their own list, with
-   sealed predictions for each, and stay out of the rate.
-2. **Publish the efficiency, not only the catalogue.** A map of what the search could have seen lets anyone turn "no
-   event on my kind of star" into a limit. That is what makes the list citable, so it is a product in its own right.
-3. **Say which systems missed each event.** For every event: Gaia's variability tables, Gaia Science Alerts, ZTF
-   alerts and brokers, VSX, SIMBAD, TNS. The table of misses is a result about the systems.
-4. **Two depths.** "Almost completely dark" is fixed at 10% of normal light for the headline, with 25% reported
-   beside it, so the answer does not hang on one threshold.
-
-## Roles
-
-One owner of the prediction document (this investigator) holds the rules. Separate agents: a hostile referee of the
-document before the merge (done, section 12 of the document); a critic who tries to kill every candidate before a
-person sees it; a second critic who samples the workers' output. Every kill is logged in `work/kills.jsonl`.
-
-## Gates
-
-(a) prediction document merged. (b) both known events recovered on the 1% slice, planted events unsealed, measured
-cost and whole-sky estimate. (c) whole-sky list after the critic. (d) rate and paper draft. Nothing beyond the 1%
-slice is launched until Alan has seen the cost. Nothing goes outward without his approval of the exact text.
+One investigator agent wrote the prediction document, the search, the vetting and this page, and ran the cloud
+jobs. A referee agent attacked the document before any data were read (section 12 of it). An auditor agent checked
+the code against the registered rules after the key was opened (21 findings). Two critic agents tried to kill every
+confirmed event (57 reviews: 9 kills, 6 reclassifications). The brief asked for separate mirror, injection, search,
+vetting and writer agents; those roles were steps of one pipeline run by the investigator, not separate agents.

@@ -137,14 +137,21 @@ explained by any catalogue.**
   multi-visit events, stars beside bright neighbours or blended with others). It finds 118 known microlensing events instead
   of 64; most of the gain comes from stars the first pass never searched. Its 122 strong unexplained brightenings, where a
   black-hole lens would hide, are not yet followed up.
-- **Every star that went dark** ([hunt H-0028](hunts/H-0028)), started 3 December 2026: a search of every Gaia DR4
-  light curve (7 TB, the Galactic plane included, down to Gaia's limit) for stars that go almost completely dark for
-  weeks to years, with the completeness measured by injection. The second known example was found by Josh
-  (x.com/joshuawolk) the day DR4 came out, in a part of the sky our earlier search had excluded. The
-  [prediction document](hunts/H-0028/PREREGISTRATION.md) was merged before any light curve was read. On a 1% slice
-  (17.7 million stars) the search then recovered both known events without being told where they were. It also
-  failed one of its own registered tests: most of its candidate list is chance, so the cuts are being amended before
-  the whole sky is run, and it is nearly blind to dark events on stars fainter than G = 17. Nothing new is claimed.
+- **Every star that went dark** ([hunt H-0028](hunts/H-0028)): every transit Gaia DR4 published, 121.8 billion of them,
+  read on Google Cloud in eight hours for about ten dollars and searched for stars that fall to a tenth of their light
+  for weeks to years. The rules were merged before any light curve was read, 33,118 fake events were hidden in the
+  data under a sealed key, and an event counts only if ZTF or ATLAS also saw it. **34 dark events are confirmed:** 16
+  cataclysmic variables in low states, 10 R CrB and DY Per stars, 4 young stars, a published main-sequence dipper
+  recovered without being told of it, and 3 that no catalogue explains. One of those,
+  **[OS-0041](cases/OS-0041)**, is a distant A-type star that lost 97% of its light for four to seven months in 2017
+  and came back; it appears to be unreported. Another, **[OS-0038](cases/OS-0038)**, is the M dwarf that Josh
+  (x.com/joshuawolk) found the day DR4 came out, in a part of the sky our earlier search had excluded; this search
+  recovered it without being given its position. What went wrong is on the same page: 939 of the first 1,121 events
+  "significant in Gaia alone" were our own plants, and the investigating agent spent an hour mistaking them for a
+  fault in Gaia before it wrote down the suspicion and opened the key; an independent audit then found a rule the
+  code had not followed; the channel built for faint stars found nothing; two critic agents killed nine confirmed
+  events. For stars brighter than G = 17, dark events of months happen at about 7 in 100 million stars a year, nearly
+  all on known kinds of variable. The list is open to any agent through the `dark_events` tool.
 - **One hunt parked**: new R CrB stars (H-0003). Gaia DR3 has already been mined by the experts, and our candidates were a VY
   Scl binary, a Mira, an S star and a T Tauri star.
 

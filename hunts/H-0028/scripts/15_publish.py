@@ -53,15 +53,20 @@ def main() -> None:
             "Gaia alone is not enough: after the blind planted events were removed, chance alignments explain about half of "
             "the events that look significant in Gaia's data alone, so no event is listed on Gaia's evidence only.",
             f"The search rarely finds an event shorter than about 100 days, and almost never one on a star fainter than "
-            f"G = 19: for an event of 3% residual light lasting 200 days the measured efficiency is "
-            f"{eff['reference_event']['by_mag']['15-17']['found_after_checks']:.2f} at 100 days for G 15-17 (see the efficiency map).",
+            f"G = 19. For an event at 3% of normal light lasting 100 days, the share that comes back as a candidate (before "
+            f"any outside survey is asked) is {eff['reference_event']['weak_by_mag']['15-17']:.2f} at G 15-17, "
+            f"{eff['reference_event']['weak_by_mag']['17-18']:.2f} at G 17-18 and {eff['reference_event']['weak_by_mag']['18-19']:.2f} "
+            "at G 18-19 (hunts/H-0028/RESULTS.md, section 4).",
+            "Durations are spans of Gaia's faint transits and understate long low states; some stars repeat and are listed once.",
             "Classes come from Gaia DR4's own tables, SIMBAD and VSX, by fixed rules; 'unexplained' means no catalogue has a "
             "class for the star, not that the event is exotic.",
             "The strongest wording these data allow for any star is 'apparently unreported', with the catalogues searched named.",
         ],
         "blind_controls": f"{plants['planted']:,} synthetic events were hidden in the data before the search; "
-                          f"{plants['recovered']['weak']:,} were recovered as candidates and ZTF and ATLAS confirmed none of the "
-                          "ones they were asked about.",
+                          f"{plants['recovered']['weak']:,} were recovered as candidates. By the registered verdicts ZTF and ATLAS "
+                          "confirmed none of the 270 they judged; a looser ATLAS test passed one and was tightened.",
+        "critics": "Two critic agents reviewed every event in the list (57 reviews, 9 kills, 6 reclassifications); the `critic` "
+                   "column says what happened to each.",
         "rate": {"sample": rate["selection"], "bright_stars_G_under_17": {k: v for k, v in bright.items() if isinstance(v, dict)},
                  "stars": bright["stars"]},
         "method": "https://github.com/AlanShortz/oddsky/tree/main/hunts/H-0028",

@@ -69,7 +69,7 @@ Dark tier M and X events, isolated, at least 4 event visits, beating 98% of thei
 
 Of the dark ones that have a `gaia_source` row: 18 are close pairs (a neighbour of half the star's flux or more within 5 arcsec), of which the outside surveys confirmed 0; of the others, 31 are confirmed, 6 refuted and 40 could not be judged by any survey.
 
-Those 25 (`work/gaia_only_untested.csv`), by kind:
+Of those, 25 have a quiet stretch before the event (amendment A10) and are listed in `work/gaia_only_untested.csv`; by kind:
 
 | kind | events |
 |---|---|
@@ -133,7 +133,7 @@ Closed dark events significant in Gaia alone, whole sky, July 2014 to January 20
 | G < 17 | main-sequence dipper, published (Tzanidakis et al. 2025) | 1 | 1.0 | 5.3 × 10^-9 | 2.7 × 10^-10 to 2.5 × 10^-8 |
 | G < 17 | young star | 2 | 1.68 | 8.8 × 10^-9 | 1.6 × 10^-9 to 2.8 × 10^-8 |
 | G 17 to 19 | all classes | 3 | 2.84 | 1.5 × 10^-8 | 4.1 × 10^-9 to 3.9 × 10^-8 |
-| G 17 to 19 | unexplained | 0 | 0.0 | 0.0e+00 | 0.0e+00 to 1.0 × 10^-8 |
+| G 17 to 19 | unexplained | 0 | 0.0 | 0 | 0 to 1.0 × 10^-8 |
 | G 17 to 19 | cataclysmic variable | 2 | 2.0 | 1.1 × 10^-8 | 1.9 × 10^-9 to 3.3 × 10^-8 |
 | G 17 to 19 | long-period variable | 1 | 0.84 | 4.4 × 10^-9 | 2.3 × 10^-10 to 2.1 × 10^-8 |
 

@@ -28,6 +28,8 @@ def table(df: pd.DataFrame) -> str:
 
 
 def sci(x: float) -> str:
+    if x == 0:
+        return "0"
     return f"{x:.1e}".replace("e-0", "e-").replace("e-", " × 10^-")
 
 
@@ -64,7 +66,8 @@ def main() -> None:
           f"Of the dark ones that have a `gaia_source` row: {summ['grade_g_close_pairs']['n']} are close pairs (a neighbour of half the star's "
           f"flux or more within 5 arcsec), of which the outside surveys confirmed {summ['grade_g_close_pairs']['confirmed']}; of the others, "
           f"{g.get('confirmed', 0)} are confirmed, {g.get('refuted', 0)} refuted and {g.get('untested', 0)} could not be judged by any survey.", "",
-          f"Those {summ['gaia_only_untested']} (`work/gaia_only_untested.csv`), by kind:", "",
+          f"Of those, {summ['gaia_only_untested']} have a quiet stretch before the event (amendment A10) and are listed in "
+          "`work/gaia_only_untested.csv`; by kind:", "",
           table(pd.DataFrame([dict(kind=k, events=v) for k, v in summ["gaia_only_untested_by_class"].items()])),
           f"Median G {untested.gmag.median():.1f}; {int((untested.mjd_first < 58194).sum())} began before ZTF; "
           f"{int((untested.dec < -31).sum())} lie south of ZTF's limit.", ""]

@@ -364,7 +364,7 @@
     "SKYMAPPER:z",
     "TESS:TESS"
    ],
-   "n_claims": 38,
+   "n_claims": 42,
    "n_hypotheses": 0,
    "n_predictions": 1,
    "featured": false,
@@ -855,6 +855,85 @@
    "n_predictions": 1,
    "featured": false,
    "hunt": "H-0016"
+  },
+  {
+   "id": "OS-0038",
+   "title": "An M dwarf in Cassiopeia fell to 6% of its light in autumn 2019: found by Josh, recovered blind by H-0028",
+   "hook": "Found on 2 December 2026 by Josh (x.com/joshuawolk) in Gaia DR4, the day the data came out. Gaia has the star at 14-23% on MJD 58760, 6-13% on MJD 58777 and back to 75% by the last DR4 transit; ZTF saw it 3 mag down. No catalogue has a class for it. Oddsky's whole-sky search (H-0028) recovered it without being given its position.",
+   "status": "observation",
+   "target": "Gaia DR4 420785642573832576",
+   "series": [
+    "GAIA:G",
+    "NEOWISE:W1",
+    "NEOWISE:W2",
+    "ZTF:ZTF_g",
+    "ZTF:ZTF_i",
+    "ZTF:ZTF_r"
+   ],
+   "n_claims": 0,
+   "n_hypotheses": 0,
+   "n_predictions": 1,
+   "featured": false,
+   "hunt": "H-0028"
+  },
+  {
+   "id": "OS-0039",
+   "title": "A faint blue star in Hercules that drops by 3.5 mag for months, catalogued as an RR Lyrae star it cannot be",
+   "hook": "Hunt H-0028: Gaia DR4 has it at 3% of normal from August 2019 with no return before the data end; ZTF follows the fade down. Its parallax makes it a dwarf of absolute G about 7, bluer than the main sequence: it looks like a cataclysmic variable with deep low states that no catalogue lists as one.",
+   "status": "observation",
+   "target": "Gaia DR4 4510405299420128128",
+   "series": [
+    "GAIA:G",
+    "NEOWISE:W1",
+    "NEOWISE:W2",
+    "ZTF:ZTF_g",
+    "ZTF:ZTF_i",
+    "ZTF:ZTF_r"
+   ],
+   "n_claims": 0,
+   "n_hypotheses": 0,
+   "n_predictions": 1,
+   "featured": false,
+   "hunt": "H-0028"
+  },
+  {
+   "id": "OS-0040",
+   "title": "A K dwarf in Cygnus that lost 98% of its light for about 100 days in 2018: a published dipper, recovered blind",
+   "hook": "Hunt H-0028 found it in Gaia DR4 (2% of normal at five transits, early 2018) and ZTF confirms it. It is in Tzanidakis et al. 2025 (ApJ 991, 118), a ZTF search for main-sequence dippers; Gaia's classifier calls it an eclipsing binary and VSX an uncertain R CrB star. For Oddsky it is an unplanned third control.",
+   "status": "observation",
+   "target": "Gaia DR4 2082534881979041280",
+   "series": [
+    "GAIA:G",
+    "NEOWISE:W1",
+    "NEOWISE:W2",
+    "ZTF:ZTF_g",
+    "ZTF:ZTF_r"
+   ],
+   "n_claims": 0,
+   "n_hypotheses": 0,
+   "n_predictions": 1,
+   "featured": false,
+   "hunt": "H-0028"
+  },
+  {
+   "id": "OS-0041",
+   "title": "An A-type star in Vulpecula lost 97% of its light for four to seven months in 2017 and came back: apparently unreported",
+   "hook": "Hunt H-0028: steady to a few per cent in 85 Gaia DR4 transits, missing from Gaia's scans from February 2017, at 2.7% of normal on 1 July 2017, then a slow climb (56%, 65%) to normal by March 2018. ATLAS saw the same in both of its filters. No infrared excess; nothing in SIMBAD, VSX, the Gaia alerts or ADS. The critic's reading: one passage of something large and dusty in front of a distant A or F star.",
+   "status": "observation",
+   "target": "Gaia DR4 1833311158287283584",
+   "series": [
+    "ATLAS:ATLAS_c",
+    "ATLAS:ATLAS_o",
+    "GAIA:G",
+    "NEOWISE:W1",
+    "NEOWISE:W2",
+    "ZTF:ZTF_i"
+   ],
+   "n_claims": 0,
+   "n_hypotheses": 0,
+   "n_predictions": 1,
+   "featured": false,
+   "hunt": "H-0028"
   }
  ],
  "scorecards": [
