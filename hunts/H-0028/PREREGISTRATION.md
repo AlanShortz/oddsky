@@ -608,7 +608,7 @@ ATLAS, 10 with too few points in the window, and one seen by the bracket test wi
 itself, which thereby enters the catalogue through this hunt's own rules. Its class there is taken from its case
 file, not from Gaia's classifier (ECL), and the critics did not review it in this hunt. 21 events were not answered.
 
-**A12, 2026-12-04, about 23:45 UTC, before any of the work below has produced a result. How the three items left
+**A12, 2026-12-04, 23:26 UTC (the commit time), before any of the work below has produced a result. How the three items left
 open in A9 to A11 are closed.**
 
 1. *K7, scan angle.* ESA's DataLink, which serves epoch astrometry, still fails (no reply at all tonight). The scan

@@ -42,9 +42,10 @@ HUNT = Path(__file__).resolve().parents[1]
 ROOT = HUNT.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).parent))
+from tap import query  # noqa: E402
+
 from oddsky.data import aavso, simbad  # noqa: E402
 from oddsky.sky import gaia_dark as gd  # noqa: E402
-from tap import query  # noqa: E402
 
 BASE = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/"
 CLIENT = httpx.Client(timeout=120, headers={"User-Agent": "oddsky-h0028/1 (research; https://oddsky.ai)"}, follow_redirects=True)
