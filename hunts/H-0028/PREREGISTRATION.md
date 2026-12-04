@@ -601,3 +601,9 @@ paths, so the blindness rests on the order of the commits and on the verdict fil
 - *What the critics found and this hunt did not fix:* a noisy star's transit at 13% of normal can count as quiet
   (section 2), which closes or cuts short some events; the recorded durations are spans of Gaia's faint transits and
   understate long low states; several catalogue stars repeat and are listed as one event.
+
+**A11, 2026-12-04, last entry of this run.** ATLAS answered for 57 of the 78 weak events of the OS-0014 kind (A9)
+before its queue outlasted the job: 21 refuted, 20 with unusable data (median chi/N above 100), 5 too faint for
+ATLAS, 10 with too few points in the window, and one seen by the bracket test with a run of 21 faint points: OS-0014
+itself, which thereby enters the catalogue through this hunt's own rules. Its class there is taken from its case
+file, not from Gaia's classifier (ECL), and the critics did not review it in this hunt. 21 events were not answered.

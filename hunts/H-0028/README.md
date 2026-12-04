@@ -40,7 +40,8 @@ light for weeks from September 2019.
    stars that fell to 10% of their normal light or less. Most are kinds of star that are known to do this:
    cataclysmic variables in low states, R Coronae Borealis and DY Persei stars, young stars. For each the table says
    what Gaia's own classifier, the Gaia alerts, VSX and SIMBAD had recorded.
-2. **Three confirmed events that no catalogue explains**, each now a case file with a dated prediction:
+2. **Four confirmed events that no catalogue explains.** One is OS-0014, which the search was built around; the
+   other three are new case files, each with a dated prediction:
    - [OS-0041](../../cases/OS-0041), **Gaia DR4 1833311158287283584**: a distant A-type star, steady to a few per
      cent in 85 transits, that vanished from Gaia's scans in February 2017, was at 2.7% of normal on 1 July 2017,
      climbed back slowly (56%, 65%) and was normal by March 2018. ATLAS saw the same in both filters. No infrared
@@ -98,8 +99,12 @@ These are results, and they carry the same weight as the list.
 - Stars fainter than about G = 19, which is two thirds of the searched stars.
 - Anything a second survey could not look at: ZTF starts in March 2018 and stops at declination −31°; ATLAS forced
   photometry was asked only about events significant in Gaia alone and about weak events like OS-0014 (A9). Most
-  weak candidates before 2018 and in the south were never tested. The 78 weak events of the OS-0014 kind, OS-0014
-  among them, were still in the ATLAS queue when this was written; none of them is in the catalogue yet.
+  weak candidates before 2018 and in the south were never tested.
+- **OS-0014 is alone in its kind, as far as ATLAS could say.** 78 weak events look like it in Gaia: isolated, dark,
+  three or more visits, on a steady star brighter than G = 17. ATLAS answered for 57 before its queue ran out of
+  time: it refuted 21, had unusable data for 25 (crowded fields toward the bulge, or too faint), had too few points
+  for 10, and confirmed one, OS-0014 itself. 21 were never answered (`~/oddsky-runs/h0028/vet/a3_W_atlas_in.csv`,
+  `a4_W_atlas_in.csv` in the investigator's run directory; the list is reproducible from A9's rule).
 - Whether Gaia's cross-match keeps a star that fades. Injection cannot test that. The three real controls say it can.
 
 ## Not done

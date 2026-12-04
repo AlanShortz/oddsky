@@ -4,7 +4,7 @@ Made by `scripts/17_results.py` from the files named in each section. Nothing he
 
 ## 1. The catalogue: dark events confirmed outside Gaia (`work/catalogue.csv`)
 
-34 events on 34 stars. 18 had ended when DR4 stops, 16 had not. 27 began after Gaia DR3's window. Confirmed by: ZTF 20, ATLAS 14. 31 by faint detections, 3 by ZTF non-detections only.
+35 events on 35 stars. 19 had ended when DR4 stops, 16 had not. 27 began after Gaia DR3's window. Confirmed by: ZTF 20, ATLAS 15. 32 by faint detections, 3 by ZTF non-detections only.
 
 | kind | events |
 |---|---|
@@ -13,9 +13,10 @@ Made by `scripts/17_results.py` from the files named in each section. Nothing he
 | young star | 4 |
 | unexplained | 2 |
 | main-sequence dipper, published (Tzanidakis et al. 2025) | 1 |
+| unexplained (OS-0014: a G dwarf occulted for about 95 days; its own case file) | 1 |
 | unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right) | 1 |
 
-The critic reviewed 34 of them; 0 were not reviewed (`work/kills.jsonl`).
+The critic reviewed 35 of them; 0 were not reviewed (`work/kills.jsonl`).
 
 Columns: G = normal brightness; colour = BP−RP; M_G = absolute magnitude where the parallax is good to 20%; light = fraction of normal light at the floor of the event; first = MJD of the first dark transit; days = span of Gaia's faint transits (+ if DR4 ends before the star is back); by = who confirmed; known = what catalogues already say of the star.
 
@@ -50,6 +51,7 @@ Columns: G = normal brightness; colour = BP−RP; M_G = absolute magnitude where
 | 2082534881979041280 | main-sequence dipper, published (Tzanidakis et al. 2025) | 13.6 | 1.17 | 6.0 | 2.4% | 58156 | 102 | ZTF | class ECL; VSX ASASSN-V J201504.29+462719.9 (RCB:) |
 | 1833311158287283584 | unexplained | 15.98 | 1.25 | 3.2 | 2.7% | 57935 | 0 | ATLAS |  |
 | 420785642573832576 | unexplained | 17.82 | 2.88 | 9.7 | 6.9% | 58760 | 17+ | ZTF |  |
+| 6733428488637673984 | unexplained (OS-0014: a G dwarf occulted for about 95 days; its own case file) | 12.45 | 0.81 | 4.3 | 0.3% | 57867 | 16 | ATLAS | class ECL |
 | 4510405299420128128 | unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right) | 16.88 | 0.66 | 6.6 | 2.6% | 58709 | 106+ | ZTF (non-detections) | VSX PS1-3PI J184651.19+150824.4 (RRAB) |
 | 2016307791941936896 | young star | 13.06 | 2.07 | 3.5 | 8.2% | 58684 | 74 | ZTF | class YSO; VSX NSVS J2342265+633740 (L); SIMBAD EM* GGR 156 (Mi*) |
 | 3216517706809394560 | young star | 14.66 | 2.06 | 6.8 | 9.2% | 57273 | 227 | ATLAS | class YSO; VSX V2730 Ori (WTTS); SIMBAD V* V2730 Ori (TT*) |
