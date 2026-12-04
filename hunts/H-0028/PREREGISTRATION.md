@@ -469,3 +469,25 @@ not get to 10% that way. The final table for the whole sky replaces this one and
 if the dark class fails F3 on the whole sky, it is weak too and nothing is significant in Gaia alone.
 The headline rate (section 8) already asks for dark, closed events; it now also asks for grade G or outside
 confirmation.
+
+**A7, 2026-12-04, about 02:40 UTC (the commit time is the record), whole-sky run 80% done, the planted-event key still
+sealed. A suspicion written down before it is checked, and the order of the remaining work.**
+
+The first vetting batch (the 383 regions finished first; `scripts/09_select.py`, `07_gaia_context.py`, `08_ztf.py`,
+`08b_atlas.py`) gave 260 grade G events. Of the 89 that ZTF or ATLAS could decide, **11 are confirmed and 78 are
+refuted**: the star is at its normal brightness in hundreds of ZTF and ATLAS images while Gaia has it at a few per
+cent. I spent about an hour treating the 78 as an unknown fault of Gaia DR4 (asking Gaia's crowding table, its
+all-source tables and ESA's DataLink) before seeing what they have in common: a dark level constant to a per cent,
+exactly grey (BP + RP down by the same factor as G), a two-transit ingress or egress at an intermediate level, a star
+that Gaia's own catalogue calls NON_VARIABLE (52 of 78; all 11 confirmed ones are VARIABLE) with a mean magnitude that
+never moved, and fewer rows than the catalogue's mean used. That is what the planted events of this run look like.
+
+**Prediction, sealed by this commit: at least 80% of the 78 refuted events are planted stars, and none of the 11
+confirmed ones is.** If it holds, the outside surveys rejected the plants without being told, which is the test the
+plants were for, and there is no Gaia fault to report. If it fails, the refuted events are a real problem in DR4's
+epoch photometry and are written up as that.
+
+Order of work from here, so that the vetting stays blind where it is cheap to keep it blind: (1) the whole-sky list
+is written; (2) ZTF is asked about every grade G event and every dark weak event, still without the key; (3) the key
+is opened, the planted stars are scored against the injections (F2) and removed; (4) ATLAS, which answers one star in
+about two minutes, is asked only about what is left. The ATLAS verdicts already collected (58, blind) are kept.

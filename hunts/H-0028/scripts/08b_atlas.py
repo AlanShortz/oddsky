@@ -101,6 +101,8 @@ def main() -> None:
     todo = [c for c in cand.itertuples() if not (CACHE / f"{c.source_id}_{c.t_first_deep:.3f}.txt").exists()
             and not (c.dec < -50 and c.t_last_deep + GAIA_T0 < 59500)
             and (c.t_quiet_after if np.isfinite(c.t_quiet_after) else c.t_last_deep) + GAIA_T0 + 300 >= 57230]
+    if "--grade-only" in sys.argv:      # grade the replies already kept; ask the server for nothing
+        todo = []
     print(len(todo), "to ask", flush=True)
     for k in range(0, len(todo), 16):          # in groups, so that an interrupted run keeps what it has
         tasks = {}
