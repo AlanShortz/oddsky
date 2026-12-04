@@ -124,7 +124,7 @@ def main(root: str, run: str) -> None:
     axes = np.atleast_1d(axes)
     panels = [("all stars", eff[eff.cut == "all"])] + [(f"G {m}", eff[(eff.cut == "by_mag") & (eff.mag == m)]) for m in mags]
     for ax, (title, t) in zip(axes, panels, strict=True):
-        grid = t.pivot(index="residual", columns="duration", values="found_after_checks").sort_index(ascending=False)
+        grid = t.pivot(index="residual", columns="duration", values="found_weak" if "found_weak" in t else "found_after_checks").sort_index(ascending=False)
         small = t.pivot(index="residual", columns="duration", values="empty").sort_index(ascending=False)
         im = ax.imshow(grid.to_numpy(float), vmin=0, vmax=1, cmap="viridis", aspect="auto")
         for i in range(grid.shape[0]):
@@ -138,7 +138,8 @@ def main(root: str, run: str) -> None:
         ax.set_xlabel("duration (days)", fontsize=8)
     axes[0].set_ylabel("light remaining", fontsize=8)
     fig.colorbar(im, ax=list(axes), fraction=0.012, pad=0.01, label="share of injected events found")
-    fig.suptitle(f"H-0028 {run}: share of injected events recovered as candidates, after checks K1-K4 (· = under {MIN_TRIALS} trials)", fontsize=9)
+    fig.suptitle(f"H-0028 {run}: share of injected events that come back as candidates passing the in-search checks "
+                 f"(what an event needs before an outside survey is asked; · = under {MIN_TRIALS} trials)", fontsize=9)
     fig.savefig(HUNT / "work" / f"{run}_efficiency.png", dpi=140, bbox_inches="tight")
 
 
