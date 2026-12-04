@@ -21,7 +21,6 @@
      "files": [
       "work/catalogue.csv",
       "work/gaia_only_untested.csv",
-      "work/sky_efficiency.csv",
       "work/rate.json",
       "RESULTS.md"
      ]

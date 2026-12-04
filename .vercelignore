@@ -17,3 +17,7 @@
 /hunts/*/epoch
 /hunts/*/parts
 /web/dev
+# H-0028 publishes its catalogue through the site (site/hunts.json "files")
+!/hunts/H-0028/work/catalogue.csv
+!/hunts/H-0028/work/gaia_only_untested.csv
+!/hunts/H-0028/work/rate.json
