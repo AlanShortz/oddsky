@@ -7,10 +7,11 @@
   "young star": 4,
   "unexplained": 2,
   "main-sequence dipper, published (Tzanidakis et al. 2025)": 1,
+  "unexplained (OS-0014: a G dwarf occulted for about 95 days; its own case file)": 1,
   "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)": 1
  },
  "open_events": 16,
- "closed_events": 18,
+ "closed_events": 19,
  "caveats": [
   "This is not a complete list. An event is here only if ZTF (from March 2018, declination above -31 degrees) or ATLAS (from mid-2015; asked about a subset) could confirm it. Most events before 2018 and most southern events could not be tested and are not listed.",
   "Gaia alone is not enough: after the blind planted events were removed, chance alignments explain about half of the events that look significant in Gaia's data alone, so no event is listed on Gaia's evidence only.",

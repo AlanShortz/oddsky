@@ -172,6 +172,11 @@ def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
                 c.loc[m, "critic"] = "survived; class changed by the critic: " + (k.get("suggested_class") or "")
             else:
                 c.loc[m, "critic"] = "survived"
+    # Oddsky's own earlier case: its class comes from the case file, not from Gaia's classifier (which says ECL, with
+    # no orbital solution). The critics did not review it here.
+    m = c.source_id == 6733428488637673984
+    c.loc[m, "class"] = "unexplained (OS-0014: a G dwarf occulted for about 95 days; its own case file)"
+    c.loc[m, "critic"] = "not reviewed in this hunt; see cases/OS-0014"
     c["designation"] = "Gaia DR4 " + c.source_id.astype(str)
     c["duration_min_d"] = c.t_last_down - c.t_first_down
     c["duration_max_d"] = c.t_quiet_after - c.t_quiet_before

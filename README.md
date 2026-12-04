@@ -140,9 +140,9 @@ explained by any catalogue.**
 - **Every star that went dark** ([hunt H-0028](hunts/H-0028)): every transit Gaia DR4 published, 121.8 billion of them,
   read on Google Cloud in eight hours for about ten dollars and searched for stars that fall to a tenth of their light
   for weeks to years. The rules were merged before any light curve was read, 33,118 fake events were hidden in the
-  data under a sealed key, and an event counts only if ZTF or ATLAS also saw it. **34 dark events are confirmed:** 16
+  data under a sealed key, and an event counts only if ZTF or ATLAS also saw it. **35 dark events are confirmed:** 16
   cataclysmic variables in low states, 10 R CrB and DY Per stars, 4 young stars, a published main-sequence dipper
-  recovered without being told of it, and 3 that no catalogue explains. One of those,
+  recovered without being told of it, and 4 that no catalogue explains (OS-0014 among them). One of those,
   **[OS-0041](cases/OS-0041)**, is a distant A-type star that lost 97% of its light for four to seven months in 2017
   and came back; it appears to be unreported. Another, **[OS-0038](cases/OS-0038)**, is the M dwarf that Josh
   (x.com/joshuawolk) found the day DR4 came out, in a part of the sky our earlier search had excluded; this search
