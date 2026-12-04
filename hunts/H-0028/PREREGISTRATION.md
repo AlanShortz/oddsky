@@ -491,3 +491,13 @@ Order of work from here, so that the vetting stays blind where it is cheap to ke
 is written; (2) ZTF is asked about every grade G event and every dark weak event, still without the key; (3) the key
 is opened, the planted stars are scored against the injections (F2) and removed; (4) ATLAS, which answers one star in
 about two minutes, is asked only about what is left. The ATLAS verdicts already collected (58, blind) are kept.
+
+**A8, 2026-12-04, 06:55 UTC, immediately before the planted-event key of the whole-sky run is opened.** The run
+finished at 03:46 UTC: all 33,470 files, 121,844,977,911 transits of 2,751,275,248 sources, 1,646,115,190 searched
+stars. Blind list (`scripts/09_select.py`): 1,121 grade G events and 4,693 dark weak events; null table as in A6,
+final: dark tier M and X 1,121 real against 90 expected by chance (8%, F3 does not happen); deep 2,395 against 1,818;
+tier H dark 602 against about 2,800. ZTF was asked about every one that has a `gaia_source` row (5,683), blind, and
+ATLAS about 58 grade G events, blind. Verdicts before the key (`scripts/11_outside.py`): **37 confirmed, 547 refuted,
+5,099 untested**. sha256 of the concatenated verdict files (`b*_ztf.csv`, `b1_G_atlas.csv`, in shell glob order):
+`3725e15a9b96dfbf49907fc13ac1c706a92cf7506368730e8842bd8f4ffe9d2c`. Twelve grade G events have no `gaia_source`
+row (the source is only in Gaia's all-source tables) and were not vetted; they are listed as such.
