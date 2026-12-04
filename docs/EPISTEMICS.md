@@ -54,9 +54,9 @@ Two decisions are taken out of the investigator's hands, because blind tests sho
   - A periodic hypothesis (rotation_spots, pulsation) above confidence 0.2 on a star with TESS data needs a passed
     check at its period. There is no override.
   - Cases opened before held-out data existed fall back to the visible sectors, labelled in-sample.
-  - The rule comes from controlled tests of AI analysts on null data. Agents that re-examined fresh data themselves
-    still confirmed noise in 13-23 of 36 null datasets. A fixed test on untouched data, at a threshold corrected for
-    the number of claims, left 1-3.
+  - Why a fixed test: a period found in data someone has already searched is a candidate, because enough looking turns up
+    chance patterns. In a controlled test on pure noise, a fixed test on untouched data, with a threshold corrected for the
+    number of claims, left 1-3 false findings in 36 datasets.
 
 ## The Librarian
 
