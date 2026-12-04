@@ -269,5 +269,12 @@
       "parallax": 0.1515,
       "ruwe": 1.0066
     }
-  ]
+  ],
+  "gaia_dr4_orbits": {
+    "status": "ok",
+    "radius_arcsec": 42.0,
+    "orbits": [],
+    "archive": "ESA Gaia TAP",
+    "target_source_id": 2037357495383317504
+  }
 }

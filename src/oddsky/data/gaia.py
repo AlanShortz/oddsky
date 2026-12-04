@@ -120,6 +120,34 @@ def variability(source_id: int) -> dict:
     return out
 
 
+DR4_ORBIT_RADIUS = 42.0  # arcsec: the TESS beam (skeptic.RADII["TESS"])
+
+
+def dr4_orbits(ra: float, dec: float, radius_arcsec: float = DR4_ORBIT_RADIUS) -> dict:
+    """Gaia DR4 two-body orbits (spectroscopic, eclipsing, astrometric) of every source within radius_arcsec.
+
+    Returns {"status": "ok" | "unavailable", "radius_arcsec", "orbits": [{source_id, solution_type, period_days,
+    significance, sep_arcsec, phot_g_mean_mag}], "error"?}. A query nobody answered is "unavailable", never an empty list:
+    the Skeptic must not read an outage as "no binary"."""
+    q = ("SELECT o.source_id, o.solution_type, o.period, o.significance, s.ra, s.dec, s.phot_g_mean_mag "
+         "FROM gaiadr4.nss_two_body_orbit AS o JOIN gaiadr4.gaia_source AS s ON s.source_id = o.source_id "
+         f"WHERE 1=CONTAINS(POINT('ICRS', s.ra, s.dec), CIRCLE('ICRS', {ra}, {dec}, {radius_arcsec / 3600.0}))")
+    try:
+        df = adql(q)
+    except ArchiveUnavailable as e:
+        return {"status": "unavailable", "radius_arcsec": radius_arcsec, "orbits": [], "error": str(e)[:300]}
+    orbits = []
+    for _, r in df.iterrows():
+        if not np.isfinite(r.get("period", np.nan)):
+            continue
+        sep = 3600.0 * float(np.hypot((r.ra - ra) * np.cos(np.radians(dec)), r.dec - dec))
+        orbits.append({"source_id": int(r.source_id), "solution_type": str(r.solution_type), "period_days": float(r.period),
+                       "significance": _f(r.get("significance")), "sep_arcsec": round(sep, 2),
+                       "phot_g_mean_mag": _f(r.get("phot_g_mean_mag"))})
+    return {"status": "ok", "radius_arcsec": radius_arcsec, "orbits": sorted(orbits, key=lambda o: o["sep_arcsec"]),
+            "archive": df.attrs.get("archive", "ESA Gaia TAP")}
+
+
 def context(target: pd.Series) -> dict:
     """Derived quantities a skeptic wants before believing anything about a star."""
     g = float(target["phot_g_mean_mag"])

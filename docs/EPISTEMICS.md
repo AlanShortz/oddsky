@@ -32,7 +32,9 @@ WISE saturation and quality cuts, whether the optical record has an independent 
 whether a series starts mid-event (against Gaia's 2014-2017 baseline), whether a dip is
 consistent across bands, whether a period is just the day/month/year/TESS orbit or a window
 alias, whether an event's onset fell in a gap, TESS dips near momentum dumps and sector edges,
-and astrometric wobble (RUWE). It cannot be argued with. That is the point.
+astrometric wobble (RUWE), and whether the TESS period equals the orbit (or half of it) of a Gaia DR4
+spectroscopic or eclipsing binary inside the TESS beam: on the target, the signal is a binary's, not a spotted single
+star's; on a neighbour, it is probably the neighbour's. It cannot be argued with. That is the point.
 
 ## The gates
 

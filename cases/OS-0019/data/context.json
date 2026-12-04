@@ -1967,5 +1967,21 @@
       "parallax": 0.0847,
       "ruwe": 0.9507
     }
-  ]
+  ],
+  "gaia_dr4_orbits": {
+    "status": "ok",
+    "radius_arcsec": 42.0,
+    "orbits": [
+      {
+        "source_id": 4090004722198020608,
+        "solution_type": "EclipsingBinary",
+        "period_days": 0.3433644543936304,
+        "significance": 0.0,
+        "sep_arcsec": 19.41,
+        "phot_g_mean_mag": 19.21369
+      }
+    ],
+    "archive": "ESA Gaia TAP",
+    "target_source_id": 4090003970570642816
+  }
 }

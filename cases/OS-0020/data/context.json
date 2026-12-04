@@ -447,5 +447,21 @@
       "parallax": NaN,
       "ruwe": NaN
     }
-  ]
+  ],
+  "gaia_dr4_orbits": {
+    "status": "ok",
+    "radius_arcsec": 42.0,
+    "orbits": [
+      {
+        "source_id": 6020325340356178176,
+        "solution_type": "Orbital",
+        "period_days": 1187.8804513824057,
+        "significance": 8.738993,
+        "sep_arcsec": 32.0,
+        "phot_g_mean_mag": 16.34375
+      }
+    ],
+    "archive": "ESA Gaia TAP",
+    "target_source_id": 6020322385418675200
+  }
 }
