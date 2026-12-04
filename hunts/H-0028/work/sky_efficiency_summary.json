@@ -1,0 +1,103 @@
+{
+ "run": "sky",
+ "trials": 8230704,
+ "stars": 4115352,
+ "reference_event": {
+  "residual": 0.03,
+  "duration": 100,
+  "trials": 235370,
+  "found": 0.07521774227811531,
+  "found_after_checks": 0.008671453456260357,
+  "by_mag": {
+   "<13": {
+    "trials": 1063,
+    "found_after_checks": 0.04045155221072436
+   },
+   "13-15": {
+    "trials": 4182,
+    "found_after_checks": 0.04806312769010043
+   },
+   "15-17": {
+    "trials": 17131,
+    "found_after_checks": 0.04553149261572588
+   },
+   "17-18": {
+    "trials": 20738,
+    "found_after_checks": 0.019818690326936058
+   },
+   "18-19": {
+    "trials": 38530,
+    "found_after_checks": 0.009680768232546069
+   },
+   "19-20": {
+    "trials": 67786,
+    "found_after_checks": 0.0034225356268255984
+   },
+   ">20": {
+    "trials": 85940,
+    "found_after_checks": 1.1636025133814289e-05
+   }
+  },
+  "bright_high_latitude": {
+   "trials": 6523,
+   "found_after_checks": 0.03832592365476008
+  }
+ },
+ "null_row": {
+  "trials": 1646431,
+  "found": 0.010178987154639338,
+  "worst_mag_cell": 0.0277406360543642,
+  "f7_failed": true
+ },
+ "lost_to_checks": {
+  "k1": 26,
+  "k2": 9,
+  "k3": 3870,
+  "k4": 112112,
+  "k10": 52362
+ },
+ "lost_to_shuffle": 96578,
+ "found_by_tier": {
+  "M": 389393,
+  "H": 142129,
+  "X": 57708
+ },
+ "reference_by_mag_and_tier": {
+  "<13|M": 43,
+  "13-15|M": 199,
+  "13-15|X": 2,
+  "15-17|H": 3,
+  "15-17|M": 753,
+  "15-17|X": 24,
+  "17-18|H": 97,
+  "17-18|M": 187,
+  "17-18|X": 127,
+  "18-19|H": 261,
+  "18-19|M": 14,
+  "18-19|X": 98,
+  "19-20|H": 207,
+  "19-20|M": 1,
+  "19-20|X": 24,
+  ">20|X": 1
+ },
+ "recovered": 923133,
+ "tiers": {
+  "M": 630519,
+  "H": 213809,
+  "X": 78805
+ },
+ "all_transits_deleted_share": 0.2808600576572794,
+ "depth_class_migration": {
+  "injected dark": {
+   "dark": 339204,
+   "deep": 134803,
+   "shallow": 93249
+  },
+  "injected deep": {
+   "dark": 17,
+   "deep": 325177,
+   "shallow": 13924
+  }
+ },
+ "min_trials_per_cell": 200
+}

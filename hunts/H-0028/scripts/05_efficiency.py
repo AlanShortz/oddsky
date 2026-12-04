@@ -36,13 +36,14 @@ def galactic_b(source_id: np.ndarray) -> np.ndarray:
 
 
 def table(tr: pd.DataFrame, by: list[str], rng: np.random.Generator) -> pd.DataFrame:
+    tr = tr.dropna(subset=by)        # a star whose bright level or cell could not be binned is in no cell
     g = tr.groupby(by, observed=True)
     out = g.agg(trials=("recovered", "size"), stars=("source_id", "nunique"), found=("recovered", "mean"),
                 found_after_checks=("ok", "mean"), closed=("ok_closed", "mean"), dark=("ok_dark", "mean")).reset_index()
     ids = tr.source_id.to_numpy()
     uniq, inv = np.unique(ids, return_inverse=True)
-    key = g.ngroup().to_numpy()
-    n_cells = key.max() + 1
+    key = g.ngroup().to_numpy().astype(np.int64)
+    n_cells = int(key.max()) + 1
     boots = np.empty((N_BOOT, n_cells))
     ok = tr.ok.to_numpy(float)
     for b in range(N_BOOT):
