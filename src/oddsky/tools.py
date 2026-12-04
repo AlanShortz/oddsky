@@ -481,8 +481,8 @@ class Toolbox:
         It answers only passed or failed, and each case allows 3 checks, so the held-out data cannot be searched.
         Cases without held-out sectors fall back to the visible sectors (labelled in-sample: weaker evidence).
         A periodic hypothesis (rotation_spots, pulsation) above confidence 0.2 needs a passed check at its period.
-        Why: in Project Frontier (E22/E23), agents judging their own confirmation confirmed noise in 13-23 of 36
-        null datasets; a fixed test on untouched data left 1-3 of 36."""
+        Why: enough looking turns up chance patterns, so a period found in data you have searched is only a candidate.
+        In a controlled test on pure noise, a fixed test on untouched data left 1-3 false findings in 36 datasets."""
         s = self.store(case)
         period = float(period)
         used = sum(e["tool"] == "replication_check" and e.get("result_verdict") in ("passed", "failed") for e in s.ledger())
