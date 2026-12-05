@@ -4,11 +4,11 @@ Made by `scripts/17_results.py` from the files named in each section. Nothing he
 
 ## 1. The catalogue: dark events confirmed outside Gaia (`work/catalogue.csv`)
 
-35 events on 35 stars. 19 had ended when DR4 stops, 16 had not. 27 began after Gaia DR3's window. Confirmed by: ZTF 20, ATLAS 15. 32 by faint detections, 3 by ZTF non-detections only.
+36 events on 36 stars. 20 had ended when DR4 stops, 16 had not. 27 began after Gaia DR3's window. Confirmed by: ZTF 20, ATLAS 16. 33 by faint detections, 3 by ZTF non-detections only.
 
 | kind | events |
 |---|---|
-| cataclysmic variable | 16 |
+| cataclysmic variable | 17 |
 | R CrB or DY Per | 10 |
 | young star | 4 |
 | unexplained | 2 |
@@ -16,7 +16,7 @@ Made by `scripts/17_results.py` from the files named in each section. Nothing he
 | unexplained (OS-0014: a G dwarf occulted for about 95 days; its own case file) | 1 |
 | unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right) | 1 |
 
-The critic reviewed 35 of them; 0 were not reviewed (`work/kills.jsonl`).
+The critic reviewed 35 of them; 1 were not reviewed (`work/kills.jsonl`).
 
 Columns: G = normal brightness; colour = BP−RP; M_G = absolute magnitude where the parallax is good to 20%; light = fraction of normal light at the floor of the event; first = MJD of the first dark transit; days = span of Gaia's faint transits (+ if DR4 ends before the star is back); by = who confirmed; known = what catalogues already say of the star.
 
@@ -32,6 +32,7 @@ Columns: G = normal brightness; colour = BP−RP; M_G = absolute magnitude where
 | 4059484139162110720 | R CrB or DY Per | 13.5 | 4.44 | -0.7 | 3.8% | 58716 | 52+ | ATLAS | class LPV; Gaia alert Gaia19edi; VSX Gaia19edi (DYPer:); SIMBAD 2MASS J17280237-2913412 (LP?) |
 | 2083760150252527104 | R CrB or DY Per | 14.01 | 2.0 |  | 0.3% | 58039 | 654 | ZTF | class RCB; VSX ASASSN-V J202514.28+472731.5 (VAR); SIMBAD UCAC4 688-081415 (RC*) |
 | 2169557928773377024 | R CrB or DY Per | 14.36 | 5.22 | 0.7 | 1.9% | 58196 | 730+ | ZTF | class RCB; VSX ZTF J210409.72+515736.5 (M); SIMBAD BC 279 (RC*) |
+| 4474002634076551680 | cataclysmic variable | 14.49 | 0.42 | 5.2 | 1.5% | 57274 | 53 | ATLAS | VSX V0380 Oph (NL/VY); SIMBAD V* V380 Oph (CV*) |
 | 6172949550133714048 | cataclysmic variable | 14.5 | 0.23 | 5.4 | 9.1% | 58110 | 93 | ATLAS | VSX GSC 06742-00051 (NL/VY); SIMBAD ATO J213.4592-29.8897 (V*) |
 | 387544008745199360 | cataclysmic variable | 15.49 | 0.1 | 4.4 | 5.7% | 58647 | 211+ | ZTF | Gaia alert Gaia19cyj; VSX HV And (NL/VY); SIMBAD V* HV And (CV*) |
 | 5392305812066120960 | cataclysmic variable | 15.66 | 0.16 | 4.4 | 0.9% | 57439 | 654 | ATLAS | VSX ASASSN-17qj (NL/VY:); SIMBAD ASASSN -17qj (HS?) |
@@ -71,19 +72,18 @@ Dark tier M and X events, isolated, at least 4 event visits, beating 98% of thei
 
 Of the dark ones that have a `gaia_source` row: 18 are close pairs (a neighbour of half the star's flux or more within 5 arcsec), of which the outside surveys confirmed 0; of the others, 31 are confirmed, 6 refuted and 40 could not be judged by any survey.
 
-Of those, 25 have a quiet stretch before the event (amendment A10) and are listed in `work/gaia_only_untested.csv`; by kind:
+Of those, 21 have a quiet stretch before the event (amendment A10) and are listed in `work/gaia_only_untested.csv`; by kind:
 
 | kind | events |
 |---|---|
 | R CrB or DY Per | 8 |
-| long-period variable | 7 |
 | cataclysmic variable | 4 |
+| long-period variable | 4 |
 | young star | 3 |
 | unexplained | 1 |
 | other catalogued | 1 |
-| extragalactic | 1 |
 
-Median G 15.9; 17 began before ZTF; 19 lie south of ZTF's limit.
+Median G 15.7; 13 began before ZTF; 16 lie south of ZTF's limit.
 
 ## 3. Controls (`work/sky_plants_summary.json`, `work/named_controls.json`, `work/slice_c_summary.json`)
 
@@ -92,6 +92,33 @@ Median G 15.9; 17 began before ZTF; 19 lie south of ZTF's limit.
 - Prediction sealed before the key was opened (A7): 73 of 78 refuted events are planted; 0 of 11 confirmed ones.
 - Gaia Science Alerts that faded by 2.5 mag or more before 20 January 2020: 14; with a deep transit in this run 11; dark candidates 8; in the catalogue 4.
 - OS-0014 and Josh's star: both recovered on the 1% slice without their positions being given; see README.
+
+Named controls from memory (section 5.4(b), amendment A12; `work/memory_controls.csv`): 33 resolved, 33 searched, 19 testable (an outside light curve 1.5 mag down for at least 7 days inside DR4's window), 7 recovered. In cells where the search's efficiency is 0.8 or more: 4 of 8 recovered, so F5 did not happen (by the letter: exactly half is not fewer than half).
+
+| name | kind | gaia_g | outside_series | run_days | efficiency | recovered |
+|---|---|---|---|---|---|---|
+| KH 15D | occultation or dipper | 17.09 | ZTF zg | 13.0 | 0.0 | no |
+| RW Aur | occultation or dipper | 12.25 | AAVSO V | 559.0 | 0.85 | no |
+| AA Tau | occultation or dipper | 14.7 | AAVSO V | 55.0 | 0.2 | no |
+| V409 Tau | occultation or dipper | 12.8 | AAVSO V | 37.0 | 0.22 | no |
+| V854 Cen | R CrB | 7.09 | AAVSO Vis. | 161.0 | 0.84 | no |
+| RY Sgr | R CrB | 6.3 | AAVSO Vis. | 66.0 | 0.22 | no |
+| S Aps | R CrB | 9.25 | AAVSO Vis. | 163.0 | 0.84 | yes |
+| U Aqr | R CrB | 12.4 | AAVSO V | 596.0 | 0.68 | yes |
+| Z UMi | R CrB | 10.93 | AAVSO V | 452.0 | 0.85 | yes |
+| ES Aql | R CrB | 11.03 | AAVSO V | 190.0 | 0.84 | no |
+| SV Sge | R CrB | 9.62 | AAVSO Vis. | 215.0 | 0.84 | yes |
+| UW Cen | R CrB | 9.71 | AAVSO Vis. | 297.0 | 0.85 | no |
+| V CrA | R CrB | 15.29 | AAVSO V | 1721.0 | 0.7 | yes |
+| WX CrA | R CrB | 11.31 | AAVSO V | 779.0 | 0.68 | yes |
+| AM Her | cataclysmic variable | 14.51 | AAVSO V | 826.0 | 0.66 | no |
+| MV Lyr | cataclysmic variable | 12.79 | AAVSO V | 227.0 | 0.84 | yes |
+| KR Aur | cataclysmic variable | 18.63 | AAVSO V | 1269.0 | 0.32 | no |
+| V794 Aql | cataclysmic variable | 15.5 | ZTF zg | 100.0 | 0.49 | no |
+| VY Scl | cataclysmic variable | 13.68 | AAVSO Vis. | 21.0 | 0.01 | no |
+
+
+Check K7, scan angle (amendment A12; `work/k7.csv`): fails on catalogue 3 of 36; close pair 6 of 18; gaia only 4 of 25; refuted 4 of 6. Confirmed events that fail are graded C, not removed; Gaia-only events that fail are removed.
 
 ## 4. Efficiency (`work/sky_efficiency.csv`; 8,230,704 injected events in 4,115,352 real light curves)
 
@@ -127,17 +154,15 @@ Closed dark events significant in Gaia alone, whole sky, July 2014 to January 20
 
 | stars | kind | events | weighted | per star per year | 90% interval |
 |---|---|---|---|---|---|
-| G < 17 | all classes | 14 | 12.7 | 6.7 × 10^-8 | 4.1 × 10^-8 to 1.0 × 10^-7 |
+| G < 17 | all classes | 13 | 11.86 | 6.3 × 10^-8 | 3.7 × 10^-8 to 1.0 × 10^-7 |
 | G < 17 | unexplained | 1 | 1.0 | 5.3 × 10^-9 | 2.7 × 10^-10 to 2.5 × 10^-8 |
 | G < 17 | R CrB or DY Per | 4 | 3.51 | 1.9 × 10^-8 | 6.3 × 10^-9 to 4.2 × 10^-8 |
 | G < 17 | cataclysmic variable | 5 | 4.68 | 2.5 × 10^-8 | 9.7 × 10^-9 to 5.2 × 10^-8 |
-| G < 17 | long-period variable | 1 | 0.84 | 4.4 × 10^-9 | 2.3 × 10^-10 to 2.1 × 10^-8 |
 | G < 17 | main-sequence dipper, published (Tzanidakis et al. 2025) | 1 | 1.0 | 5.3 × 10^-9 | 2.7 × 10^-10 to 2.5 × 10^-8 |
 | G < 17 | young star | 2 | 1.68 | 8.8 × 10^-9 | 1.6 × 10^-9 to 2.8 × 10^-8 |
-| G 17 to 19 | all classes | 3 | 2.84 | 1.5 × 10^-8 | 4.1 × 10^-9 to 3.9 × 10^-8 |
+| G 17 to 19 | all classes | 2 | 2.0 | 1.1 × 10^-8 | 1.9 × 10^-9 to 3.3 × 10^-8 |
 | G 17 to 19 | unexplained | 0 | 0.0 | 0 | 0 to 1.0 × 10^-8 |
 | G 17 to 19 | cataclysmic variable | 2 | 2.0 | 1.1 × 10^-8 | 1.9 × 10^-9 to 3.3 × 10^-8 |
-| G 17 to 19 | long-period variable | 1 | 0.84 | 4.4 × 10^-9 | 2.3 × 10^-10 to 2.1 × 10^-8 |
 
 From events that ZTF judged (March 2018 on, declination above −31°), with ZTF's chance of judging measured on the planted events:
 

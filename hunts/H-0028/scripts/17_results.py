@@ -87,6 +87,21 @@ def main() -> None:
           f"with a deep transit in this run {named['alerts_fading_2p5_mag_or_more']['with_block']}; dark candidates "
           f"{named['alerts_fading_2p5_mag_or_more']['dark_candidate']}; in the catalogue {named['alerts_fading_2p5_mag_or_more']['in_catalogue']}.",
           "- OS-0014 and Josh's star: both recovered on the 1% slice without their positions being given; see README.", ""]
+    if (W / "memory_controls.json").exists():
+        mc, mt = j("memory_controls.json"), pd.read_csv(W / "memory_controls.csv")
+        t = mt[mt.testable.fillna(False).astype(bool)]
+        L += [f"Named controls from memory (section 5.4(b), amendment A12; `work/memory_controls.csv`): {mc['names']} resolved, "
+              f"{mc['searched']} searched, {mc['testable']} testable (an outside light curve 1.5 mag down for at least 7 days inside "
+              f"DR4's window), {mc['recovered']} recovered. In cells where the search's efficiency is 0.8 or more: "
+              f"{mc['recovered_high_efficiency']} of {mc['testable_high_efficiency']} recovered, so F5 "
+              f"{'happened' if mc['f5_failed'] else 'did not happen (by the letter: exactly half is not fewer than half)'}.", "",
+              table(t.assign(efficiency=t.efficiency.round(2), recovered=t.recovered.map({True: "yes", False: "no"}))[
+                  ["name", "kind", "gaia_g", "outside_series", "run_days", "efficiency", "recovered"]].round(2)), ""]
+    if (W / "k7_summary.json").exists():
+        k = j("k7_summary.json")
+        L += ["Check K7, scan angle (amendment A12; `work/k7.csv`): fails on "
+              + "; ".join(f"{g.replace('_', ' ')} {v.get('fail', 0)} of {sum(v.values())}" for g, v in k.items())
+              + ". Confirmed events that fail are graded C, not removed; Gaia-only events that fail are removed.", ""]
 
     e = pd.read_csv(W / "sky_efficiency.csv", low_memory=False)
     L += ["## 4. Efficiency (`work/sky_efficiency.csv`; " + f"{eff['trials']:,} injected events in {eff['stars']:,} real light curves)", "",

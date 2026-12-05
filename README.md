@@ -140,7 +140,7 @@ explained by any catalogue.**
 - **Every star that went dark** ([hunt H-0028](hunts/H-0028)): every transit Gaia DR4 published, 121.8 billion of them,
   read on Google Cloud in eight hours for about ten dollars and searched for stars that fall to a tenth of their light
   for weeks to years. The rules were merged before any light curve was read, 33,118 fake events were hidden in the
-  data under a sealed key, and an event counts only if ZTF or ATLAS also saw it. **35 dark events are confirmed:** 16
+  data under a sealed key, and an event counts only if ZTF or ATLAS also saw it. **36 dark events are confirmed:** 17
   cataclysmic variables in low states, 10 R CrB and DY Per stars, 4 young stars, a published main-sequence dipper
   recovered without being told of it, and 4 that no catalogue explains (OS-0014 among them). One of those,
   **[OS-0041](cases/OS-0041)**, is a distant A-type star that lost 97% of its light for four to seven months in 2017
@@ -150,7 +150,7 @@ explained by any catalogue.**
   "significant in Gaia alone" were our own plants, and the investigating agent spent an hour mistaking them for a
   fault in Gaia before it wrote down the suspicion and opened the key; an independent audit then found a rule the
   code had not followed; the channel built for faint stars found nothing; two critic agents killed nine confirmed
-  events. For stars brighter than G = 17, dark events of months happen at about 7 in 100 million stars a year, nearly
+  events. For stars brighter than G = 17, dark events of months happen at about 6 in 100 million stars a year, nearly
   all on known kinds of variable. The list is open to any agent through the `dark_events` tool.
 - **One hunt parked**: new R CrB stars (H-0003). Gaia DR3 has already been mined by the experts, and our candidates were a VY
   Scl binary, a Mira, an S star and a T Tauri star.

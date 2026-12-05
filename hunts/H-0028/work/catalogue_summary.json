@@ -1,8 +1,8 @@
 {
- "events": 35,
- "stars": 35,
+ "events": 36,
+ "stars": 36,
  "by_class": {
-  "cataclysmic variable": 16,
+  "cataclysmic variable": 17,
   "R CrB or DY Per": 10,
   "young star": 4,
   "unexplained": 2,
@@ -11,29 +11,30 @@
   "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)": 1
  },
  "by_grade": {
-  "A (K7 not evaluated)": 35
+  "A": 33,
+  "C": 3
  },
  "by_search_grade": {
   "G": 23,
-  "W": 12
+  "W": 13
  },
  "confirmed_by": {
   "ZTF": 20,
-  "ATLAS": 15
+  "ATLAS": 16
  },
  "confirmed_how": {
-  "faint detections": 32,
+  "faint detections": 33,
   "ZTF non-detections only": 3
  },
- "closed": 19,
+ "closed": 20,
  "open": 16,
  "after_dr3_window": 27,
  "no_record_anywhere": 3,
  "gaia_non_variable": 0,
- "gaia_no_class": 16,
+ "gaia_no_class": 17,
  "critic": {
   "reviewed": 35,
-  "not_reviewed": 0,
+  "not_reviewed": 1,
   "killed_after_confirmation": 2
  },
  "unexplained": [
@@ -60,15 +61,20 @@
   "4158857793840748032",
   "2008339218850625024"
  ],
- "gaia_only_untested": 25,
+ "gaia_only_k7_fail_removed": [
+  "4660460491678576896",
+  "4660279278415868416",
+  "5618631858206448128",
+  "6036646117316953728"
+ ],
+ "gaia_only_untested": 21,
  "gaia_only_untested_by_class": {
   "R CrB or DY Per": 8,
-  "long-period variable": 7,
   "cataclysmic variable": 4,
+  "long-period variable": 4,
   "young star": 3,
   "unexplained": 1,
-  "other catalogued": 1,
-  "extragalactic": 1
+  "other catalogued": 1
  },
  "grade_g_outside": {
   "untested": 58,

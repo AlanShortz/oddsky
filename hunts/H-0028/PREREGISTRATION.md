@@ -607,3 +607,40 @@ before its queue outlasted the job: 21 refuted, 20 with unusable data (median ch
 ATLAS, 10 with too few points in the window, and one seen by the bracket test with a run of 21 faint points: OS-0014
 itself, which thereby enters the catalogue through this hunt's own rules. Its class there is taken from its case
 file, not from Gaia's classifier (ECL), and the critics did not review it in this hunt. 21 events were not answered.
+
+**A12, 2026-12-04, 23:26 UTC (the commit time), before any of the work below has produced a result. How the three items left
+open in A9 to A11 are closed.**
+
+1. *K7, scan angle.* ESA's DataLink, which serves epoch astrometry, still fails (no reply at all tonight). The scan
+   position angle of a transit is taken instead from Gaia DR4's commanded scanning law (bulk files,
+   `Auxiliary/CommandedScanLaw`, 0.98 GB): the transit's time and field of view are in its transit_id, and the law gives
+   each field of view's scan angle every few seconds (`scripts/18_scanlaw.py`). The rule is section 4's, unchanged:
+   fail if, for some deep transit, fewer than 2 of the star's quiet transits lie within 15 degrees (mod 180) of its
+   scan angle. It is run on every event of the catalogue and of the Gaia-only list, and, as its control, on the 18
+   close pairs (none confirmed outside) and the 6 grade G events the outside surveys refuted. Expected: K7 fails more
+   often on those than on confirmed events; if it does not, it is reported as a check that separates nothing. A
+   confirmed event that fails K7 is flagged, not removed: a second survey saw it.
+2. *ATLAS for the 21 unanswered events of the OS-0014 kind* is asked again with the same rules (A9 to A11).
+3. *The 33 named controls of section 5.4(b)* are resolved and scored by `scripts/19_memory_controls.py`, whose
+   docstring fixes, before it is run, what "testable" means for an outside light curve (AAVSO V and visual, ZTF g and
+   r: a run of nights each 1.5 mag below the series' bright level spanning at least 7 days inside the DR4 window) and
+   what "recovered" means (a candidate of tier M or X passing the in-search checks whose bracket overlaps that run).
+   F5 is then evaluated as written in section 10.
+
+**A13, 2026-12-05. Results of A12, recorded as they came out.**
+
+- *K7.* Fails on 4 of 6 grade G events the outside surveys refuted, 6 of 18 close pairs, 4 of 25 Gaia-only events
+  and 3 of 36 confirmed events (`work/k7.csv`). The three confirmed events that fail (an R CrB star and two
+  cataclysmic variables, all with long low states that span a whole season of scan geometry) are graded C; the four
+  Gaia-only events that fail are removed from that list, which now has 21. The scan angle comes from the scanning law,
+  not from epoch astrometry; it was checked on OS-0014, whose transits of the same visit in the two fields of view
+  get the same angle.
+- *ATLAS, last 21 events of the OS-0014 kind.* 9 refuted, 5 unusable, 1 too faint, 5 with too few points, 1
+  confirmed: Gaia DR4 4474002634076551680, V380 Oph, a catalogued VY Scl-type nova-like at 1.5% of its light from
+  ATLAS's first images (MJD 57230) to MJD 57319. It enters the catalogue (36 events) as a cataclysmic variable. No
+  critic reviewed it.
+- *Named controls.* All 33 resolved (through VSX: SIMBAD at CDS failed), found in DR4 and searched. 19 testable,
+  7 recovered; 4 of 8 in cells of efficiency 0.8 or more. F5: exactly half, so it does not happen by the letter of
+  section 10; it is close to the line, and the misses are listed with their causes in the README.
+- *Rate,* recomputed with the smaller Gaia-only list: 6.3 × 10⁻⁸ per star per year for stars brighter than G = 17
+  (90% interval 3.7 to 10 × 10⁻⁸).
