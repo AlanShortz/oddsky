@@ -2,7 +2,7 @@
  "what": "Stars that fell to 10% of their normal light or less in Gaia DR4 epoch photometry (25 July 2014 to 20 January 2020) and that ZTF or ATLAS also recorded as dark. Hunt H-0028 of Oddsky; Alan Shortz is responsible; the analysis was done by an AI agent (Claude) under his direction. Not reviewed by a professional astronomer.",
  "searched": "All 33,470 bulk files: 121,844,977,911 transits of 2,751,275,248 sources; 1,646,115,190 searched stars.",
  "by_class": {
-  "cataclysmic variable": 16,
+  "cataclysmic variable": 17,
   "R CrB or DY Per": 10,
   "young star": 4,
   "unexplained": 2,
@@ -11,7 +11,7 @@
   "unexplained (blue and faint like a cataclysmic variable; the catalogued RR Lyrae type cannot be right)": 1
  },
  "open_events": 16,
- "closed_events": 19,
+ "closed_events": 20,
  "caveats": [
   "This is not a complete list. An event is here only if ZTF (from March 2018, declination above -31 degrees) or ATLAS (from mid-2015; asked about a subset) could confirm it. Most events before 2018 and most southern events could not be tested and are not listed.",
   "Gaia alone is not enough: after the blind planted events were removed, chance alignments explain about half of the events that look significant in Gaia's data alone, so no event is listed on Gaia's evidence only.",

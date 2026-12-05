@@ -115,7 +115,8 @@ public at github.com/AlanShortz/oddsky under `hunts/H-0028`.
 
 1. A professional astronomer reads it. The classes in particular were assigned from catalogues by rule.
 2. The literature review of section 1 is written by someone who has read the literature.
-3. Check K7 (scan angle) is run when ESA's DataLink serves epoch astrometry.
+3. Check K7 (scan angle) was run from the commanded scanning law (A12, A13); confirm it against epoch astrometry
+   when ESA's DataLink serves it.
 4. The rate is recomputed with the estimator registered in section 8 of the prediction document, or the departure
    is defended.
 5. Josh is asked how he wishes to be credited, and whether he wants to be an author. Not yet asked: nothing has

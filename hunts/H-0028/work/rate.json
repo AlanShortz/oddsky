@@ -133,13 +133,13 @@
     },
     "mean_exposure_star_years": 189381236.41916162,
     "events_confirmed": 6,
-    "events_untested": 8,
+    "events_untested": 7,
     "all classes": {
-     "n_events": 14,
-     "n_weighted": 12.7,
-     "rate_per_star_year": 6.707476908951813e-08,
-     "lo90": 4.055118963503055e-08,
-     "hi90": 1.0485935634191564e-07
+     "n_events": 13,
+     "n_weighted": 11.86,
+     "rate_per_star_year": 6.265068857510311e-08,
+     "lo90": 3.705825960175685e-08,
+     "hi90": 9.960769880427276e-08
     },
     "unexplained": {
      "n_events": 1,
@@ -161,13 +161,6 @@
      "rate_per_star_year": 2.4689223515929004e-08,
      "lo90": 9.728292609126545e-09,
      "hi90": 5.191173373853681e-08
-    },
-    "long-period variable": {
-     "n_events": 1,
-     "n_weighted": 0.84,
-     "rate_per_star_year": 4.424080514415024e-09,
-     "lo90": 2.2692566422011583e-10,
-     "hi90": 2.0987238578836565e-08
     },
     "main-sequence dipper, published (Tzanidakis et al. 2025)": {
      "n_events": 1,
@@ -195,13 +188,13 @@
     },
     "mean_exposure_star_years": 189169277.33267325,
     "events_confirmed": 2,
-    "events_untested": 1,
+    "events_untested": 0,
     "all classes": {
-     "n_events": 3,
-     "n_weighted": 2.84,
-     "rate_per_star_year": 1.5001578891942448e-08,
-     "lo90": 4.088887584632212e-09,
-     "hi90": 3.877236336826912e-08
+     "n_events": 2,
+     "n_weighted": 2.0,
+     "rate_per_star_year": 1.0572541314321344e-08,
+     "lo90": 1.8785371266906247e-09,
+     "hi90": 3.32812690868412e-08
     },
     "unexplained": {
      "n_events": 0,
@@ -216,13 +209,6 @@
      "rate_per_star_year": 1.0572541314321344e-08,
      "lo90": 1.8785371266906247e-09,
      "hi90": 3.32812690868412e-08
-    },
-    "long-period variable": {
-     "n_events": 1,
-     "n_weighted": 0.84,
-     "rate_per_star_year": 4.429037577621103e-09,
-     "lo90": 2.2717992832244296e-10,
-     "hi90": 2.1010754215095305e-08
     }
    }
   }

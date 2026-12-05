@@ -1,6 +1,6 @@
 # H-0028: every star that went dark
 
-**Status (2026-12-04, gates c and d): the whole of Gaia DR4's epoch photometry has been searched. The result is a
+**Status (2026-12-05, gates c and d; the three open checks closed in amendment A13): the whole of Gaia DR4's epoch photometry has been searched. The result is a
 catalogue of dark events that a second survey confirms, a list of events that are significant in Gaia alone and that
 no second survey could test, a measured efficiency, and a first rate. Every count is in [`RESULTS.md`](RESULTS.md),
 which is generated from the result files. Not reviewed by a professional astronomer. Nothing has been sent to anyone.**
@@ -59,7 +59,7 @@ light for weeks from September 2019.
    before ZTF or in the far south. Among such events that could be tested, about five in six were confirmed
    (RESULTS.md section 2).
 5. **A first rate** (RESULTS.md section 5): for stars brighter than G = 17, closed dark events of roughly 150 to 800
-   days happen at about 7 × 10⁻⁸ per star per year (90% interval 4 to 10 × 10⁻⁸), nearly all on known kinds of
+   days happen at about 6 × 10⁻⁸ per star per year (90% interval 4 to 10 × 10⁻⁸), nearly all on known kinds of
    variable star. For events no catalogue explains the count is one (OS-0041): 5 × 10⁻⁹ per star per year, and below
    2.5 × 10⁻⁸ at 90%. The estimator is not the one registered; how it differs is stated beside the numbers.
 
@@ -101,17 +101,29 @@ These are results, and they carry the same weight as the list.
   photometry was asked only about events significant in Gaia alone and about weak events like OS-0014 (A9). Most
   weak candidates before 2018 and in the south were never tested.
 - **OS-0014 is alone in its kind, as far as ATLAS could say.** 78 weak events look like it in Gaia: isolated, dark,
-  three or more visits, on a steady star brighter than G = 17. ATLAS answered for 57 before its queue ran out of
-  time: it refuted 21, had unusable data for 25 (crowded fields toward the bulge, or too faint), had too few points
-  for 10, and confirmed one, OS-0014 itself. 21 were never answered (`~/oddsky-runs/h0028/vet/a3_W_atlas_in.csv`,
-  `a4_W_atlas_in.csv` in the investigator's run directory; the list is reproducible from A9's rule).
+  three or more visits, on a steady star brighter than G = 17. ATLAS answered for all 78: it refuted 30, had unusable
+  or too-faint data for 31, too few points for 15, and confirmed two: OS-0014 itself, and V380 Oph, a catalogued
+  nova-like cataclysmic variable at 1.5% of its light in autumn 2015.
 - Whether Gaia's cross-match keeps a star that fades. Injection cannot test that. The three real controls say it can.
+
+## Closed after the first write-up (amendments A12, A13)
+
+- **Check K7, scan angle**, run from Gaia's commanded scanning law, since ESA's DataLink never served epoch astrometry.
+  It fails on 4 of the 6 events the outside surveys refuted and 6 of the 18 close pairs, against 3 of the 36
+  confirmed events: it separates in the expected direction. The three confirmed events that fail are graded C; four
+  Gaia-only events that fail were removed from that list.
+- **The 33 named controls** were all found in DR4 and searched. 19 were testable (an outside light curve at least
+  1.5 mag down for a week inside DR4's window) and 7 were recovered: 6 R CrB stars and MV Lyr. In cells where the
+  search's efficiency is 0.8 or more, 4 of 8 were recovered: F5 did not happen by the letter (exactly half is not
+  fewer than half). The misses have nameable causes: V854 Cen and KH 15D repeat (more than 3 dark blocks or too little
+  quiet time, excluded by design); AM Her and V794 Aql vary so much that their dark transits count as "quiet" (the
+  loose quiet rule the critics found); RW Aur, AA Tau and KR Aur never fell below a quarter of the brightness Gaia
+  saw, because Gaia's normal level for a star that spends years low is the low state; V409 Tau, RY Sgr and VY Scl
+  were dark at one Gaia visit only.
+- **ATLAS** answered for the last 21 events of the OS-0014 kind (above).
 
 ## Not done
 
-- Check K7 (scan angle) was never evaluated; it needs epoch astrometry, and ESA's DataLink answered HTTP 500. Grades
-  read "A (K7 not evaluated)".
-- The 33 control stars named from memory were not resolved in DR4; the 82 Gaia alerts were (RESULTS.md section 3).
 - Durations are spans of Gaia's faint transits and understate long low states. Several catalogue stars repeat and are
   listed once.
 - The rate is not the estimator of section 8 of the prediction document (A9 says how it differs).

@@ -57,7 +57,7 @@ COLS = ["source_id", "transit_id", "g_obs_time", "g_flux", "g_flux_error", "bp_f
 class RangeFile(io.RawIOBase):
     """A remote file read by HTTP range requests, with a small block cache."""
 
-    BLOCK = 1 << 20
+    BLOCK = 8 << 20
 
     def __init__(self, url: str):
         self.url, self.pos, self.cache = url, 0, {}
@@ -191,7 +191,31 @@ def main(run: str, mdir: str, out_dir: str) -> None:
     eff = eff[(eff.cut == "by_mag") & (eff.residual == 0.03)]
     blocks = None
     rows = []
-    for r in names.itertuples():
+    cache = out_dir / "records"
+    cache.mkdir(exist_ok=True)
+    shard = os.environ.get("SHARD")          # "i/n": this process scores every n-th name from i, for parallel runs
+    for k, r in enumerate(names.itertuples()):
+        if shard and k % int(shard.split("/")[1]) != int(shard.split("/")[0]):
+            continue
+        f = cache / (r.name.replace(" ", "_").replace("/", "_") + ".json")
+        if f.exists():
+            rows.append(json.loads(f.read_text()))
+            continue
+        try:
+            rec, blocks = score(r, mdir, out_dir, eff, blocks, run)
+        except Exception as err:  # noqa: BLE001  a failed archive is recorded and asked again on the next run
+            rows.append(dict(name=r.name, kind=r.kind, status=f"unavailable: {type(err).__name__}: {str(err)[:120]}"))
+            print(r.name, "unavailable", str(err)[:120], flush=True)
+            continue
+        f.write_text(json.dumps(rec, default=float))
+        rows.append(rec)
+        print(r.name, {k: rec.get(k) for k in ("source_id", "searched", "n_candidates", "run_days", "testable", "recovered")}, flush=True)
+    if not shard:
+        finish(rows, out_dir)
+
+
+def score(r, mdir, out_dir, eff, blocks, run):
+    if True:
         rec = dict(name=r.name, kind=r.kind)
         info = None
         v = aavso.vsx_object(r.name)
@@ -204,16 +228,14 @@ def main(run: str, mdir: str, out_dir: str) -> None:
             except Exception:  # noqa: BLE001
                 info = None
         if not info:
-            rows.append({**rec, "status": "not resolved in VSX or SIMBAD"})
-            continue
+            return {**rec, "status": "not resolved in VSX or SIMBAD"}, blocks
         rec.update(simbad_id=info["main_id"], ra=info["ra"], dec=info["dec"])
         g = pd.read_csv(io.StringIO(query(
             "SELECT source_id, phot_g_mean_mag, DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', "
             f"{info['ra']:.7f}, {info['dec']:.7f}))*3600 AS sep FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS', ra, dec), "
             f"CIRCLE('ICRS', {info['ra']:.7f}, {info['dec']:.7f}, {3 / 3600:.6f})) ORDER BY phot_g_mean_mag")), dtype={"source_id": str})
         if g.empty:
-            rows.append({**rec, "status": "no Gaia DR4 source within 3 arcsec"})
-            continue
+            return {**rec, "status": "no Gaia DR4 source within 3 arcsec"}, blocks
         sid = int(g.source_id.iloc[0])
         rec.update(source_id=str(sid), gaia_g=float(g.phot_g_mean_mag.iloc[0]), gaia_sep=float(g.sep.iloc[0]))
         lc = rows_of(sid, Path(mdir))
@@ -251,13 +273,17 @@ def main(run: str, mdir: str, out_dir: str) -> None:
             e = eff[(eff.mag == mag) & (eff.duration == d)]
             rec.update(efficiency=float(e.found_weak.iloc[0]) if len(e) else np.nan, efficiency_cell=f"G {mag}, {int(d)} d, 3%")
         rec["status"] = "scored"
-        rows.append(rec)
-        print(r.name, {k: rec.get(k) for k in ("source_id", "searched", "n_candidates", "run_days", "testable", "recovered")}, flush=True)
+        return rec, blocks
+
+
+def finish(rows: list, out_dir: Path) -> None:
     out = pd.DataFrame(rows)
     out.to_csv(out_dir / "memory_controls.csv", index=False)
-    t = out[out.get("testable", False) == True]  # noqa: E712
+    if "testable" not in out:
+        out["testable"] = False
+    t = out[out.testable.fillna(False).astype(bool)]
     hi = t[t.efficiency >= 0.8]
-    summary = dict(names=int(len(out)), resolved=int(out.simbad_id.notna().sum()), with_dr4_source=int(out.source_id.notna().sum()),
+    summary = dict(names=int(len(out)), unavailable=int(out.status.astype(str).str.startswith("unavailable").sum()), resolved=int(out.simbad_id.notna().sum()), with_dr4_source=int(out.source_id.notna().sum()),
                    searched=int(out.get("searched", pd.Series(dtype=bool)).fillna(False).astype(bool).sum()),
                    testable=int(len(t)), recovered=int(t.recovered.sum()) if len(t) else 0,
                    testable_high_efficiency=int(len(hi)), recovered_high_efficiency=int(hi.recovered.sum()) if len(hi) else 0,

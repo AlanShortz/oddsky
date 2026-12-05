@@ -64,8 +64,8 @@ def main(run: str, vet: str, scan_dir: str) -> None:
     law = sl.ScanLaw(Path(scan_dir) / "scanlaw.parquet")
     ev = pd.read_csv(Path(vet) / "events_outside.csv", low_memory=False)
     cat = pd.read_csv(HUNT / "work" / "catalogue.csv")
-    gonly = pd.read_csv(HUNT / "work" / "gaia_only_untested.csv")
     g = ev[ev.grade == "G"]
+    gonly = g[(g.outside == "untested") & (g.flux_within_5.fillna(0) < 0.5) & (g.n_quiet_before >= 3)]   # as 13_catalogue.py selects them
     sets = {"catalogue": set(cat.source_id), "gaia_only": set(gonly.source_id),
             "close_pair": set(g[g.flux_within_5.fillna(0) >= 0.5].source_id),
             "refuted": set(g[(g.outside == "refuted") & (g.flux_within_5.fillna(0) < 0.5)].source_id)}

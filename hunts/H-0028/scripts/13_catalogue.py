@@ -152,8 +152,11 @@ def library(vet: Path, c: pd.DataFrame) -> pd.DataFrame:
 
 
 def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
-    # K7 (scan angle) was never evaluated, and "untestable is never a pass": the grade says so
-    c["grade_final"] = np.where(c.outside == "conflict", "conflict", np.where(c.k5 == "flag", "C", "A (K7 not evaluated)"))
+    # K7, scan angle (amendment A12; scripts/20_k7.py): a confirmed event that fails it is flagged, not removed
+    k7 = pd.read_csv(HUNT / "work" / "k7.csv").drop_duplicates("source_id").set_index("source_id").k7 if (HUNT / "work" / "k7.csv").exists() else pd.Series(dtype=str)
+    c["k7"] = c.source_id.map(k7).fillna("not evaluated")
+    c["grade_final"] = np.select([c.outside == "conflict", (c.k5 == "flag") | (c.k7 == "fail"), c.k7 == "not evaluated"],
+                                 ["conflict", "C", "A (K7 not evaluated)"], "A")
     # the critic's log: a kill removes the event from the catalogue (and is listed); a reclassification replaces the class
     c["critic"] = ""
     killed = []
@@ -190,7 +193,7 @@ def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
             "n_event_visits", "n_absent", "n_deep_outside", "shuffle_p", "variable_baseline", "confirmed_by", "confirmed_how", "class_uncertain", "ztf_n_faint",
             "ztf_n_missing", "ztf_deepest", "atlas_n_faint", "atlas_bracket_run", "phot_variable_flag", "vari_class", "alert",
             "simbad_id", "simbad_otype", "simbad_refs", "vsx_name", "vsx_type", "n_papers", "n_topical", "prior_art",
-            "prior_art_complete", "recorded_by", "critic", "k5", "k6", "k8", "n_within_2", "nearest_sep", "nearest_g", "in_dr3_window", "region"]
+            "prior_art_complete", "recorded_by", "critic", "k5", "k6", "k7", "k8", "n_within_2", "nearest_sep", "nearest_g", "in_dr3_window", "region"]
     cat = c[[k for k in keep if k in c]].sort_values(["class", "gmag"])
     cat.to_csv(HUNT / "work" / "catalogue.csv", index=False, float_format="%.6g")
     summary = dict(events=int(len(cat)), stars=int(cat.source_id.nunique()),
@@ -218,6 +221,10 @@ def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
                                           confirmed=int(((g.outside == "confirmed") & pair[g.index]).sum()))
     summary["grade_g_not_pairs"] = {k: int(v) for k, v in g[~pair[g.index]].outside.value_counts().items()}
     b = ev[(ev.grade == "G") & (ev.outside == "untested") & ~pair & (ev.n_quiet_before >= 3)].copy()
+    # K7 (amendment A12): with no second survey, an event that fails the scan-angle check is an artifact (section 4)
+    b["k7"] = b.source_id.map(k7).fillna("not evaluated")
+    summary_extra["gaia_only_k7_fail_removed"] = [str(x) for x in b[b.k7 == "fail"].source_id]
+    b = b[b.k7 != "fail"]
     b["abs_g"] = np.where(b.parallax / b.parallax_error > 5, b.gmag + 5 * np.log10(b.parallax.clip(lower=1e-3) / 100), np.nan)
     b = library(vet, b)
     b["class"] = b.apply(classify, axis=1)
@@ -226,7 +233,7 @@ def finish(vet: Path, ev: pd.DataFrame, c: pd.DataFrame) -> None:
     bcols = ["designation", "source_id", "ra", "dec", "l", "b", "gmag", "bp_rp", "abs_g", "class", "simbad_id", "simbad_otype", "vsx_name",
              "vsx_type", "tier", "closed", "depth", "mjd_first",
              "mjd_last", "duration_min_d", "duration_max_d", "n_deep", "n_event_visits", "variable_baseline", "phot_variable_flag",
-             "vari_class", "alert", "in_vari_lpv", "in_vari_yso", "in_vari_eb", "ztf_verdict", "atlas_verdict", "k5", "k6", "k8"]
+             "vari_class", "alert", "in_vari_lpv", "in_vari_yso", "in_vari_eb", "ztf_verdict", "atlas_verdict", "k5", "k6", "k7", "k8"]
     b[[k for k in bcols if k in b]].sort_values("gmag").to_csv(HUNT / "work" / "gaia_only_untested.csv", index=False, float_format="%.6g")
     summary.update(summary_extra)
     summary["gaia_only_untested"] = int(len(b))
