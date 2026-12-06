@@ -82,7 +82,7 @@ def main(collected: str, vsx_path: str, ztf_csv: str, full_out: str | None = Non
     v.loc[(v["verdict"] == "NOT_SEEN") & (v["r2_best"] >= 0.25), "verdict"] = "INCONCLUSIVE"
     v["crowded"] = v["n_neigh"].fillna(0) > 0
     v["period_proposed"] = np.where(v["verdict"].isin(["CONTRADICTED", "IMPRECISE", "ALIAS", "INSTRUMENTAL", "INCONCLUSIVE"]), 1 / v["f_best"], np.nan)
-    WORK.mkdir(exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
     n_vsx = int(pd.read_parquet(vsx_path, columns=["l_Period"]).query("l_Period == ''").shape[0])
 
     coh = v[v["type_class"] == "coherent"]

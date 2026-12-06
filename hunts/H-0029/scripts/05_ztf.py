@@ -106,7 +106,7 @@ def main(verdicts: str, vsx_path: str, out_csv: str, n: int = 200) -> None:
     s["key"] = s["OID"].map(key)
     s = s.sort_values("key").head(n)
     cache = Path(out_csv).with_suffix(".cache")
-    cache.mkdir(exist_ok=True)
+    cache.mkdir(parents=True, exist_ok=True)
     rows = []
     for i, row in enumerate(s.itertuples(index=False)):
         lc = ztf(row.RAJ2000, row.DEJ2000, cache)
