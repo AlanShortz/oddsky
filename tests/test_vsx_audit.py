@@ -52,9 +52,9 @@ def test_contradicts_a_wrong_period_and_labels_a_daily_alias():
     true = 0.2537
     f, e = star(t, true, 0.4)
     wrong = 1 / (1 / true + 1.0)             # one cycle per day away: the ground-based alias
-    r = va.audit(t, f, e, wrong, f"{wrong:.6f}")
+    r = va.audit(t, f, e, wrong, f"{wrong:.6f}", amplitude=0.2)
     assert r.verdict == "CONTRADICTED", r
-    assert r.daily_alias == -1
+    assert r.daily_alias == 1          # catalogued frequency = DR4's + 1 cycle per day
     assert abs(1 / r.f_best - true) < 1e-3
 
 
@@ -71,3 +71,61 @@ def test_too_few_points():
     t = gaia_times(visits=8)
     f, e = star(t, 0.5, 0.3)
     assert va.audit(t, f, e, 0.5, "0.5").verdict == "UNTESTABLE"
+
+
+def test_period_equal_to_its_precision_is_untestable_not_a_crash():
+    t = gaia_times()
+    f, e = star(t, 1.0, 0.2)
+    for txt in ("1.000000000000", "0.100000000000"):
+        assert va.audit(t, f, e, float(txt), txt).verdict == "UNTESTABLE"
+
+
+def test_dr4_period_is_in_the_catalogue_convention():
+    t = gaia_times()
+    f, e = star(t, 0.4321, 0.3)                       # a sinusoid at P: VSX lists 2P (the EW convention)
+    r = va.audit(t, f, e, 0.8642, "0.8642")
+    assert r.verdict == "CONFIRMED"
+    assert abs(r.period_dr4 - 0.8642) < 1e-3
+
+
+def test_a_whole_multiple_of_the_true_period_is_not_confirmed():
+    t = gaia_times()
+    f, e = star(t, 0.3712, 0.3)
+    for m in (1.5, 3.0, 4.0):
+        p = 0.3712 * m
+        r = va.audit(t, f, e, p, f"{p:.4f}", amplitude=0.15)
+        assert r.verdict == "CONTRADICTED", (m, r.verdict, r.reason)
+        assert abs(r.multiple - m) < 0.01
+
+
+def test_a_slightly_imprecise_period_is_imprecise_not_contradicted():
+    t = gaia_times()
+    true = 0.3712
+    f, e = star(t, true, 0.3)
+    T = t[-1] - t[0]
+    wrong = 1 / (1 / true + 3 / T)
+    r = va.audit(t, f, e, wrong, f"{wrong:.7f}", amplitude=0.15)
+    assert r.verdict == "IMPRECISE", r.verdict
+
+
+def test_narrow_eclipses_are_never_not_seen():
+    t = gaia_times()
+    f, e = star(t, 1.0, 0.0, "none")
+    assert va.audit(t, f, e, 3.14159, "3.14159", amplitude=0.4, narrow=True).verdict != "NOT_SEEN"
+    assert va.audit(t, f, e, 3.14159, "3.14159", amplitude=0.4, narrow=False).verdict == "NOT_SEEN"
+
+
+def test_period_audit_tool_reads_the_packaged_corrections():
+    from oddsky.tools import BLIND_TOOLS, OPEN_TOOLS, Toolbox
+
+    assert "period_audit" in OPEN_TOOLS and "period_audit" not in BLIND_TOOLS
+    t = Toolbox(mode="open")
+    out = t.period_audit(verdict="CONTRADICTED", limit=5)
+    assert out["hunt"] == "H-0029" and out["method"] and out["caveats"]
+    assert out["returned"] <= 5
+    for e in out["entries"]:
+        assert e["verdict"] == "CONTRADICTED" and isinstance(e["source_id"], str)
+    if out["entries"]:
+        e = out["entries"][0]
+        assert t.period_audit(name=e["Name"].lower())["matched"] >= 1
+        assert t.period_audit(ra=e["ra"], dec=e["dec"], radius_arcsec=2)["matched"] >= 1

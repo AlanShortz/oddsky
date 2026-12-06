@@ -165,3 +165,59 @@ The daily-alias label was added after the pilot's first contradiction (LINEAR 75
 0.061452 d: 2.00 cycles per day apart). It labels; it does not change any verdict.
 
 ## Amendments
+
+**A1 (2026-12-06, before the audit pass; no star outside the pilot judged).** The Lomb-Scargle step uses `nifty-ls`
+(Garrison et al. 2024) instead of astropy's fast method when it is installed: the same periodogram on the same grid,
+about 20 times faster. On the 59 pilot stars with at least 20 transits the two agree to 5 × 10⁻⁹ in power, with the same
+12 peaks for every star. No rule changes.
+
+**A2 (2026-12-06, before the audit pass; no star outside the pilot judged).** A separate agent, given this document and
+the code and asked to break them, reported 6 mismatches and 9 statistical concerns, each tested on synthetic stars
+sampled at real Gaia DR4 times from the pilot region. Every one was fixed as follows and re-tested with the same
+scripts; the rules above are amended accordingly. Where this amendment and sections 2 to 6 disagree, this amendment holds.
+
+1. **Degrees of freedom everywhere.** The catalogued period was tested with one degree of freedom per transit: on real
+   pilot stars, random periods of 20 to 900 d came out CONFIRMED 19 to 36% of the time. Now every F-test counts groups,
+   not transits: for the star's own period, visits (gaps over 1 d); for the catalogued period (p_cat, p_cat_resid, the
+   expected-amplitude test, the neighbour test), groups separated by more than max(1 d, P/10), because transits closer
+   than a tenth of the period sample one phase and share Gaia's slow calibration errors. Re-test: 0 confirmations on
+   noise with visit-correlated errors; on the pilot's quiet stars, the only confirmations of random periods were on
+   catalogued BY, RS and VAR stars with real long-timescale variation.
+2. **A disagreement must be one the catalogued signal could show.** CONTRADICTED now also requires, for types whose
+   eclipses can fall between visits (E, EA, ED, ESD and their EA/.. subtypes: "narrow"), that DR4's own signal is at
+   least as large as half the VSX amplitude; for every other type, that half the VSX amplitude, as a sinusoid over the
+   scatter left after DR4's best fit is removed, would give p < 10⁻⁶. An entry without a usable amplitude can be at
+   most INCONCLUSIVE. Narrow types are never NOT_SEEN (a correct EA period came out NOT_SEEN in half of the synthetic
+   tests).
+3. **IMPRECISE.** A catalogued frequency 1.5/T to 5/T from the true one was CONTRADICTED in about half of the tests: a
+   period right to 5 × 10⁻⁴ is not a wrong period. A would-be contradiction whose DR4 frequency is within 10/T of the
+   catalogued family is now **IMPRECISE** (DR4's period is the refinement); it is not counted as an error.
+4. **Whole multiples.** A 3-harmonic fit at a catalogued period that is 1.5, 3, 4 or 6 times the true one contains the
+   true frequency, so such periods were CONFIRMED (30 of 30). Now, when DR4's best frequency is a whole multiple m ≥ 3
+   (up to 12) of a family frequency (P/2, P or 2P), within 2/T, the entry cannot be CONFIRMED or CONFIRMED_SECONDARY,
+   and the multiple itself is the disagreement (the residual test would only re-find DR4's own harmonics); `multiple`
+   records P_cat/P_DR4. The prefer-shorter-period step is applied after the catalogue's windows are merged in, as
+   section 4 says, and repeated (it reaches 4f and 6f).
+5. **MISIDENTIFIED** requires the neighbour's own verdict, by the same rules, to be CONFIRMED (the catalogued period is
+   the neighbour's strongest), with its p_cat times the number of neighbours tested below 10⁻³.
+6. **Types.** A type is coherent only if every part of it is (E+ROT, EA/RS, EA+BY and the like are not: spots can
+   dominate what Gaia sees). EP (planetary transits) is not coherent.
+7. **Bugs.** A period printed as its own precision ("1.000000000000") crashed a shard; such entries (δ ≥ P/2) are now
+   UNTESTABLE. Catalogue windows below the search's 2/T are dropped. The DR4 period of a confirmed entry is now in the
+   catalogue's convention (divided by the multiple k of the window it was found in; it had been reported as P/2 or 2P
+   for 48 of 125 pilot confirmations). The daily-alias sign now follows section 5 (catalogued = DR4 + j), and its
+   tolerance is max(2/T, 0.01 cycles per day), because a catalogued period carries its own small error (LINEAR 7526955
+   differs from DR4 by 2.0026 cycles per day). Planted periods keep the catalogue's relative precision (rounded, not
+   ceiled).
+8. **Method checks.** Planted wrong periods are now of three kinds, all by sha256 of the OID: random factors (1 in 50,
+   as in section 6), a frequency moved by ±1 cycle per day (1 in 100), and the period multiplied by 1.5 or 3 (1 in 100).
+   Their rates are computed over plants on stars whose true period came out CONFIRMED (a plant on a star where DR4
+   cannot see the true period says nothing). Gold families add `k2`, `corot` and `tess` to `kepler` and `ogle`. The
+   ZTF referee takes the ZTF object with most points in the cone (two stars in the cone are two objects) and reports
+   the share siding with DR4 both among decided entries and among all entries with enough ZTF data.
+
+Known limits kept as findings, not fixed: the noise check (b) is weak, because a star DR4 calls non-variable has no strong
+period and cannot be contradicted; a factor of 2 between catalogued and true period is never judged (the
+eclipsing-binary convention), so a pulsator listed at twice its period counts as confirmed; the ZTF sample excludes the
+south (dec < −28°, the bulge), where blends are most common; a period whose provenance is ZTF but whose name is not can
+be refereed by ZTF.

@@ -36,20 +36,29 @@ FAMILIES = [("gaia_dr3", r"^Gaia DR"), ("ogle", r"^OGLE"), ("ztf", r"^ZTF"), ("a
 # Types whose period is a clock: eclipses, orbits, radial pulsation, oblique rotators. Their catalogued period must hold
 # over Gaia's 66 months. Miras ("M") drift by a few per cent and are kept apart; spotted rotators, semi-regulars and
 # unclassified variables are not expected to stay coherent and are never counted as contradicted in the headline.
-COHERENT = {"E", "EA", "EB", "EW", "EC", "ED", "ESD", "EP", "ELL", "HB", "R", "RRAB", "RRC", "RRD", "RR", "RRAB/BL",
+COHERENT = {"E", "EA", "EB", "EW", "EC", "ED", "ESD", "ELL", "HB", "R", "RRAB", "RRC", "RRD", "RR", "RRAB/BL",
             "DCEP", "DCEPS", "DCEP(B)", "DCEPS(B)", "CEP", "CEP(B)", "CW", "CWA", "CWB", "ACEP", "BLAP", "DSCT",
             "DSCTC", "HADS", "HADS(B)", "SXPHE", "SXPHE(B)", "BCEP", "BCEPS", "ROAP", "ROAM", "ZZ", "ZZA", "ZZB",
-            "ZZO", "ACV", "SPB", "V361HYA", "V1093HER", "EA/RS", "EB/RS", "EW/RS", "EA/DM", "EB/DM", "EW/DM", "EA/SD",
-            "EB/SD", "EA/WD", "EA/GS", "EB/GS", "EW/KE", "EB/KE", "EA/KE", "AR", "EA+BY", "EW+BY"}
+            "ZZO", "ACV", "SPB", "V361HYA", "V1093HER", "EA/DM", "EB/DM", "EW/DM", "EA/SD", "EB/SD", "EA/WD",
+            "EA/GS", "EB/GS", "EW/KE", "EB/KE", "EA/KE"}
+# Amendment A2: a type is coherent only if every part of it is ("E+ROT", "EA/RS": spots can dominate what Gaia sees),
+# and planetary transits (EP) are not (1% dips that Gaia's sparse sampling cannot be expected to show).
 SEMI = {"M", "RV", "RVA", "RVB"}
 
 
 def type_class(types: pd.Series) -> pd.Series:
-    first = types.fillna("").str.split("|").str[0].str.split("+").str[0].str.rstrip(":").str.strip().str.upper()
-    first_full = types.fillna("").str.split("|").str[0].str.rstrip(":").str.strip().str.upper()
-    out = np.where(first_full.isin(COHERENT) | first.isin(COHERENT), "coherent",
-                   np.where(first.isin(SEMI), "semi", "incoherent"))
-    return pd.Series(out, index=types.index)
+    first = types.fillna("").str.split("|").str[0].str.strip().str.upper()
+    parts = first.str.split("+")
+
+    def cls(ps: list[str]) -> str:
+        ps = [x.rstrip(":").strip() for x in ps]
+        if ps and all(x in COHERENT for x in ps):
+            return "coherent"
+        if ps and ps[0] in SEMI and len(ps) == 1:
+            return "semi"
+        return "incoherent"
+
+    return pd.Series([cls(ps) for ps in parts], index=types.index)
 
 
 def family(names: pd.Series) -> pd.Series:
