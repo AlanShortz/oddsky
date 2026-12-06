@@ -41,3 +41,10 @@ def test_registry_server_json():
     assert s["name"].startswith("io.github.AlanShortz/") and len(s["description"]) <= 100
     assert s["version"] == re.search(r'^version = "(.+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
     assert {r["url"] for r in s["remotes"]} == {"https://oddsky.ai/mcp", "https://oddsky.ai/mcp/open"}
+
+
+def test_registry_can_verify_the_pypi_package():
+    """The registry accepts a PyPI package only if its README (the PyPI description) names the server."""
+    s = json.loads((ROOT / "server.json").read_text())
+    assert f"mcp-name: {s['name']}" in (ROOT / "README.md").read_text()
+    assert [(p["registryType"], p["identifier"], p["version"]) for p in s["packages"]] == [("pypi", "oddsky", s["version"])]

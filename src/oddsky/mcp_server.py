@@ -1,6 +1,6 @@
 """Oddsky as an MCP server. Your agent is the investigator; Oddsky is the observatory.
 
-    claude mcp add oddsky -- uvx --from git+https://github.com/AlanShortz/oddsky oddsky mcp
+    claude mcp add oddsky -- uvx oddsky mcp
     claude mcp add oddsky-trial -- uvx --from git+https://github.com/AlanShortz/oddsky oddsky mcp --blind trials/strange-stars-001/packets/T03
 
 Never print to stdout here: stdout is the protocol stream. Logs go to stderr.
@@ -15,6 +15,7 @@ from pathlib import Path
 
 from mcp.server import MCPServer
 
+from . import __version__
 from .tools import Toolbox, available
 
 INSTRUCTIONS = """Oddsky gives you real telescope data on strange stars and tools to analyse it.
@@ -34,7 +35,7 @@ def build(mode: str = "open", blind_root: Path | None = None, author: str | None
                   "days since the first observation). Archive and literature tools are disabled. Use case "
                   f"'{blind_root.name if blind_root else '.'}'. Finish by ranking explanation classes with "
                   "add_hypothesis (confidence = your probability; they should sum to ~1).")
-    mcp = MCPServer("oddsky", instructions=instr, version="0.1.0")
+    mcp = MCPServer("oddsky", instructions=instr, version=__version__)
     for name in available(mode):
         fn = getattr(tb, name)
 
