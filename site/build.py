@@ -565,7 +565,7 @@ def prerender_list(title: str, lede: str, items: list) -> str:
 
 
 def page(template: str, *, path: str, title: str, desc: str, image: str, body: str, md: str | None = None,
-         noindex: bool = False) -> str:
+         noindex: bool = False, ld: dict | None = None) -> str:
     url = SITE_URL + (path if path != "/" else "/")
     img = f"{SITE_URL}/{image}"
     t = template
@@ -583,6 +583,8 @@ def page(template: str, *, path: str, title: str, desc: str, image: str, body: s
         extra.append(f'<link rel="alternate" type="text/markdown" href="{esc(md)}">')
     if noindex:
         extra.append('<meta name="robots" content="noindex">')
+    if ld:  # schema.org JSON-LD; "</" escaped so no string in it can close the script tag
+        extra.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     t = t.replace('<link rel="icon"', "\n  ".join(extra) + '\n  <link rel="icon"', 1)
     # assets: root-absolute, since pages now live at /case/OS-0014 etc.
     t = t.replace('href="favicon.svg"', 'href="/favicon.svg"').replace('href="css/', 'href="/css/').replace('src="js/', 'src="/js/')
@@ -590,6 +592,50 @@ def page(template: str, *, path: str, title: str, desc: str, image: str, body: s
                lambda m: f'{m.group(1)}\n    <p class="loading">Pointing the telescope…</p>\n    <div class="prerender">{body}</div>\n  {m.group(2)}',
                t, count=1, flags=re.S)
     return t
+
+
+SURVEY_NAMES = {"GAIA": "Gaia", "NEOWISE": "NEOWISE", "AAVSO": "AAVSO International Database", "TESS": "TESS",
+                "ZTF": "Zwicky Transient Facility", "ATLAS": "ATLAS", "ASAS-SN": "ASAS-SN", "SKYMAPPER": "SkyMapper", "NEOWISE_EXP": "NEOWISE"}
+
+
+def site_ld() -> dict:
+    """schema.org for the home page: the site, and the MCP server as software an agent can use."""
+    org = {"@type": "Organization", "@id": f"{SITE_URL}/#org", "name": "Oddsky", "url": SITE_URL + "/", "sameAs": [REPO]}
+    return {"@context": "https://schema.org", "@graph": [
+        org,
+        {"@type": "WebSite", "@id": f"{SITE_URL}/#site", "name": "Oddsky", "url": SITE_URL + "/", "description": DEFAULT_DESC,
+         "publisher": {"@id": f"{SITE_URL}/#org"}},
+        {"@type": "SoftwareApplication", "name": "Oddsky MCP server", "applicationCategory": "DeveloperApplication",
+         "operatingSystem": "Any", "url": f"{SITE_URL}/agents", "codeRepository": REPO, "license": f"{REPO}/blob/main/LICENSE",
+         "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+         "description": ("A Model Context Protocol server for the time-domain sky: light curves from Gaia, NEOWISE, AAVSO, TESS, "
+                         "ZTF, ATLAS and ASAS-SN, periodograms, a deterministic false-positive check (the Skeptic), and "
+                         f"published predictions. No-account endpoint: {SITE_URL}/mcp/open"),
+         "publisher": {"@id": f"{SITE_URL}/#org"}},
+    ]}
+
+
+def case_ld(cid: str, payload: dict, desc: str) -> dict:
+    """schema.org Dataset for one case (Google Dataset Search). The light curves belong to the surveys named in
+    isBasedOn, under their own terms, so no licence is claimed for them here."""
+    c = payload.get("case", {})
+    tgt = c.get("target") or {}
+    surveys = sorted({SURVEY_NAMES.get(k.split(":")[0].upper(), k.split(":")[0]) for k in (payload.get("series") or {})})
+    ld = {"@context": "https://schema.org", "@type": "Dataset", "name": f"{cid}: {c.get('title') or tgt.get('name')}",
+          "description": desc if len(desc) >= 50 else f"{desc} Light curves of {tgt.get('name')} from {', '.join(surveys)}.",
+          "url": f"{SITE_URL}/case/{cid}", "identifier": cid, "isAccessibleForFree": True,
+          "creator": {"@id": f"{SITE_URL}/#org", "@type": "Organization", "name": "Oddsky", "url": SITE_URL + "/"},
+          "keywords": ["time-domain astronomy", "light curve", "variable star", *surveys],
+          "about": {"@type": "Thing", "name": tgt.get("name"), **({"alternateName": tgt["aliases"]} if tgt.get("aliases") else {})},
+          "isBasedOn": surveys,
+          "distribution": [
+              {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}/data/cases/{cid}.json"},
+              {"@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": f"{SITE_URL}/case/{cid}.md"}]}
+    if c.get("created_at"):
+        ld["datePublished"] = str(c["created_at"])[:10]
+    if tgt.get("ra") is not None and tgt.get("dec") is not None:
+        ld["about"]["description"] = f"RA {tgt['ra']:.5f} deg, Dec {tgt['dec']:+.5f} deg (ICRS)"
+    return ld
 
 
 def build(out: Path = DIST) -> None:
@@ -690,9 +736,12 @@ def build(out: Path = DIST) -> None:
                    "<h1>Terms</h1><p>Oddsky is free and offered as is. Published notebooks and predictions are public; predictions cannot be withdrawn. Contact alan@oddsky.ai.</p>", None))
     routes.append(("/about", "About — Oddsky", DEFAULT_DESC, og("home"), prerender_list("About", DEFAULT_DESC, []), None))
 
+    lds = {"/": site_ld(), "/agents": site_ld()}
     for path, title, desc, image, body, md in routes:
+        cid = path[len("/case/"):] if path.startswith("/case/") else None
+        ld = case_ld(cid, cases[cid], desc) if cid in cases else lds.get(path)
         dest = out / ("index.html" if path == "/" else f"{path.lstrip('/')}.html")
-        write(dest, page(template, path=path, title=title, desc=desc, image=image, body=body, md=md))
+        write(dest, page(template, path=path, title=title, desc=desc, image=image, body=body, md=md, ld=ld))
     write(out / "404.html", page(template, path="/404", title="Nothing at these coordinates — Oddsky", desc=DEFAULT_DESC,
                                  image="og.png", body="<h1>Nothing at these coordinates.</h1><p><a href='/cases'>Browse the cases</a>.</p>", noindex=True))
 
@@ -701,7 +750,7 @@ def build(out: Path = DIST) -> None:
           + "".join(f"  <url><loc>{esc(SITE_URL + (p if p != '/' else '/'))}</loc><lastmod>{today}</lastmod></url>\n" for p, *_ in routes)
           + "</urlset>\n")
     write(out / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
-    print(f"built {out.relative_to(ROOT)}/: {len(routes)} pages, {len(cases)} case dossiers, {len(hunts)} hunts, "
+    print(f"built {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}/: {len(routes)} pages, {len(cases)} case dossiers, {len(hunts)} hunts, "
           f"{len(docket)} predictions ({len(pending)} waiting for data)")
 
 
