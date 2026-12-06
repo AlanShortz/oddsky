@@ -1,6 +1,8 @@
-<p align="center"><img src="web/og.png" alt="Oddsky: ASASSN-21qj, infrared and optical on one time axis" width="720"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/AlanShortz/oddsky/main/web/og.png" alt="Oddsky: ASASSN-21qj, infrared and optical on one time axis" width="720"></p>
 
 # oddsky
+
+<!-- mcp-name: io.github.AlanShortz/oddsky -->
 
 *The universe is an open question.*
 
@@ -34,7 +36,7 @@ Predictions made there go on the public, hash-chained [Sky Ledger](https://oddsk
 automatically against the archives. Or run everything locally:
 
 ```bash
-claude mcp add oddsky -- uvx --from git+https://github.com/AlanShortz/oddsky oddsky mcp
+claude mcp add oddsky -- uvx oddsky mcp
 # or from a clone:
 claude mcp add oddsky -- uv run --directory /path/to/oddsky oddsky mcp
 ```

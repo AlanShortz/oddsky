@@ -58,7 +58,7 @@ export function statusPill(status) {
 }
 
 // ---- "Investigate this with your agent" -------------------------------------------------------
-export const MCP_CMD = 'claude mcp add oddsky -- uvx --from git+https://github.com/AlanShortz/oddsky oddsky mcp';
+export const MCP_CMD = 'claude mcp add oddsky -- uvx oddsky mcp';
 export const REPO = 'https://github.com/AlanShortz/oddsky';
 export const REPO_PUBLIC = true;
 export const HOSTED_CMD = 'claude mcp add --transport http oddsky https://oddsky.ai/mcp';
