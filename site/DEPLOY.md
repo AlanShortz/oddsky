@@ -31,6 +31,8 @@ If the Cloud Run URL ever changes, update the rewrites in `vercel.json`.
 - **Who is using it**: every hosted tool call writes one structured log line (`event=tool_call`, endpoint `mcp` or
   `open`, tool, observer code or `anon`, ok, ms; no addresses). Tool calls per observer over the last week:
   `gcloud logging read 'resource.labels.service_name="oddsky-api" AND jsonPayload.event="tool_call"' --project oddsky-sky-br3c3 --freshness 7d --format 'value(jsonPayload.endpoint,jsonPayload.who)' | sort | uniq -c`
+- **Search engines**: Google Search Console has the domain property `oddsky.ai` (DNS TXT, verified 2026-12-06; sitemap
+  submitted). After a deploy that adds pages, `python3 site/indexnow.py` tells Bing and the other IndexNow engines.
 - **Verify the ledger**: `curl https://oddsky.ai/api/ledger/verify`, or the button on /ledger (re-hashes in the browser).
 - **Genesis** (`site/genesis.py --post`) imported the 20 predictions already sealed in git as entries 1-31.
   It refuses to run on a non-empty ledger.
