@@ -13,7 +13,12 @@ import pandas as pd
 
 audit, matches, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
-m = pd.read_parquet(matches).drop(columns=["neigh_ids", "Period", "Period_text", "amp", "region"])
+mp = Path(matches)
+m = pd.concat([pd.read_parquet(f) for f in sorted(mp.glob("region=*.parquet"))], ignore_index=True) if mp.is_dir() \
+    else pd.read_parquet(mp)
+# crowded (amendment A3): another DR4 source within 5 arcsec, less than 4 mag fainter than the match
+m["n_neigh"] = m["neigh_ids"].map(len).astype("int16")
+m = m.drop(columns=["neigh_ids", "Period", "Period_text", "amp", "region"])
 for name in ("verdicts", "trials", "nullfake"):
     files = sorted((audit / name).glob("*.parquet"))
     df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True) if files else pd.DataFrame()

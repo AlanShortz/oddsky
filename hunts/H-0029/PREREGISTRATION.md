@@ -221,3 +221,18 @@ period and cannot be contradicted; a factor of 2 between catalogued and true per
 eclipsing-binary convention), so a pulsator listed at twice its period counts as confirmed; the ZTF sample excludes the
 south (dec < −28°, the bulge), where blends are most common; a period whose provenance is ZTF but whose name is not can
 be refereed by ZTF.
+
+**A3 (2026-12-06 22:40 UTC, after the audit pass had judged about 30 of 2,467 shards; one shard was read).** The
+shard read was region `700330`, a crowded Galactic-bulge field (OGLE and Gaia DR3 entries). There, 14 coherent entries
+came out NOT_SEEN although DR4's light curve had structured variation (R² 0.5 to 0.8 at periods such as 0.07 or 5 d),
+and 4 came out MISIDENTIFIED with the matched star's own "period" near 12 or 16 cycles per day. Gaia's photometry of a
+faint star with a neighbour depends on the scan angle, which makes structured, spurious variability. Two changes,
+applied when the results are generated, with no change to any statistic:
+
+1. **NOT_SEEN** also requires R²_best < 0.25 (the light curve shows no structured variation at all); otherwise the
+   entry is INCONCLUSIVE. The prediction document's verdict is kept in the published table as `verdict_prereg`.
+2. **The headline is uncrowded**: coherent, non-Gaia-DR3 entries with no other DR4 source within 5 arcsec less than
+   4 mag fainter than the match. Crowded entries are judged by the same rules and reported beside it, never mixed in.
+   Every published verdict carries the `crowded` flag.
+
+Both are stricter than the rules they amend: neither can add a contradiction.
