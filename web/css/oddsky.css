@@ -1662,3 +1662,22 @@ html, body { overflow-x: clip; }
 .case-review { font-size: 14px; color: var(--ink-2); margin: -6px 0 18px; max-width: 72ch; line-height: 1.5; }
 .case-review-k { font-weight: 600; color: var(--ink); }
 .is-card .case-review { display: none; }
+
+/* ---- /periods (hunt H-0029) ---------------------------------------------------------------- */
+.periods .period-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 24px 0 12px; }
+.periods .period-form input { font: inherit; padding: 9px 11px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.periods .period-form input[name="name"] { flex: 1 1 320px; }
+.periods .period-form input[name="ra"], .periods .period-form input[name="dec"] { width: 110px; }
+.periods .period-form button { font: inherit; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); cursor: pointer; }
+.periods .period-meta { margin: 8px 0 20px; max-width: 72ch; }
+.periods .period-meta ul { padding-left: 1.2em; }
+.period-card { border: 1px solid var(--rule); border-left: 4px solid var(--rule-2); border-radius: 6px; padding: 14px 16px; margin: 12px 0; background: var(--paper-2); }
+.period-card.verdict-confirmed, .period-card.verdict-confirmed_secondary { border-left-color: var(--ok); }
+.period-card.verdict-contradicted, .period-card.verdict-misidentified, .period-card.verdict-not_seen { border-left-color: var(--fail); }
+.period-card .period-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.period-card h3 { margin: 0; font-size: 18px; }
+.period-card .period-verdict { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-2); }
+.period-card .period-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0; font-size: 14px; }
+.period-card .period-facts dt { color: var(--muted); }
+.period-card .period-facts dd { margin: 0; font-family: var(--mono); font-size: 13px; }
+.periods .error { color: var(--fail); }

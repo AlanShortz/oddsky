@@ -810,6 +810,63 @@ class Toolbox:
             r["source_id"] = str(r["source_id"])      # 19 digits: a JSON number would be rounded
         return {"hunt": "H-0028", "events_in_catalogue": total, "matched": int(len(df)), "returned": len(rows), "events": rows, **meta}
 
+    def period_audit(self, name: str | None = None, ra: float | None = None, dec: float | None = None,
+                     radius_arcsec: float = 10.0, verdict: str | None = None, family: str | None = None,
+                     limit: int = 25) -> dict:
+        """Hunt H-0029: Gaia DR4's verdict on the period that AAVSO's Variable Star Index (VSX) gives for a star.
+        Every VSX entry with a period (4.8 million) was matched to its Gaia DR4 source and tested against Gaia's
+        66 months of space photometry (2014-07 to 2020-01). Verdicts: CONFIRMED (DR4 sees the period; `period_dr4`
+        is DR4's value with its error), CONFIRMED_SECONDARY (seen beside a stronger DR4 period), CONTRADICTED (DR4 has
+        a strong period of its own, `period_proposed`, and nothing at the catalogued one; `daily_alias` = j when the
+        two differ by j cycles per day, the classic ground-based alias), MISIDENTIFIED (the catalogued period is on a
+        DR4 neighbour within 5 arcsec, `neigh_source_id`: VSX points at the wrong star), NOT_SEEN (a large catalogued
+        amplitude, and no variation at all), ALIAS / INSTRUMENTAL (disagreements explained by Gaia's own sampling),
+        INCONCLUSIVE, UNTESTABLE. Look up by VSX name (e.g. "LINEAR 7526955", spacing and case ignored) or by cone
+        (ra, dec in degrees, radius_arcsec); or list entries by verdict and family (the survey that named the star:
+        ogle, ztf, asassn, catalina, asas, kepler, linear, gaia_dr3, other, ...). Only coherent types (eclipsing
+        binaries, RR Lyrae, Cepheids, delta Scuti, ...) are ever reported as contradicted; spotted rotators and
+        semi-regulars need not keep a period for 66 months. Read `method` (the measured error rates of the test
+        itself) and `caveats` before quoting a verdict. Not a case tool: needs no case. Open mode only."""
+        self._open_only()
+        import json
+        from importlib import resources
+
+        import pyarrow.parquet as pq
+
+        base = resources.files("oddsky") / "catalogues"
+        meta = json.loads((base / "h0029_period_audit.json").read_text())
+        path, scope = _h0029_table(base)
+        total = pq.ParquetFile(path).metadata.num_rows
+        filters = []
+        if name:
+            filters.append(("name_key", "=", "".join(name.split()).upper()))
+        if ra is not None and dec is not None:
+            r = radius_arcsec / 3600
+            filters += [("dec", ">=", dec - r), ("dec", "<=", dec + r)]
+        if verdict:
+            filters.append(("verdict", "=", verdict.upper()))
+        if family:
+            filters.append(("family", "=", family.lower()))
+        df = pq.read_table(path, filters=filters or None).to_pandas()
+        if ra is not None and dec is not None and len(df):
+            sep = np.degrees(np.arccos(np.clip(
+                np.sin(np.radians(dec)) * np.sin(np.radians(df.dec)) + np.cos(np.radians(dec)) * np.cos(np.radians(df.dec))
+                * np.cos(np.radians(df.ra - ra)), -1, 1))) * 3600
+            df = df.assign(sep_arcsec=sep.round(2))[sep <= radius_arcsec].sort_values("sep_arcsec")
+        df = df.drop(columns=["name_key"], errors="ignore")
+        rows = json.loads(df.head(int(limit)).to_json(orient="records", double_precision=8))
+        for row in rows:
+            if row.get("source_id") is not None:
+                row["source_id"] = str(row["source_id"])      # 19 digits: a JSON number would be rounded
+            nb = row.get("neigh_source_id")
+            row["neigh_source_id"] = str(nb) if nb not in (None, -1, "-1") else None
+        out = {"hunt": "H-0029", "table": scope, "entries_in_table": total, "matched": int(len(df)),
+               "returned": len(rows), "entries": rows, **meta}
+        if not len(df) and scope == "corrections":
+            out["note"] = ("Not in the corrections table (coherent entries that DR4 contradicts, misidentifies or does not "
+                           "see). Every other entry is in the full table: " + meta.get("full_table_url", "see the hunt page"))
+        return out
+
     def _open_only(self):
         if self.mode != "open":
             raise PermissionError("not available in blind mode")
@@ -845,13 +902,44 @@ def evaluate(check: Check, frame: Callable[[str], pd.DataFrame]):
 OPEN_TOOLS = ["list_cases", "list_classes", "case_overview", "get_lightcurve", "describe_series", "compare_windows",
               "observer_agreement", "eclipse_period", "fold", "lens_fit", "periodogram", "sector_replication", "replication_check", "find_excursions", "cross_band", "wise_color", "ir_excess", "neighbors",
               "skeptic_report", "add_claim", "retract_claim", "add_hypothesis", "update_hypothesis", "register_prediction", "check_prediction",
-              "open_case", "literature", "prior_art", "dark_events"]
+              "open_case", "literature", "prior_art", "dark_events", "period_audit"]
 NON_ASTRO = {"normal", "artifact_instrumental", "artifact_blend"}
 GATE_CONFIDENCE = 0.2
 PERIODIC_CLASSES = {"rotation_spots", "pulsation"}
 REPLICATION_BUDGET = 3
 TESS_RANGE = (0.2, 13.0)
 REP_FAP, REP_TOL = 1e-6, 0.05
+
+
+H0029_FULL = "catalogues/h0029_period_audit.parquet"   # in ODDSKY_BUCKET when the hosted service has one
+_H0029: dict = {}
+
+
+def _h0029_table(base) -> tuple[str, str]:
+    """Path and scope of H-0029's per-entry table: the full one (every judged VSX entry) where the hosted service's
+    bucket has it, or a local copy named by ODDSKY_H0029_TABLE; otherwise the packaged corrections table. The file is
+    queried with filters, never loaded whole (it is sorted by dec, so a cone reads a few row groups)."""
+    if "path" not in _H0029:
+        import os
+
+        local = os.environ.get("ODDSKY_H0029_TABLE")
+        bucket = os.environ.get("ODDSKY_BUCKET")
+        path, scope = str(base / "h0029_corrections.parquet"), "corrections"
+        try:
+            if not local and bucket:
+                from google.cloud import storage
+
+                local = os.path.join(os.environ.get("ODDSKY_CACHE", "/tmp"), "h0029_period_audit.parquet")
+                if not os.path.exists(local):
+                    os.makedirs(os.path.dirname(local), exist_ok=True)
+                    storage.Client().bucket(bucket).blob(H0029_FULL).download_to_filename(local + ".part")
+                    os.replace(local + ".part", local)
+            if local and os.path.exists(local):
+                path, scope = local, "all"
+        except Exception:  # noqa: BLE001  (the packaged corrections still answer)
+            pass
+        _H0029.update(path=path, scope=scope)
+    return _H0029["path"], _H0029["scope"]
 
 
 def _period_matches(p: float, q: float, tol: float = REP_TOL) -> bool:
@@ -920,7 +1008,8 @@ def _held_out_note(store: CaseStore) -> dict | None:
     return {"TESS": f"{n} later sectors held out as confirmation data; test a period with replication_check "
                     f"(budget {REPLICATION_BUDGET} per case)"}
 
-BLIND_TOOLS = [t for t in OPEN_TOOLS if t not in ("check_prediction", "open_case", "literature", "prior_art", "dark_events")]
+BLIND_TOOLS = [t for t in OPEN_TOOLS if t not in ("check_prediction", "open_case", "literature", "prior_art", "dark_events",
+                                                  "period_audit")]
 
 
 def available(mode: str) -> list[str]:

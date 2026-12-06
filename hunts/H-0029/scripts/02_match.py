@@ -85,7 +85,16 @@ def mid_mag(v: pd.DataFrame) -> pd.Series:
 
 
 def main(pairs_dir: str, vsx_path: str, out_path: str) -> None:
-    pairs = pd.concat([pd.read_parquet(p) for p in sorted(Path(pairs_dir).glob("region=*.parquet"))], ignore_index=True)
+    cols = ["OID", "source_id", "sep_arcsec", "phot_g_mean_mag", "bp_rp", "ruwe", "ipd_frac_multi_peak", "phot_g_n_obs",
+            "phot_variable_flag", "phot_variable_score", "phot_variable_best_class", "region"]
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    tables = [pq.read_table(p, columns=cols) for p in sorted(Path(pairs_dir).glob("region=*.parquet"))]
+    tables = [t.cast(pa.schema([f if f.name != "region" else pa.field("region", pa.string()) for f in t.schema]))
+              for t in tables]
+    pairs = pa.concat_tables(tables).to_pandas(strings_to_categorical=True)
+    del tables
     pairs = pairs.drop_duplicates(["OID", "source_id"])
     v = pd.read_parquet(vsx_path)
     v = v[(v["l_Period"] == "") & v["Period"].gt(0)].copy()

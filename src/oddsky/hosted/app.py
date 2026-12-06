@@ -543,6 +543,23 @@ def _routes(mcp: MCPServer) -> None:
     async def docket_(request):
         return _json(sky.docket())
 
+    @r("/api/period", methods=["GET"])
+    @_api
+    async def period(request):
+        """Hunt H-0029 for people: Gaia DR4's verdict on a VSX period. ?name=, or ?ra=&dec=[&radius=] (arcsec, at
+        most 120), or ?verdict=&family= for a list. The same answer as the period_audit tool."""
+        import anyio
+
+        q = request.query_params
+        fnum = (lambda k: float(q[k]) if q.get(k) not in (None, "") else None)
+        ra, dec = fnum("ra"), fnum("dec")
+        args = dict(name=(q.get("name") or "").strip()[:80] or None, ra=ra, dec=dec,
+                    radius_arcsec=min(120.0, fnum("radius") or 10.0), verdict=q.get("verdict") or None,
+                    family=q.get("family") or None, limit=min(200, int(q.get("limit", 25))))
+        if not (args["name"] or (ra is not None and dec is not None) or args["verdict"] or args["family"]):
+            return _json({"error": "give name, or ra and dec, or verdict / family"}, 400)
+        return _json(await anyio.to_thread.run_sync(lambda: Toolbox(mode="open").period_audit(**args)))
+
     @r("/api/admin/genesis", methods=["POST"])
     @_api
     async def genesis(request):

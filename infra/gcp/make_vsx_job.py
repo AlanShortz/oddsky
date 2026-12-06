@@ -13,7 +13,7 @@ name, script, regions, n, parallelism, code = sys.argv[1:7]
 extra = " ".join(a for a in sys.argv[8:])
 root = "/mnt/disks/oddsky"
 cmd = ("set -euo pipefail; PIP_DISABLE_PIP_VERSION_CHECK=1 pip install -q --root-user-action=ignore --no-cache-dir "
-       "numpy==2.* pandas==2.* pyarrow==21.* scipy==1.* astropy==7.* nifty-ls==1.* && "
+       "numpy==2.* pandas==2.* pyarrow==21.* scipy==1.* astropy==7.* nifty-ls==1.* && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && "
        f"python -u {root}/code/{code}/{script} --regions-file {root}/code/{regions} --code-version {code} "
        + extra.replace("{root}", root)).strip()
 job = {

@@ -115,7 +115,10 @@ def run(task: str, args) -> None:
         print(f"{tag}: done already", flush=True)
         return
     t0 = time.time()
-    m = pd.read_parquet(args.matches, filters=[("region", "=", region)])
+    mp = Path(args.matches)
+    # a directory holds one file per region (matches/region=R.parquet); a file is filtered by region
+    m = pd.read_parquet(mp / f"region={region}.parquet") if mp.is_dir() else \
+        pd.read_parquet(mp, filters=[("region", "=", region)])
     m = m[(m["OID"].to_numpy() % nshards) == shard]
     lc_path = Path(args.extract) / "lightcurves" / f"region={region}.parquet"
     cols = ["source_id", "g_obs_time", "g_flux", "g_flux_error"]

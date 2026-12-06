@@ -21,3 +21,8 @@
 !/hunts/H-0028/work/catalogue.csv
 !/hunts/H-0028/work/gaia_only_untested.csv
 !/hunts/H-0028/work/rate.json
+# H-0029 publishes its corrections and method checks through the site
+!/hunts/H-0029/work/corrections.csv
+!/hunts/H-0029/work/method.json
+!/hunts/H-0029/work/summary.json
+!/hunts/H-0029/work/verdicts_by_family_coherent.csv

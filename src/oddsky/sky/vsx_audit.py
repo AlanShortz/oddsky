@@ -171,7 +171,7 @@ def search(t: np.ndarray, y: np.ndarray, e: np.ndarray, fmax: float) -> tuple[fl
     try:   # the same periodogram as astropy's, 20 times faster (checked on the pilot: powers agree to 1e-8)
         import nifty_ls
 
-        power = nifty_ls.lombscargle(t, y, e, fmin=freq[0], fmax=freq[-1], Nf=len(freq)).power
+        power = nifty_ls.lombscargle(t, y, e, fmin=freq[0], fmax=freq[-1], Nf=len(freq), nthreads=1).power
     except ImportError:
         from astropy.timeseries import LombScargle
 
