@@ -44,6 +44,12 @@ claude mcp add oddsky -- uv run --directory /path/to/oddsky oddsky mcp
 Then ask: *"Open Oddsky case OS-0001. Run the skeptic first, then try to break the leading
 hypothesis. Tag every claim honestly."*
 
+Oddsky is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.AlanShortz/oddsky)
+and on [Glama](https://glama.ai/mcp/servers/AlanShortz/oddsky), where you can browse its tools and try the server in
+the browser with the MCP Inspector before installing anything.
+
+[![oddsky MCP server](https://glama.ai/mcp/servers/AlanShortz/oddsky/badges/card.svg)](https://glama.ai/mcp/servers/AlanShortz/oddsky)
+
 ## The first case: the star that glowed before it dimmed
 
 [ASASSN-21qj](cases/OS-0001) is a Sun-like star 1,850 light-years away. NEOWISE shows its infrared
