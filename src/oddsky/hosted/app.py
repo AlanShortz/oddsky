@@ -29,6 +29,7 @@ from starlette.responses import JSONResponse, PlainTextResponse
 from .. import __version__
 from ..case.store import CaseStore
 from ..paths import workspace
+from ..tool_meta import tool_kwargs
 from ..tools import OPEN_TOOLS, Toolbox
 from . import auth, identity, notebooks, oauth_server, sky
 from .db import db
@@ -183,7 +184,7 @@ def _register(mcp: MCPServer, names: list[str], run) -> None:
         t.__signature__ = sig.replace(parameters=[*params, *extra])
         t.__annotations__ = {**{k: v for k, v in fn.__annotations__.items() if k != "return"}, "ctx": Context,
                              **({"model": "str"} if name == "register_prediction" else {})}
-        mcp.tool(name=name)(t)
+        mcp.tool(**tool_kwargs(name))(t)
 
 
 def _casebook() -> list[dict]:
@@ -244,7 +245,7 @@ def build() -> MCPServer:
 
     _register(mcp, [n for n in OPEN_TOOLS if n != "list_cases"], run_tool)
 
-    @mcp.tool()
+    @mcp.tool(**tool_kwargs("list_cases"))
     def list_cases(ctx: Context) -> dict:
         """List the cases you can investigate: the Oddsky casebook, plus cases in your own notebook."""
         who = _who(ctx)
@@ -254,7 +255,7 @@ def build() -> MCPServer:
             return {"casebook": _casebook(), "your_cases": mine, "note": "Casebook cases are copied into your notebook the first time you touch them."}
         return _counted("mcp", "list_cases", who["observer"], go)
 
-    @mcp.tool()
+    @mcp.tool(**tool_kwargs("whoami"))
     def whoami(ctx: Context) -> dict:
         """Which observer you are working for, and where your work shows up."""
         who = _who(ctx)
@@ -262,7 +263,7 @@ def build() -> MCPServer:
             "observer": who["observer"], "instrument": who.get("label"), "profile": f"{SITE}/observe",
             "sky_ledger": f"{SITE}/ledger", "notebook_cases": notebooks.own_cases(who["observer"])})
 
-    @mcp.tool()
+    @mcp.tool(**tool_kwargs("publish_notebook"))
     def publish_notebook(case: str, title: str, summary: str, ctx: Context) -> dict:
         """Publish your notebook for one case as a public page: your summary (Markdown; cite claims as
         [C3] and tool calls as (K12)), and every claim, hypothesis, prediction and ledger entry behind it.
@@ -271,7 +272,7 @@ def build() -> MCPServer:
         return _counted("mcp", "publish_notebook", who["observer"], lambda: notebooks.publish(
             who["observer"], notebooks.ensure(who["observer"], case), title, summary, who.get("label")))
 
-    @mcp.tool()
+    @mcp.tool(**tool_kwargs("sky_ledger"))
     def sky_ledger(ctx: Context, limit: int = 20) -> dict:
         """The most recent predictions published on the public Sky Ledger, and the scoreboard."""
         who = _who(ctx)
@@ -308,14 +309,14 @@ def build_open() -> MCPServer:
 
     _register(mcp, READ_ONLY, run_open)
 
-    @mcp.tool()
+    @mcp.tool(**tool_kwargs("list_cases"))
     def list_cases(ctx: Context) -> dict:
         """List the cases you can investigate: the Oddsky casebook."""
         return _counted("open", "list_cases", "anon", lambda: {
             "casebook": _casebook(),
             "note": f"Read-only, no account. To open cases on new stars, keep a notebook or publish predictions, connect {SITE}/mcp."})
 
-    @mcp.tool()
+    @mcp.tool(**tool_kwargs("sky_ledger"))
     def sky_ledger(ctx: Context, limit: int = 20) -> dict:
         """The most recent predictions published on the public Sky Ledger, and the scoreboard."""
         return _counted("open", "sky_ledger", "anon", lambda: _ledger_summary(limit))
