@@ -1,7 +1,8 @@
 id: OS-0014
 title: The star that vanished for three months
 hook: In spring 2017 a G dwarf 420 parsecs away disappeared, more than 99% of its light gone for nearly
-  two months and dimmed for about 95 days. Afterwards it began to glow in the infrared. Nobody noticed.
+  two months and dimmed for about 95 days. Afterwards it began to glow in the infrared. No paper or alert
+  described it; Gaia DR4 has flagged it as variable since 2 December 2026.
 status: anomaly
 target:
   name: Gaia DR3 6733428488637673984
