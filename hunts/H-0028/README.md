@@ -43,7 +43,7 @@ light for weeks from September 2019.
 2. **Four confirmed events that no catalogue explains.** One is OS-0014, which the search was built around; the
    other three are new case files, each with a dated prediction:
    - [OS-0041](../../cases/OS-0041), **Gaia DR4 1833311158287283584**: a distant A-type star, steady to a few per
-     cent in 85 transits, that vanished from Gaia's scans in February 2017, was at 2.7% of normal on 1 July 2017,
+     cent in 85 transits, that vanished from Gaia's scans in March 2017, was at 2.7% of normal on 1 July 2017,
      climbed back slowly (56%, 65%) and was normal by March 2018. ATLAS saw the same in both filters. No infrared
      excess. Nothing in SIMBAD, VSX, the Gaia alerts or ADS: apparently unreported. It was found before ZTF began.
    - [OS-0038](../../cases/OS-0038), **Josh's star**: recovered without its position being given. Gaia has it at
@@ -58,9 +58,10 @@ light for weeks from September 2019.
 4. **Events significant in Gaia alone that no second survey could test** (`work/gaia_only_untested.csv`): mostly
    before ZTF or in the far south. Among such events that could be tested, about five in six were confirmed
    (RESULTS.md section 2).
-5. **A first rate** (RESULTS.md section 5): for stars brighter than G = 17, closed dark events of roughly 150 to 800
-   days happen at about 6 × 10⁻⁸ per star per year (90% interval 4 to 10 × 10⁻⁸), nearly all on known kinds of
-   variable star. For events no catalogue explains the count is one (OS-0041): 5 × 10⁻⁹ per star per year, and below
+5. **A first rate** (RESULTS.md section 5): for stars brighter than G = 17, closed dark events significant in Gaia
+   alone happen at about 6 × 10⁻⁸ per star per year (90% interval 4 to 10 × 10⁻⁸) if events of 50 to 800 days are
+   equally common per logarithmic step; the search barely sees the 50- and 100-day ones, so counting only 200 to
+   800 days gives 3.9 × 10⁻⁸. Nearly all are on known kinds of variable star. For events no catalogue explains the count is one (OS-0041): 5 × 10⁻⁹ per star per year, and below
    2.5 × 10⁻⁸ at 90%. The estimator is not the one registered; how it differs is stated beside the numbers.
 
 ## What went against us
@@ -119,7 +120,9 @@ These are results, and they carry the same weight as the list.
   quiet time, excluded by design); AM Her and V794 Aql vary so much that their dark transits count as "quiet" (the
   loose quiet rule the critics found); RW Aur, AA Tau and KR Aur never fell below a quarter of the brightness Gaia
   saw, because Gaia's normal level for a star that spends years low is the low state; V409 Tau, RY Sgr and VY Scl
-  were dark at one Gaia visit only.
+  were dark at one Gaia visit only. ES Aql had a dark block (0.8% of normal) that was not a candidate (its quiet
+  transits before the event were too few), and UW Cen's one candidate did not overlap the outside run. Against the
+  injections, 4 of 8 recovered in those cells is low (6.8 expected): real stars are harder than injected ones.
 - **ATLAS** answered for the last 21 events of the OS-0014 kind (above).
 
 ## Not done

@@ -1,0 +1,2 @@
+source_id,ra,dec,phot_g_mean_mag,bp_rp,parallax,parallax_error,ruwe,teff,distance_gspphot,phot_variable_flag
+1833311158287283584,300.7043190020826,23.4850530150348,15.976887,1.2478647,0.2809867189853139,0.03756889,1.4096478,8371.493,2985.8638,VARIABLE

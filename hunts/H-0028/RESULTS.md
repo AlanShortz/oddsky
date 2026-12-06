@@ -150,7 +150,7 @@ Null row (30% of the light remaining, which must not be found): found in 1.0% of
 
 ## 5. The rate (`work/rate.json`, `work/rate_cells.csv`)
 
-Closed dark events significant in Gaia alone, whole sky, July 2014 to January 2020. Events the outside surveys could not judge count as 0.838 of an event, the share confirmed among those judged (31 of 37). The efficiency is close to zero below about 100 days, so this is the rate of events of roughly 150 to 800 days.
+Closed dark events significant in Gaia alone, whole sky, July 2014 to January 2020. Events the outside surveys could not judge count as 0.838 of an event, the share confirmed among those judged (31 of 37). Durations of 50 to 800 days are weighted equally per logarithmic step; the efficiency is close to zero at 50 and 100 days, so events there are assumed, not counted. The same events over the 200-800-day steps alone give a rate about 1.6 times lower (see docs/papers/rnaas_h0028).
 
 | stars | kind | events | weighted | per star per year | 90% interval |
 |---|---|---|---|---|---|

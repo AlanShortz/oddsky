@@ -1,0 +1,216 @@
+{
+ "selection": "(depth <= 0.10), closed, tier M or X event that passes the in-search checks, on a star without a variable baseline, whose first deep transit is after MJD 58194 (ZTF's start), at declination above -31 degrees, and that ZTF confirmed.",
+ "sample_stars_with_trials": 4115352,
+ "searched_stars_by_mag": {
+  ">19": 1075763200,
+  "18-19": 268714000,
+  "17-18": 145411600,
+  "15-17": 119607600,
+  "<15": 36628800
+ },
+ "ztf_coverage": {
+  "<15": {
+   "planted": 21,
+   "judged": 11,
+   "wrongly_confirmed": 0
+  },
+  "15-17": {
+   "planted": 51,
+   "judged": 27,
+   "wrongly_confirmed": 0
+  },
+  "17-18": {
+   "planted": 24,
+   "judged": 12,
+   "wrongly_confirmed": 0
+  },
+  "18-19": {
+   "planted": 14,
+   "judged": 10,
+   "wrongly_confirmed": 0
+  },
+  ">19": {
+   "planted": 1,
+   "judged": 0,
+   "wrongly_confirmed": 0
+  }
+ },
+ "events_in_sample": [
+  {
+   "source_id": "1949023968145705344",
+   "gmag": 16.35,
+   "cls": "cataclysmic variable",
+   "mjd_first": 58416.6,
+   "duration_min_d": 424.1
+  }
+ ],
+ "rates": {
+  "G < 17": {
+   "stars": 156236400,
+   "mean_exposure_star_years": 19527035.909178883,
+   "all classes": {
+    "n": 1,
+    "exposure_star_years": 19527035.909178883,
+    "rate_per_star_year": 5.121104937027026e-08,
+    "lo90": 2.6267834312446567e-09,
+    "hi90": 2.4293828005717317e-07
+   },
+   "unexplained": {
+    "n": 0,
+    "exposure_star_years": 19527035.909178883,
+    "rate_per_star_year": 0.0,
+    "lo90": 0.0,
+    "hi90": 1.1791779887656642e-07
+   },
+   "cataclysmic variable": {
+    "n": 1,
+    "exposure_star_years": 19527035.909178883,
+    "rate_per_star_year": 5.121104937027026e-08,
+    "lo90": 2.6267834312446567e-09,
+    "hi90": 2.4293828005717317e-07
+   }
+  },
+  "G 17 to 18": {
+   "stars": 145411600,
+   "mean_exposure_star_years": 8232342.7257917505,
+   "all classes": {
+    "n": 0,
+    "exposure_star_years": 8232342.7257917505,
+    "rate_per_star_year": 0.0,
+    "lo90": 0.0,
+    "hi90": 2.7969985819226124e-07
+   },
+   "unexplained": {
+    "n": 0,
+    "exposure_star_years": 8232342.7257917505,
+    "rate_per_star_year": 0.0,
+    "lo90": 0.0,
+    "hi90": 2.7969985819226124e-07
+   }
+  },
+  "G < 18": {
+   "stars": 301648000,
+   "mean_exposure_star_years": 27759378.634970628,
+   "all classes": {
+    "n": 1,
+    "exposure_star_years": 27759378.634970628,
+    "rate_per_star_year": 3.602386109393036e-08,
+    "lo90": 1.847782512067198e-09,
+    "hi90": 1.7089231645892698e-07
+   },
+   "unexplained": {
+    "n": 0,
+    "exposure_star_years": 27759378.634970628,
+    "rate_per_star_year": 0.0,
+    "lo90": 0.0,
+    "hi90": 8.294800554697223e-08
+   },
+   "cataclysmic variable": {
+    "n": 1,
+    "exposure_star_years": 27759378.634970628,
+    "rate_per_star_year": 3.602386109393036e-08,
+    "lo90": 1.847782512067198e-09,
+    "hi90": 1.7089231645892698e-07
+   }
+  }
+ },
+ "gaia_significant": {
+  "what": "Closed dark events significant in Gaia alone (amendments A4, A9, A10), whole sky, July 2014 to January 2020. Confirmed events count 1; events no outside survey could judge count as the share confirmed among those judged.",
+  "judged_outside": {
+   "confirmed": 31,
+   "refuted": 6,
+   "purity": 0.838
+  },
+  "rates": {
+   "G < 17": {
+    "stars": 156236400,
+    "efficiency_by_duration": {
+     "50": 0.0002,
+     "100": 0.0299,
+     "200": 0.2889,
+     "400": 0.4082,
+     "800": 0.1896
+    },
+    "mean_exposure_star_years": 189381236.41916162,
+    "events_confirmed": 6,
+    "events_untested": 7,
+    "all classes": {
+     "n_events": 13,
+     "n_weighted": 11.86,
+     "rate_per_star_year": 6.265068857510311e-08,
+     "lo90": 3.705825960175685e-08,
+     "hi90": 9.960769880427276e-08
+    },
+    "unexplained": {
+     "n_events": 1,
+     "n_weighted": 1.0,
+     "rate_per_star_year": 5.280354162366319e-09,
+     "lo90": 2.708467605207834e-10,
+     "hi90": 2.5049284755385577e-08
+    },
+    "R CrB or DY Per": {
+     "n_events": 4,
+     "n_weighted": 3.51,
+     "rate_per_star_year": 1.855259570561139e-08,
+     "lo90": 6.3371882050096866e-09,
+     "hi90": 4.24553844462071e-08
+    },
+    "cataclysmic variable": {
+     "n_events": 5,
+     "n_weighted": 4.68,
+     "rate_per_star_year": 2.4689223515929004e-08,
+     "lo90": 9.728292609126545e-09,
+     "hi90": 5.191173373853681e-08
+    },
+    "main-sequence dipper, published (Tzanidakis et al. 2025)": {
+     "n_events": 1,
+     "n_weighted": 1.0,
+     "rate_per_star_year": 5.280354162366319e-09,
+     "lo90": 2.708467605207834e-10,
+     "hi90": 2.5049284755385577e-08
+    },
+    "young star": {
+     "n_events": 2,
+     "n_weighted": 1.68,
+     "rate_per_star_year": 8.848161028830048e-09,
+     "lo90": 1.5721479350550365e-09,
+     "hi90": 2.7853097885302252e-08
+    }
+   },
+   "G 17 to 19": {
+    "stars": 414125600,
+    "efficiency_by_duration": {
+     "50": 0.0,
+     "100": 0.0059,
+     "200": 0.0805,
+     "400": 0.1408,
+     "800": 0.1089
+    },
+    "mean_exposure_star_years": 189169277.33267325,
+    "events_confirmed": 2,
+    "events_untested": 0,
+    "all classes": {
+     "n_events": 2,
+     "n_weighted": 2.0,
+     "rate_per_star_year": 1.0572541314321344e-08,
+     "lo90": 1.8785371266906247e-09,
+     "hi90": 3.32812690868412e-08
+    },
+    "unexplained": {
+     "n_events": 0,
+     "n_weighted": 0.0,
+     "rate_per_star_year": 0.0,
+     "lo90": 0.0,
+     "hi90": 1.0198235902540811e-08
+    },
+    "cataclysmic variable": {
+     "n_events": 2,
+     "n_weighted": 2.0,
+     "rate_per_star_year": 1.0572541314321344e-08,
+     "lo90": 1.8785371266906247e-09,
+     "hi90": 3.32812690868412e-08
+    }
+   }
+  }
+ }
+}
