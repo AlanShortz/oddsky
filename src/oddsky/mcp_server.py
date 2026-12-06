@@ -16,6 +16,7 @@ from pathlib import Path
 from mcp.server import MCPServer
 
 from . import __version__
+from .tool_meta import tool_kwargs
 from .tools import Toolbox, available
 
 INSTRUCTIONS = """Oddsky gives you real telescope data on strange stars and tools to analyse it.
@@ -43,7 +44,7 @@ def build(mode: str = "open", blind_root: Path | None = None, author: str | None
         def wrapper(*a, _fn=fn, **kw):
             return _fn(*a, **kw)
 
-        mcp.tool(name=name)(wrapper)
+        mcp.tool(**tool_kwargs(name))(wrapper)
     return mcp
 
 
