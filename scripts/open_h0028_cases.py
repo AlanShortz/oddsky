@@ -41,7 +41,7 @@ TARGETS = [
               "eclipsing binary and VSX an uncertain R CrB star. For Oddsky it is an unplanned third control."),
     dict(gaia="1833311158287283584", atlas="1833311158287283584_2737.955.txt",
          title="An A-type star in Vulpecula lost 97% of its light for four to seven months in 2017 and came back: apparently unreported",
-         hook="Hunt H-0028: steady to a few per cent in 85 Gaia DR4 transits, missing from Gaia's scans from February 2017, at "
+         hook="Hunt H-0028: steady to a few per cent in 85 Gaia DR4 transits, missing from Gaia's scans from March 2017, at "
               "2.7% of normal on 1 July 2017, then a slow climb (56%, 65%) to normal by March 2018. ATLAS saw the same in both of its "
               "filters. No infrared excess; nothing in SIMBAD, VSX, the Gaia alerts or ADS. The critic's reading: one passage of "
               "something large and dusty in front of a distant A or F star."),

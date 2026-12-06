@@ -126,7 +126,9 @@ def main() -> None:
           f"count as {rate['gaia_significant']['judged_outside']['purity']} of an event, the share confirmed among those judged "
           f"({rate['gaia_significant']['judged_outside']['confirmed']} of "
           f"{rate['gaia_significant']['judged_outside']['confirmed'] + rate['gaia_significant']['judged_outside']['refuted']}). "
-          "The efficiency is close to zero below about 100 days, so this is the rate of events of roughly 150 to 800 days.", ""]
+          "Durations of 50 to 800 days are weighted equally per logarithmic step; the efficiency is close to zero at 50 and "
+          "100 days, so events there are assumed, not counted. The same events over the 200-800-day steps alone give a rate "
+          "about 1.6 times lower (see docs/papers/rnaas_h0028).", ""]
     rows = []
     for name, r in rate["gaia_significant"]["rates"].items():
         for k, v in r.items():

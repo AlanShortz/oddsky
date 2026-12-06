@@ -1,0 +1,18 @@
+{
+ "catalogue": {
+  "pass": 33,
+  "fail": 3
+ },
+ "close_pair": {
+  "pass": 12,
+  "fail": 6
+ },
+ "gaia_only": {
+  "pass": 21,
+  "fail": 4
+ },
+ "refuted": {
+  "fail": 4,
+  "pass": 2
+ }
+}

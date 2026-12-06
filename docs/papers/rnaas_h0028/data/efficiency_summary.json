@@ -1,0 +1,113 @@
+{
+ "run": "sky",
+ "trials": 8230704,
+ "stars": 4115352,
+ "reference_event": {
+  "residual": 0.03,
+  "duration": 100,
+  "trials": 235370,
+  "found": 0.07521774227811531,
+  "found_after_checks": 0.008344308960360284,
+  "found_weak": 0.06822874622934104,
+  "weak_by_mag": {
+   "<13": 0.5851,
+   "13-15": 0.577,
+   "15-17": 0.4891,
+   "17-18": 0.106,
+   "18-19": 0.0405,
+   "19-20": 0.0131,
+   ">20": 0.0
+  },
+  "by_mag": {
+   "<13": {
+    "trials": 1063,
+    "found_after_checks": 0.03951081843838194
+   },
+   "13-15": {
+    "trials": 4182,
+    "found_after_checks": 0.04591104734576758
+   },
+   "15-17": {
+    "trials": 17131,
+    "found_after_checks": 0.04313817056797618
+   },
+   "17-18": {
+    "trials": 20738,
+    "found_after_checks": 0.01919182177644903
+   },
+   "18-19": {
+    "trials": 38530,
+    "found_after_checks": 0.009447184012457826
+   },
+   "19-20": {
+    "trials": 67786,
+    "found_after_checks": 0.0033635263918803293
+   },
+   ">20": {
+    "trials": 85940,
+    "found_after_checks": 1.1636025133814289e-05
+   }
+  },
+  "bright_high_latitude": {
+   "trials": 6523,
+   "found_after_checks": 0.03541315345699832
+  }
+ },
+ "null_row": {
+  "trials": 1646431,
+  "found": 0.010178987154639338,
+  "worst_mag_cell": 0.0277406360543642,
+  "f7_failed": true
+ },
+ "lost_to_checks": {
+  "k1": 26,
+  "k2": 9,
+  "k3": 3870,
+  "k4": 112112,
+  "k10": 52362
+ },
+ "lost_to_shuffle": 96578,
+ "found_by_tier": {
+  "M": 367078,
+  "H": 140389,
+  "X": 56669
+ },
+ "reference_by_mag_and_tier": {
+  "<13|M": 42,
+  "13-15|M": 191,
+  "13-15|X": 1,
+  "15-17|H": 3,
+  "15-17|M": 713,
+  "15-17|X": 23,
+  "17-18|H": 95,
+  "17-18|M": 179,
+  "17-18|X": 124,
+  "18-19|H": 255,
+  "18-19|M": 13,
+  "18-19|X": 96,
+  "19-20|H": 203,
+  "19-20|M": 1,
+  "19-20|X": 24,
+  ">20|X": 1
+ },
+ "recovered": 923133,
+ "tiers": {
+  "M": 630519,
+  "H": 213809,
+  "X": 78805
+ },
+ "all_transits_deleted_share": 0.2808600576572794,
+ "depth_class_migration": {
+  "injected dark": {
+   "dark": 339204,
+   "deep": 134803,
+   "shallow": 93249
+  },
+  "injected deep": {
+   "dark": 17,
+   "deep": 325177,
+   "shallow": 13924
+  }
+ },
+ "min_trials_per_cell": 200
+}
