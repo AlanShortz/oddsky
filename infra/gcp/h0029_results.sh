@@ -14,6 +14,8 @@ else
   python -u hunts/H-0029/scripts/04_collect.py $R/runs/h0029/audit $R/code/h0029a/matches /tmp/collected
   cp /tmp/collected/*.parquet $R/runs/h0029/results/collected/
 fi
+# the ZTF replies of an earlier run are reused, so a rerun referees the same light curves
+[ -d $R/runs/h0029/results/work/ztf_referee.cache ] && cp -r $R/runs/h0029/results/work/ztf_referee.cache hunts/H-0029/work/
 python -u hunts/H-0029/scripts/05_ztf.py /tmp/collected/verdicts.parquet $R/code/h0029a/vsx_periodic.parquet hunts/H-0029/work/ztf_referee.csv
 python -u hunts/H-0029/scripts/06_results.py /tmp/collected $R/code/h0029a/vsx_periodic.parquet hunts/H-0029/work/ztf_referee.csv /tmp/h0029_period_audit.parquet
 OUT=$R/runs/h0029/results

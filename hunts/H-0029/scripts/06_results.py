@@ -155,8 +155,15 @@ def main(collected: str, vsx_path: str, ztf_csv: str, full_out: str | None = Non
     corr = corr.rename(columns={"RAJ2000": "ra", "DEJ2000": "dec", "period": "period_vsx", "phot_g_mean_mag": "G",
                                 "phot_variable_best_class": "dr4_class"})
     corr["vsx_url"] = "https://www.aavso.org/vsx/index.php?view=detail.top&oid=" + corr["OID"].astype(str)
+    # the ZTF referee could only check stars it does not saturate on; brighter than G = 12 the verdict is unrefereed
+    corr["refereed_range"] = (corr["G"] >= 12) & (corr["dec"] > -28)
     corr = corr.sort_values(["verdict", "family", "Name"])
     corr.to_csv(WORK / "corrections.csv", index=False, float_format="%.8g")
+    uc = corr[(corr["verdict"] == "CONTRADICTED") & ~corr["crowded"] & (corr["family"] != "gaia_dr3")]
+    fam_alias = uc.groupby("family").agg(contradicted=("OID", "size"), daily_alias=("daily_alias", lambda x: int((x != 0).sum())),
+                                         multiple=("multiple", lambda x: int((x > 0).sum())))
+    fam_alias["daily_alias_share"] = (fam_alias["daily_alias"] / fam_alias["contradicted"]).round(3)
+    fam_alias.sort_values("contradicted", ascending=False).to_csv(WORK / "contradictions_by_family_uncrowded.csv")
     alias = corr[(corr["verdict"] == "CONTRADICTED") & (corr["daily_alias"] != 0)]
     da = dict(contradicted=int((corr["verdict"] == "CONTRADICTED").sum()), daily_alias=int(len(alias)),
               by_j=alias["daily_alias"].value_counts().sort_index().to_dict(),
@@ -189,7 +196,10 @@ def main(collected: str, vsx_path: str, ztf_csv: str, full_out: str | None = Non
         not_seen_reclassified_A3=int(((v["verdict_prereg"] == "NOT_SEEN") & (v["verdict"] != "NOT_SEEN")).sum()),
         gaia_dr3_coherent=dict(entries=int((coh["family"] == "gaia_dr3").sum()),
                                verdicts=coh.query("family == 'gaia_dr3'")["verdict"].value_counts().to_dict()),
-        daily_alias=da, refined_periods=refined, corrections_rows=int(len(corr)))
+        daily_alias=da, refined_periods=refined, corrections_rows=int(len(corr)),
+        uncrowded_independent_contradictions=dict(total=int(len(uc)), daily_alias=int((uc["daily_alias"] != 0).sum()),
+                                                  multiple=int((uc["multiple"] > 0).sum()),
+                                                  brighter_than_G12=int((uc["G"] < 12).sum())))
     (WORK / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
 
     figure(by_family, ztf)
@@ -241,12 +251,21 @@ def write_results(s, m, by_family, by_class, by_type, by_g, da) -> None:
         "## 1. Headline: coherent types, not from Gaia DR3, uncrowded", "",
         "Uncrowded: no other Gaia DR4 source within 5 arcsec less than 4 mag fainter than the matched star "
         f"(amendment A3). Crowded entries ({s['coherent_independent_crowded']['entries']:,}) are in section 3b.", "",
-        f"{ci['entries']:,} entries. DR4 could judge {ci['judged']:,} (CONFIRMED, CONFIRMED_SECONDARY, CONTRADICTED, "
-        f"MISIDENTIFIED or NOT_SEEN). Confirmed: {ci['confirmed']:,} ({pct(ci['confirmed'], ci['judged'])}). "
+        f"{ci['entries']:,} entries. DR4 could judge {ci['judged']:,} (CONFIRMED, CONFIRMED_SECONDARY, IMPRECISE, "
+        f"CONTRADICTED, MISIDENTIFIED or NOT_SEEN). Confirmed: {ci['confirmed']:,} ({pct(ci['confirmed'], ci['judged'])}). "
         f"Contradicted: {ci['contradicted']:,}; misidentified (the period is on a neighbour): {ci['misidentified']:,}; "
         f"together {pct(ci['wrong'], ci['judged'])} of judged entries. Not seen at all: {ci['not_seen']:,}.", "",
-        f"Daily aliases: {da['daily_alias']:,} of {da['contradicted']:,} contradicted coherent entries (all families) differ "
-        f"from DR4 by a whole number of cycles per day ({da['by_j']}).", "",
+        f"Imprecise (DR4's period within 10/T of the catalogued one, outside its quoted precision): {ci['imprecise']:,}.", "",
+        f"Of the {s['uncrowded_independent_contradictions']['total']:,} contradictions in this headline set, "
+        f"{s['uncrowded_independent_contradictions']['daily_alias']:,} are daily aliases (the catalogued frequency is DR4's "
+        f"plus a whole number of cycles per day, the ground-based error Gaia cannot make) and "
+        f"{s['uncrowded_independent_contradictions']['multiple']:,} are whole multiples of DR4's period. "
+        f"{s['uncrowded_independent_contradictions']['brighter_than_G12']:,} are brighter than G = 12, where ZTF saturates "
+        "and could not referee them.", "",
+        md_table(pd.read_csv(WORK / "contradictions_by_family_uncrowded.csv", index_col=0)
+                 .assign(daily_alias_share=lambda d: d["daily_alias_share"] * 100), ["contradicted", "daily_alias", "multiple"]), "",
+        f"Daily aliases among all {da['contradicted']:,} contradicted coherent entries (every family, crowded or not), by "
+        f"cycles per day: {da['by_j']}.", "",
         "## 2. The method's own error rates (PREREGISTRATION.md section 6)", "",
         "- **Planted wrong periods** (coherent entries whose true period DR4 confirmed):",
         *[f"  - {k}: {p[k]['n_true_confirmed']:,} plants. Confirmed anyway: {p[k]['confirmed']:,} "
@@ -269,8 +288,9 @@ def write_results(s, m, by_family, by_class, by_type, by_g, da) -> None:
         "INCONCLUSIVE: their light curves have structured variation (R2 >= 0.25 at DR4's best period), so 'no "
         "variation at all' is not what DR4 shows. `verdict_prereg` in the full table keeps the original.", "",
         "## 4. By type class (all families)", "", md_table(by_class, cols), "",
-        "## 5. By VSX type (coherent, not Gaia DR3; types with at least 500 entries)", "", md_table(by_type, cols), "",
-        "## 6. By Gaia G (coherent, not Gaia DR3)", "", md_table(by_g, cols), "",
+        "## 5. By VSX type (coherent, not Gaia DR3, uncrowded; types with at least 500 entries)", "",
+        md_table(by_type[by_type["entries"] >= 500], cols), "",
+        "## 6. By Gaia G (coherent, not Gaia DR3, uncrowded)", "", md_table(by_g, cols), "",
         "## 7. Files", "",
         "- `work/corrections.csv`: every coherent entry DR4 contradicts, misidentifies or does not see, with the "
         "proposed period or source and a link to the VSX page.",
@@ -307,6 +327,9 @@ def package(corr: pd.DataFrame, s: dict, m: dict) -> None:
             "The family is the survey that named the star; the period may have been measured by another.",
             "A CONTRADICTED period is one DR4 does not see while it sees a strong other period. Multi-periodic stars and "
             "blends can do this; the neighbour test catches blends only within 5 arcsec.",
+            "Crowded entries (another DR4 source within 5 arcsec) carry `crowded`; Gaia's photometry of a star with a "
+            "neighbour depends on the scan angle, and MISIDENTIFIED exists only among them. ZTF could referee neither "
+            "crowded southern fields nor stars brighter than G = 12 (`refereed_range`).",
             "VSX changes daily; this is the 2026-10-18 VizieR copy."],
         full_table_url=FULL_URL,
         hunt_page="https://oddsky.ai/hunt/H-0029")
