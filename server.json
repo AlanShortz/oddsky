@@ -3,7 +3,7 @@
   "name": "io.github.AlanShortz/oddsky",
   "title": "Oddsky",
   "description": "Light curves of strange stars from Gaia, NEOWISE, AAVSO, TESS, ZTF, ATLAS, ASAS-SN, with checks.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "websiteUrl": "https://oddsky.ai/agents",
   "repository": {
     "url": "https://github.com/AlanShortz/oddsky",
@@ -17,6 +17,22 @@
     {
       "type": "streamable-http",
       "url": "https://oddsky.ai/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "oddsky",
+      "version": "0.4.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
     }
   ]
 }

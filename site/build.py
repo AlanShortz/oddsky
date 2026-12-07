@@ -37,7 +37,7 @@ DIST = ROOT / "dist"
 SITE_URL = os.environ.get("ODDSKY_SITE_URL", "https://oddsky.ai").rstrip("/")
 REPO = "https://github.com/AlanShortz/oddsky"
 REPO_PUBLIC = True
-MCP_CMD = "claude mcp add oddsky -- uvx --from git+https://github.com/AlanShortz/oddsky oddsky mcp"
+MCP_CMD = "claude mcp add oddsky -- uvx oddsky mcp"
 TAGLINE = "The universe is an open question."
 DEFAULT_DESC = ("Open tools for the time-domain sky: searches that sweep whole public surveys, findings anyone can check "
                 "(every claim tagged, every number linked to the data and code behind it), and predictions published "

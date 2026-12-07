@@ -1,0 +1,13 @@
+{
+ "names": 33,
+ "unavailable": 0,
+ "resolved": 33,
+ "with_dr4_source": 33,
+ "searched": 33,
+ "testable": 19,
+ "recovered": 7,
+ "testable_high_efficiency": 8,
+ "recovered_high_efficiency": 4,
+ "f5_failed": false,
+ "f5_note": "F5 is evaluated on testable controls in cells with efficiency 0.8 or more; fewer than ten testable means the named controls test little (section 5.4)"
+}
