@@ -1,6 +1,6 @@
 {
  "what": "Hunt H-0029: Gaia DR4's 66 months of space photometry against every period in AAVSO's VSX.",
- "headline": "Coherent types (eclipsing binaries, RR Lyrae, Cepheids, delta Scuti, ...) not from Gaia DR3: 396,668 entries judged, 389,870 confirmed, 5,475 contradicted, 0 on a neighbouring star, 134 not seen.",
+ "headline": "Eclipsing binaries, RR Lyrae, Cepheids, delta Scuti and other coherent types, not from Gaia DR3 and with no other Gaia source within 5 arcsec: 396,668 entries judged, 389,870 confirmed, 5,475 contradicted, 0 on a neighbouring star, 134 not seen.",
  "method": {
   "planted_wrong_periods_confirmed": 0.0038577366285870726,
   "planted_wrong_periods_caught": 0.6191791731999303,
