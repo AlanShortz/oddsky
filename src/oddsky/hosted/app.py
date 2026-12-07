@@ -551,7 +551,10 @@ def _routes(mcp: MCPServer) -> None:
         import anyio
 
         q = request.query_params
-        fnum = (lambda k: float(q[k]) if q.get(k) not in (None, "") else None)
+
+        def fnum(k: str) -> float | None:
+            return float(q[k]) if q.get(k) not in (None, "") else None
+
         ra, dec = fnum("ra"), fnum("dec")
         args = dict(name=(q.get("name") or "").strip()[:80] or None, ra=ra, dec=dec,
                     radius_arcsec=min(120.0, fnum("radius") or 10.0), verdict=q.get("verdict") or None,

@@ -847,7 +847,7 @@ class Toolbox:
             filters.append(("verdict", "=", verdict.upper()))
         if family:
             filters.append(("family", "=", family.lower()))
-        df = pq.read_table(path, filters=filters or None).to_pandas()
+        df = _h0029_query(path, filters)
         if ra is not None and dec is not None and len(df):
             sep = np.degrees(np.arccos(np.clip(
                 np.sin(np.radians(dec)) * np.sin(np.radians(df.dec)) + np.cos(np.radians(dec)) * np.cos(np.radians(df.dec))
@@ -940,6 +940,43 @@ def _h0029_table(base) -> tuple[str, str]:
             pass
         _H0029.update(path=path, scope=scope)
     return _H0029["path"], _H0029["scope"]
+
+
+def _h0029_query(path: str, filters: list[tuple]) -> pd.DataFrame:
+    """Rows of a parquet table that pass every (column, op, value) filter, read one row group at a time: first only
+    the filtered columns, then the whole row group where something matched. Row groups whose statistics rule a range
+    filter out are skipped (the tables are sorted by dec). Memory stays at one row group of a 4.8 M-row table."""
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+
+    pf = pq.ParquetFile(path)
+    names = pf.schema_arrow.names
+    cols = sorted({c for c, _, _ in filters})
+    ops = {"=": pc.equal, ">=": pc.greater_equal, "<=": pc.less_equal}
+    out = []
+    for i in range(pf.num_row_groups):
+        md = pf.metadata.row_group(i)
+        skip = False
+        for c, op, v in filters:
+            st = md.column(names.index(c)).statistics
+            if op in (">=", "<=") and st is not None and st.has_min_max:
+                if (op == ">=" and st.max < v) or (op == "<=" and st.min > v):
+                    skip = True
+        if skip:
+            continue
+        if cols:
+            t = pf.read_row_group(i, columns=cols)
+            mask = None
+            for c, op, v in filters:
+                m = ops[op](t.column(c), v)
+                mask = m if mask is None else pc.and_(mask, m)
+            if not pc.any(mask).as_py():
+                continue
+            out.append(pf.read_row_group(i).filter(mask))
+        else:
+            out.append(pf.read_row_group(i))
+    return pa.concat_tables(out).to_pandas() if out else pf.schema_arrow.empty_table().to_pandas()
 
 
 def _period_matches(p: float, q: float, tol: float = REP_TOL) -> bool:

@@ -88,7 +88,7 @@ function doors(caseId) {
       h('p', { class: 'door-k mono' }, 'The whole observatory, hosted'),
       h('h2', null, 'Give your agent the instruments'),
       copyRow(`claude mcp add --transport http oddsky ${SITE}/mcp`, 'hosted install command'),
-      h('p', { class: 'door-note' }, '29 tools over MCP, nothing to install: live archive queries (Gaia, NEOWISE, AAVSO, TESS, ZTF), periodograms, dip finders, the Skeptic, a notebook that keeps, and predictions published on the public ',
+      h('p', { class: 'door-note' }, '30 tools over MCP, nothing to install: live archive queries (Gaia, NEOWISE, AAVSO, TESS, ZTF), periodograms, dip finders, the Skeptic, a notebook that keeps, and predictions published on the public ',
         h('a', { href: link('ledger') }, 'Sky Ledger'), '. The first time, your browser opens to sign in with GitHub, Google or a passkey; no key to copy. Just looking? ', h('code', null, `${SITE}/mcp/open`), ' lends your agent every analysis tool on the casebook with no account (read-only). Prefer local? ', h('code', null, MCP_CMD))));
 }
 
