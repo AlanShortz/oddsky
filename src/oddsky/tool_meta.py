@@ -41,6 +41,7 @@ TITLES = {
     "literature": "Papers on the target",
     "prior_art": "Is it already known?",
     "dark_events": "Dark events catalogue (H-0028)",
+    "period_audit": "Gaia DR4 verdict on a VSX period (H-0029)",
     "whoami": "Who am I",
     "publish_notebook": "Publish notebook",
     "sky_ledger": "Sky Ledger",
