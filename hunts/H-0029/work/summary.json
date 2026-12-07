@@ -1,0 +1,114 @@
+{
+ "vsx_version": "2026-10-18 (VizieR B/vsx/vsx, CfA mirror)",
+ "vsx_entries_with_period": 4833683,
+ "matched_and_judged": 4759634,
+ "by_type_class": {
+  "coherent": 3054396,
+  "incoherent": 1631318,
+  "semi": 73920
+ },
+ "verdicts_all": {
+  "CONFIRMED": 2357969,
+  "UNTESTABLE": 1469094,
+  "INCONCLUSIVE": 887506,
+  "CONTRADICTED": 21159,
+  "CONFIRMED_SECONDARY": 7584,
+  "MISIDENTIFIED": 7063,
+  "NOT_SEEN": 4704,
+  "IMPRECISE": 3559,
+  "INSTRUMENTAL": 561,
+  "ALIAS": 435
+ },
+ "coherent": {
+  "entries": 3054396,
+  "verdicts": {
+   "CONFIRMED": 2015995,
+   "UNTESTABLE": 633837,
+   "INCONCLUSIVE": 373902,
+   "CONTRADICTED": 17878,
+   "MISIDENTIFIED": 5896,
+   "CONFIRMED_SECONDARY": 3486,
+   "IMPRECISE": 2050,
+   "NOT_SEEN": 495,
+   "INSTRUMENTAL": 487,
+   "ALIAS": 370
+  }
+ },
+ "coherent_independent": {
+  "entries": 438240,
+  "judged": 396668,
+  "confirmed": 389870,
+  "wrong": 5475,
+  "contradicted": 5475,
+  "misidentified": 0,
+  "not_seen": 134,
+  "imprecise": 1189
+ },
+ "coherent_independent_crowded": {
+  "entries": 728715,
+  "verdicts": {
+   "CONFIRMED": 412593,
+   "UNTESTABLE": 201988,
+   "INCONCLUSIVE": 103270,
+   "MISIDENTIFIED": 5128,
+   "CONTRADICTED": 3025,
+   "CONFIRMED_SECONDARY": 1907,
+   "IMPRECISE": 609,
+   "NOT_SEEN": 94,
+   "INSTRUMENTAL": 85,
+   "ALIAS": 16
+  }
+ },
+ "not_seen_reclassified_A3": 71472,
+ "gaia_dr3_coherent": {
+  "entries": 1887441,
+  "verdicts": {
+   "CONFIRMED": 1214169,
+   "UNTESTABLE": 411669,
+   "INCONCLUSIVE": 249347,
+   "CONTRADICTED": 9378,
+   "CONFIRMED_SECONDARY": 942,
+   "MISIDENTIFIED": 768,
+   "INSTRUMENTAL": 380,
+   "ALIAS": 269,
+   "NOT_SEEN": 267,
+   "IMPRECISE": 252
+  }
+ },
+ "daily_alias": {
+  "contradicted": 17878,
+  "daily_alias": 6911,
+  "by_j": {
+   "-3": 159,
+   "-2": 417,
+   "-1": 3750,
+   "1": 2323,
+   "2": 211,
+   "3": 51
+  },
+  "by_family": {
+   "ztf": 2245,
+   "ps1": 2036,
+   "catalina": 1426,
+   "other": 495,
+   "gaia_dr3": 350,
+   "asas": 223,
+   "asassn": 48,
+   "linear": 31,
+   "ogle": 27,
+   "nsvs": 23,
+   "wise": 3,
+   "eros": 2,
+   "hat": 1,
+   "k2": 1
+  }
+ },
+ "refined_periods": 97123,
+ "corrections_rows": 26319,
+ "uncrowded_independent_contradictions": {
+  "total": 5475,
+  "daily_alias": 4360,
+  "multiple": 128,
+  "brighter_than_G12": 185
+ }
+}

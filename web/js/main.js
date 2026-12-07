@@ -8,6 +8,7 @@ import { h, PATH_MODE, link } from './util.js';
 import { parseRoute } from './routes.js';
 import { loadIndex, loadCase, loadHunts, loadDocket, loadTonight, loadTrials, FIXTURE } from './data.js';
 import { renderTonight } from './tonight.js';
+import { renderPeriods } from './periods.js';
 import { renderCase } from './case.js';
 import { renderCases, renderTrials, renderAbout, renderNotFound, renderError, renderPrivacy, renderTerms } from './pages.js';
 import { renderHome, renderHunts, renderHunt, renderDocket, renderAgents } from './front.js';
@@ -68,6 +69,7 @@ async function route() {
     else if (r.name === 'privacy') { view = renderPrivacy(); title = 'Privacy'; }
     else if (r.name === 'terms') { view = renderTerms(); title = 'Terms'; }
     else if (r.name === 'about') { view = renderAbout(); title = 'About'; }
+    else if (r.name === 'periods') { view = renderPeriods(Object.fromEntries(new URLSearchParams(location.search))); title = 'Does Gaia agree with the catalogued period?'; }
     else { view = renderNotFound(r.what); title = 'Not found'; }
     if (mine !== token) return;
     app.replaceChildren(view);

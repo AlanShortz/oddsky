@@ -1,0 +1,67 @@
+{
+ "taskGroups": [
+  {
+   "taskCount": 823,
+   "parallelism": 96,
+   "taskSpec": {
+    "runnables": [
+     {
+      "container": {
+       "imageUri": "python:3.12-slim",
+       "entrypoint": "/bin/bash",
+       "commands": [
+        "-c",
+        "set -euo pipefail; PIP_DISABLE_PIP_VERSION_CHECK=1 pip install -q --root-user-action=ignore --no-cache-dir numpy==2.* pandas==2.* pyarrow==21.* scipy==1.* astropy==7.* nifty-ls==1.* && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python -u /mnt/disks/oddsky/code/h0029a/vsx_audit_job.py --regions-file /mnt/disks/oddsky/code/h0029a/tasks_us-west2.txt --code-version h0029a --extract /mnt/disks/oddsky/runs/h0029/extract --matches /mnt/disks/oddsky/code/h0029a/matches --out /mnt/disks/oddsky/runs/h0029/audit --procs 2"
+       ],
+       "volumes": [
+        "/mnt/disks/oddsky:/mnt/disks/oddsky:rw"
+       ]
+      }
+     }
+    ],
+    "volumes": [
+     {
+      "gcs": {
+       "remotePath": "oddsky-sky-br3c3-data"
+      },
+      "mountPath": "/mnt/disks/oddsky"
+     }
+    ],
+    "computeResource": {
+     "cpuMilli": 2000,
+     "memoryMib": 7168
+    },
+    "maxRetryCount": 3,
+    "maxRunDuration": "43200s"
+   }
+  }
+ ],
+ "allocationPolicy": {
+  "instances": [
+   {
+    "policy": {
+     "machineType": "n2d-standard-16",
+     "provisioningModel": "SPOT",
+     "bootDisk": {
+      "sizeGb": 50
+     }
+    }
+   }
+  ],
+  "location": {
+   "allowedLocations": [
+    "regions/us-west2"
+   ]
+  },
+  "serviceAccount": {
+   "email": "oddsky-batch@oddsky-sky-br3c3.iam.gserviceaccount.com"
+  }
+ },
+ "logsPolicy": {
+  "destination": "CLOUD_LOGGING"
+ },
+ "labels": {
+  "app": "oddsky",
+  "hunt": "h-0029"
+ }
+}

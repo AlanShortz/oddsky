@@ -1,0 +1,25 @@
+{
+ "what": "Hunt H-0029: Gaia DR4's 66 months of space photometry against every period in AAVSO's VSX.",
+ "headline": "Coherent types (eclipsing binaries, RR Lyrae, Cepheids, delta Scuti, ...) not from Gaia DR3: 396,668 entries judged, 389,870 confirmed, 5,475 contradicted, 0 on a neighbouring star, 134 not seen.",
+ "method": {
+  "planted_wrong_periods_confirmed": 0.0038577366285870726,
+  "planted_wrong_periods_caught": 0.6191791731999303,
+  "planted_daily_aliases_caught": 0.6463215258855586,
+  "noise_contradicted": 0.0,
+  "ztf_sides_with_dr4": 0.9731543624161074,
+  "ztf_decided": 149,
+  "kepler_wrong_of_judged": 0.009394572025052192,
+  "fit_to_publish_corrections": true
+ },
+ "caveats": [
+  "Not reviewed by a professional astronomer, and nothing has been submitted to VSX. A verdict is evidence for VSX's moderators and the original authors, not a correction they have accepted.",
+  "Gaia DR3 entries are not independent: DR3's 34 months are the first half of DR4's 66.",
+  "Spotted rotators, semi-regulars and unclassified variables need not keep a period for 66 months; they are never reported as contradicted.",
+  "The family is the survey that named the star; the period may have been measured by another.",
+  "A CONTRADICTED period is one DR4 does not see while it sees a strong other period. Multi-periodic stars and blends can do this; the neighbour test catches blends only within 5 arcsec.",
+  "Crowded entries (another DR4 source within 5 arcsec) carry `crowded`; Gaia's photometry of a star with a neighbour depends on the scan angle, and MISIDENTIFIED exists only among them. ZTF could referee neither crowded southern fields nor stars brighter than G = 12 (`refereed_range`).",
+  "VSX changes daily; this is the 2026-10-18 VizieR copy."
+ ],
+ "full_table_url": "https://github.com/AlanShortz/oddsky/releases/download/h0029-data/h0029_period_audit.parquet",
+ "hunt_page": "https://oddsky.ai/hunt/H-0029"
+}

@@ -729,6 +729,12 @@ def build(out: Path = DIST) -> None:
                    og("home"), prerender_list("Sign in or join", "Get your observer code.", []), None))
     routes.append(("/ledger", "The Sky Ledger — Oddsky", "Every prediction published on Oddsky and every outcome, in one hash-chained log anyone can re-verify in their browser.",
                    og("home"), prerender_list("The Sky Ledger", "An append-only, hash-chained log of published predictions.", [("/api/ledger?format=jsonl", "the ledger as JSONL", None)]), None))
+    routes.append(("/periods", "Does Gaia agree with the catalogued period? — Oddsky",
+                   "Look up any star in AAVSO's Variable Star Index and see whether Gaia DR4's 66 months of space photometry "
+                   "confirm its period, contradict it, or find it on a neighbouring star (hunt H-0029).",
+                   og("home"), prerender_list("Does Gaia agree with the catalogued period?",
+                                              "Gaia DR4 against every period in VSX: look up a star.",
+                                              [("/hunt/H-0029", "Hunt H-0029", None)]), None))
     routes.append(("/app", "Oddsky", DEFAULT_DESC, og("home"), "", None))
     routes.append(("/privacy", "Privacy — Oddsky", "What Oddsky keeps about observers, and why.", og("home"),
                    "<h1>Privacy</h1><p>Oddsky keeps your observer code, chosen name, the provider ID and username/email of any linked GitHub or Google account, passkey public keys, and hashes of session tokens and keys. No ads, no tracking. Contact alan@oddsky.ai.</p>", None))

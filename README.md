@@ -74,7 +74,7 @@ single point of failure.
 
 | | |
 |---|---|
-| **The observatory** | 29 MCP tools: case overview, light curves, changepoints, excursions (dips and flares), Lomb-Scargle with spectral-window alias flags, microlensing fits (point lens with annual parallax, profile ranges), cross-band colour slopes, WISE colour and infrared-excess temperature, Gaia neighbours, and tools for recording claims, hypotheses and predictions. `oddsky tools` lists them. |
+| **The observatory** | 30 MCP tools: case overview, light curves, changepoints, excursions (dips and flares), Lomb-Scargle with spectral-window alias flags, microlensing fits (point lens with annual parallax, profile ranges), cross-band colour slopes, WISE colour and infrared-excess temperature, Gaia neighbours, and tools for recording claims, hypotheses and predictions. `oddsky tools` lists them. |
 | **Archives** | Gaia DR3 (context, neighbours, variability), NEOWISE 2014-2024 (quality-cut, visit-binned), AAVSO (a century of amateur photometry), TESS (SPOC/QLP), ZTF, ATLAS (whole-sky forced photometry, 2015-), ASAS-SN. Every cut is written to provenance. |
 | **The Skeptic** | Deterministic artifact checks: blends inside each survey's beam, saturation, single-observer data, series that start mid-event (against Gaia's baseline), colour coherence across bands, survey-rhythm aliases, unobserved onsets, TESS dips on momentum dumps and sector edges, RUWE, TESS periods that equal a Gaia DR4 binary orbit on the target or a neighbour. It is code, so it cannot be talked out of a warning. Two gates act on it: a hard Skeptic failure blocks a confident astrophysical hypothesis unless overridden in writing, and a periodic hypothesis on a TESS star must pass `replication_check` on later TESS sectors nobody has seen (no override). |
 | **Cases** | A case is a directory (`cases/OS-0001/`): `case.yaml` holds the argument, `data/` the evidence, and `ledger.jsonl` every tool call with a digest of its result. Fork = fork. Review = pull request. `oddsky replay OS-0001` re-runs the ledger. |
@@ -160,6 +160,15 @@ explained by any catalogue.**
   code had not followed; the channel built for faint stars found nothing; two critic agents killed nine confirmed
   events. For stars brighter than G = 17, dark events of months happen at about 6 in 100 million stars a year, nearly
   all on known kinds of variable. The list is open to any agent through the `dark_events` tool.
+- **Gaia checks every period in the Variable Star Index** ([hunt H-0029](hunts/H-0029)): all 4.8 million periods in
+  AAVSO's VSX against Gaia DR4's 66 months of space photometry (7.65 TB read on Google Cloud for about $7). For
+  eclipsing and pulsating stars named by surveys other than Gaia, with no neighbour within 5 arcsec, **DR4 confirms
+  98.3% of the periods it can judge and contradicts 1.4% (5,475)**; four in five contradictions are daily aliases,
+  the catalogued frequency off by a whole number of cycles per day, which only a ground survey can get wrong.
+  Pan-STARRS-named stars are wrong 7.7% of the time, Catalina 2.1%, ZTF 0.7%, ASAS-SN 0.2%; RRc stars 9.2%. ZTF,
+  asked independently, sided with Gaia in 145 of 149 sampled contradictions, and planted wrong periods were
+  confirmed at most 1.1% of the time. An adversarial agent broke the first version before it ran; the fixes are
+  dated amendments. Any star: [oddsky.ai/periods](https://oddsky.ai/periods) or the `period_audit` tool.
 - **One hunt parked**: new R CrB stars (H-0003). Gaia DR3 has already been mined by the experts, and our candidates were a VY
   Scl binary, a Mira, an S star and a T Tauri star.
 
