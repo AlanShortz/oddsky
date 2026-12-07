@@ -307,7 +307,8 @@ def package(corr: pd.DataFrame, s: dict, m: dict) -> None:
     ci = s["coherent_independent"]
     meta = dict(
         what="Hunt H-0029: Gaia DR4's 66 months of space photometry against every period in AAVSO's VSX.",
-        headline=(f"Coherent types (eclipsing binaries, RR Lyrae, Cepheids, delta Scuti, ...) not from Gaia DR3: "
+        headline=(f"Eclipsing binaries, RR Lyrae, Cepheids, delta Scuti and other coherent types, not from Gaia DR3 and "
+                  f"with no other Gaia source within 5 arcsec: "
                   f"{ci['judged']:,} entries judged, {ci['confirmed']:,} confirmed, {ci['contradicted']:,} contradicted, "
                   f"{ci['misidentified']:,} on a neighbouring star, {ci['not_seen']:,} not seen."),
         method={"planted_wrong_periods_confirmed": m["planted_wrong_periods"]["false_confirmation_rate"],
